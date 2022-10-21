@@ -1,0 +1,18 @@
+files created while trying to convert the notebooks into a
+complete Jupyter book.
+
+Pretty straightforward, but looks like the notebooks need to exist within this
+directory.
+
+When closer to being done, this should make a good starting point for what we need
+
+Can either copy this content into notebook, or copy all of notebooks into here...
+Probably prefer moving this into notebooks, but let's keep that space as working
+for the notebooks right now.
+
+To create the single HTML:
+jupyter-book build --all . --builder singlehtml
+
+
+Note: When printing to a PDF, will need to increase the font size used by the browser
+
