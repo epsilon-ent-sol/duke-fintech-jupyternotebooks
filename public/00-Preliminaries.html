@@ -1,0 +1,858 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>Preliminaries &#8212; Python for Financial Technology</title>
+    
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=1999514e3f237ded88cf" rel="stylesheet">
+<link href="_static/styles/pydata-sphinx-theme.css?digest=1999514e3f237ded88cf" rel="stylesheet">
+
+    
+  <link rel="stylesheet"
+    href="_static/vendor/fontawesome/5.13.0/css/all.min.css">
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+    href="_static/vendor/fontawesome/5.13.0/webfonts/fa-solid-900.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+    href="_static/vendor/fontawesome/5.13.0/webfonts/fa-brands-400.woff2">
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+    <link rel="stylesheet" href="_static/styles/sphinx-book-theme.css?digest=5115cc725059bd94278eecd172e13a965bf8f5a9" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css" />
+    <link rel="stylesheet" type="text/css" href="_static/design-style.b7bb847fb20b106c3d81b95245e65545.min.css" />
+    
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=1999514e3f237ded88cf">
+
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+    <script src="_static/jquery.js"></script>
+    <script src="_static/underscore.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/clipboard.min.js"></script>
+    <script src="_static/copybutton.js"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?digest=9c920249402e914e316237a7dbc6769907cce411"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown, .tag_hide_input div.cell_input, .tag_hide-input div.cell_input, .tag_hide_output div.cell_output, .tag_hide-output div.cell_output, .tag_hide_cell.cell, .tag_hide-cell.cell';</script>
+    <script src="_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="_static/sphinx-thebe.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Introduction" href="1-Core%20Python/01-Introduction.html" />
+    <link rel="prev" title="Python for Financial Technology" href="intro.html" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="docsearch:language" content="None">
+    
+
+    <!-- Google Analytics -->
+    
+  </head>
+  <body data-spy="scroll" data-target="#bd-toc-nav" data-offset="60">
+<!-- Checkboxes to toggle the left sidebar -->
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle navigation sidebar">
+<label class="overlay overlay-navbar" for="__navigation">
+    <div class="visually-hidden">Toggle navigation sidebar</div>
+</label>
+<!-- Checkboxes to toggle the in-page toc -->
+<input type="checkbox" class="sidebar-toggle" name="__page-toc" id="__page-toc" aria-label="Toggle in-page Table of Contents">
+<label class="overlay overlay-pagetoc" for="__page-toc">
+    <div class="visually-hidden">Toggle in-page Table of Contents</div>
+</label>
+<!-- Headers at the top -->
+<div class="announcement header-item noprint"></div>
+<div class="header header-item noprint"></div>
+
+    
+    <div class="container-fluid" id="banner"></div>
+
+    
+
+    <div class="container-xl">
+      <div class="row">
+          
+<!-- Sidebar -->
+<div class="bd-sidebar noprint" id="site-navigation">
+    <div class="bd-sidebar__content">
+        <div class="bd-sidebar__top"><div class="navbar-brand-box">
+    <a class="navbar-brand text-wrap" href="index.html">
+      
+        <!-- `logo` is deprecated in Sphinx 4.0, so remove this when we stop supporting 3 -->
+        
+      
+      
+      <img src="_static/fintech_logo.png" class="logo" alt="logo">
+      
+      
+      <h1 class="site-logo" id="site-title">Python for Financial Technology</h1>
+      
+    </a>
+</div><form class="bd-search d-flex align-items-center" action="search.html" method="get">
+  <i class="icon fas fa-search"></i>
+  <input type="search" class="form-control" name="q" id="search-input" placeholder="Search this book..." aria-label="Search this book..." autocomplete="off" >
+</form><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Python for Financial Technology
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading">
+ <span class="caption-text">
+  Preliminaries
+ </span>
+</p>
+<ul class="current nav bd-sidenav">
+ <li class="toctree-l1 current active">
+  <a class="current reference internal" href="#">
+   Preliminaries
+  </a>
+ </li>
+</ul>
+<p aria-level="2" class="caption" role="heading">
+ <span class="caption-text">
+  Python Basics
+ </span>
+</p>
+<ul class="nav bd-sidenav">
+ <li class="toctree-l1">
+  <a class="reference internal" href="1-Core%20Python/01-Introduction.html">
+   Introduction
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="1-Core%20Python/02-ProblemSolvingByProgramming.html">
+   Problem Solving by Programming
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="1-Core%20Python/03-Types%2CValues%2CVariables%2CNames.html">
+   Data: Types, Values, Variables, and Names
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="1-Core%20Python/04-Boolean%2CNumbers%2COperations.html">
+   Booleans, Numbers, and Operations
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="1-Core%20Python/05-BasicInputAndOutput.html">
+   Basic Input and Output
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="1-Core%20Python/06-Control.html">
+   Control Statements
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="1-Core%20Python/07-Functions.html">
+   Functions
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="1-Core%20Python/08-Strings.html">
+   Strings
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="1-Core%20Python/08.a-Strings-OtherFunctions.html">
+   Strings - Other Functions
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="1-Core%20Python/09-FormattingStrings.html">
+   Formatting Strings
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="1-Core%20Python/09.a-FormattingStrings-OldStyle.html">
+   Formatting Strings - Old Style
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="1-Core%20Python/09.b-FormattingStrings-fStrings.html">
+   Formatting Strings -  f-strings
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="1-Core%20Python/10-Lists.html">
+   Lists
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="1-Core%20Python/11-Tuples.html">
+   Tuples
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="1-Core%20Python/12-RandomNumbers.html">
+   Random Numbers
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="1-Core%20Python/13-Iteration.html">
+   Iteration
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="1-Core%20Python/14-Dictionaries.html">
+   Dictionaries
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="1-Core%20Python/15-Sets.html">
+   Sets
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="1-Core%20Python/16-Files.html">
+   Files
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="1-Core%20Python/17-FileOperations.html">
+   File Operations
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="1-Core%20Python/18-Recursion.html">
+   Recursion
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="1-Core%20Python/19-Modules.html">
+   Modules
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="1-Core%20Python/20-Validation%2CExceptionsAndErrorHandling.html">
+   Validation, Exceptions, and Error Handling
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="1-Core%20Python/21-Testing.html">
+   Testing
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="1-Core%20Python/22-Debugging.html">
+   Debugging
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="1-Core%20Python/23-ClassesAndObjects.html">
+   Classes and Objects
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="1-Core%20Python/24-ClassesAndObjects-Inheritance.html">
+   Classes: Inheritance
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="1-Core%20Python/25-Comprehensions.html">
+   Comprehensions
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="1-Core%20Python/26-DateTime.html">
+   Dates and Times
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="1-Core%20Python/27-RegularExpressions.html">
+   Finite Automata and Regular Expressions
+  </a>
+ </li>
+</ul>
+
+    </div>
+</nav></div>
+        <div class="bd-sidebar__bottom">
+             <!-- To handle the deprecated key -->
+            
+            <div class="navbar_extra_footer">
+            Powered by <a href="https://jupyterbook.org">Jupyter Book</a>
+            </div>
+            
+        </div>
+    </div>
+    <div id="rtd-footer-container"></div>
+</div>
+
+
+          
+
+
+          
+<!-- A tiny helper pixel to detect if we've scrolled -->
+<div class="sbt-scroll-pixel-helper"></div>
+<!-- Main content -->
+<div class="col py-0 content-container">
+    
+    <div class="header-article row sticky-top noprint">
+        
+
+
+
+<div class="col py-1 d-flex header-article-main">
+    <div class="header-article__left">
+        
+        <label for="__navigation"
+  class="headerbtn"
+  data-toggle="tooltip"
+data-placement="right"
+title="Toggle navigation"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-bars"></i>
+  </span>
+
+</label>
+
+        
+    </div>
+    <div class="header-article__right">
+<button onclick="toggleFullScreen()"
+  class="headerbtn"
+  data-toggle="tooltip"
+data-placement="bottom"
+title="Fullscreen mode"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+<div class="menu-dropdown menu-dropdown-repository-buttons">
+  <button class="headerbtn menu-dropdown__trigger"
+      aria-label="Source repositories">
+      <i class="fab fa-github"></i>
+  </button>
+  <div class="menu-dropdown__content">
+    <ul>
+      <li>
+        <a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks"
+   class="headerbtn"
+   data-toggle="tooltip"
+data-placement="left"
+title="Source repository"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="headerbtn__text-container">repository</span>
+</a>
+
+      </li>
+      
+      <li>
+        <a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks/issues/new?title=Issue%20on%20page%20%2F00-Preliminaries.html&body=Your%20issue%20content%20here."
+   class="headerbtn"
+   data-toggle="tooltip"
+data-placement="left"
+title="Open an issue"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="headerbtn__text-container">open issue</span>
+</a>
+
+      </li>
+      
+    </ul>
+  </div>
+</div>
+
+<div class="menu-dropdown menu-dropdown-download-buttons">
+  <button class="headerbtn menu-dropdown__trigger"
+      aria-label="Download this page">
+      <i class="fas fa-download"></i>
+  </button>
+  <div class="menu-dropdown__content">
+    <ul>
+      <li>
+        <a href="_sources/00-Preliminaries.ipynb"
+   class="headerbtn"
+   data-toggle="tooltip"
+data-placement="left"
+title="Download source file"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="headerbtn__text-container">.ipynb</span>
+</a>
+
+      </li>
+      
+      <li>
+        
+<button onclick="printPdf(this)"
+  class="headerbtn"
+  data-toggle="tooltip"
+data-placement="left"
+title="Print to PDF"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="headerbtn__text-container">.pdf</span>
+</button>
+
+      </li>
+      
+    </ul>
+  </div>
+</div>
+<label for="__page-toc"
+  class="headerbtn headerbtn-page-toc"
+  
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-list"></i>
+  </span>
+
+</label>
+
+    </div>
+</div>
+
+<!-- Table of contents -->
+<div class="col-md-3 bd-toc show noprint">
+    <div class="tocsection onthispage pt-5 pb-3">
+        <i class="fas fa-list"></i> Contents
+    </div>
+    <nav id="bd-toc-nav" aria-label="Page">
+        <ul class="visible nav section-nav flex-column">
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#install-dependencies">
+   Install Dependencies
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#notebook-conventions">
+   Notebook Conventions
+  </a>
+ </li>
+</ul>
+
+    </nav>
+</div>
+    </div>
+    <div class="article row">
+        <div class="col pl-md-3 pl-lg-5 content-container">
+            <!-- Table of contents that is only displayed when printing the page -->
+            <div id="jb-print-docs-body" class="onlyprint">
+                <h1>Preliminaries</h1>
+                <!-- Table of contents -->
+                <div id="print-main-content">
+                    <div id="jb-print-toc">
+                        
+                        <div>
+                            <h2> Contents </h2>
+                        </div>
+                        <nav aria-label="Page">
+                            <ul class="visible nav section-nav flex-column">
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#install-dependencies">
+   Install Dependencies
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#notebook-conventions">
+   Notebook Conventions
+  </a>
+ </li>
+</ul>
+
+                        </nav>
+                    </div>
+                </div>
+            </div>
+            <main id="main-content" role="main">
+                
+              <div>
+                
+  <div class="pagebreak"></div>
+<section class="tex2jax_ignore mathjax_ignore" id="preliminaries">
+<h1>Preliminaries<a class="headerlink" href="#preliminaries" title="Permalink to this headline">#</a></h1>
+<p>Congratulations on reaching this point where you can now view, edit and run <a class="reference external" href="https://jupyter.org/">Jupyter Notebooks</a> within Jupyter Lab.</p>
+<p>The course uses Jupyter notebooks for lectures, code demonstrations, and exercises.  You should run these notebooks yourself. Do not be afraid to make changes, try different code snippets than what is provided, and experiment.</p>
+<p>The Jupyter environment follows a very familiar <a class="reference external" href="https://en.wikipedia.org/wiki/WIMP_(computing)">user interface</a> pattern - the main difference is the ability to execute code within the different cells.  Jupyter notebooks are composed of a sequence of cells.  Each of those cells can either be programming code or <a class="reference external" href="https://en.wikipedia.org/wiki/Markdown">markdown</a>.  You will need to execute all of the code cells - primarily in order, but you can modify and repeat running cells.  With the markdown cells, we will provide content (e.g., this cell), instructions, or exercises to perform.</p>
+<p>A particular cell can be in one of two modes:</p>
+<ol class="simple">
+<li><p>Command</p></li>
+<li><p>Edit</p></li>
+</ol>
+<p>In either of these modes:</p>
+<ul class="simple">
+<li><p><span class="keys"><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-enter">Enter</kbd></span>  Run the current cell and select the cell below</p></li>
+<li><p><span class="keys"><kbd class="key-alt">Alt</kbd><span>+</span><kbd class="key-enter">Enter</kbd></span>  Run the current cell and insert a cell below</p></li>
+<li><p><span class="keys"><kbd class="key-shift">Ctrl</kbd><span>+</span><kbd class="key-s">s</kbd></span> Saves the current notebook  (<span class="keys"><kbd class="key-shift">Command(⌘)</kbd><span>+</span><kbd class="key-s">s</kbd></span> on a Mac)</p></li>
+</ul>
+<p>In the command mode:</p>
+<ul class="simple">
+<li><p>To see all shortcuts, type <kbd class="key-h">H</kbd></p></li>
+<li><p>Switch to the edit mode by clicking the mouse on the cell or typing <kbd class="key-enter">Enter</kbd></p></li>
+<li><p>Use the up and down arrow keys to move among the cells</p></li>
+<li><p>Press <kbd class="key-a">a</kbd> to insert a cell above the current one</p></li>
+<li><p>Press <kbd class="key-b">b</kbd> to insert a cell below the current one</p></li>
+<li><p>To change the cell’s type to markdown, press <kbd class="key-m">m</kbd></p></li>
+<li><p>To change the cell’s type to code, press <kbd class="key-y">y</kbd></p></li>
+</ul>
+<p>In the edit mode:</p>
+<ul class="simple">
+<li><p>Press <kbd class="key-esc">Esc</kbd> to go into the command mode</p></li>
+<li><p>Press <kbd class="key-tab">Tab</kbd> for code completion or indent</p></li>
+</ul>
+<p>Displaying Line Numbers:<br>
+Jupyter can display line numbers by default.</p>
+<p>For JupyterLab,  from the “Settings” menu, select “Advanced Settings Editor”. Next, select “Notebook” from along the left-hand side. Then click “Show Line Numbers”.</p>
+<p><img alt="" src="_images/lineNumbers.png" /></p>
+<p>
+For "classic" Jupyter, select the "View" menu and then "Toggle Line Numbers".   
+<p>
+If you execute notebooks within VS Code, press <span class="keys"><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-l">l</kbd></span> while in command mode.  You can also press the Settings icon (the gear) in the upper right-hand corner and then "Show Notebook Line Numbers".
+<p><a class="reference external" href="https://jupyterlab.readthedocs.io/en/stable/user/interface.html">JupyterLab User Guide</a></p>
+<section id="install-dependencies">
+<h2>Install Dependencies<a class="headerlink" href="#install-dependencies" title="Permalink to this headline">#</a></h2>
+<p>To ensure your Python environment has the required dependencies installed for these notebooks, execute the following cell.</p>
+<p>Note: These commands are only necessary if you are using your own environment.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">sys</span>
+<span class="o">!{</span>sys.executable<span class="o">}</span><span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>pip<span class="w"> </span>setuptools<span class="w"> </span>wheel
+<span class="o">!{</span>sys.executable<span class="o">}</span><span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: pip in ./venv/lib/python3.10/site-packages (22.3.1)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: setuptools in ./venv/lib/python3.10/site-packages (65.7.0)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: wheel in ./venv/lib/python3.10/site-packages (0.38.4)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: seaborn in ./venv/lib/python3.10/site-packages (from -r requirements.txt (line 1)) (0.12.2)
+Requirement already satisfied: google in ./venv/lib/python3.10/site-packages (from -r requirements.txt (line 2)) (3.0.0)
+Requirement already satisfied: scikit-learn in ./venv/lib/python3.10/site-packages (from -r requirements.txt (line 3)) (1.2.0)
+Requirement already satisfied: certifi in ./venv/lib/python3.10/site-packages (from -r requirements.txt (line 4)) (2022.12.7)
+Requirement already satisfied: pendulum in ./venv/lib/python3.10/site-packages (from -r requirements.txt (line 5)) (2.1.2)
+Requirement already satisfied: chardet in ./venv/lib/python3.10/site-packages (from -r requirements.txt (line 6)) (5.1.0)
+Requirement already satisfied: jupyter in ./venv/lib/python3.10/site-packages (from -r requirements.txt (line 7)) (1.0.0)
+Requirement already satisfied: jupyterlab in ./venv/lib/python3.10/site-packages (from -r requirements.txt (line 8)) (3.5.2)
+Requirement already satisfied: jupyterlab-git in ./venv/lib/python3.10/site-packages (from -r requirements.txt (line 9)) (0.41.0)
+Requirement already satisfied: lckr-jupyterlab-variableinspector in ./venv/lib/python3.10/site-packages (from -r requirements.txt (line 10)) (3.0.9)
+Requirement already satisfied: coverage in ./venv/lib/python3.10/site-packages (from -r requirements.txt (line 11)) (7.0.5)
+Requirement already satisfied: pyaml in ./venv/lib/python3.10/site-packages (from -r requirements.txt (line 12)) (21.10.1)
+Requirement already satisfied: jupyter-book in ./venv/lib/python3.10/site-packages (from -r requirements.txt (line 13)) (0.13.1)
+Requirement already satisfied: numpy!=1.24.0,&gt;=1.17 in ./venv/lib/python3.10/site-packages (from seaborn-&gt;-r requirements.txt (line 1)) (1.24.1)
+Requirement already satisfied: pandas&gt;=0.25 in ./venv/lib/python3.10/site-packages (from seaborn-&gt;-r requirements.txt (line 1)) (1.5.2)
+Requirement already satisfied: matplotlib!=3.6.1,&gt;=3.1 in ./venv/lib/python3.10/site-packages (from seaborn-&gt;-r requirements.txt (line 1)) (3.6.3)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: beautifulsoup4 in ./venv/lib/python3.10/site-packages (from google-&gt;-r requirements.txt (line 2)) (4.11.1)
+Requirement already satisfied: threadpoolctl&gt;=2.0.0 in ./venv/lib/python3.10/site-packages (from scikit-learn-&gt;-r requirements.txt (line 3)) (3.1.0)
+Requirement already satisfied: joblib&gt;=1.1.1 in ./venv/lib/python3.10/site-packages (from scikit-learn-&gt;-r requirements.txt (line 3)) (1.2.0)
+Requirement already satisfied: scipy&gt;=1.3.2 in ./venv/lib/python3.10/site-packages (from scikit-learn-&gt;-r requirements.txt (line 3)) (1.10.0)
+Requirement already satisfied: pytzdata&gt;=2020.1 in ./venv/lib/python3.10/site-packages (from pendulum-&gt;-r requirements.txt (line 5)) (2020.1)
+Requirement already satisfied: python-dateutil&lt;3.0,&gt;=2.6 in ./venv/lib/python3.10/site-packages (from pendulum-&gt;-r requirements.txt (line 5)) (2.8.2)
+Requirement already satisfied: ipykernel in ./venv/lib/python3.10/site-packages (from jupyter-&gt;-r requirements.txt (line 7)) (6.20.1)
+Requirement already satisfied: jupyter-console in ./venv/lib/python3.10/site-packages (from jupyter-&gt;-r requirements.txt (line 7)) (6.4.4)
+Requirement already satisfied: notebook in ./venv/lib/python3.10/site-packages (from jupyter-&gt;-r requirements.txt (line 7)) (6.5.2)
+Requirement already satisfied: nbconvert in ./venv/lib/python3.10/site-packages (from jupyter-&gt;-r requirements.txt (line 7)) (6.5.4)
+Requirement already satisfied: qtconsole in ./venv/lib/python3.10/site-packages (from jupyter-&gt;-r requirements.txt (line 7)) (5.4.0)
+Requirement already satisfied: ipywidgets in ./venv/lib/python3.10/site-packages (from jupyter-&gt;-r requirements.txt (line 7)) (7.7.2)
+Requirement already satisfied: tornado&gt;=6.1.0 in ./venv/lib/python3.10/site-packages (from jupyterlab-&gt;-r requirements.txt (line 8)) (6.2)
+Requirement already satisfied: jinja2&gt;=2.1 in ./venv/lib/python3.10/site-packages (from jupyterlab-&gt;-r requirements.txt (line 8)) (3.1.2)
+Requirement already satisfied: nbclassic in ./venv/lib/python3.10/site-packages (from jupyterlab-&gt;-r requirements.txt (line 8)) (0.4.8)
+Requirement already satisfied: tomli in ./venv/lib/python3.10/site-packages (from jupyterlab-&gt;-r requirements.txt (line 8)) (2.0.1)
+Requirement already satisfied: jupyter-core in ./venv/lib/python3.10/site-packages (from jupyterlab-&gt;-r requirements.txt (line 8)) (5.1.3)
+Requirement already satisfied: packaging in ./venv/lib/python3.10/site-packages (from jupyterlab-&gt;-r requirements.txt (line 8)) (23.0)
+Requirement already satisfied: jupyter-server&lt;3,&gt;=1.16.0 in ./venv/lib/python3.10/site-packages (from jupyterlab-&gt;-r requirements.txt (line 8)) (2.1.0)
+Requirement already satisfied: jupyterlab-server~=2.10 in ./venv/lib/python3.10/site-packages (from jupyterlab-&gt;-r requirements.txt (line 8)) (2.16.6)
+Requirement already satisfied: ipython in ./venv/lib/python3.10/site-packages (from jupyterlab-&gt;-r requirements.txt (line 8)) (8.8.0)
+Requirement already satisfied: nbdime~=3.1 in ./venv/lib/python3.10/site-packages (from jupyterlab-git-&gt;-r requirements.txt (line 9)) (3.1.1)
+Requirement already satisfied: pexpect in ./venv/lib/python3.10/site-packages (from jupyterlab-git-&gt;-r requirements.txt (line 9)) (4.8.0)
+Requirement already satisfied: nbformat in ./venv/lib/python3.10/site-packages (from jupyterlab-git-&gt;-r requirements.txt (line 9)) (5.7.3)
+Requirement already satisfied: traitlets~=5.0 in ./venv/lib/python3.10/site-packages (from jupyterlab-git-&gt;-r requirements.txt (line 9)) (5.8.1)
+Requirement already satisfied: PyYAML in ./venv/lib/python3.10/site-packages (from pyaml-&gt;-r requirements.txt (line 12)) (6.0)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: sphinx-copybutton in ./venv/lib/python3.10/site-packages (from jupyter-book-&gt;-r requirements.txt (line 13)) (0.5.1)
+Requirement already satisfied: sphinx-design~=0.1.0 in ./venv/lib/python3.10/site-packages (from jupyter-book-&gt;-r requirements.txt (line 13)) (0.1.0)
+Requirement already satisfied: sphinx-multitoc-numbering~=0.1.3 in ./venv/lib/python3.10/site-packages (from jupyter-book-&gt;-r requirements.txt (line 13)) (0.1.3)
+Requirement already satisfied: docutils&lt;0.18,&gt;=0.15 in ./venv/lib/python3.10/site-packages (from jupyter-book-&gt;-r requirements.txt (line 13)) (0.17.1)
+Requirement already satisfied: myst-nb~=0.13.1 in ./venv/lib/python3.10/site-packages (from jupyter-book-&gt;-r requirements.txt (line 13)) (0.13.2)
+Requirement already satisfied: sphinx-jupyterbook-latex~=0.4.6 in ./venv/lib/python3.10/site-packages (from jupyter-book-&gt;-r requirements.txt (line 13)) (0.4.7)
+Requirement already satisfied: sphinx_book_theme~=0.3.2 in ./venv/lib/python3.10/site-packages (from jupyter-book-&gt;-r requirements.txt (line 13)) (0.3.3)
+Requirement already satisfied: sphinx-external-toc~=0.2.3 in ./venv/lib/python3.10/site-packages (from jupyter-book-&gt;-r requirements.txt (line 13)) (0.2.4)
+Requirement already satisfied: sphinx-thebe~=0.1.1 in ./venv/lib/python3.10/site-packages (from jupyter-book-&gt;-r requirements.txt (line 13)) (0.1.2)
+Requirement already satisfied: sphinxcontrib-bibtex&lt;=2.5.0,&gt;=2.2.0 in ./venv/lib/python3.10/site-packages (from jupyter-book-&gt;-r requirements.txt (line 13)) (2.5.0)
+Requirement already satisfied: sphinx_togglebutton in ./venv/lib/python3.10/site-packages (from jupyter-book-&gt;-r requirements.txt (line 13)) (0.3.2)
+Requirement already satisfied: sphinx-comments in ./venv/lib/python3.10/site-packages (from jupyter-book-&gt;-r requirements.txt (line 13)) (0.0.3)
+Requirement already satisfied: linkify-it-py~=1.0.1 in ./venv/lib/python3.10/site-packages (from jupyter-book-&gt;-r requirements.txt (line 13)) (1.0.3)
+Requirement already satisfied: click&lt;9,&gt;=7.1 in ./venv/lib/python3.10/site-packages (from jupyter-book-&gt;-r requirements.txt (line 13)) (8.1.3)
+Requirement already satisfied: sphinx&lt;5,&gt;=4 in ./venv/lib/python3.10/site-packages (from jupyter-book-&gt;-r requirements.txt (line 13)) (4.5.0)
+Requirement already satisfied: jsonschema&lt;4 in ./venv/lib/python3.10/site-packages (from jupyter-book-&gt;-r requirements.txt (line 13)) (3.2.0)
+Requirement already satisfied: MarkupSafe&gt;=2.0 in ./venv/lib/python3.10/site-packages (from jinja2&gt;=2.1-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (2.1.1)
+Requirement already satisfied: pyrsistent&gt;=0.14.0 in ./venv/lib/python3.10/site-packages (from jsonschema&lt;4-&gt;jupyter-book-&gt;-r requirements.txt (line 13)) (0.19.3)
+Requirement already satisfied: attrs&gt;=17.4.0 in ./venv/lib/python3.10/site-packages (from jsonschema&lt;4-&gt;jupyter-book-&gt;-r requirements.txt (line 13)) (21.4.0)
+Requirement already satisfied: six&gt;=1.11.0 in ./venv/lib/python3.10/site-packages (from jsonschema&lt;4-&gt;jupyter-book-&gt;-r requirements.txt (line 13)) (1.16.0)
+Requirement already satisfied: setuptools in ./venv/lib/python3.10/site-packages (from jsonschema&lt;4-&gt;jupyter-book-&gt;-r requirements.txt (line 13)) (65.7.0)
+Requirement already satisfied: send2trash in ./venv/lib/python3.10/site-packages (from jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (1.8.0)
+Requirement already satisfied: jupyter-client&gt;=7.4.4 in ./venv/lib/python3.10/site-packages (from jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (7.4.9)
+Requirement already satisfied: jupyter-events&gt;=0.4.0 in ./venv/lib/python3.10/site-packages (from jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.6.3)
+Requirement already satisfied: prometheus-client in ./venv/lib/python3.10/site-packages (from jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.15.0)
+Requirement already satisfied: websocket-client in ./venv/lib/python3.10/site-packages (from jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (1.4.2)
+Requirement already satisfied: argon2-cffi in ./venv/lib/python3.10/site-packages (from jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (21.3.0)
+Requirement already satisfied: terminado&gt;=0.8.3 in ./venv/lib/python3.10/site-packages (from jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.17.1)
+Requirement already satisfied: jupyter-server-terminals in ./venv/lib/python3.10/site-packages (from jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.4.4)
+Requirement already satisfied: anyio&lt;4,&gt;=3.1.0 in ./venv/lib/python3.10/site-packages (from jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (3.6.2)
+Requirement already satisfied: pyzmq&gt;=24 in ./venv/lib/python3.10/site-packages (from jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (25.0.0)
+Requirement already satisfied: platformdirs&gt;=2.5 in ./venv/lib/python3.10/site-packages (from jupyter-core-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (2.6.2)
+Requirement already satisfied: requests&gt;=2.28 in ./venv/lib/python3.10/site-packages (from jupyterlab-server~=2.10-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (2.28.2)
+Requirement already satisfied: babel&gt;=2.10 in ./venv/lib/python3.10/site-packages (from jupyterlab-server~=2.10-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (2.11.0)
+Requirement already satisfied: json5&gt;=0.9.0 in ./venv/lib/python3.10/site-packages (from jupyterlab-server~=2.10-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.9.11)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: uc-micro-py in ./venv/lib/python3.10/site-packages (from linkify-it-py~=1.0.1-&gt;jupyter-book-&gt;-r requirements.txt (line 13)) (1.0.1)
+Requirement already satisfied: kiwisolver&gt;=1.0.1 in ./venv/lib/python3.10/site-packages (from matplotlib!=3.6.1,&gt;=3.1-&gt;seaborn-&gt;-r requirements.txt (line 1)) (1.4.4)
+Requirement already satisfied: contourpy&gt;=1.0.1 in ./venv/lib/python3.10/site-packages (from matplotlib!=3.6.1,&gt;=3.1-&gt;seaborn-&gt;-r requirements.txt (line 1)) (1.0.7)
+Requirement already satisfied: pillow&gt;=6.2.0 in ./venv/lib/python3.10/site-packages (from matplotlib!=3.6.1,&gt;=3.1-&gt;seaborn-&gt;-r requirements.txt (line 1)) (9.4.0)
+Requirement already satisfied: pyparsing&gt;=2.2.1 in ./venv/lib/python3.10/site-packages (from matplotlib!=3.6.1,&gt;=3.1-&gt;seaborn-&gt;-r requirements.txt (line 1)) (3.0.9)
+Requirement already satisfied: cycler&gt;=0.10 in ./venv/lib/python3.10/site-packages (from matplotlib!=3.6.1,&gt;=3.1-&gt;seaborn-&gt;-r requirements.txt (line 1)) (0.11.0)
+Requirement already satisfied: fonttools&gt;=4.22.0 in ./venv/lib/python3.10/site-packages (from matplotlib!=3.6.1,&gt;=3.1-&gt;seaborn-&gt;-r requirements.txt (line 1)) (4.38.0)
+Requirement already satisfied: importlib-metadata in ./venv/lib/python3.10/site-packages (from myst-nb~=0.13.1-&gt;jupyter-book-&gt;-r requirements.txt (line 13)) (6.0.0)
+Requirement already satisfied: jupyter-cache~=0.4.1 in ./venv/lib/python3.10/site-packages (from myst-nb~=0.13.1-&gt;jupyter-book-&gt;-r requirements.txt (line 13)) (0.4.3)
+Requirement already satisfied: jupyter-sphinx~=0.3.2 in ./venv/lib/python3.10/site-packages (from myst-nb~=0.13.1-&gt;jupyter-book-&gt;-r requirements.txt (line 13)) (0.3.2)
+Requirement already satisfied: myst-parser~=0.15.2 in ./venv/lib/python3.10/site-packages (from myst-nb~=0.13.1-&gt;jupyter-book-&gt;-r requirements.txt (line 13)) (0.15.2)
+Requirement already satisfied: ipython-genutils~=0.2.0 in ./venv/lib/python3.10/site-packages (from ipywidgets-&gt;jupyter-&gt;-r requirements.txt (line 7)) (0.2.0)
+Requirement already satisfied: widgetsnbextension~=3.6.0 in ./venv/lib/python3.10/site-packages (from ipywidgets-&gt;jupyter-&gt;-r requirements.txt (line 7)) (3.6.1)
+Requirement already satisfied: jupyterlab-widgets&lt;3,&gt;=1.0.0 in ./venv/lib/python3.10/site-packages (from ipywidgets-&gt;jupyter-&gt;-r requirements.txt (line 7)) (1.1.1)
+Requirement already satisfied: matplotlib-inline&gt;=0.1 in ./venv/lib/python3.10/site-packages (from ipykernel-&gt;jupyter-&gt;-r requirements.txt (line 7)) (0.1.6)
+Requirement already satisfied: psutil in ./venv/lib/python3.10/site-packages (from ipykernel-&gt;jupyter-&gt;-r requirements.txt (line 7)) (5.9.4)
+Requirement already satisfied: comm&gt;=0.1.1 in ./venv/lib/python3.10/site-packages (from ipykernel-&gt;jupyter-&gt;-r requirements.txt (line 7)) (0.1.2)
+Requirement already satisfied: nest-asyncio in ./venv/lib/python3.10/site-packages (from ipykernel-&gt;jupyter-&gt;-r requirements.txt (line 7)) (1.5.6)
+Requirement already satisfied: appnope in ./venv/lib/python3.10/site-packages (from ipykernel-&gt;jupyter-&gt;-r requirements.txt (line 7)) (0.1.3)
+Requirement already satisfied: debugpy&gt;=1.0 in ./venv/lib/python3.10/site-packages (from ipykernel-&gt;jupyter-&gt;-r requirements.txt (line 7)) (1.6.5)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: decorator in ./venv/lib/python3.10/site-packages (from ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (5.1.1)
+Requirement already satisfied: pygments&gt;=2.4.0 in ./venv/lib/python3.10/site-packages (from ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (2.14.0)
+Requirement already satisfied: jedi&gt;=0.16 in ./venv/lib/python3.10/site-packages (from ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.18.2)
+Requirement already satisfied: prompt-toolkit&lt;3.1.0,&gt;=3.0.11 in ./venv/lib/python3.10/site-packages (from ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (3.0.36)
+Requirement already satisfied: backcall in ./venv/lib/python3.10/site-packages (from ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.2.0)
+Requirement already satisfied: stack-data in ./venv/lib/python3.10/site-packages (from ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.6.2)
+Requirement already satisfied: pickleshare in ./venv/lib/python3.10/site-packages (from ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.7.5)
+Requirement already satisfied: mistune&lt;2,&gt;=0.8.1 in ./venv/lib/python3.10/site-packages (from nbconvert-&gt;jupyter-&gt;-r requirements.txt (line 7)) (0.8.4)
+Requirement already satisfied: jupyterlab-pygments in ./venv/lib/python3.10/site-packages (from nbconvert-&gt;jupyter-&gt;-r requirements.txt (line 7)) (0.2.2)
+Requirement already satisfied: nbclient&gt;=0.5.0 in ./venv/lib/python3.10/site-packages (from nbconvert-&gt;jupyter-&gt;-r requirements.txt (line 7)) (0.5.13)
+Requirement already satisfied: bleach in ./venv/lib/python3.10/site-packages (from nbconvert-&gt;jupyter-&gt;-r requirements.txt (line 7)) (5.0.1)
+Requirement already satisfied: tinycss2 in ./venv/lib/python3.10/site-packages (from nbconvert-&gt;jupyter-&gt;-r requirements.txt (line 7)) (1.2.1)
+Requirement already satisfied: entrypoints&gt;=0.2.2 in ./venv/lib/python3.10/site-packages (from nbconvert-&gt;jupyter-&gt;-r requirements.txt (line 7)) (0.4)
+Requirement already satisfied: lxml in ./venv/lib/python3.10/site-packages (from nbconvert-&gt;jupyter-&gt;-r requirements.txt (line 7)) (4.9.2)
+Requirement already satisfied: defusedxml in ./venv/lib/python3.10/site-packages (from nbconvert-&gt;jupyter-&gt;-r requirements.txt (line 7)) (0.7.1)
+Requirement already satisfied: pandocfilters&gt;=1.4.1 in ./venv/lib/python3.10/site-packages (from nbconvert-&gt;jupyter-&gt;-r requirements.txt (line 7)) (1.5.0)
+Requirement already satisfied: colorama in ./venv/lib/python3.10/site-packages (from nbdime~=3.1-&gt;jupyterlab-git-&gt;-r requirements.txt (line 9)) (0.4.6)
+Requirement already satisfied: jupyter-server-mathjax&gt;=0.2.2 in ./venv/lib/python3.10/site-packages (from nbdime~=3.1-&gt;jupyterlab-git-&gt;-r requirements.txt (line 9)) (0.2.6)
+Requirement already satisfied: GitPython!=2.1.4,!=2.1.5,!=2.1.6 in ./venv/lib/python3.10/site-packages (from nbdime~=3.1-&gt;jupyterlab-git-&gt;-r requirements.txt (line 9)) (3.1.30)
+Requirement already satisfied: fastjsonschema in ./venv/lib/python3.10/site-packages (from nbformat-&gt;jupyterlab-git-&gt;-r requirements.txt (line 9)) (2.16.2)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: notebook-shim&gt;=0.1.0 in ./venv/lib/python3.10/site-packages (from nbclassic-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.2.2)
+Requirement already satisfied: pytz&gt;=2020.1 in ./venv/lib/python3.10/site-packages (from pandas&gt;=0.25-&gt;seaborn-&gt;-r requirements.txt (line 1)) (2022.7.1)
+Requirement already satisfied: ptyprocess&gt;=0.5 in ./venv/lib/python3.10/site-packages (from pexpect-&gt;jupyterlab-git-&gt;-r requirements.txt (line 9)) (0.7.0)
+Requirement already satisfied: snowballstemmer&gt;=1.1 in ./venv/lib/python3.10/site-packages (from sphinx&lt;5,&gt;=4-&gt;jupyter-book-&gt;-r requirements.txt (line 13)) (2.2.0)
+Requirement already satisfied: sphinxcontrib-serializinghtml&gt;=1.1.5 in ./venv/lib/python3.10/site-packages (from sphinx&lt;5,&gt;=4-&gt;jupyter-book-&gt;-r requirements.txt (line 13)) (1.1.5)
+Requirement already satisfied: imagesize in ./venv/lib/python3.10/site-packages (from sphinx&lt;5,&gt;=4-&gt;jupyter-book-&gt;-r requirements.txt (line 13)) (1.4.1)
+Requirement already satisfied: alabaster&lt;0.8,&gt;=0.7 in ./venv/lib/python3.10/site-packages (from sphinx&lt;5,&gt;=4-&gt;jupyter-book-&gt;-r requirements.txt (line 13)) (0.7.13)
+Requirement already satisfied: sphinxcontrib-htmlhelp&gt;=2.0.0 in ./venv/lib/python3.10/site-packages (from sphinx&lt;5,&gt;=4-&gt;jupyter-book-&gt;-r requirements.txt (line 13)) (2.0.0)
+Requirement already satisfied: sphinxcontrib-applehelp in ./venv/lib/python3.10/site-packages (from sphinx&lt;5,&gt;=4-&gt;jupyter-book-&gt;-r requirements.txt (line 13)) (1.0.3)
+Requirement already satisfied: sphinxcontrib-qthelp in ./venv/lib/python3.10/site-packages (from sphinx&lt;5,&gt;=4-&gt;jupyter-book-&gt;-r requirements.txt (line 13)) (1.0.3)
+Requirement already satisfied: sphinxcontrib-jsmath in ./venv/lib/python3.10/site-packages (from sphinx&lt;5,&gt;=4-&gt;jupyter-book-&gt;-r requirements.txt (line 13)) (1.0.1)
+Requirement already satisfied: sphinxcontrib-devhelp in ./venv/lib/python3.10/site-packages (from sphinx&lt;5,&gt;=4-&gt;jupyter-book-&gt;-r requirements.txt (line 13)) (1.0.2)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: pydata-sphinx-theme~=0.8.0 in ./venv/lib/python3.10/site-packages (from sphinx_book_theme~=0.3.2-&gt;jupyter-book-&gt;-r requirements.txt (line 13)) (0.8.1)
+Requirement already satisfied: wheel in ./venv/lib/python3.10/site-packages (from sphinx_togglebutton-&gt;jupyter-book-&gt;-r requirements.txt (line 13)) (0.38.4)
+Requirement already satisfied: pybtex-docutils&gt;=1.0.0 in ./venv/lib/python3.10/site-packages (from sphinxcontrib-bibtex&lt;=2.5.0,&gt;=2.2.0-&gt;jupyter-book-&gt;-r requirements.txt (line 13)) (1.0.2)
+Requirement already satisfied: pybtex&gt;=0.24 in ./venv/lib/python3.10/site-packages (from sphinxcontrib-bibtex&lt;=2.5.0,&gt;=2.2.0-&gt;jupyter-book-&gt;-r requirements.txt (line 13)) (0.24.0)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: soupsieve&gt;1.2 in ./venv/lib/python3.10/site-packages (from beautifulsoup4-&gt;google-&gt;-r requirements.txt (line 2)) (2.3.2.post1)
+Requirement already satisfied: qtpy&gt;=2.0.1 in ./venv/lib/python3.10/site-packages (from qtconsole-&gt;jupyter-&gt;-r requirements.txt (line 7)) (2.3.0)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: sniffio&gt;=1.1 in ./venv/lib/python3.10/site-packages (from anyio&lt;4,&gt;=3.1.0-&gt;jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (1.3.0)
+Requirement already satisfied: idna&gt;=2.8 in ./venv/lib/python3.10/site-packages (from anyio&lt;4,&gt;=3.1.0-&gt;jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (3.4)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: gitdb&lt;5,&gt;=4.0.1 in ./venv/lib/python3.10/site-packages (from GitPython!=2.1.4,!=2.1.5,!=2.1.6-&gt;nbdime~=3.1-&gt;jupyterlab-git-&gt;-r requirements.txt (line 9)) (4.0.10)
+Requirement already satisfied: parso&lt;0.9.0,&gt;=0.8.0 in ./venv/lib/python3.10/site-packages (from jedi&gt;=0.16-&gt;ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.8.3)
+Requirement already satisfied: sqlalchemy&lt;1.5,&gt;=1.3.12 in ./venv/lib/python3.10/site-packages (from jupyter-cache~=0.4.1-&gt;myst-nb~=0.13.1-&gt;jupyter-book-&gt;-r requirements.txt (line 13)) (1.4.46)
+Requirement already satisfied: rfc3339-validator in ./venv/lib/python3.10/site-packages (from jupyter-events&gt;=0.4.0-&gt;jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.1.4)
+Requirement already satisfied: python-json-logger&gt;=2.0.4 in ./venv/lib/python3.10/site-packages (from jupyter-events&gt;=0.4.0-&gt;jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (2.0.4)
+Requirement already satisfied: rfc3986-validator&gt;=0.1.1 in ./venv/lib/python3.10/site-packages (from jupyter-events&gt;=0.4.0-&gt;jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.1.1)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: markdown-it-py&lt;2.0.0,&gt;=1.0.0 in ./venv/lib/python3.10/site-packages (from myst-parser~=0.15.2-&gt;myst-nb~=0.13.1-&gt;jupyter-book-&gt;-r requirements.txt (line 13)) (1.1.0)
+Requirement already satisfied: mdit-py-plugins~=0.2.8 in ./venv/lib/python3.10/site-packages (from myst-parser~=0.15.2-&gt;myst-nb~=0.13.1-&gt;jupyter-book-&gt;-r requirements.txt (line 13)) (0.2.8)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: wcwidth in ./venv/lib/python3.10/site-packages (from prompt-toolkit&lt;3.1.0,&gt;=3.0.11-&gt;ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.2.6)
+Requirement already satisfied: latexcodec&gt;=1.0.4 in ./venv/lib/python3.10/site-packages (from pybtex&gt;=0.24-&gt;sphinxcontrib-bibtex&lt;=2.5.0,&gt;=2.2.0-&gt;jupyter-book-&gt;-r requirements.txt (line 13)) (2.0.1)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: charset-normalizer&lt;4,&gt;=2 in ./venv/lib/python3.10/site-packages (from requests&gt;=2.28-&gt;jupyterlab-server~=2.10-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (3.0.1)
+Requirement already satisfied: urllib3&lt;1.27,&gt;=1.21.1 in ./venv/lib/python3.10/site-packages (from requests&gt;=2.28-&gt;jupyterlab-server~=2.10-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (1.26.14)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: argon2-cffi-bindings in ./venv/lib/python3.10/site-packages (from argon2-cffi-&gt;jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (21.2.0)
+Requirement already satisfied: webencodings in ./venv/lib/python3.10/site-packages (from bleach-&gt;nbconvert-&gt;jupyter-&gt;-r requirements.txt (line 7)) (0.5.1)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: zipp&gt;=0.5 in ./venv/lib/python3.10/site-packages (from importlib-metadata-&gt;myst-nb~=0.13.1-&gt;jupyter-book-&gt;-r requirements.txt (line 13)) (3.11.0)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: pure-eval in ./venv/lib/python3.10/site-packages (from stack-data-&gt;ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.2.2)
+Requirement already satisfied: executing&gt;=1.2.0 in ./venv/lib/python3.10/site-packages (from stack-data-&gt;ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (1.2.0)
+Requirement already satisfied: asttokens&gt;=2.1.0 in ./venv/lib/python3.10/site-packages (from stack-data-&gt;ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (2.2.1)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: smmap&lt;6,&gt;=3.0.1 in ./venv/lib/python3.10/site-packages (from gitdb&lt;5,&gt;=4.0.1-&gt;GitPython!=2.1.4,!=2.1.5,!=2.1.6-&gt;nbdime~=3.1-&gt;jupyterlab-git-&gt;-r requirements.txt (line 9)) (5.0.0)
+<span class=" -Color -Color-Yellow">WARNING: jsonschema 3.2.0 does not provide the extra &#39;format-nongpl&#39;</span>
+
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: cffi&gt;=1.0.1 in ./venv/lib/python3.10/site-packages (from argon2-cffi-bindings-&gt;argon2-cffi-&gt;jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (1.15.1)
+Requirement already satisfied: pycparser in ./venv/lib/python3.10/site-packages (from cffi&gt;=1.0.1-&gt;argon2-cffi-bindings-&gt;argon2-cffi-&gt;jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (2.21)
+</pre></div>
+</div>
+</div>
+</div>
+<p>The last cell’s output depends upon whether you already have various modules installed.</p>
+<p>The first line allows the script(program) utilize the <code class="docutils literal notranslate"><span class="pre">sys</span></code> module, which provides access to various parameters and settings used by the python interpreter.</p>
+<p>The second line ensures that the Python environment has the latest versions of the Python package manager(<code class="docutils literal notranslate"><span class="pre">pip</span></code>) and associated tools.</p>
+<p>The third line uses the current Python interpreter for the specific environment in which this Jupyter notebook executes.  The line then uses the <code class="docutils literal notranslate"><span class="pre">pip</span></code> module to install the latest version of the packages listed in the requirements.txt file.  (Programmers can also run <code class="docutils literal notranslate"><span class="pre">pip</span></code> as a command-line program.)  <code class="docutils literal notranslate"><span class="pre">pip</span></code> will install any dependencies required by those packages - so the output contains references to pandas, beautifulsoup4, soupsieve, and other libraries.</p>
+<p>For those familiar with Python, you may ask why not just execute <code class="docutils literal notranslate"><span class="pre">!pip</span> <span class="pre">install</span> <span class="pre">google</span></code>.  The short answer is that if the Python interpreter runs within a different virtual environment than the Jupyter server, pip will install the dependency in the wrong location. For more information, Jake VanderPlas describes this on <a class="reference external" href="https://jakevdp.github.io/blog/2017/12/05/installing-python-packages-from-jupyter/">his blog in much greater detail</a>. In addition,
+Jake VanderPlas has written an excellent book - <em>Python Data Science Handbook, 2nd Ed</em> <a class="reference external" href="https://jakevdp.github.io/blog/2017/12/05/installing-python-packages-from-jupyter/">O’Reilly</a> <a class="reference external" href="https://www.amazon.com/Python-Data-Science-Handbook-Essential-ebook/dp/B01N2JT3ST">Amazon</a>, which you may want to examine.</p>
+<p>As alternates for the pip install, either of these alternatives should work as well:</p>
+<p><code class="docutils literal notranslate"><span class="pre">%pip</span> <span class="pre">install</span> <span class="pre">-r</span> <span class="pre">../requirements.txt</span></code></p>
+<p><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-r</span> <span class="pre">../requirements.txt</span></code></p>
+</section>
+<section id="notebook-conventions">
+<h2>Notebook Conventions<a class="headerlink" href="#notebook-conventions" title="Permalink to this headline">#</a></h2>
+<p>For each notebook, run the code cells from top to bottom.</p>
+<p>We did design some of the notebook cells to cause errors when executed. Sometimes, these errors just display specific output for your awareness. Other times you should make corrections until the code runs correctly.  Some cells are blank for you to enter code.</p>
+<p>Hyperlinks exist to outside resources throughout these notebooks. Unless explicitly mentioned, these links provide background information and are not essential.</p>
+<p>The terms Python and the Python Interpreter are used interchangeably.</p>
+<p><em>Time to start learning Python …</em></p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            kernelName: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+              </div>
+              
+            </main>
+            <footer class="footer-article noprint">
+                
+    <!-- Previous / next buttons -->
+<div class='prev-next-area'>
+    <a class='left-prev' id="prev-link" href="intro.html" title="previous page">
+        <i class="fas fa-angle-left"></i>
+        <div class="prev-next-info">
+            <p class="prev-next-subtitle">previous</p>
+            <p class="prev-next-title">Python for Financial Technology</p>
+        </div>
+    </a>
+    <a class='right-next' id="next-link" href="1-Core%20Python/01-Introduction.html" title="next page">
+    <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Introduction</p>
+    </div>
+    <i class="fas fa-angle-right"></i>
+    </a>
+</div>
+            </footer>
+        </div>
+    </div>
+    <div class="footer-content row">
+        <footer class="col footer"><p>
+  
+    By John Slankas<br/>
+  
+      &copy; Copyright 2022.<br/>
+</p>
+        </footer>
+    </div>
+    
+</div>
+
+
+      </div>
+    </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/pydata-sphinx-theme.js?digest=1999514e3f237ded88cf"></script>
+
+
+  </body>
+</html>

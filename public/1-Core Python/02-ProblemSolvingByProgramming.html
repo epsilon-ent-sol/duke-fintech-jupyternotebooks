@@ -1,0 +1,743 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>Problem Solving by Programming &#8212; Python for Financial Technology</title>
+    
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=1999514e3f237ded88cf" rel="stylesheet">
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=1999514e3f237ded88cf" rel="stylesheet">
+
+    
+  <link rel="stylesheet"
+    href="../_static/vendor/fontawesome/5.13.0/css/all.min.css">
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+    href="../_static/vendor/fontawesome/5.13.0/webfonts/fa-solid-900.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+    href="../_static/vendor/fontawesome/5.13.0/webfonts/fa-brands-400.woff2">
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" href="../_static/styles/sphinx-book-theme.css?digest=5115cc725059bd94278eecd172e13a965bf8f5a9" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/design-style.b7bb847fb20b106c3d81b95245e65545.min.css" />
+    
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=1999514e3f237ded88cf">
+
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/clipboard.min.js"></script>
+    <script src="../_static/copybutton.js"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?digest=9c920249402e914e316237a7dbc6769907cce411"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown, .tag_hide_input div.cell_input, .tag_hide-input div.cell_input, .tag_hide_output div.cell_output, .tag_hide-output div.cell_output, .tag_hide_cell.cell, .tag_hide-cell.cell';</script>
+    <script src="../_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="../_static/sphinx-thebe.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Data: Types, Values, Variables, and Names" href="03-Types%2CValues%2CVariables%2CNames.html" />
+    <link rel="prev" title="Introduction" href="01-Introduction.html" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="docsearch:language" content="None">
+    
+
+    <!-- Google Analytics -->
+    
+  </head>
+  <body data-spy="scroll" data-target="#bd-toc-nav" data-offset="60">
+<!-- Checkboxes to toggle the left sidebar -->
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle navigation sidebar">
+<label class="overlay overlay-navbar" for="__navigation">
+    <div class="visually-hidden">Toggle navigation sidebar</div>
+</label>
+<!-- Checkboxes to toggle the in-page toc -->
+<input type="checkbox" class="sidebar-toggle" name="__page-toc" id="__page-toc" aria-label="Toggle in-page Table of Contents">
+<label class="overlay overlay-pagetoc" for="__page-toc">
+    <div class="visually-hidden">Toggle in-page Table of Contents</div>
+</label>
+<!-- Headers at the top -->
+<div class="announcement header-item noprint"></div>
+<div class="header header-item noprint"></div>
+
+    
+    <div class="container-fluid" id="banner"></div>
+
+    
+
+    <div class="container-xl">
+      <div class="row">
+          
+<!-- Sidebar -->
+<div class="bd-sidebar noprint" id="site-navigation">
+    <div class="bd-sidebar__content">
+        <div class="bd-sidebar__top"><div class="navbar-brand-box">
+    <a class="navbar-brand text-wrap" href="../index.html">
+      
+        <!-- `logo` is deprecated in Sphinx 4.0, so remove this when we stop supporting 3 -->
+        
+      
+      
+      <img src="../_static/fintech_logo.png" class="logo" alt="logo">
+      
+      
+      <h1 class="site-logo" id="site-title">Python for Financial Technology</h1>
+      
+    </a>
+</div><form class="bd-search d-flex align-items-center" action="../search.html" method="get">
+  <i class="icon fas fa-search"></i>
+  <input type="search" class="form-control" name="q" id="search-input" placeholder="Search this book..." aria-label="Search this book..." autocomplete="off" >
+</form><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Python for Financial Technology
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading">
+ <span class="caption-text">
+  Preliminaries
+ </span>
+</p>
+<ul class="nav bd-sidenav">
+ <li class="toctree-l1">
+  <a class="reference internal" href="../00-Preliminaries.html">
+   Preliminaries
+  </a>
+ </li>
+</ul>
+<p aria-level="2" class="caption" role="heading">
+ <span class="caption-text">
+  Python Basics
+ </span>
+</p>
+<ul class="current nav bd-sidenav">
+ <li class="toctree-l1">
+  <a class="reference internal" href="01-Introduction.html">
+   Introduction
+  </a>
+ </li>
+ <li class="toctree-l1 current active">
+  <a class="current reference internal" href="#">
+   Problem Solving by Programming
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="03-Types%2CValues%2CVariables%2CNames.html">
+   Data: Types, Values, Variables, and Names
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="04-Boolean%2CNumbers%2COperations.html">
+   Booleans, Numbers, and Operations
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="05-BasicInputAndOutput.html">
+   Basic Input and Output
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="06-Control.html">
+   Control Statements
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="07-Functions.html">
+   Functions
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="08-Strings.html">
+   Strings
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="08.a-Strings-OtherFunctions.html">
+   Strings - Other Functions
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="09-FormattingStrings.html">
+   Formatting Strings
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="09.a-FormattingStrings-OldStyle.html">
+   Formatting Strings - Old Style
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="09.b-FormattingStrings-fStrings.html">
+   Formatting Strings -  f-strings
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="10-Lists.html">
+   Lists
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="11-Tuples.html">
+   Tuples
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="12-RandomNumbers.html">
+   Random Numbers
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="13-Iteration.html">
+   Iteration
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="14-Dictionaries.html">
+   Dictionaries
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="15-Sets.html">
+   Sets
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="16-Files.html">
+   Files
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="17-FileOperations.html">
+   File Operations
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="18-Recursion.html">
+   Recursion
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="19-Modules.html">
+   Modules
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="20-Validation%2CExceptionsAndErrorHandling.html">
+   Validation, Exceptions, and Error Handling
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="21-Testing.html">
+   Testing
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="22-Debugging.html">
+   Debugging
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="23-ClassesAndObjects.html">
+   Classes and Objects
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="24-ClassesAndObjects-Inheritance.html">
+   Classes: Inheritance
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="25-Comprehensions.html">
+   Comprehensions
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="26-DateTime.html">
+   Dates and Times
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="27-RegularExpressions.html">
+   Finite Automata and Regular Expressions
+  </a>
+ </li>
+</ul>
+
+    </div>
+</nav></div>
+        <div class="bd-sidebar__bottom">
+             <!-- To handle the deprecated key -->
+            
+            <div class="navbar_extra_footer">
+            Powered by <a href="https://jupyterbook.org">Jupyter Book</a>
+            </div>
+            
+        </div>
+    </div>
+    <div id="rtd-footer-container"></div>
+</div>
+
+
+          
+
+
+          
+<!-- A tiny helper pixel to detect if we've scrolled -->
+<div class="sbt-scroll-pixel-helper"></div>
+<!-- Main content -->
+<div class="col py-0 content-container">
+    
+    <div class="header-article row sticky-top noprint">
+        
+
+
+
+<div class="col py-1 d-flex header-article-main">
+    <div class="header-article__left">
+        
+        <label for="__navigation"
+  class="headerbtn"
+  data-toggle="tooltip"
+data-placement="right"
+title="Toggle navigation"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-bars"></i>
+  </span>
+
+</label>
+
+        
+    </div>
+    <div class="header-article__right">
+<button onclick="toggleFullScreen()"
+  class="headerbtn"
+  data-toggle="tooltip"
+data-placement="bottom"
+title="Fullscreen mode"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+<div class="menu-dropdown menu-dropdown-repository-buttons">
+  <button class="headerbtn menu-dropdown__trigger"
+      aria-label="Source repositories">
+      <i class="fab fa-github"></i>
+  </button>
+  <div class="menu-dropdown__content">
+    <ul>
+      <li>
+        <a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks"
+   class="headerbtn"
+   data-toggle="tooltip"
+data-placement="left"
+title="Source repository"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="headerbtn__text-container">repository</span>
+</a>
+
+      </li>
+      
+      <li>
+        <a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks/issues/new?title=Issue%20on%20page%20%2F1-Core Python/02-ProblemSolvingByProgramming.html&body=Your%20issue%20content%20here."
+   class="headerbtn"
+   data-toggle="tooltip"
+data-placement="left"
+title="Open an issue"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="headerbtn__text-container">open issue</span>
+</a>
+
+      </li>
+      
+    </ul>
+  </div>
+</div>
+
+<div class="menu-dropdown menu-dropdown-download-buttons">
+  <button class="headerbtn menu-dropdown__trigger"
+      aria-label="Download this page">
+      <i class="fas fa-download"></i>
+  </button>
+  <div class="menu-dropdown__content">
+    <ul>
+      <li>
+        <a href="../_sources/1-Core Python/02-ProblemSolvingByProgramming.ipynb"
+   class="headerbtn"
+   data-toggle="tooltip"
+data-placement="left"
+title="Download source file"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="headerbtn__text-container">.ipynb</span>
+</a>
+
+      </li>
+      
+      <li>
+        
+<button onclick="printPdf(this)"
+  class="headerbtn"
+  data-toggle="tooltip"
+data-placement="left"
+title="Print to PDF"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="headerbtn__text-container">.pdf</span>
+</button>
+
+      </li>
+      
+    </ul>
+  </div>
+</div>
+<label for="__page-toc"
+  class="headerbtn headerbtn-page-toc"
+  
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-list"></i>
+  </span>
+
+</label>
+
+    </div>
+</div>
+
+<!-- Table of contents -->
+<div class="col-md-3 bd-toc show noprint">
+    <div class="tocsection onthispage pt-5 pb-3">
+        <i class="fas fa-list"></i> Contents
+    </div>
+    <nav id="bd-toc-nav" aria-label="Page">
+        <ul class="visible nav section-nav flex-column">
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#work-an-instance-yourself">
+   1) Work an Instance Yourself
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#write-down-exactly-what-you-just-did">
+   2) Write Down Exactly What You Just Did
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#generalize-your-steps">
+   3) Generalize your Steps
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#test-your-steps">
+   4) Test your Steps
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#convert-to-code">
+   5-7) Convert to Code
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#ipo-chart">
+   IPO Chart
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#summary">
+   Summary
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#references">
+   References
+  </a>
+ </li>
+</ul>
+
+    </nav>
+</div>
+    </div>
+    <div class="article row">
+        <div class="col pl-md-3 pl-lg-5 content-container">
+            <!-- Table of contents that is only displayed when printing the page -->
+            <div id="jb-print-docs-body" class="onlyprint">
+                <h1>Problem Solving by Programming</h1>
+                <!-- Table of contents -->
+                <div id="print-main-content">
+                    <div id="jb-print-toc">
+                        
+                        <div>
+                            <h2> Contents </h2>
+                        </div>
+                        <nav aria-label="Page">
+                            <ul class="visible nav section-nav flex-column">
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#work-an-instance-yourself">
+   1) Work an Instance Yourself
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#write-down-exactly-what-you-just-did">
+   2) Write Down Exactly What You Just Did
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#generalize-your-steps">
+   3) Generalize your Steps
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#test-your-steps">
+   4) Test your Steps
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#convert-to-code">
+   5-7) Convert to Code
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#ipo-chart">
+   IPO Chart
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#summary">
+   Summary
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#references">
+   References
+  </a>
+ </li>
+</ul>
+
+                        </nav>
+                    </div>
+                </div>
+            </div>
+            <main id="main-content" role="main">
+                
+              <div>
+                
+  <div class="pagebreak"></div>
+<section class="tex2jax_ignore mathjax_ignore" id="problem-solving-by-programming">
+<h1>Problem Solving by Programming<a class="headerlink" href="#problem-solving-by-programming" title="Permalink to this headline">#</a></h1>
+<p><em>aka Performing Tasks with Computers</em></p>
+<p>One of the great satisfactions with computer programming is solving real-world tasks - especially when others can use our creations.</p>
+<p>One approach to creating programs is to apply procedural programming.  In this paradigm, programmers create a list of instructions that computers must perform to solve a particular problem or perform a specific task.  For right now, we only consider small programs. However, as the course progresses and our programs become more extensive, we will adopt more techniques to approach those problems.</p>
+<p>In the <a class="reference internal" href="01-Introduction.html"><span class="doc std std-doc">Introductory Notebook</span></a>, the first task was to open a web page from the Wayback Machine.  Suppose instead that you needed to find the homepage from <a class="reference external" href="https://www.newsobserver.com/">The News &amp; Observer</a> from November 11th, 2018.  One way to begin to create an algorithm for this process is to utilize “The Seven Steps” [1] (The following description is inspired by “All of Programming” by Drew Hilton and Anne Bracy.)</p>
+<p>An <em>algorithm</em> is a well-defined procedure (series of steps) that takes some input and produces some value or set of values (output).[2]</p>
+<p><img alt="" src="../_images/sevensteps.png" /></p>
+<section id="work-an-instance-yourself">
+<h2>1) Work an Instance Yourself<a class="headerlink" href="#work-an-instance-yourself" title="Permalink to this headline">#</a></h2>
+<p>Step One is to work through one instance of the problem manually. Then, think through the various actions that need to occur and the order of those actions.</p>
+<p>One way we could work the instance ourselves is to visit <a class="reference external" href="https://archive.org/">https://archive.org/</a>.  Once there, we could enter <a class="reference external" href="https://www.newsobserver.com/">https://www.newsobserver.com/</a> as the URL to search in the Wayback Machine. This search produces a timeline and calendar from which we can select a particular page.  So we click on 2018.  Then we click on November 11th in the calendar and select one of the dates.  Success!  The page refreshes with this URL: <a class="reference external" href="https://web.archive.org/web/20181111065826/https://www.newsobserver.com/">https://web.archive.org/web/20181111065826/https://www.newsobserver.com/</a></p>
+</section>
+<section id="write-down-exactly-what-you-just-did">
+<h2>2) Write Down Exactly What You Just Did<a class="headerlink" href="#write-down-exactly-what-you-just-did" title="Permalink to this headline">#</a></h2>
+<p>Step Two is to write these steps down using “pseudocode” - an informal, natural language (i.e., English, Chinese, etc.) description of how the program will work. Do not worry if you are unsure how this works yet - the course has plenty of examples.</p>
+<pre>
+1. Visit https://archive.org/
+2. Type https://www.newsobserver.com into the Wayback Machine and press "Enter" 
+3. Select 2018 from the timeline
+4. Select November 11th and one of the dates from the calendar
+5. Wait for the browser to respond with the archived page
+</pre>
+<p>As you write these steps down, make sure you explicitly state everything.  Are there implicit steps/instructions missing? A computer cannot infer actions that our mind implicitly places into steps.  For example, in the above steps, how do I visit that website (open a browser window and enter the URL into the address/search bar). Many computer programming books like to use examples of recipes or knitting patterns to demonstrate the sequences of steps to be followed.</p>
+</section>
+<section id="generalize-your-steps">
+<h2>3) Generalize your Steps<a class="headerlink" href="#generalize-your-steps" title="Permalink to this headline">#</a></h2>
+<p>Step Three involves generalizing our steps.  Our initial solution works for a specific site and date but requires manual intervention.  We need to search for ways to access the data programmatically. Often, sites provide an <a class="reference external" href="https://en.wikipedia.org/wiki/API#Web_APIs">application programming interface (API)</a> to access data. Performing a web search on “Wayback machine API” leads to this page: <a class="reference external" href="https://archive.org/help/wayback_api.php">https://archive.org/help/wayback_api.php</a>. In reading this page, we see that the Wayback Machine has an API endpoint with URLs that follows this example: <a class="reference external" href="https://archive.org/wayback/available?url=example.com&amp;timestamp=20060101">https://archive.org/wayback/available?url=example.com&amp;timestamp=20060101</a></p>
+<p>In other situations, you will need to research the problem domain to understand of how something functions and how you can automate that process.</p>
+<p>Cool. We now know how to access the Wayback Machine programmatically, but we still lack a general algorithm.  We have something that works for a specific problem, but we want to find something that works for all instances of this problem - any site and date.  This step examines why you performed your steps, what patterns may exist in the possible solution, and how to handle various inputs.</p>
+<p>To generalize this solution, we need to pass the URL and date as inputs into the process.  Right now, we can just have the user enter these two values.</p>
+<p>The generalized set of steps:</p>
+<pre>
+1. Have the user enter a website URL (website_url)
+2. Have the user enter a date in the format of YYYYMMDD (search_date)
+3. Create a URL of this pattern: https://archive.org/wayback/available?url=website_url&amp;timestamp=searchdate
+4. Open a connection to that URL
+5. Read the results of the URL
+6. From the results, get the URL of the closest page.
+7. Open a browser with the closest URL.
+</pre></section>
+<section id="test-your-steps">
+<h2>4) Test your Steps<a class="headerlink" href="#test-your-steps" title="Permalink to this headline">#</a></h2>
+<p>In Step Four, we then manually perform the steps to ensure we have a correct, working algorithm. We also need to test these steps by varying the inputs to see how our algorithm reacts.  This example is relatively straightforward, but in more complex situations, we will want to have at least some assurance that our approach is sound. Still, what happens if we enter an empty URL or date?  What if the URL does not exist in the Wayback Machine?  What happens if the date is in the wrong format? How does the program behave if our network connection is down?</p>
+<p>For all but the most straightforward situations, it is impossible to determine how many test cases are required: tests can demonstrate that defects exist, but they cannot prove that no defects exist.  Such proof requires formal verification using models and logical reasoning.  Hardware manufacturers are probably the leading users of formal verification in industry, but widespread use among software developers is practically nonexistent. As we discuss testing in later notebooks,  we will look at different ways to quantify the appropriate amount of testing required.</p>
+<p>Side Note: One of the fundamental questions within Computer Science has been to prove if an arbitrary program will halt for a given input. This problem, known as the <a class="reference external" href="https://en.wikipedia.org/wiki/Halting_problem">Halting Problem</a>, has been used to show other problems are equivalent to it and hence unsolvable.  Proving the absence of all defects is one such problem.</p>
+<p>The goal of these first four steps is to have performed sufficient planning to minimize and eliminate issues before we convert our steps into computer code and test that code.  This plan is referred to as “design”.  Our “requirement” was to develop a routine to search the Wayback Machine for a particular URL and date, and then to open a web browser with the closest URL available in the archive.</p>
+<p>From a documentation perspective, the expected outcome should contain:</p>
+<ul class="simple">
+<li><p>Inputs to the routine</p></li>
+<li><p>Outputs from the routine</p></li>
+<li><p>Pseudocode (steps in the routine)</p></li>
+</ul>
+<p>This “outcome” is this basis of an <em>algorithm</em>, which is a well-defined procedure (series of steps) that takes some input and produces some value or set of values (output).[2]  Following the steps precisely in the algorithm will solve a particular problem.</p>
+<p>Pseudocode Guidelines: [3]</p>
+<ul class="simple">
+<li><p>Use natural language statements that precisely describe specific operations</p></li>
+<li><p>Avoid syntactic elements from the target programming language</p></li>
+<li><p>Write pseudocode at the level of intent - document the approach to solve the problem</p></li>
+<li><p>Write pseudocode at a low enough level that generating code from it is straightforward</p></li>
+</ul>
+</section>
+<section id="convert-to-code">
+<h2>5-7) Convert to Code<a class="headerlink" href="#convert-to-code" title="Permalink to this headline">#</a></h2>
+<p>In Step 5, we convert the pseudocode into the code of our target language.</p>
+<p>In Step 6, we test the program to see if it works.  If all of our tests pass, we are complete. However, if we find issues, we need to debug our program (Step 7) to discover those issues, which we will correct by circling back to Step 5.</p>
+<p>As you increase your coding skills, much of this process will become second nature, and you can minimize/combine steps. However, you should always spend an appropriate amount of time planning out your solution. This can just be a few scribbles or notes for more straightforward problems.  For more complex problems and large systems, you will spend a substantial amount of time researching the best approach and then documenting that approach.</p>
+</section>
+<section id="ipo-chart">
+<h2>IPO Chart<a class="headerlink" href="#ipo-chart" title="Permalink to this headline">#</a></h2>
+<p>One way to document our algorithms is to an IPO Chart.  The acronym stands for input, processing, and output of an algorithm.  These elements can either form  section headers within a document or columns within a table:</p>
+<table style='border: 1px solid;'>
+    <tr><td colspan=3 style='border: 1px solid; text-align: left; background-color: #deefff;'><b>Algorithm Name</b></td></tr>
+    <tr><td style='border: 1px solid; text-align: left;'>Input</td>
+        <td style='border: 1px solid; text-align: left;'>Processing</td>
+        <td style='border: 1px solid; text-align: left;'>Output</td></tr>
+    <tr><td style='border: 1px solid; text-align: left; background-color: #fff;'>List inputs<br>List other known values</td>
+        <td style='border: 1px solid; text-align: left; background-color: #fff;'>Processing steps (pseudocode) in order</td>
+        <td style='border: 1px solid; text-align: left; background-color: #fff;'>Output/results of the processing<br>(including any messages/formatting required)</td></tr> 
+</table></section>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Permalink to this headline">#</a></h2>
+<p>As we solve problems with computer programs, our first step is to analyze the problem and find a generalizable algorithm to solve that problem.  From that algorithm, we then write a computer program that implements that algorithm to solve the problem. The algorithms we write may include:</p>
+<ul class="simple">
+<li><p>sequences of steps</p></li>
+<li><p>repetitions/loops of steps</p></li>
+<li><p>decisions as to which series of steps to execute.</p></li>
+</ul>
+<p>As we document our algorithms, we should include the following elements:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Algorithm</span> <span class="n">Name</span>
+<span class="n">Inputs</span>
+<span class="n">Outputs</span>
+<span class="n">Pseudocode</span> <span class="p">(</span><span class="n">description</span> <span class="n">of</span> <span class="n">the</span> <span class="n">steps</span> <span class="n">to</span> <span class="n">solve</span> <span class="n">the</span> <span class="n">problem</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><img alt="" src="../_images/prob_algo_prog.png" /></p>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Permalink to this headline">#</a></h2>
+<p>[1] Andrew D. Hilton, Genevieve M. Lipp, and Susan H. Rodger. 2019. <em>Translation from Problem to Code in Seven Steps</em>. In Proceedings of the ACM Conference on Global Computing Education (CompEd ‘19). Association for Computing Machinery, New York, NY, USA, 78–84. <a class="reference external" href="https://doi.org/10.1145/3300115.3309508">https://doi.org/10.1145/3300115.3309508</a></p>
+<p>[2] Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein. 2009. <em>Introduction to Algorithms</em>, Third Edition (3rd. ed.). The MIT Press.</p>
+<p>[3] Steve McConnell. 2004. <em>Code Complete</em>, Second Edition. Microsoft Press, USA.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            kernelName: "python3",
+            path: "./1-Core Python"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+              </div>
+              
+            </main>
+            <footer class="footer-article noprint">
+                
+    <!-- Previous / next buttons -->
+<div class='prev-next-area'>
+    <a class='left-prev' id="prev-link" href="01-Introduction.html" title="previous page">
+        <i class="fas fa-angle-left"></i>
+        <div class="prev-next-info">
+            <p class="prev-next-subtitle">previous</p>
+            <p class="prev-next-title">Introduction</p>
+        </div>
+    </a>
+    <a class='right-next' id="next-link" href="03-Types%2CValues%2CVariables%2CNames.html" title="next page">
+    <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Data: Types, Values, Variables, and Names</p>
+    </div>
+    <i class="fas fa-angle-right"></i>
+    </a>
+</div>
+            </footer>
+        </div>
+    </div>
+    <div class="footer-content row">
+        <footer class="col footer"><p>
+  
+    By John Slankas<br/>
+  
+      &copy; Copyright 2022.<br/>
+</p>
+        </footer>
+    </div>
+    
+</div>
+
+
+      </div>
+    </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/pydata-sphinx-theme.js?digest=1999514e3f237ded88cf"></script>
+
+
+  </body>
+</html>

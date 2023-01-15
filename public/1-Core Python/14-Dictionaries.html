@@ -1,0 +1,1654 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>Dictionaries &#8212; Python for Financial Technology</title>
+    
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=1999514e3f237ded88cf" rel="stylesheet">
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=1999514e3f237ded88cf" rel="stylesheet">
+
+    
+  <link rel="stylesheet"
+    href="../_static/vendor/fontawesome/5.13.0/css/all.min.css">
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+    href="../_static/vendor/fontawesome/5.13.0/webfonts/fa-solid-900.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+    href="../_static/vendor/fontawesome/5.13.0/webfonts/fa-brands-400.woff2">
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" href="../_static/styles/sphinx-book-theme.css?digest=5115cc725059bd94278eecd172e13a965bf8f5a9" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/design-style.b7bb847fb20b106c3d81b95245e65545.min.css" />
+    
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=1999514e3f237ded88cf">
+
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/clipboard.min.js"></script>
+    <script src="../_static/copybutton.js"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?digest=9c920249402e914e316237a7dbc6769907cce411"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown, .tag_hide_input div.cell_input, .tag_hide-input div.cell_input, .tag_hide_output div.cell_output, .tag_hide-output div.cell_output, .tag_hide_cell.cell, .tag_hide-cell.cell';</script>
+    <script src="../_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="../_static/sphinx-thebe.js"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Sets" href="15-Sets.html" />
+    <link rel="prev" title="Iteration" href="13-Iteration.html" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="docsearch:language" content="None">
+    
+
+    <!-- Google Analytics -->
+    
+  </head>
+  <body data-spy="scroll" data-target="#bd-toc-nav" data-offset="60">
+<!-- Checkboxes to toggle the left sidebar -->
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle navigation sidebar">
+<label class="overlay overlay-navbar" for="__navigation">
+    <div class="visually-hidden">Toggle navigation sidebar</div>
+</label>
+<!-- Checkboxes to toggle the in-page toc -->
+<input type="checkbox" class="sidebar-toggle" name="__page-toc" id="__page-toc" aria-label="Toggle in-page Table of Contents">
+<label class="overlay overlay-pagetoc" for="__page-toc">
+    <div class="visually-hidden">Toggle in-page Table of Contents</div>
+</label>
+<!-- Headers at the top -->
+<div class="announcement header-item noprint"></div>
+<div class="header header-item noprint"></div>
+
+    
+    <div class="container-fluid" id="banner"></div>
+
+    
+
+    <div class="container-xl">
+      <div class="row">
+          
+<!-- Sidebar -->
+<div class="bd-sidebar noprint" id="site-navigation">
+    <div class="bd-sidebar__content">
+        <div class="bd-sidebar__top"><div class="navbar-brand-box">
+    <a class="navbar-brand text-wrap" href="../index.html">
+      
+        <!-- `logo` is deprecated in Sphinx 4.0, so remove this when we stop supporting 3 -->
+        
+      
+      
+      <img src="../_static/fintech_logo.png" class="logo" alt="logo">
+      
+      
+      <h1 class="site-logo" id="site-title">Python for Financial Technology</h1>
+      
+    </a>
+</div><form class="bd-search d-flex align-items-center" action="../search.html" method="get">
+  <i class="icon fas fa-search"></i>
+  <input type="search" class="form-control" name="q" id="search-input" placeholder="Search this book..." aria-label="Search this book..." autocomplete="off" >
+</form><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Python for Financial Technology
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading">
+ <span class="caption-text">
+  Preliminaries
+ </span>
+</p>
+<ul class="nav bd-sidenav">
+ <li class="toctree-l1">
+  <a class="reference internal" href="../00-Preliminaries.html">
+   Preliminaries
+  </a>
+ </li>
+</ul>
+<p aria-level="2" class="caption" role="heading">
+ <span class="caption-text">
+  Python Basics
+ </span>
+</p>
+<ul class="current nav bd-sidenav">
+ <li class="toctree-l1">
+  <a class="reference internal" href="01-Introduction.html">
+   Introduction
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="02-ProblemSolvingByProgramming.html">
+   Problem Solving by Programming
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="03-Types%2CValues%2CVariables%2CNames.html">
+   Data: Types, Values, Variables, and Names
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="04-Boolean%2CNumbers%2COperations.html">
+   Booleans, Numbers, and Operations
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="05-BasicInputAndOutput.html">
+   Basic Input and Output
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="06-Control.html">
+   Control Statements
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="07-Functions.html">
+   Functions
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="08-Strings.html">
+   Strings
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="08.a-Strings-OtherFunctions.html">
+   Strings - Other Functions
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="09-FormattingStrings.html">
+   Formatting Strings
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="09.a-FormattingStrings-OldStyle.html">
+   Formatting Strings - Old Style
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="09.b-FormattingStrings-fStrings.html">
+   Formatting Strings -  f-strings
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="10-Lists.html">
+   Lists
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="11-Tuples.html">
+   Tuples
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="12-RandomNumbers.html">
+   Random Numbers
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="13-Iteration.html">
+   Iteration
+  </a>
+ </li>
+ <li class="toctree-l1 current active">
+  <a class="current reference internal" href="#">
+   Dictionaries
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="15-Sets.html">
+   Sets
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="16-Files.html">
+   Files
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="17-FileOperations.html">
+   File Operations
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="18-Recursion.html">
+   Recursion
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="19-Modules.html">
+   Modules
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="20-Validation%2CExceptionsAndErrorHandling.html">
+   Validation, Exceptions, and Error Handling
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="21-Testing.html">
+   Testing
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="22-Debugging.html">
+   Debugging
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="23-ClassesAndObjects.html">
+   Classes and Objects
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="24-ClassesAndObjects-Inheritance.html">
+   Classes: Inheritance
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="25-Comprehensions.html">
+   Comprehensions
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="26-DateTime.html">
+   Dates and Times
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="27-RegularExpressions.html">
+   Finite Automata and Regular Expressions
+  </a>
+ </li>
+</ul>
+
+    </div>
+</nav></div>
+        <div class="bd-sidebar__bottom">
+             <!-- To handle the deprecated key -->
+            
+            <div class="navbar_extra_footer">
+            Powered by <a href="https://jupyterbook.org">Jupyter Book</a>
+            </div>
+            
+        </div>
+    </div>
+    <div id="rtd-footer-container"></div>
+</div>
+
+
+          
+
+
+          
+<!-- A tiny helper pixel to detect if we've scrolled -->
+<div class="sbt-scroll-pixel-helper"></div>
+<!-- Main content -->
+<div class="col py-0 content-container">
+    
+    <div class="header-article row sticky-top noprint">
+        
+
+
+
+<div class="col py-1 d-flex header-article-main">
+    <div class="header-article__left">
+        
+        <label for="__navigation"
+  class="headerbtn"
+  data-toggle="tooltip"
+data-placement="right"
+title="Toggle navigation"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-bars"></i>
+  </span>
+
+</label>
+
+        
+    </div>
+    <div class="header-article__right">
+<button onclick="toggleFullScreen()"
+  class="headerbtn"
+  data-toggle="tooltip"
+data-placement="bottom"
+title="Fullscreen mode"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+<div class="menu-dropdown menu-dropdown-repository-buttons">
+  <button class="headerbtn menu-dropdown__trigger"
+      aria-label="Source repositories">
+      <i class="fab fa-github"></i>
+  </button>
+  <div class="menu-dropdown__content">
+    <ul>
+      <li>
+        <a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks"
+   class="headerbtn"
+   data-toggle="tooltip"
+data-placement="left"
+title="Source repository"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="headerbtn__text-container">repository</span>
+</a>
+
+      </li>
+      
+      <li>
+        <a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks/issues/new?title=Issue%20on%20page%20%2F1-Core Python/14-Dictionaries.html&body=Your%20issue%20content%20here."
+   class="headerbtn"
+   data-toggle="tooltip"
+data-placement="left"
+title="Open an issue"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="headerbtn__text-container">open issue</span>
+</a>
+
+      </li>
+      
+    </ul>
+  </div>
+</div>
+
+<div class="menu-dropdown menu-dropdown-download-buttons">
+  <button class="headerbtn menu-dropdown__trigger"
+      aria-label="Download this page">
+      <i class="fas fa-download"></i>
+  </button>
+  <div class="menu-dropdown__content">
+    <ul>
+      <li>
+        <a href="../_sources/1-Core Python/14-Dictionaries.ipynb"
+   class="headerbtn"
+   data-toggle="tooltip"
+data-placement="left"
+title="Download source file"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="headerbtn__text-container">.ipynb</span>
+</a>
+
+      </li>
+      
+      <li>
+        
+<button onclick="printPdf(this)"
+  class="headerbtn"
+  data-toggle="tooltip"
+data-placement="left"
+title="Print to PDF"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="headerbtn__text-container">.pdf</span>
+</button>
+
+      </li>
+      
+    </ul>
+  </div>
+</div>
+<label for="__page-toc"
+  class="headerbtn headerbtn-page-toc"
+  
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-list"></i>
+  </span>
+
+</label>
+
+    </div>
+</div>
+
+<!-- Table of contents -->
+<div class="col-md-3 bd-toc show noprint">
+    <div class="tocsection onthispage pt-5 pb-3">
+        <i class="fas fa-list"></i> Contents
+    </div>
+    <nav id="bd-toc-nav" aria-label="Page">
+        <ul class="visible nav section-nav flex-column">
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#creating-literals">
+   Creating: Literals
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#creating-dict">
+   Creating: dict()
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#combining-dictionaries">
+   Combining Dictionaries
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#number-of-entries-length">
+   Number of Entries / Length
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#adding-changing-and-deleting-keys">
+   Adding, Changing, and Deleting Keys
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#getting-an-item-by-key">
+   Getting an item by key
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#getting-all-keys">
+   Getting all Keys
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#getting-all-values">
+   Getting all Values
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#getting-all-key-value-pairs">
+   Getting all Key-Value Pairs
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#iterating">
+   Iterating
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#deleting-all-entries">
+   Deleting all entries
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#checking-if-a-key-exists">
+   Checking if a key exists
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#assignment">
+   Assignment
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#copying">
+   Copying
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#comparing">
+   Comparing
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#sorting">
+   Sorting
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#nesting-different-data-structures">
+   Nesting different data structures
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#choosing-a-data-structure">
+   Choosing a Data Structure
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#exercises">
+   Exercises
+  </a>
+ </li>
+</ul>
+
+    </nav>
+</div>
+    </div>
+    <div class="article row">
+        <div class="col pl-md-3 pl-lg-5 content-container">
+            <!-- Table of contents that is only displayed when printing the page -->
+            <div id="jb-print-docs-body" class="onlyprint">
+                <h1>Dictionaries</h1>
+                <!-- Table of contents -->
+                <div id="print-main-content">
+                    <div id="jb-print-toc">
+                        
+                        <div>
+                            <h2> Contents </h2>
+                        </div>
+                        <nav aria-label="Page">
+                            <ul class="visible nav section-nav flex-column">
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#creating-literals">
+   Creating: Literals
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#creating-dict">
+   Creating: dict()
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#combining-dictionaries">
+   Combining Dictionaries
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#number-of-entries-length">
+   Number of Entries / Length
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#adding-changing-and-deleting-keys">
+   Adding, Changing, and Deleting Keys
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#getting-an-item-by-key">
+   Getting an item by key
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#getting-all-keys">
+   Getting all Keys
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#getting-all-values">
+   Getting all Values
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#getting-all-key-value-pairs">
+   Getting all Key-Value Pairs
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#iterating">
+   Iterating
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#deleting-all-entries">
+   Deleting all entries
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#checking-if-a-key-exists">
+   Checking if a key exists
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#assignment">
+   Assignment
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#copying">
+   Copying
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#comparing">
+   Comparing
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#sorting">
+   Sorting
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#nesting-different-data-structures">
+   Nesting different data structures
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#choosing-a-data-structure">
+   Choosing a Data Structure
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#exercises">
+   Exercises
+  </a>
+ </li>
+</ul>
+
+                        </nav>
+                    </div>
+                </div>
+            </div>
+            <main id="main-content" role="main">
+                
+              <div>
+                
+  <div class="pagebreak"></div>
+<section class="tex2jax_ignore mathjax_ignore" id="dictionaries">
+<h1>Dictionaries<a class="headerlink" href="#dictionaries" title="Permalink to this headline">#</a></h1>
+<p>Dictionaries are unordered collections of key-value pairs. Generally, we use strings for keys, but keys can be any immutable type. The primary immutable types we have seen so far are strings, ints, and floats.  Python does have an immutable version of a list type called tuple. Values can be of any type - including other dictionaries and lists.</p>
+<p>Keys must be unique. If we attempt to store another key-value pair where the key already exists, the new value replaces the previous value in the dictionary.</p>
+<p>Programmers use dictionaries (i.e., <a class="reference external" href="https://en.wikipedia.org/wiki/Associative_array">associative arrays</a>) quite frequently. For example, translating one value to another value, e.g., a stock symbol to a stock name or a word in English to its counterpart in another language. We could also have a dictionary where the key is a university course name, and the values are a list of students within that course. Another dictionary could map HTTP response status codes to their descriptions: <a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Status">https://developer.mozilla.org/en-US/docs/Web/HTTP/Status</a>. Retailers often use <a class="reference external" href="https://en.wikipedia.org/wiki/Stock_keeping_unit">SKUs</a> to track products and inventory. The SKU could be the key, while the value may be another dictionary keeping track of a series of properties the retailer needs for each product: name, purchase_price, selling_price, inventory_count, …</p>
+<p>As with lists, dictionaries are another example of <a class="reference external" href="https://en.wikipedia.org/wiki/Data_structure">data structures</a>. A dictionary organize the data as unordered collection of key-value pairs. Accessing the dictionary with the key allows us to quickly retrieve a particular value.  The primary relationship in the dictionary is the key to value mapping.  Keys have an unordered relationship to other keys.  However, keys must be unique among themselves - a unique relationship.  Throughout this notebook, you will see the various operations that exist for dictionaries.</p>
+<p>As with other collections, we have different ways of creating dictionaries - literals with <code class="docutils literal notranslate"><span class="pre">{}</span></code> and the <code class="docutils literal notranslate"><span class="pre">dict()</span></code> function.</p>
+<section id="creating-literals">
+<h2>Creating: Literals<a class="headerlink" href="#creating-literals" title="Permalink to this headline">#</a></h2>
+<p>With literals, we can either create an empty dictionary or use a sequence of key-value pairs to  populate a dictionary.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">empty_dict</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="n">empty_dict</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{}
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">stocks</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">&quot;AXP&quot;</span>  <span class="p">:</span> <span class="s2">&quot;American Express&quot;</span><span class="p">,</span>
+           <span class="s2">&quot;AMGN&quot;</span> <span class="p">:</span> <span class="s2">&quot;Amgen&quot;</span><span class="p">,</span>
+           <span class="s2">&quot;AAPL&quot;</span> <span class="p">:</span> <span class="s2">&quot;Apple&quot;</span><span class="p">,</span>
+           <span class="s2">&quot;BA&quot;</span>   <span class="p">:</span> <span class="s2">&quot;Boeing&quot;</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stocks</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;AXP&#39;: &#39;American Express&#39;, &#39;AMGN&#39;: &#39;Amgen&#39;, &#39;AAPL&#39;: &#39;Apple&#39;, &#39;BA&#39;: &#39;Boeing&#39;}
+</pre></div>
+</div>
+</div>
+</div>
+<p>As a side note, we intentionally used extra whitespace while creating the dictionary to make the code easier to read. We can format this code multiple ways:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">stocks</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;AXP&#39;</span><span class="p">:</span> <span class="s1">&#39;American Express&#39;</span><span class="p">,</span> <span class="s1">&#39;AMGN&#39;</span><span class="p">:</span> <span class="s1">&#39;Amgen&#39;</span><span class="p">,</span> <span class="s1">&#39;AAPL&#39;</span><span class="p">:</span> <span class="s1">&#39;Apple&#39;</span><span class="p">,</span> <span class="s1">&#39;BA&#39;</span><span class="p">:</span> <span class="s1">&#39;Boeing&#39;</span><span class="p">}</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">stocks</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">&quot;AXP&quot;</span> <span class="p">:</span> <span class="s2">&quot;American Express&quot;</span><span class="p">,</span> <span class="s2">&quot;AMGN&quot;</span> <span class="p">:</span> <span class="s2">&quot;Amgen&quot;</span><span class="p">,</span>
+           <span class="s2">&quot;AAPL&quot;</span> <span class="p">:</span> <span class="s2">&quot;Apple&quot;</span><span class="p">,</span>
+           <span class="s2">&quot;BA&quot;</span> <span class="p">:</span> <span class="s2">&quot;Boeing&quot;</span><span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="creating-dict">
+<h2>Creating: dict()<a class="headerlink" href="#creating-dict" title="Permalink to this headline">#</a></h2>
+<p>We can pass named arguments and values to the built-in <code class="docutils literal notranslate"><span class="pre">dict()</span></code> function.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">more_stocks</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">CAT</span><span class="o">=</span><span class="s1">&#39;Caterpillar&#39;</span><span class="p">,</span> <span class="n">CVX</span><span class="o">=</span><span class="s1">&#39;Chevron&#39;</span><span class="p">,</span> <span class="n">CSCO</span><span class="o">=</span><span class="s1">&#39;Cisco&#39;</span><span class="p">,</span> <span class="n">KO</span><span class="o">=</span><span class="s1">&#39;Coca-Cola&#39;</span><span class="p">)</span>
+<span class="n">more_stocks</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;CAT&#39;: &#39;Caterpillar&#39;, &#39;CVX&#39;: &#39;Chevron&#39;, &#39;CSCO&#39;: &#39;Cisco&#39;, &#39;KO&#39;: &#39;Coca-Cola&#39;}
+</pre></div>
+</div>
+</div>
+</div>
+<p>With this named argument method, argument names must follow the naming rules for variables: no spaces, no reserved words, and the name must start with a letter or underscore.</p>
+<p>Creating dictionaries from two-value sequences:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">from_list_of_list</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">([</span> <span class="p">[</span><span class="s1">&#39;DIS&#39;</span><span class="p">,</span> <span class="s1">&#39;Walt Disney Co&#39;</span><span class="p">],</span> <span class="p">[</span><span class="s1">&#39;DOW&#39;</span><span class="p">,</span> <span class="s1">&#39;Dow&#39;</span><span class="p">],</span> <span class="p">[</span><span class="s1">&#39;GS&#39;</span><span class="p">,</span> <span class="s1">&#39;Goldman Sacs&#39;</span><span class="p">],</span> <span class="p">[</span><span class="s1">&#39;HD&#39;</span><span class="p">,</span> <span class="s1">&#39;Home Depot&#39;</span><span class="p">]</span> <span class="p">])</span>
+<span class="n">from_list_of_list</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;DIS&#39;: &#39;Walt Disney Co&#39;,
+ &#39;DOW&#39;: &#39;Dow&#39;,
+ &#39;GS&#39;: &#39;Goldman Sacs&#39;,
+ &#39;HD&#39;: &#39;Home Depot&#39;}
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="combining-dictionaries">
+<h2>Combining Dictionaries<a class="headerlink" href="#combining-dictionaries" title="Permalink to this headline">#</a></h2>
+<p>Python has two different ways to combine dictionaries.</p>
+<p>First, we can use <code class="docutils literal notranslate"><span class="pre">{**a,</span> <span class="pre">**b}</span></code> operator.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">combined</span> <span class="o">=</span> <span class="p">{</span> <span class="o">**</span><span class="n">more_stocks</span><span class="p">,</span> <span class="o">**</span><span class="n">from_list_of_list</span><span class="p">}</span>
+<span class="n">combined</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;CAT&#39;: &#39;Caterpillar&#39;,
+ &#39;CVX&#39;: &#39;Chevron&#39;,
+ &#39;CSCO&#39;: &#39;Cisco&#39;,
+ &#39;KO&#39;: &#39;Coca-Cola&#39;,
+ &#39;DIS&#39;: &#39;Walt Disney Co&#39;,
+ &#39;DOW&#39;: &#39;Dow&#39;,
+ &#39;GS&#39;: &#39;Goldman Sacs&#39;,
+ &#39;HD&#39;: &#39;Home Depot&#39;}
+</pre></div>
+</div>
+</div>
+</div>
+<p>Or, we can use the <code class="docutils literal notranslate"><span class="pre">.update()</span></code> method.  If both dictionaries contain the same key, the value from the dictionary in the argument takes precedence.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">more_stocks</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">from_list_of_list</span><span class="p">)</span>
+<span class="n">more_stocks</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;CAT&#39;: &#39;Caterpillar&#39;,
+ &#39;CVX&#39;: &#39;Chevron&#39;,
+ &#39;CSCO&#39;: &#39;Cisco&#39;,
+ &#39;KO&#39;: &#39;Coca-Cola&#39;,
+ &#39;DIS&#39;: &#39;Walt Disney Co&#39;,
+ &#39;DOW&#39;: &#39;Dow&#39;,
+ &#39;GS&#39;: &#39;Goldman Sacs&#39;,
+ &#39;HD&#39;: &#39;Home Depot&#39;}
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">stocks</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">combined</span><span class="p">)</span>
+<span class="n">stocks</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">more_stocks</span><span class="p">)</span>
+<span class="n">stocks</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;AXP&#39;: &#39;American Express&#39;,
+ &#39;AMGN&#39;: &#39;Amgen&#39;,
+ &#39;AAPL&#39;: &#39;Apple&#39;,
+ &#39;BA&#39;: &#39;Boeing&#39;,
+ &#39;CAT&#39;: &#39;Caterpillar&#39;,
+ &#39;CVX&#39;: &#39;Chevron&#39;,
+ &#39;CSCO&#39;: &#39;Cisco&#39;,
+ &#39;KO&#39;: &#39;Coca-Cola&#39;,
+ &#39;DIS&#39;: &#39;Walt Disney Co&#39;,
+ &#39;DOW&#39;: &#39;Dow&#39;,
+ &#39;GS&#39;: &#39;Goldman Sacs&#39;,
+ &#39;HD&#39;: &#39;Home Depot&#39;}
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="number-of-entries-length">
+<h2>Number of Entries / Length<a class="headerlink" href="#number-of-entries-length" title="Permalink to this headline">#</a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">len()</span> <span class="pre">to</span></code> get a dictionary’s size (number of entries).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">len</span><span class="p">(</span><span class="n">stocks</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>12
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="adding-changing-and-deleting-keys">
+<h2>Adding, Changing, and Deleting Keys<a class="headerlink" href="#adding-changing-and-deleting-keys" title="Permalink to this headline">#</a></h2>
+<p>We can add and change keys by using the <code class="docutils literal notranslate"><span class="pre">[]</span></code> operator.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">stocks</span><span class="p">[</span><span class="s1">&#39;UNH&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;UnitedHealth Group Inc&#39;</span>
+<span class="n">stocks</span><span class="p">[</span><span class="s1">&#39;WBA&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;Walgreens Boot Alliance, Inc&#39;</span>
+<span class="n">stocks</span><span class="p">[</span><span class="s1">&#39;WMT&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;Wally World&#39;</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">stocks</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>15
+</pre></div>
+</div>
+</div>
+</div>
+<p>We now have half of the thirty stocks of the Dow Jones Industrial Average, but we should correct Walmartʼs name.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">stocks</span><span class="p">[</span><span class="s1">&#39;WMT&#39;</span><span class="p">])</span>
+<span class="n">stocks</span><span class="p">[</span><span class="s1">&#39;WMT&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;Walmart Inc&#39;</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stocks</span><span class="p">[</span><span class="s1">&#39;WMT&#39;</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Wally World
+Walmart Inc
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">stocks</span><span class="p">[</span><span class="s1">&#39;TSLA&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;Tesla, Inc&#39;</span>
+<span class="n">stocks</span><span class="p">[</span><span class="s1">&#39;TWTR&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;Twitter Inc&#39;</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Whoa, how did those last two appear?  So what is Elon Musk doing now?</p>
+<p>We can delete an entry in a dictionary with <code class="docutils literal notranslate"><span class="pre">del</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">del</span> <span class="n">stocks</span><span class="p">[</span><span class="s1">&#39;TWTR&#39;</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>We can also get an item’s value and remove that entry simultaneously with <code class="docutils literal notranslate"><span class="pre">pop()</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">name</span> <span class="o">=</span> <span class="n">stocks</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">&#39;TSLA&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">stocks</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tesla, Inc
+15
+</pre></div>
+</div>
+</div>
+</div>
+<p>To reiterate, each key in a dictionary must be unique. If a routine tries to put a key-value pair into the dictionary and the key already exists, then the existing key’s value is replaced with the new value.</p>
+</section>
+<section id="getting-an-item-by-key">
+<h2>Getting an item by key<a class="headerlink" href="#getting-an-item-by-key" title="Permalink to this headline">#</a></h2>
+<p>We have already seen how to access an item by <code class="docutils literal notranslate"><span class="pre">[key]</span></code>, but we can also get the value with <code class="docutils literal notranslate"><span class="pre">get()</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">stocks</span><span class="p">[</span><span class="s1">&#39;WBA&#39;</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stocks</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;UNH&#39;</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Walgreens Boot Alliance, Inc
+UnitedHealth Group Inc
+</pre></div>
+</div>
+</div>
+</div>
+<p>With <code class="docutils literal notranslate"><span class="pre">get()</span></code>, we can specify a default value if the key doesn’t exist in the dictionary</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">stocks</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;BAC&#39;</span><span class="p">,</span><span class="s1">&#39;Unknown stock symbol&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&#39;Unknown stock symbol&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<p>The optional / default value comes in handy if we count items - such as the number of times various words appear in a document.  In this case, the key is the word, and the value is the occurrence count.  As we update the count, if we have not yet seen a particular word, we use a default value of <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">word_counts</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="n">word</span> <span class="o">=</span> <span class="s1">&#39;test&#39;</span>
+<span class="n">word_counts</span><span class="p">[</span><span class="n">word</span><span class="p">]</span> <span class="o">=</span> <span class="n">word_counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">word</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">word_counts</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;test&#39;: 1}
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="getting-all-keys">
+<h2>Getting all Keys<a class="headerlink" href="#getting-all-keys" title="Permalink to this headline">#</a></h2>
+<p>Use the <code class="docutils literal notranslate"><span class="pre">keys()</span></code> method to get an iterable view of all the keys in a dictionary. Before Python 3, this returned a list, but now it returns a type of <code class="docutils literal notranslate"><span class="pre">dict_keys</span></code>.  We can convert that view to a list with the built-in function <code class="docutils literal notranslate"><span class="pre">list()</span></code>.  The advantage of the <code class="docutils literal notranslate"><span class="pre">dict_keys()</span></code> approach is that it does not necessarily create a list (which takes time and memory) with sizable dictionaries.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">symbols</span> <span class="o">=</span> <span class="n">stocks</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">symbols</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">symbols</span><span class="p">)</span>
+<span class="n">symbol_list</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">symbols</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">symbol_list</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;class &#39;dict_keys&#39;&gt;
+dict_keys([&#39;AXP&#39;, &#39;AMGN&#39;, &#39;AAPL&#39;, &#39;BA&#39;, &#39;CAT&#39;, &#39;CVX&#39;, &#39;CSCO&#39;, &#39;KO&#39;, &#39;DIS&#39;, &#39;DOW&#39;, &#39;GS&#39;, &#39;HD&#39;, &#39;UNH&#39;, &#39;WBA&#39;, &#39;WMT&#39;])
+[&#39;AXP&#39;, &#39;AMGN&#39;, &#39;AAPL&#39;, &#39;BA&#39;, &#39;CAT&#39;, &#39;CVX&#39;, &#39;CSCO&#39;, &#39;KO&#39;, &#39;DIS&#39;, &#39;DOW&#39;, &#39;GS&#39;, &#39;HD&#39;, &#39;UNH&#39;, &#39;WBA&#39;, &#39;WMT&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="getting-all-values">
+<h2>Getting all Values<a class="headerlink" href="#getting-all-values" title="Permalink to this headline">#</a></h2>
+<p>Similarly, use <code class="docutils literal notranslate"><span class="pre">values()</span></code> to get an iterable view of all the values in a dictionary.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">names</span> <span class="o">=</span> <span class="n">stocks</span><span class="o">.</span><span class="n">values</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">names</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">names</span><span class="p">)</span>
+<span class="n">name_list</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">names</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">name_list</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;class &#39;dict_values&#39;&gt;
+dict_values([&#39;American Express&#39;, &#39;Amgen&#39;, &#39;Apple&#39;, &#39;Boeing&#39;, &#39;Caterpillar&#39;, &#39;Chevron&#39;, &#39;Cisco&#39;, &#39;Coca-Cola&#39;, &#39;Walt Disney Co&#39;, &#39;Dow&#39;, &#39;Goldman Sacs&#39;, &#39;Home Depot&#39;, &#39;UnitedHealth Group Inc&#39;, &#39;Walgreens Boot Alliance, Inc&#39;, &#39;Walmart Inc&#39;])
+[&#39;American Express&#39;, &#39;Amgen&#39;, &#39;Apple&#39;, &#39;Boeing&#39;, &#39;Caterpillar&#39;, &#39;Chevron&#39;, &#39;Cisco&#39;, &#39;Coca-Cola&#39;, &#39;Walt Disney Co&#39;, &#39;Dow&#39;, &#39;Goldman Sacs&#39;, &#39;Home Depot&#39;, &#39;UnitedHealth Group Inc&#39;, &#39;Walgreens Boot Alliance, Inc&#39;, &#39;Walmart Inc&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="getting-all-key-value-pairs">
+<h2>Getting all Key-Value Pairs<a class="headerlink" href="#getting-all-key-value-pairs" title="Permalink to this headline">#</a></h2>
+<p>To get both the keys and values together as an iterable view, use <code class="docutils literal notranslate"><span class="pre">items()</span></code>.  As with <code class="docutils literal notranslate"><span class="pre">keys()</span></code> and <code class="docutils literal notranslate"><span class="pre">values()</span></code>, this now returns a type of <code class="docutils literal notranslate"><span class="pre">dict_items</span></code>.  Each item is a tuple consisting of a key and a value.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">stocks</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>dict_items([(&#39;AXP&#39;, &#39;American Express&#39;), (&#39;AMGN&#39;, &#39;Amgen&#39;), (&#39;AAPL&#39;, &#39;Apple&#39;), (&#39;BA&#39;, &#39;Boeing&#39;), (&#39;CAT&#39;, &#39;Caterpillar&#39;), (&#39;CVX&#39;, &#39;Chevron&#39;), (&#39;CSCO&#39;, &#39;Cisco&#39;), (&#39;KO&#39;, &#39;Coca-Cola&#39;), (&#39;DIS&#39;, &#39;Walt Disney Co&#39;), (&#39;DOW&#39;, &#39;Dow&#39;), (&#39;GS&#39;, &#39;Goldman Sacs&#39;), (&#39;HD&#39;, &#39;Home Depot&#39;), (&#39;UNH&#39;, &#39;UnitedHealth Group Inc&#39;), (&#39;WBA&#39;, &#39;Walgreens Boot Alliance, Inc&#39;), (&#39;WMT&#39;, &#39;Walmart Inc&#39;)])
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="iterating">
+<h2>Iterating<a class="headerlink" href="#iterating" title="Permalink to this headline">#</a></h2>
+<p>Using the <code class="docutils literal notranslate"><span class="pre">keys()</span></code>, <code class="docutils literal notranslate"><span class="pre">values()</span></code>, or <code class="docutils literal notranslate"><span class="pre">items()</span></code> method, we can iterate over the keys, values, or key-value pairs of a dictionary.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">some_stocks</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;AXP&#39;</span><span class="p">:</span> <span class="s1">&#39;American Express&#39;</span><span class="p">,</span> <span class="s1">&#39;AMGN&#39;</span><span class="p">:</span> <span class="s1">&#39;Amgen&#39;</span><span class="p">,</span> <span class="s1">&#39;AAPL&#39;</span><span class="p">:</span> <span class="s1">&#39;Apple&#39;</span><span class="p">}</span>
+<span class="k">for</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="n">some_stocks</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">symbol</span><span class="p">,</span><span class="n">end</span><span class="o">=</span><span class="s1">&#39;:&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="c1"># notice that we have a fencepost loop issue - code was to demonstrate iterating, </span>
+<span class="c1"># we could have called join() from a separator string</span>
+<span class="s2">&quot;:&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">some_stocks</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>AXP:AMGN:AAPL:
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&#39;AXP:AMGN:AAPL&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="n">some_stocks</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">symbol</span><span class="p">,</span><span class="n">end</span><span class="o">=</span><span class="s1">&#39;:&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>American Express:Amgen:Apple:
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">some_stocks</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Ticker: </span><span class="si">{:&gt;4s}</span><span class="s2">, Name: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">item</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">item</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Ticker:  AXP, Name: American Express
+Ticker: AMGN, Name: Amgen
+Ticker: AAPL, Name: Apple
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">symbol</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">some_stocks</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{}</span><span class="s2">: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">symbol</span><span class="p">,</span><span class="n">name</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>AXP: American Express
+AMGN: Amgen
+AAPL: Apple
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="deleting-all-entries">
+<h2>Deleting all entries<a class="headerlink" href="#deleting-all-entries" title="Permalink to this headline">#</a></h2>
+<p>To delete (remove) all entries from the dictionary, use <code class="docutils literal notranslate"><span class="pre">clear()</span></code></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">some_stocks</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;AXP&#39;</span><span class="p">:</span> <span class="s1">&#39;American Express&#39;</span><span class="p">,</span> <span class="s1">&#39;AMGN&#39;</span><span class="p">:</span> <span class="s1">&#39;Amgen&#39;</span><span class="p">,</span> <span class="s1">&#39;AAPL&#39;</span><span class="p">:</span> <span class="s1">&#39;Apple&#39;</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">some_stocks</span><span class="p">))</span>
+<span class="n">some_stocks</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">some_stocks</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">some_stocks</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>3
+0
+{}
+</pre></div>
+</div>
+</div>
+</div>
+<p>You can also assign an empty dictionary to the variable.  However, if you have two variables that refer to the same table, the other variable still has a reference to the original dictionary. <a class="reference external" href="https://pythontutor.com/render.html#code=some_stocks%20%3D%20%7B%27AXP%27%3A%20%27American%20Express%27,%20%27AMGN%27%3A%20%27Amgen%27,%20%27AAPL%27%3A%20%27Apple%27%7D%0Astocks_dict%20%3D%20some_stocks%0Aprint%20%28some_stocks%29%0A%0Asome_stocks%20%3D%20%7B%7D%0Aprint%28some_stocks%29%0Aprint%28stocks_dict%29&amp;cumulative=false&amp;curInstr=0&amp;heapPrimitives=true&amp;mode=display&amp;origin=opt-frontend.js&amp;py=3&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false">Visualize on PythonTutor</a></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">some_stocks</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;AXP&#39;</span><span class="p">:</span> <span class="s1">&#39;American Express&#39;</span><span class="p">,</span> <span class="s1">&#39;AMGN&#39;</span><span class="p">:</span> <span class="s1">&#39;Amgen&#39;</span><span class="p">,</span> <span class="s1">&#39;AAPL&#39;</span><span class="p">:</span> <span class="s1">&#39;Apple&#39;</span><span class="p">}</span>
+<span class="n">stocks_dict</span> <span class="o">=</span> <span class="n">some_stocks</span>
+<span class="nb">print</span> <span class="p">(</span><span class="n">some_stocks</span><span class="p">)</span>
+
+<span class="n">some_stocks</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">some_stocks</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stocks_dict</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;AXP&#39;: &#39;American Express&#39;, &#39;AMGN&#39;: &#39;Amgen&#39;, &#39;AAPL&#39;: &#39;Apple&#39;}
+{}
+{&#39;AXP&#39;: &#39;American Express&#39;, &#39;AMGN&#39;: &#39;Amgen&#39;, &#39;AAPL&#39;: &#39;Apple&#39;}
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="checking-if-a-key-exists">
+<h2>Checking if a key exists<a class="headerlink" href="#checking-if-a-key-exists" title="Permalink to this headline">#</a></h2>
+<p>You can check if a key exists by using the <code class="docutils literal notranslate"><span class="pre">in</span></code> operator. This evaluates to <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="s1">&#39;IBM&#39;</span> <span class="ow">in</span> <span class="n">stocks_dict</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>False
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="assignment">
+<h2>Assignment<a class="headerlink" href="#assignment" title="Permalink to this headline">#</a></h2>
+<p>We can use <code class="docutils literal notranslate"><span class="pre">=</span></code> to have multiple variables refer to the same dictionary, as demonstrated a few cells back. Realize that any operation on one of those variables affects them all as they refer to the same underlying dictionary object.</p>
+<p>Rename stocks to a more descriptive name.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dow_stocks</span> <span class="o">=</span> <span class="n">stocks</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>However, note that <code class="docutils literal notranslate"><span class="pre">dow_stocks</span></code> and <code class="docutils literal notranslate"><span class="pre">stocks</span></code> still refer to the same object(dictionary):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">stocks</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">dow_stocks</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>4399785984
+4399785984
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">s1</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;AXP&#39;</span><span class="p">:</span> <span class="s1">&#39;American Express&#39;</span><span class="p">,</span> <span class="s1">&#39;AMGN&#39;</span><span class="p">:</span> <span class="s1">&#39;Amgen&#39;</span><span class="p">,</span> <span class="s1">&#39;AAPL&#39;</span><span class="p">:</span> <span class="s1">&#39;Apple&#39;</span><span class="p">}</span>
+<span class="n">s2</span> <span class="o">=</span> <span class="n">s1</span>
+<span class="n">s2</span><span class="p">[</span><span class="s1">&#39;IBM&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;International Business Machines&quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s1</span><span class="p">)</span>
+<span class="n">s1</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;AXP&#39;: &#39;American Express&#39;, &#39;AMGN&#39;: &#39;Amgen&#39;, &#39;AAPL&#39;: &#39;Apple&#39;, &#39;IBM&#39;: &#39;International Business Machines&#39;}
+{}
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="copying">
+<h2>Copying<a class="headerlink" href="#copying" title="Permalink to this headline">#</a></h2>
+<p>To copy a dictionary to a new object, we can use the <code class="docutils literal notranslate"><span class="pre">copy()</span></code> method.  Copy creates a shallow copy that copies reference values, but not necessarily the objects to which those references point.  For the simple dictionaries seen so far, we will not have any issues with mutability as strings are immutable. However, if you store mutable objects as values, you may have problems with unintended side-effect.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">s1</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;AXP&#39;</span><span class="p">:</span> <span class="s1">&#39;American Express&#39;</span><span class="p">,</span> <span class="s1">&#39;AMGN&#39;</span><span class="p">:</span> <span class="s1">&#39;Amgen&#39;</span><span class="p">,</span> <span class="s1">&#39;AAPL&#39;</span><span class="p">:</span> <span class="s1">&#39;Apple&#39;</span><span class="p">}</span>
+<span class="n">s2</span> <span class="o">=</span> <span class="n">s1</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">s2</span><span class="p">[</span><span class="s1">&#39;IBM&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;International Business Machines&quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s2</span><span class="p">)</span>
+<span class="n">s1</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;AXP&#39;: &#39;American Express&#39;, &#39;AMGN&#39;: &#39;Amgen&#39;, &#39;AAPL&#39;: &#39;Apple&#39;}
+{&#39;AXP&#39;: &#39;American Express&#39;, &#39;AMGN&#39;: &#39;Amgen&#39;, &#39;AAPL&#39;: &#39;Apple&#39;, &#39;IBM&#39;: &#39;International Business Machines&#39;}
+{}
+{&#39;AXP&#39;: &#39;American Express&#39;, &#39;AMGN&#39;: &#39;Amgen&#39;, &#39;AAPL&#39;: &#39;Apple&#39;, &#39;IBM&#39;: &#39;International Business Machines&#39;}
+</pre></div>
+</div>
+</div>
+</div>
+<p><a class="reference external" href="https://pythontutor.com/render.html#code=s1%20%3D%20%7B%27AXP%27%3A%20%27American%20Express%27,%20%27AMGN%27%3A%20%27Amgen%27,%20%27AAPL%27%3A%20%27Apple%27%7D%0As2%20%3D%20s1.copy%28%29%0As2%5B%27IBM%27%5D%20%3D%20%22International%20Business%20Machines%22%0Aprint%28s1%29%0Aprint%28s2%29%0As1.clear%28%29%0Aprint%28s1%29%0Aprint%28s2%29&amp;cumulative=false&amp;curInstr=0&amp;heapPrimitives=true&amp;mode=display&amp;origin=opt-frontend.js&amp;py=3&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false">Visualize on PythonTutor</a></p>
+<p>You may need to use a deep copy if you store mutable objects (e.g., a list or another dictionary).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">copy</span>
+<span class="n">s1</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;A&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;AX&#39;</span><span class="p">:</span> <span class="s1">&#39;American Express&#39;</span><span class="p">,</span> <span class="s1">&#39;AMGN&#39;</span><span class="p">:</span> <span class="s1">&#39;Amgen&#39;</span><span class="p">,</span> <span class="s1">&#39;AAPL&#39;</span><span class="p">:</span> <span class="s1">&#39;Apple&#39;</span><span class="p">}}</span>
+<span class="n">s2</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">s1</span><span class="p">)</span>
+<span class="n">s2</span><span class="p">[</span><span class="s1">&#39;A&#39;</span><span class="p">][</span><span class="s1">&#39;AA&#39;</span><span class="p">]</span><span class="o">=</span><span class="s1">&#39;Alcoa Corp&#39;</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;A&#39;: {&#39;AX&#39;: &#39;American Express&#39;, &#39;AMGN&#39;: &#39;Amgen&#39;, &#39;AAPL&#39;: &#39;Apple&#39;}}
+{&#39;A&#39;: {&#39;AX&#39;: &#39;American Express&#39;, &#39;AMGN&#39;: &#39;Amgen&#39;, &#39;AAPL&#39;: &#39;Apple&#39;, &#39;AA&#39;: &#39;Alcoa Corp&#39;}}
+</pre></div>
+</div>
+</div>
+</div>
+<p><a class="reference external" href="https://pythontutor.com/render.html#code=import%20copy%0As1%20%3D%20%7B%27A%27%3A%20%7B%27AX%27%3A%20%27American%20Express%27,%20%27AMGN%27%3A%20%27Amgen%27,%20%27AAPL%27%3A%20%27Apple%27%7D%7D%0As2%20%3D%20copy.deepcopy%28s1%29%0As2%5B%27A%27%5D%5B%27AA%27%5D%3D%27Alcoa%20Corp%27%0Aprint%28s1%29%0Aprint%28s2%29&amp;cumulative=false&amp;curInstr=0&amp;heapPrimitives=true&amp;mode=display&amp;origin=opt-frontend.js&amp;py=3&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false">Visualize on PythonTutor</a></p>
+<p>In the above example, we have a dictionary of dictionaries.</p>
+<p>So <code class="docutils literal notranslate"><span class="pre">s2['A']</span></code> refers to a dictionary(stocks that begin with the letter ‘A’), then <code class="docutils literal notranslate"><span class="pre">s2['A']['AA']</span></code> refers to an entry in that “sub” dictionary.  As that entry does not exist, it is created and assigned the value of ‘Alcoa Corp’.</p>
+<p>In the following cell, print the dictionary for the stock symbols beginning with ‘A’ - i.e., just that dictionary that the key ‘A’ indexes.  Then print out the value for ‘AX’.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Get the value that contains the dictionary in the dictionary s1.  Print the value</span>
+
+<span class="c1"># From that dictionary, print out the value of the key &#39;AX&#39;</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="comparing">
+<h2>Comparing<a class="headerlink" href="#comparing" title="Permalink to this headline">#</a></h2>
+<p>Unlike some of the other built-in data types that hold multiple values (e.g., lists and tuples), we can only test dictionaries for equality with <code class="docutils literal notranslate"><span class="pre">==</span></code> and <code class="docutils literal notranslate"><span class="pre">!=</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">s1</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;AXP&#39;</span><span class="p">:</span> <span class="s1">&#39;American Express&#39;</span><span class="p">,</span> <span class="s1">&#39;AMGN&#39;</span><span class="p">:</span> <span class="s1">&#39;Amgen&#39;</span><span class="p">,</span> <span class="s1">&#39;AAPL&#39;</span><span class="p">:</span> <span class="s1">&#39;Apple&#39;</span><span class="p">}</span>
+<span class="n">s2</span> <span class="o">=</span> <span class="n">s1</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="nb">print</span> <span class="p">(</span><span class="n">s1</span> <span class="o">==</span> <span class="n">s2</span><span class="p">)</span>
+<span class="n">s2</span><span class="p">[</span><span class="s1">&#39;AA&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;Alcoa Corp&#39;</span>
+<span class="nb">print</span> <span class="p">(</span><span class="n">s1</span> <span class="o">!=</span> <span class="n">s2</span><span class="p">)</span>
+<span class="nb">print</span> <span class="p">(</span><span class="n">s1</span> <span class="o">!=</span> <span class="n">s1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>True
+True
+False
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="sorting">
+<h2>Sorting<a class="headerlink" href="#sorting" title="Permalink to this headline">#</a></h2>
+<p>To sort dictionaries, we first need to ask what are we sorting? We also need to ask what do we need to do with that sort?</p>
+<p>For example, if we need to sort by the dictionary’s keys and then print out information from the corresponding values, we can use the following pattern:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">stock_prices</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;PG&#39;</span><span class="p">:</span> <span class="mf">141.96</span><span class="p">,</span> <span class="s1">&#39;AXP&#39;</span><span class="p">:</span> <span class="mf">154.42</span><span class="p">,</span> <span class="s1">&#39;AAPL&#39;</span><span class="p">:</span> <span class="mf">137.13</span><span class="p">,</span><span class="s1">&#39;CSCO&#39;</span><span class="p">:</span><span class="mf">43.49</span><span class="p">,</span> <span class="s1">&#39;HD&#39;</span><span class="p">:</span><span class="mf">289.24</span><span class="p">,</span> <span class="s1">&#39;AMZN&#39;</span><span class="p">:</span> <span class="mf">2538.23</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stock_prices</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">stock_prices</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{}</span><span class="s2">: Stock price: $</span><span class="si">{:,.2f}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">key</span><span class="p">,</span><span class="n">stock_prices</span><span class="p">[</span><span class="n">key</span><span class="p">]))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;PG&#39;: 141.96, &#39;AXP&#39;: 154.42, &#39;AAPL&#39;: 137.13, &#39;CSCO&#39;: 43.49, &#39;HD&#39;: 289.24, &#39;AMZN&#39;: 2538.23}
+AAPL: Stock price: $137.13
+AMZN: Stock price: $2,538.23
+AXP: Stock price: $154.42
+CSCO: Stock price: $43.49
+HD: Stock price: $289.24
+PG: Stock price: $141.96
+</pre></div>
+</div>
+</div>
+</div>
+<p>To get a list of the sorted values, we need to get all of the values and then use the built-in function <code class="docutils literal notranslate"><span class="pre">sorted()</span></code> as we did for lists.</p>
+<p><a class="reference external" href="https://docs.python.org/3/howto/sorting.html">Python’s Guide for Sorting</a></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">stock_prices</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;PG&#39;</span><span class="p">:</span> <span class="mf">141.96</span><span class="p">,</span> <span class="s1">&#39;AXP&#39;</span><span class="p">:</span> <span class="mf">154.42</span><span class="p">,</span> <span class="s1">&#39;AAPL&#39;</span><span class="p">:</span> <span class="mf">137.13</span><span class="p">,</span><span class="s1">&#39;CSCO&#39;</span><span class="p">:</span><span class="mf">43.49</span><span class="p">,</span> <span class="s1">&#39;HD&#39;</span><span class="p">:</span><span class="mf">289.24</span><span class="p">,</span> <span class="s1">&#39;AMZN&#39;</span><span class="p">:</span> <span class="mf">2538.23</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stock_prices</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">stock_prices</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">stock_prices</span><span class="o">.</span><span class="n">values</span><span class="p">(),</span><span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;PG&#39;: 141.96, &#39;AXP&#39;: 154.42, &#39;AAPL&#39;: 137.13, &#39;CSCO&#39;: 43.49, &#39;HD&#39;: 289.24, &#39;AMZN&#39;: 2538.23}
+[43.49, 137.13, 141.96, 154.42, 289.24, 2538.23]
+[2538.23, 289.24, 154.42, 141.96, 137.13, 43.49]
+</pre></div>
+</div>
+</div>
+</div>
+<p>To sort by values but produce a list of the corresponding keys, we need to pass a function as the “key” argument. (Later notebooks will discuss passing functions in more detail)</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">sorted</span><span class="p">(</span><span class="n">stock_prices</span><span class="p">,</span><span class="n">key</span><span class="o">=</span><span class="n">stock_prices</span><span class="o">.</span><span class="n">get</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[&#39;CSCO&#39;, &#39;AAPL&#39;, &#39;PG&#39;, &#39;AXP&#39;, &#39;HD&#39;, &#39;AMZN&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+<p>To understand the previous command and what occurred, try running just <code class="docutils literal notranslate"><span class="pre">sorted(stock_prices)</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Sort the dictionary without any arguments</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>We can also produce a list of tuples, where each tuple is a key-value pair.  As shown above, to get the key-value pairs, call <code class="docutils literal notranslate"><span class="pre">items()</span></code> on the dictionary:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span> <span class="p">(</span><span class="n">stock_prices</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+<span class="n">items</span> <span class="o">=</span> <span class="n">stock_prices</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">items</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>dict_items([(&#39;PG&#39;, 141.96), (&#39;AXP&#39;, 154.42), (&#39;AAPL&#39;, 137.13), (&#39;CSCO&#39;, 43.49), (&#39;HD&#39;, 289.24), (&#39;AMZN&#39;, 2538.23)])
+[(&#39;AAPL&#39;, 137.13), (&#39;AMZN&#39;, 2538.23), (&#39;AXP&#39;, 154.42), (&#39;CSCO&#39;, 43.49), (&#39;HD&#39;, 289.24), (&#39;PG&#39;, 141.96)]
+</pre></div>
+</div>
+</div>
+</div>
+<p>By default, sorted uses the first item in the sequence. Similar behavior to sorting a dictionary, it just uses the key.</p>
+<p>To sort by the second entry in the tuple, we need to specify a function to the key argument</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">sortAtSecondPosition</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">sorted</span><span class="p">(</span><span class="n">stock_prices</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="n">key</span><span class="o">=</span><span class="n">sortAtSecondPosition</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[(&#39;CSCO&#39;, 43.49),
+ (&#39;AAPL&#39;, 137.13),
+ (&#39;PG&#39;, 141.96),
+ (&#39;AXP&#39;, 154.42),
+ (&#39;HD&#39;, 289.24),
+ (&#39;AMZN&#39;, 2538.23)]
+</pre></div>
+</div>
+</div>
+</div>
+<p>Python provides a capability to create small, anonymous functions. While these functions can take any number of arguments, they can consist of only a single expression.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">lambda</span> <span class="n">p1</span><span class="p">{,</span> <span class="n">pX</span><span class="p">}:</span> <span class="n">expression</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">{,</span> <span class="pre">pX}</span></code> signifies the portion may repeat zero or more times.  p1, p2, …, pX represent parameters.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">sorted</span><span class="p">(</span><span class="n">stock_prices</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[(&#39;CSCO&#39;, 43.49),
+ (&#39;AAPL&#39;, 137.13),
+ (&#39;PG&#39;, 141.96),
+ (&#39;AXP&#39;, 154.42),
+ (&#39;HD&#39;, 289.24),
+ (&#39;AMZN&#39;, 2538.23)]
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="nesting-different-data-structures">
+<h2>Nesting different data structures<a class="headerlink" href="#nesting-different-data-structures" title="Permalink to this headline">#</a></h2>
+<p>Most of the dictionaries in this notebook have been straightforward key-value pairs of strings.  However, realize that we can create arbitrarily complex data structures by nesting additional data structures as entries.</p>
+<p>Lists can contain other lists, but they can also include a dictionary as an entry.</p>
+<p>Dictionaries can have lists as values as well as other dictionaries as those values.  For example, to manage the organizational hierarchy for a company, we could have <span class="math notranslate nohighlight">\(n\)</span>-nested dictionary, where <span class="math notranslate nohighlight">\(n\)</span> is the number of levels in the company’s hierarchy. The keys in the nested dictionary are the direct reports of an individual.</p>
+</section>
+<section id="choosing-a-data-structure">
+<h2>Choosing a Data Structure<a class="headerlink" href="#choosing-a-data-structure" title="Permalink to this headline">#</a></h2>
+<p>If you need to track a list of elements and access those elements by position, use a list.</p>
+<p>If you need to access an element by a specific value, use a dictionary.</p>
+<p>Data structures also have different runtime speeds for various operations.  As we perform this analysis, we look at how the runtime cost grows respective to the number of elements in a collection.  Two such categories of runtime cost are <span class="math notranslate nohighlight">\(O(n)\)</span>, where the cost grows linearly to the number of elements in the list, and <span class="math notranslate nohighlight">\(O(1)\)</span>, where the cost is constant.</p>
+<p>These speeds are relative and not necessarily exact. The point is to compare the costs of different operations within the same collection type (list, dictionary, etc.) and the same operation in different collection types.</p>
+<p>For lists:</p>
+<table class="colwidths-auto table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Operation</p></th>
+<th class="head"><p>Runtime Cost</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Insert at the start of a list</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(n)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Insert at the end of a list</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(1)\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Remove at the start of a list</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(n)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Remove at the end of a list</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(1)\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Check if a value exists in the list</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(n)\)</span></p></td>
+</tr>
+</tbody>
+</table>
+<p>To see how this would work from an empirical basis, we can perform some rough timing experiments to test the cost of these operations. Jupyter can assess how long code blocks execute by using a <code class="docutils literal notranslate"><span class="pre">%%timeit</span></code> instruction at the start of a code cell. With this instruction, we can run the code cell <code class="docutils literal notranslate"><span class="pre">n</span></code> times and then repeat the process <code class="docutils literal notranslate"><span class="pre">r</span></code> times. Any changes to existing objects remain from one execution to the subsequent execution.</p>
+<p>Time running adding the value “hello” to the start of the list 100,000 times.  Repeat five times</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%time</span>it -r 5 -n 1
+<span class="n">l</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1000</span><span class="p">):</span>
+    <span class="n">l</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    
+<span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">100000</span><span class="p">):</span>
+    <span class="n">l</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="s2">&quot;hello&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2.33 s ± 4.3 ms per loop (mean ± std. dev. of 5 runs, 1 loop each)
+</pre></div>
+</div>
+</div>
+</div>
+<p>Now, test adding hello to the end of the list.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%time</span>it -r 5 -n 1
+<span class="n">l</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1000</span><span class="p">):</span>
+    <span class="n">l</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    
+<span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">100000</span><span class="p">):</span>
+    <span class="n">l</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;hello&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>3.04 ms ± 70.9 µs per loop (mean ± std. dev. of 5 runs, 1 loop each)
+</pre></div>
+</div>
+</div>
+</div>
+<p>Inserting a value at the start of the list was approximately three orders of magnitude slower than adding it to the end of the list.</p>
+<p>The spend difference is a result of how Python stores lists.  Behind the scenes, Python uses an array to store the references.  Like a list, arrays hold elements (usually the same type) in a contiguous memory block. The following image was created by the list: <code class="docutils literal notranslate"><span class="pre">[&quot;it&quot;,&quot;was&quot;,&quot;the&quot;,&quot;best&quot;,&quot;of&quot;,&quot;times&quot;]</span></code></p>
+<p><img alt="" src="../_images/array.png" />
+<br>Source: Generated at <a class="reference external" href="https://pythontutor.com/render.html#code=l%20%3D%20%5B%22it%22,%22was%22,%22the%22,%22best%22,%22of%22,%22times%22%5D&amp;cumulative=false&amp;curInstr=1&amp;heapPrimitives=true&amp;mode=display&amp;origin=opt-frontend.js&amp;py=3&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false">pythontutor.com</a></p>
+<p>Checking if a value exists is <span class="math notranslate nohighlight">\(O(n)\)</span> as we must iterate through the array to find the value.  While, on average, this would take <span class="math notranslate nohighlight">\(n/2\)</span> tries, for this analysis, the cost still grows linearly with the size of the list and, hence, we consider it to be <span class="math notranslate nohighlight">\(O(N)\)</span></p>
+<p>Inserting an element at the start of a list requires the Python interpreter to shift all elements in the backing array to the right by one position. This shift has a runtime cost of <span class="math notranslate nohighlight">\(O(n)\)</span></p>
+<p>In contrast, inserting an element at the end of a list does not require that shift. Instead, the Python interpreter typically allocates a larger array than the number of elements in a list to allow for growth. When this array becomes full, the interpreter allocates an even larger array and copies the current contents into that new array. From a cost analysis perspective, we amortize this action over numerous operations and thus can be considered constant.</p>
+<p>Note: Several different implementations exist for lists. Other list implementations can insert and remove from the head of the list in <span class="math notranslate nohighlight">\(O(1)\)</span> time.  However, they typically have a slightly higher cost due to the need to allocate and deallocate memory.  Later notebooks show these alternate implementations and how to make choices based on different use cases.</p>
+<p>For dictionaries, here are some of the associated costs:</p>
+<table class="colwidths-auto table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Operation</p></th>
+<th class="head"><p>Runtime Cost</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Insert a key-value pair</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(1)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Removing an entry by key</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(1)\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Removing an entry by value</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(n)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Check if a value exists</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(n)\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Check if a key exists</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(1)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Retrieving a value by key</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(1)\)</span></p></td>
+</tr>
+</tbody>
+</table>
+<p>Behind the scenes, dictionaries are typically through hash tables.  A hash function computes an integral value from the key. We can quickly find the index where the key is (or should be placed) within the table from that value. This processs allows for the <span class="math notranslate nohighlight">\(O(1)\)</span> runtime cost, albeit the constant cost is higher due to the need to compute the hash value.  Collisions can also exist when the hash values map to the same index in the table; this requires implementations to check for equality when retrieving a value by key.  Future notebooks will provide more details.</p>
+</section>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Permalink to this headline">#</a></h2>
+<ol class="simple">
+<li><p>Create a dictionary that maps <a class="reference external" href="https://en.wikipedia.org/wiki/List_of_Internet_top-level_domains">top-level domain names</a> to their description.  Include at least three entries.</p></li>
+<li><p>Now add another entry into your dictionary.</p></li>
+<li><p>now delete one of the first entries you created from your dictionary</p></li>
+<li><p>Iterate through your dictionary, printing the domain name and the corresponding description.</p></li>
+<li><p>Create a dictionary where the keys are the numbers 1 to 10, and the values are the square of the corresponding key.</p></li>
+<li><p>Find the minimum and maximum values in a dictionary.</p></li>
+<li><p>For a given list of keys, delete those entries from the dictionary.</p></li>
+<li><p>How could we check if a given value exists in the dictionary? How expensive is this operation? How could you measure it?</p></li>
+<li><p>Physical money comes in many different denominations. Write a function that, for a given amount, returns a dictionary containing the smallest number of bills and coins that add up to that number. Do not place any entries in the dictionary that are zero. The possible denominations are 100.00, 50.00, 20.00, 10.00, 5.00, 2.00, 1.00, 0.25, 0.10, 0.05, and 0.01.</p></li>
+</ol>
+<ol class="simple">
+<li><p>Write a method to create a text-based horizontal histogram.  You should have the following function signature:</p></li>
+</ol>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">create_histogram</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">max_table_width</span><span class="o">=</span><span class="mi">70</span><span class="p">,</span> <span class="n">max_label_width</span><span class="o">=</span><span class="mi">10</span><span class="p">):</span>
+</pre></div>
+</div>
+<p>So the following -</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">data</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">&quot;apples&quot;</span><span class="p">:</span> <span class="mi">58</span><span class="p">,</span> <span class="s2">&quot;pears&quot;</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s2">&quot;grapes&quot;</span><span class="p">:</span><span class="mi">35</span><span class="p">,</span> <span class="s2">&quot;pineapple&quot;</span><span class="p">:</span><span class="mi">70</span><span class="p">}</span>
+<span class="n">create_histogram</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="s2">&quot;Number of Fruits in Basket&quot;</span><span class="p">,</span> <span class="n">max_table_width</span><span class="o">=</span><span class="mi">80</span><span class="p">,</span> <span class="n">max_label_width</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>produces</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>                           Number of Fruits in Basket                           
+
+ apples │*********************************************************** 58
+  pears │********** 10
+ grapes │************************************ 35
+pineapp │************************************************************************ 70
+        └───────────────────────────────────┰───────────────────────────────────┐
+        0                                  35                                  70
+</pre></div>
+</div>
+<p>Then</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">create_histogram</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="s2">&quot;Number of Fruits in Basket&quot;</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">max_table_width</span><span class="o">=</span><span class="mi">85</span><span class="p">,</span> <span class="n">max_label_width</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>produces</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>                              Number of Fruits in Basket                             
+
+  pears │*********** 10
+ grapes │************************************** 35
+ apples │*************************************************************** 58
+pineapp │***************************************************************************** 70
+        └─────────────────────────────────────┰──────────────────────────────────────┐
+        0                                    35                                     70
+</pre></div>
+</div>
+<p><a class="reference external" href="https://web.archive.org/web/20220403113744/https://jrgraphix.net/r/Unicode/2500-257F">Unicode Characters: Box Drawing</a></p>
+<p>Assume all values are positive. As you start this problem, break it down into sub-problems and solve those individually. Create some wins for yourself. For example, how would you produce the row labels along the left-hand side? What other sub-problems exist? What should you tackle next?</p>
+<p>This exercise brings together many different topics: functions, default parameters, math operations, variables, string methods, string formatting iteration, dictionaries</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            kernelName: "python3",
+            path: "./1-Core Python"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+              </div>
+              
+            </main>
+            <footer class="footer-article noprint">
+                
+    <!-- Previous / next buttons -->
+<div class='prev-next-area'>
+    <a class='left-prev' id="prev-link" href="13-Iteration.html" title="previous page">
+        <i class="fas fa-angle-left"></i>
+        <div class="prev-next-info">
+            <p class="prev-next-subtitle">previous</p>
+            <p class="prev-next-title">Iteration</p>
+        </div>
+    </a>
+    <a class='right-next' id="next-link" href="15-Sets.html" title="next page">
+    <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Sets</p>
+    </div>
+    <i class="fas fa-angle-right"></i>
+    </a>
+</div>
+            </footer>
+        </div>
+    </div>
+    <div class="footer-content row">
+        <footer class="col footer"><p>
+  
+    By John Slankas<br/>
+  
+      &copy; Copyright 2022.<br/>
+</p>
+        </footer>
+    </div>
+    
+</div>
+
+
+      </div>
+    </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/pydata-sphinx-theme.js?digest=1999514e3f237ded88cf"></script>
+
+
+  </body>
+</html>

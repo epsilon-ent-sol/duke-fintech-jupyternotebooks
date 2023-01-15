@@ -1,0 +1,1781 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>Functions &#8212; Python for Financial Technology</title>
+    
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=1999514e3f237ded88cf" rel="stylesheet">
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=1999514e3f237ded88cf" rel="stylesheet">
+
+    
+  <link rel="stylesheet"
+    href="../_static/vendor/fontawesome/5.13.0/css/all.min.css">
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+    href="../_static/vendor/fontawesome/5.13.0/webfonts/fa-solid-900.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+    href="../_static/vendor/fontawesome/5.13.0/webfonts/fa-brands-400.woff2">
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" href="../_static/styles/sphinx-book-theme.css?digest=5115cc725059bd94278eecd172e13a965bf8f5a9" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/design-style.b7bb847fb20b106c3d81b95245e65545.min.css" />
+    
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=1999514e3f237ded88cf">
+
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/clipboard.min.js"></script>
+    <script src="../_static/copybutton.js"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?digest=9c920249402e914e316237a7dbc6769907cce411"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown, .tag_hide_input div.cell_input, .tag_hide-input div.cell_input, .tag_hide_output div.cell_output, .tag_hide-output div.cell_output, .tag_hide_cell.cell, .tag_hide-cell.cell';</script>
+    <script src="../_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="../_static/sphinx-thebe.js"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Strings" href="08-Strings.html" />
+    <link rel="prev" title="Control Statements" href="06-Control.html" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="docsearch:language" content="None">
+    
+
+    <!-- Google Analytics -->
+    
+  </head>
+  <body data-spy="scroll" data-target="#bd-toc-nav" data-offset="60">
+<!-- Checkboxes to toggle the left sidebar -->
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle navigation sidebar">
+<label class="overlay overlay-navbar" for="__navigation">
+    <div class="visually-hidden">Toggle navigation sidebar</div>
+</label>
+<!-- Checkboxes to toggle the in-page toc -->
+<input type="checkbox" class="sidebar-toggle" name="__page-toc" id="__page-toc" aria-label="Toggle in-page Table of Contents">
+<label class="overlay overlay-pagetoc" for="__page-toc">
+    <div class="visually-hidden">Toggle in-page Table of Contents</div>
+</label>
+<!-- Headers at the top -->
+<div class="announcement header-item noprint"></div>
+<div class="header header-item noprint"></div>
+
+    
+    <div class="container-fluid" id="banner"></div>
+
+    
+
+    <div class="container-xl">
+      <div class="row">
+          
+<!-- Sidebar -->
+<div class="bd-sidebar noprint" id="site-navigation">
+    <div class="bd-sidebar__content">
+        <div class="bd-sidebar__top"><div class="navbar-brand-box">
+    <a class="navbar-brand text-wrap" href="../index.html">
+      
+        <!-- `logo` is deprecated in Sphinx 4.0, so remove this when we stop supporting 3 -->
+        
+      
+      
+      <img src="../_static/fintech_logo.png" class="logo" alt="logo">
+      
+      
+      <h1 class="site-logo" id="site-title">Python for Financial Technology</h1>
+      
+    </a>
+</div><form class="bd-search d-flex align-items-center" action="../search.html" method="get">
+  <i class="icon fas fa-search"></i>
+  <input type="search" class="form-control" name="q" id="search-input" placeholder="Search this book..." aria-label="Search this book..." autocomplete="off" >
+</form><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Python for Financial Technology
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading">
+ <span class="caption-text">
+  Preliminaries
+ </span>
+</p>
+<ul class="nav bd-sidenav">
+ <li class="toctree-l1">
+  <a class="reference internal" href="../00-Preliminaries.html">
+   Preliminaries
+  </a>
+ </li>
+</ul>
+<p aria-level="2" class="caption" role="heading">
+ <span class="caption-text">
+  Python Basics
+ </span>
+</p>
+<ul class="current nav bd-sidenav">
+ <li class="toctree-l1">
+  <a class="reference internal" href="01-Introduction.html">
+   Introduction
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="02-ProblemSolvingByProgramming.html">
+   Problem Solving by Programming
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="03-Types%2CValues%2CVariables%2CNames.html">
+   Data: Types, Values, Variables, and Names
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="04-Boolean%2CNumbers%2COperations.html">
+   Booleans, Numbers, and Operations
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="05-BasicInputAndOutput.html">
+   Basic Input and Output
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="06-Control.html">
+   Control Statements
+  </a>
+ </li>
+ <li class="toctree-l1 current active">
+  <a class="current reference internal" href="#">
+   Functions
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="08-Strings.html">
+   Strings
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="08.a-Strings-OtherFunctions.html">
+   Strings - Other Functions
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="09-FormattingStrings.html">
+   Formatting Strings
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="09.a-FormattingStrings-OldStyle.html">
+   Formatting Strings - Old Style
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="09.b-FormattingStrings-fStrings.html">
+   Formatting Strings -  f-strings
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="10-Lists.html">
+   Lists
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="11-Tuples.html">
+   Tuples
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="12-RandomNumbers.html">
+   Random Numbers
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="13-Iteration.html">
+   Iteration
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="14-Dictionaries.html">
+   Dictionaries
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="15-Sets.html">
+   Sets
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="16-Files.html">
+   Files
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="17-FileOperations.html">
+   File Operations
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="18-Recursion.html">
+   Recursion
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="19-Modules.html">
+   Modules
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="20-Validation%2CExceptionsAndErrorHandling.html">
+   Validation, Exceptions, and Error Handling
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="21-Testing.html">
+   Testing
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="22-Debugging.html">
+   Debugging
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="23-ClassesAndObjects.html">
+   Classes and Objects
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="24-ClassesAndObjects-Inheritance.html">
+   Classes: Inheritance
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="25-Comprehensions.html">
+   Comprehensions
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="26-DateTime.html">
+   Dates and Times
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="27-RegularExpressions.html">
+   Finite Automata and Regular Expressions
+  </a>
+ </li>
+</ul>
+
+    </div>
+</nav></div>
+        <div class="bd-sidebar__bottom">
+             <!-- To handle the deprecated key -->
+            
+            <div class="navbar_extra_footer">
+            Powered by <a href="https://jupyterbook.org">Jupyter Book</a>
+            </div>
+            
+        </div>
+    </div>
+    <div id="rtd-footer-container"></div>
+</div>
+
+
+          
+
+
+          
+<!-- A tiny helper pixel to detect if we've scrolled -->
+<div class="sbt-scroll-pixel-helper"></div>
+<!-- Main content -->
+<div class="col py-0 content-container">
+    
+    <div class="header-article row sticky-top noprint">
+        
+
+
+
+<div class="col py-1 d-flex header-article-main">
+    <div class="header-article__left">
+        
+        <label for="__navigation"
+  class="headerbtn"
+  data-toggle="tooltip"
+data-placement="right"
+title="Toggle navigation"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-bars"></i>
+  </span>
+
+</label>
+
+        
+    </div>
+    <div class="header-article__right">
+<button onclick="toggleFullScreen()"
+  class="headerbtn"
+  data-toggle="tooltip"
+data-placement="bottom"
+title="Fullscreen mode"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+<div class="menu-dropdown menu-dropdown-repository-buttons">
+  <button class="headerbtn menu-dropdown__trigger"
+      aria-label="Source repositories">
+      <i class="fab fa-github"></i>
+  </button>
+  <div class="menu-dropdown__content">
+    <ul>
+      <li>
+        <a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks"
+   class="headerbtn"
+   data-toggle="tooltip"
+data-placement="left"
+title="Source repository"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="headerbtn__text-container">repository</span>
+</a>
+
+      </li>
+      
+      <li>
+        <a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks/issues/new?title=Issue%20on%20page%20%2F1-Core Python/07-Functions.html&body=Your%20issue%20content%20here."
+   class="headerbtn"
+   data-toggle="tooltip"
+data-placement="left"
+title="Open an issue"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="headerbtn__text-container">open issue</span>
+</a>
+
+      </li>
+      
+    </ul>
+  </div>
+</div>
+
+<div class="menu-dropdown menu-dropdown-download-buttons">
+  <button class="headerbtn menu-dropdown__trigger"
+      aria-label="Download this page">
+      <i class="fas fa-download"></i>
+  </button>
+  <div class="menu-dropdown__content">
+    <ul>
+      <li>
+        <a href="../_sources/1-Core Python/07-Functions.ipynb"
+   class="headerbtn"
+   data-toggle="tooltip"
+data-placement="left"
+title="Download source file"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="headerbtn__text-container">.ipynb</span>
+</a>
+
+      </li>
+      
+      <li>
+        
+<button onclick="printPdf(this)"
+  class="headerbtn"
+  data-toggle="tooltip"
+data-placement="left"
+title="Print to PDF"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="headerbtn__text-container">.pdf</span>
+</button>
+
+      </li>
+      
+    </ul>
+  </div>
+</div>
+<label for="__page-toc"
+  class="headerbtn headerbtn-page-toc"
+  
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-list"></i>
+  </span>
+
+</label>
+
+    </div>
+</div>
+
+<!-- Table of contents -->
+<div class="col-md-3 bd-toc show noprint">
+    <div class="tocsection onthispage pt-5 pb-3">
+        <i class="fas fa-list"></i> Contents
+    </div>
+    <nav id="bd-toc-nav" aria-label="Page">
+        <ul class="visible nav section-nav flex-column">
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#defining">
+   Defining
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#arguments-vs-parameters">
+   Arguments vs. Parameters
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#function-naming-rules">
+   Function naming rules
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#returning-values">
+   Returning Values
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#parameters">
+   Parameters
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#local-variables">
+   Local Variables
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#docstrings-and-providing-function-documentation">
+   Docstrings and Providing Function Documentation
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#namespaces-and-scope">
+   Namespaces and Scope
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#the-legb-rule">
+   The LEGB Rule
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#passing-arguments-by-object-reference">
+   Passing Arguments: By Object Reference
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#case-study-revisiting-the-system-investment-calculator">
+   Case Study: Revisiting the System Investment Calculator
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#case-study-mortgage-affordability-calculator">
+   Case Study: Mortgage Affordability Calculator
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#global-variables">
+   Global Variables
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#exercises">
+   Exercises
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#references">
+   References
+  </a>
+ </li>
+</ul>
+
+    </nav>
+</div>
+    </div>
+    <div class="article row">
+        <div class="col pl-md-3 pl-lg-5 content-container">
+            <!-- Table of contents that is only displayed when printing the page -->
+            <div id="jb-print-docs-body" class="onlyprint">
+                <h1>Functions</h1>
+                <!-- Table of contents -->
+                <div id="print-main-content">
+                    <div id="jb-print-toc">
+                        
+                        <div>
+                            <h2> Contents </h2>
+                        </div>
+                        <nav aria-label="Page">
+                            <ul class="visible nav section-nav flex-column">
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#defining">
+   Defining
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#arguments-vs-parameters">
+   Arguments vs. Parameters
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#function-naming-rules">
+   Function naming rules
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#returning-values">
+   Returning Values
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#parameters">
+   Parameters
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#local-variables">
+   Local Variables
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#docstrings-and-providing-function-documentation">
+   Docstrings and Providing Function Documentation
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#namespaces-and-scope">
+   Namespaces and Scope
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#the-legb-rule">
+   The LEGB Rule
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#passing-arguments-by-object-reference">
+   Passing Arguments: By Object Reference
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#case-study-revisiting-the-system-investment-calculator">
+   Case Study: Revisiting the System Investment Calculator
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#case-study-mortgage-affordability-calculator">
+   Case Study: Mortgage Affordability Calculator
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#global-variables">
+   Global Variables
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#exercises">
+   Exercises
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#references">
+   References
+  </a>
+ </li>
+</ul>
+
+                        </nav>
+                    </div>
+                </div>
+            </div>
+            <main id="main-content" role="main">
+                
+              <div>
+                
+  <div class="pagebreak"></div>
+<section class="tex2jax_ignore mathjax_ignore" id="functions">
+<h1>Functions<a class="headerlink" href="#functions" title="Permalink to this headline">#</a></h1>
+<p>Most of the Python code you have seen and written in these notebooks has been small fragments. In some cases, these fragments can produce interesting and useful results, such as computing compound interest. However, it does not make sense to copy and paste these fragments into other programs constantly. Fortunately, Python provides a mechanism to organize these code blocks into a cohesive unit - the function.  These notebooks have used many built-in Python functions (<code class="docutils literal notranslate"><span class="pre">int</span></code>, <code class="docutils literal notranslate"><span class="pre">float</span></code>, <code class="docutils literal notranslate"><span class="pre">print</span></code>, <code class="docutils literal notranslate"><span class="pre">input</span></code>, <code class="docutils literal notranslate"><span class="pre">type</span></code>, <code class="docutils literal notranslate"><span class="pre">help</span></code>, <code class="docutils literal notranslate"><span class="pre">dir</span></code>); now, we will develop custom functions in this notebook.</p>
+<p>Functions are named reusable code blocks.  They can take any number of parameters to send data into the function.  Functions can then return any number of results to the calling block.  Functions exist to perform a specific task within the construct of a larger program.</p>
+<p>As you use functions within your programs, two fundamental concepts exist:</p>
+<ol class="simple">
+<li><p>Defining (declaring) the function.  This provides the function’s definition: the name, parameters, and functionality.  In many other programming languages, you need to state the functionʼs return type and parameter types explicitly.</p></li>
+<li><p>Calling the function.  As we call (execute) a function, we pass a specific list of arguments as the values for a function’s parameters.</p></li>
+</ol>
+<section id="defining">
+<h2>Defining<a class="headerlink" href="#defining" title="Permalink to this headline">#</a></h2>
+<p>We declare a function with the keyword <code class="docutils literal notranslate"><span class="pre">def</span></code>, followed by its name, zero or more parameters specified within parenthesis, a colon, and then an indented code block.  The syntax -</p>
+<pre>
+def <i>function_name</i>(<i>parameter</i>):
+    <i>block</i>
+</pre>
+<p>Calling a user-defined function is the same as calling a built-in function - use the name followed by a parenthesis enclosing any arguments.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">say_hello</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Hello World!&quot;</span><span class="p">)</span>
+    
+<span class="n">say_hello</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Hello World!
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">say_greeting</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Hello&quot;</span><span class="p">,</span><span class="n">name</span><span class="p">,</span><span class="s2">&quot;- it is nice to meet you&quot;</span><span class="p">)</span>
+    
+<span class="n">say_greeting</span><span class="p">(</span><span class="s2">&quot;Steve&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Hello Steve - it is nice to meet you
+</pre></div>
+</div>
+</div>
+</div>
+<p>The first line of a function is called the <em>function header</em>, which specficies the name of the name of the function and any parameters to to the function.  The <em>function header</em> starts with the keyword <code class="docutils literal notranslate"><span class="pre">def</span></code> and ends with the colon.  The portion following is the header is known as the <em>block</em>, which is the set of statements executed when the function is called.</p>
+<p>If a function lists one or more parameters in its definition, you must pass the required number of corresponding arguments. Not passing a required argument causes a “TypeError”.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">say_greeting</span><span class="p">()</span>      <span class="c1"># raises a TypeError</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">TypeError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">say_greeting</span><span class="p">()</span>      <span class="c1"># raises a TypeError</span>
+
+<span class="ne">TypeError</span>: say_greeting() missing 1 required positional argument: &#39;name&#39;
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="arguments-vs-parameters">
+<h2>Arguments vs. Parameters<a class="headerlink" href="#arguments-vs-parameters" title="Permalink to this headline">#</a></h2>
+<p>Colloquially, programmers use the terms arguments and parameters interchangeably. However, a slight distinction exists between the two. <em>Parameters</em> are the variables defined for use within a function as part of its declaration. <em>Arguments</em> are the values passed to a particular function when a statement calls that function.</p>
+<p>In the above example, “name” is a parameter and “Steve” is an argument.</p>
+</section>
+<section id="function-naming-rules">
+<h2>Function naming rules<a class="headerlink" href="#function-naming-rules" title="Permalink to this headline">#</a></h2>
+<p>Function names follow the same rules as variables:</p>
+<ul class="simple">
+<li><p>can only contain lowercase letters (a-z), uppercase letters (A-Z), digits (0-9), and an underscore(_)</p></li>
+<li><p>cannot begin with a digit</p></li>
+<li><p>cannot be one of Python’s reserved keywords.</p></li>
+</ul>
+<p>Function names are case-sensitive.</p>
+<p>Just as with variable names, you should create meaningful names that communicate the purpose of the function.</p>
+<p>Python’s naming conventions use underscores separating words versus using camelCase present in other languages like Java.</p>
+</section>
+<section id="returning-values">
+<h2>Returning Values<a class="headerlink" href="#returning-values" title="Permalink to this headline">#</a></h2>
+<p>Use the <code class="docutils literal notranslate"><span class="pre">return</span></code> keyword followed by the appropriate value or variable to return a value from a function.</p>
+<p>The Python interpreter implicitly returns <code class="docutils literal notranslate"><span class="pre">None</span></code> if the function exits (reaches the bottom of the function) without a return value.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">None</span></code> keyword defines a null value (or no value at all).  None is not the same as 0, False, or an empty string.  None has a type of “NoneType”.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">add_numbers</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">add_numbers</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">add_numbers</span><span class="p">(</span><span class="mi">1968</span><span class="p">,</span> <span class="mi">2001</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>11
+3969
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span> <span class="p">(</span><span class="kc">False</span> <span class="o">==</span> <span class="kc">None</span><span class="p">)</span>
+<span class="n">x</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="nb">print</span> <span class="p">(</span><span class="n">x</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span>       <span class="c1"># test if x is the type &quot;None&quot;</span>
+<span class="nb">print</span> <span class="p">(</span><span class="n">x</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="kc">None</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>False
+True
+False
+&lt;class &#39;NoneType&#39;&gt;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">print_add_numbers</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span>
+    
+<span class="n">x</span> <span class="o">=</span> <span class="n">print_add_numbers</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>9
+&lt;class &#39;NoneType&#39;&gt;
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="parameters">
+<h2>Parameters<a class="headerlink" href="#parameters" title="Permalink to this headline">#</a></h2>
+<p>Python has several conveniences when defining parameters and passing arguments.</p>
+<p>First, we can match arguments to parameters when they are called simply by their order:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">print_message</span><span class="p">(</span><span class="n">owner</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="n">thing</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">owner</span><span class="p">,</span><span class="s2">&quot;has a&quot;</span><span class="p">,</span><span class="n">color</span><span class="p">,</span> <span class="n">thing</span><span class="p">)</span>
+    
+<span class="n">print_message</span><span class="p">(</span><span class="s2">&quot;John&quot;</span><span class="p">,</span><span class="s2">&quot;grey&quot;</span><span class="p">,</span><span class="s2">&quot;car&quot;</span><span class="p">)</span>
+<span class="n">print_message</span><span class="p">(</span><span class="s2">&quot;Pat&quot;</span><span class="p">,</span> <span class="s2">&quot;light green&quot;</span><span class="p">,</span><span class="s2">&quot;car&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>John has a grey car
+Pat has a light green car
+</pre></div>
+</div>
+</div>
+</div>
+<p>Second, we can match arguments to parameters by the names of the corresponding parameter.  These are <em>keyword arguments</em>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">print_message</span><span class="p">(</span><span class="n">thing</span><span class="o">=</span><span class="s2">&quot;phone&quot;</span><span class="p">,</span><span class="n">owner</span><span class="o">=</span><span class="s2">&quot;Joseph&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;red&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Joseph has a red phone
+</pre></div>
+</div>
+</div>
+</div>
+<p>Third, we can mix and match positional and keyword arguments.  Any positional arguments must come first.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">print_message</span><span class="p">(</span><span class="s2">&quot;Joseph&quot;</span><span class="p">,</span> <span class="n">thing</span><span class="o">=</span><span class="s2">&quot;phone&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;red&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Joseph has a red phone
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">print_message</span><span class="p">(</span><span class="n">thing</span><span class="o">=</span><span class="s2">&quot;phone&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;red&quot;</span><span class="p">,</span><span class="s2">&quot;Joseph&quot;</span><span class="p">)</span>   <span class="c1"># Raises a syntax error.</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span>  <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">10</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+    <span class="n">print_message</span><span class="p">(</span><span class="n">thing</span><span class="o">=</span><span class="s2">&quot;phone&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;red&quot;</span><span class="p">,</span><span class="s2">&quot;Joseph&quot;</span><span class="p">)</span>   <span class="c1"># Raises a syntax error.</span>
+                                                     <span class="o">^</span>
+<span class="ne">SyntaxError</span>: positional argument follows keyword argument
+</pre></div>
+</div>
+</div>
+</div>
+<p>Fourth, we can specify default parameter values:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">print_message</span><span class="p">(</span><span class="n">owner</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">thing</span><span class="o">=</span><span class="s1">&#39;phone&#39;</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">owner</span><span class="p">,</span><span class="s2">&quot;has a&quot;</span><span class="p">,</span><span class="n">color</span><span class="p">,</span> <span class="n">thing</span><span class="p">)</span>
+    
+<span class="n">print_message</span><span class="p">(</span><span class="s1">&#39;John&#39;</span><span class="p">)</span>
+<span class="n">print_message</span><span class="p">(</span><span class="s1">&#39;John&#39;</span><span class="p">,</span> <span class="n">thing</span><span class="o">=</span><span class="s2">&quot;car&quot;</span><span class="p">)</span>
+<span class="n">print_message</span><span class="p">(</span><span class="s1">&#39;John&#39;</span><span class="p">,</span> <span class="s1">&#39;red&#39;</span><span class="p">,</span><span class="s1">&#39;pen&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>John has a black phone
+John has a black car
+John has a red pen
+</pre></div>
+</div>
+</div>
+</div>
+<p>Now, practice making different calls to the following function.  How many different paths are there to get an answer?</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">play_golf</span><span class="p">(</span><span class="n">outlook</span><span class="o">=</span><span class="s2">&quot;overcast&quot;</span><span class="p">,</span> <span class="n">windy</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">humidity</span><span class="o">=</span><span class="s2">&quot;normal&quot;</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">outlook</span> <span class="o">==</span> <span class="s2">&quot;rainy&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">windy</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">elif</span> <span class="n">outlook</span> <span class="o">==</span> <span class="s2">&quot;overcast&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">elif</span> <span class="n">outlook</span> <span class="o">==</span> <span class="s2">&quot;sunny&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">humidity</span> <span class="o">==</span> <span class="s2">&quot;high&quot;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">elif</span> <span class="n">humidity</span> <span class="o">==</span> <span class="s2">&quot;normal&quot;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">True</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Undefined humidity: &quot;</span><span class="o">+</span><span class="n">humidity</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Undefined outlook: &quot;</span><span class="o">+</span><span class="n">outlook</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">play_golf</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">play_golf</span><span class="p">(</span><span class="s2">&quot;sunny&quot;</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>True
+True
+</pre></div>
+</div>
+</div>
+</div>
+<p>We can represent the logic in the above method as a decision tree:
+<img alt="" src="../_images/playgolf.png" /></p>
+<p>By counting the number of leaf nodes (those with an oval / no children),  we get the number of different paths. This number is the minimum number of test cases needed to test the function.</p>
+<p>Complete the decision matrix: (Fill in the missing blanks.)</p>
+<table class="colwidths-auto table">
+<thead>
+<tr class="row-odd"><th class="head"><p>outlook</p></th>
+<th class="head"><p>windy</p></th>
+<th class="head"><p>humidity</p></th>
+<th class="head"><p>decision</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>true</p></td>
+</tr>
+<tr class="row-odd"><td><p>rainy</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>true</p></td>
+</tr>
+<tr class="row-even"><td><p>rainy</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>false</p></td>
+</tr>
+<tr class="row-odd"><td><p>sunny</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>true</p></td>
+</tr>
+<tr class="row-even"><td><p>sunny</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>false</p></td>
+</tr>
+</tbody>
+</table>
+<p>Finally, Python has two capabilities to handle situations where the number of parameters is unknown.  A <code class="docutils literal notranslate"><span class="pre">*</span></code> can be used to gather requirements into a list, while <code class="docutils literal notranslate"><span class="pre">**</span></code> can be used to collect pairs of arguments into a dictionary. We will explore both of these possibilities in later notebooks.</p>
+</section>
+<section id="local-variables">
+<h2>Local Variables<a class="headerlink" href="#local-variables" title="Permalink to this headline">#</a></h2>
+<p>We’ve seen how parameters function similarly to variables in the previous code examples.  In addition to using those parameters, we can also define new variables within functions.  A variable defined within a function is <em>local variable</em> and can only be accessed(used) within that function.  Other functions may define local variables with the same name, but those variables are unique to the enclosing function.  Further, once a function returns a local variable can no longer be accessed.</p>
+<p>In this example, we define a function to square a particular number.  In that function, we create a local variable <code class="docutils literal notranslate"><span class="pre">result</span></code> to temporary store the computation. The main code then calls <code class="docutils literal notranslate"><span class="pre">square</span></code> and a local variable <code class="docutils literal notranslate"><span class="pre">result</span></code> is is initialized with the result of 5*5 (25).  The function then returns the result.  The main code then prints out the return value from square. In the last line, we demonstrate the error that occurs when we try to access <code class="docutils literal notranslate"><span class="pre">result</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">square</span><span class="p">(</span><span class="n">a</span><span class="p">):</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="n">a</span>
+    <span class="k">return</span> <span class="n">result</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Square of 5:&quot;</span><span class="p">,</span><span class="n">square</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>      <span class="c1"># raises a NameError as result is not visible outside of the function square</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Square of 5: 25
+</pre></div>
+</div>
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">NameError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">14</span><span class="p">],</span> <span class="n">line</span> <span class="mi">6</span>
+<span class="g g-Whitespace">      </span><span class="mi">3</span>     <span class="k">return</span> <span class="n">result</span>
+<span class="g g-Whitespace">      </span><span class="mi">5</span> <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Square of 5:&quot;</span><span class="p">,</span><span class="n">square</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<span class="ne">----&gt; </span><span class="mi">6</span> <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>      <span class="c1"># raises a NameError as result is not visible outside of the function square</span>
+
+<span class="ne">NameError</span>: name &#39;result&#39; is not defined
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="docstrings-and-providing-function-documentation">
+<h2>Docstrings and Providing Function Documentation<a class="headerlink" href="#docstrings-and-providing-function-documentation" title="Permalink to this headline">#</a></h2>
+<p>We can provide documentation for a function by using a docstring at the start of a function.  Docstrings are strings contained right after the function definition line.  (They can also be used at the start of module and class definitions as well.)</p>
+<p>With docstrings, other programmers can see information on your function, including an overall description, any parameters, and the return value. As with using whitespace, comments, and informative variable names, docstrings are a fundamental part to making programs readable.</p>
+<p><a class="reference external" href="https://peps.python.org/pep-0257/#what-is-a-docstring">Documentation Strings</a></p>
+<p>The interpreter assigns the literal to a special attribute, <code class="docutils literal notranslate"><span class="pre">__doc__</span></code> of that object. IDEs, other programming environments, and Python’s <code class="docutils literal notranslate"><span class="pre">help()</span></code> function use the contents of these docstrings to provide information to their users.</p>
+<p>The following code block defines a new function with a docstring. We then call the function, call the help() function, and then print the value of the <code class="docutils literal notranslate"><span class="pre">__doc__</span></code> attribute.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">calculate_mortgage_payment</span><span class="p">(</span><span class="n">principal</span><span class="p">,</span> <span class="n">interest_rate</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Provides a simple mortgage calculator to compute the monthly payment for a 30-year fixed mortgage&quot;&quot;&quot;</span>
+    
+    <span class="n">rate</span> <span class="o">=</span> <span class="n">interest_rate</span> <span class="o">/</span> <span class="mi">12</span>
+    <span class="n">num_payments</span> <span class="o">=</span> <span class="mi">360</span>
+    <span class="n">payment</span> <span class="o">=</span> <span class="n">principal</span> <span class="o">*</span> <span class="p">(</span> <span class="n">rate</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span><span class="o">+</span><span class="n">rate</span><span class="p">)</span><span class="o">**</span><span class="n">num_payments</span> <span class="p">)</span> <span class="o">/</span> <span class="p">(</span> <span class="p">(</span><span class="mi">1</span><span class="o">+</span><span class="n">rate</span><span class="p">)</span><span class="o">**</span><span class="n">num_payments</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">payment</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">calculate_mortgage_payment</span><span class="p">(</span><span class="mi">100000</span><span class="p">,</span><span class="mf">.05</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-------------------------&quot;</span><span class="p">)</span>
+<span class="n">help</span><span class="p">(</span><span class="n">calculate_mortgage_payment</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-------------------------&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">calculate_mortgage_payment</span><span class="o">.</span><span class="vm">__doc__</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>536.8216230121398
+-------------------------
+Help on function calculate_mortgage_payment in module __main__:
+
+calculate_mortgage_payment(principal, interest_rate)
+    Provides a simple mortgage calculator to compute the monthly payment for a 30-year fixed mortgage
+
+-------------------------
+Provides a simple mortgage calculator to compute the monthly payment for a 30-year fixed mortgage
+</pre></div>
+</div>
+</div>
+</div>
+<p>Internally, Python treats defined functions as objects. Everything is an object in Python - even functions. Everything has some properties (state) and some methods/functions (behavior).</p>
+<p>The interpreter automatically assigns function docstrings to the property <code class="docutils literal notranslate"><span class="pre">__doc__</span></code>.</p>
+<p>The single-line docstring shown above suffices for simple or self-obvious methods.  However, for more complicated situations, we should provide additional details.  For this class, we will use <a class="reference external" href="https://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_google.html">Google Style DocStrings</a>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">play_golf</span><span class="p">(</span><span class="n">outlook</span><span class="o">=</span><span class="s2">&quot;overcast&quot;</span><span class="p">,</span> <span class="n">windy</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">humidity</span><span class="o">=</span><span class="s2">&quot;normal&quot;</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    play_golf determines whether or not a golfer should play </span>
+<span class="sd">    golf based on the current weather conditions.</span>
+<span class="sd">    </span>
+<span class="sd">    Args:</span>
+<span class="sd">       outlook (str): Is the weather going to be &quot;sunny&quot;, &quot;overcast&quot;, or &quot;rainy&quot;?</span>
+<span class="sd">       windy (bool): Is it going to be windy?  True/False</span>
+<span class="sd">       humidity (str): Is the humidity &quot;high&quot; or &quot;normal&quot;</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">    True if the individual should play golf.  False if not</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    
+    <span class="k">if</span> <span class="n">outlook</span> <span class="o">==</span> <span class="s2">&quot;rainy&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">windy</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">elif</span> <span class="n">outlook</span> <span class="o">==</span> <span class="s2">&quot;overcast&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">elif</span> <span class="n">outlook</span> <span class="o">==</span> <span class="s2">&quot;sunny&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">humidity</span> <span class="o">==</span> <span class="s2">&quot;high&quot;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="k">elif</span> <span class="n">humidity</span> <span class="o">==</span> <span class="s2">&quot;normal&quot;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">True</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Undefined humidity: &quot;</span><span class="o">+</span><span class="n">humidity</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Undefined outlook: &quot;</span><span class="o">+</span><span class="n">outlook</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">False</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">help</span> <span class="p">(</span><span class="n">play_golf</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Help on function play_golf in module __main__:
+
+play_golf(outlook=&#39;overcast&#39;, windy=False, humidity=&#39;normal&#39;)
+    play_golf determines whether or not a golfer should play 
+    golf based on the current weather conditions.
+    
+    Args:
+       outlook (str): Is the weather going to be &quot;sunny&quot;, &quot;overcast&quot;, or &quot;rainy&quot;?
+       windy (bool): Is it going to be windy?  True/False
+       humidity (str): Is the humidity &quot;high&quot; or &quot;normal&quot;
+    
+    Returns:
+    True if the individual should play golf.  False if not
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="namespaces-and-scope">
+<h2>Namespaces and Scope<a class="headerlink" href="#namespaces-and-scope" title="Permalink to this headline">#</a></h2>
+<p>As you declare functions and use variables, you create identifiers that refer to those objects (functions, parameters, and variables).  A <code class="docutils literal notranslate"><span class="pre">namespace</span></code> is a dictionary of symbolic names and the objects referred to by those names.  For example, “play_golf” is a name that refers to a specific function.</p>
+<p>Python contains four types of namespaces:</p>
+<ol class="simple">
+<li><p>Built-in.  Contains the names and references for Python’s built-in objects (which includes functions!).</p></li>
+<li><p>Global. Contains any names defined at the main level of a program. The Python interpreter automatically creates this namespace when it starts. The variables we create outside of functions, and the functions we have created so far belong to this namespace.</p></li>
+<li><p>Enclosing - As later notebooks demonstrate, developers can create functions created within classes and within other functions. In these situations, the interpreter creates an enclosing namespace. We also demonstrate this with the “The LEGB Rule” section below.</p></li>
+<li><p>Local - The interpreter creates this namespace when a function is called. When the function exits, the interpreter destroys the corresponding namespace.</p></li>
+</ol>
+<p><img alt="" src="../_images/namespace.png" /></p>
+<p>The scope of a name is the region of the program in which it is valid.</p>
+<p>Consider the following example:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="mi">10</span> 
+
+<span class="k">def</span> <span class="nf">f</span><span class="p">(</span><span class="n">param1</span><span class="p">):</span> 
+    <span class="n">a</span> <span class="o">=</span> <span class="mi">20</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="mi">15</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;1:&quot;</span><span class="p">,</span><span class="n">param1</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;2:&quot;</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span>
+    
+<span class="k">def</span> <span class="nf">g</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;3:&quot;</span><span class="p">,</span><span class="n">a</span><span class="p">)</span>
+
+<span class="n">f</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">g</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;4:&quot;</span><span class="p">,</span><span class="n">a</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;5:&quot;</span><span class="p">,</span><span class="n">b</span><span class="p">)</span>      <span class="c1"># raises a name error</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1: 5
+2: 20
+3: 10
+4: 10
+</pre></div>
+</div>
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">NameError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">18</span><span class="p">],</span> <span class="n">line</span> <span class="mi">15</span>
+<span class="g g-Whitespace">     </span><span class="mi">13</span> <span class="n">g</span><span class="p">()</span>
+<span class="g g-Whitespace">     </span><span class="mi">14</span> <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;4:&quot;</span><span class="p">,</span><span class="n">a</span><span class="p">)</span>
+<span class="ne">---&gt; </span><span class="mi">15</span> <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;5:&quot;</span><span class="p">,</span><span class="n">b</span><span class="p">)</span>      <span class="c1"># raises a name error</span>
+
+<span class="ne">NameError</span>: name &#39;b&#39; is not defined
+</pre></div>
+</div>
+</div>
+</div>
+<p><a class="reference external" href="https://pythontutor.com/render.html#code=a%20%3D%2010%20%0A%0Adef%20f%28param1%29%3A%20%0A%20%20%20%20a%20%3D%2020%0A%20%20%20%20b%20%3D%2015%0A%20%20%20%20print%28%221%3A%22,%20param1%29%0A%20%20%20%20print%28%222%3A%22,%20a%29%0A%20%20%20%20%0Adef%20g%28%29%3A%0A%20%20%20%20print%28%223%3A%22,%20a%29%0A%0Af%285%29%0Ag%28%29%0Aprint%28%224%3A%22,%20a%29%0Aprint%28%225%22,%20b%29&amp;cumulative=false&amp;curInstr=0&amp;heapPrimitives=true&amp;mode=display&amp;origin=opt-frontend.js&amp;py=3&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false">Execute this code on PythonTutor</a></p>
+<p>Code Explanation:</p>
+<ul class="simple">
+<li><p>Line 1: Defines a variable <code class="docutils literal notranslate"><span class="pre">a</span></code> in the global namespace.</p></li>
+<li><p>Line 3: Defines a function <code class="docutils literal notranslate"><span class="pre">f</span></code> in the global namespace.</p></li>
+<li><p>Line 9: Defines a function <code class="docutils literal notranslate"><span class="pre">g</span></code> in the global namespace.</p></li>
+<li><p>Line 12: Calls the function <code class="docutils literal notranslate"><span class="pre">f</span></code> with the argument 5. Creates a local namespace, adds <code class="docutils literal notranslate"><span class="pre">param1</span></code> to that namespace</p>
+<ul>
+<li><p>Line 4: defines a new variable <code class="docutils literal notranslate"><span class="pre">a</span></code> in the local names space, value = 20</p></li>
+<li><p>Line 5: defines a new variable <code class="docutils literal notranslate"><span class="pre">b</span></code> in the local names space, value = 5</p></li>
+<li><p>Line 8: <code class="docutils literal notranslate"><span class="pre">f</span></code> returns <code class="docutils literal notranslate"><span class="pre">None</span></code> as there was not an explicit return. Local namespace destroyed</p></li>
+</ul>
+</li>
+<li><p>Line 13: Calls the function <code class="docutils literal notranslate"><span class="pre">g</span></code>.  Creates a local namespace</p>
+<ul>
+<li><p>Line 10: As <code class="docutils literal notranslate"><span class="pre">a</span></code> does not belong to the local namespace, the interpreter searches the enclosing namespaces for the variable. Found in the global namespace, the interpreter prints 10.</p></li>
+<li><p>Line 11: <code class="docutils literal notranslate"><span class="pre">g</span></code> returns <code class="docutils literal notranslate"><span class="pre">None</span></code> as there was not an explicit return. Local namespace destroyed.</p></li>
+</ul>
+</li>
+<li><p>Line 14: prints 10 from the variable stored in the global namespace.</p></li>
+<li><p>Line 15: raises a “NameError” as <code class="docutils literal notranslate"><span class="pre">b</span></code> is undefined.</p></li>
+</ul>
+<p>The use of <code class="docutils literal notranslate"><span class="pre">a</span></code> in the two functions might be a little confusing. No special keywords are needed if we access a variable within an enclosing namespace. If we define a variable with the same name, we create a local variable.</p>
+<p>Use the above link to step through this code line by line to help visualize what occurs.</p>
+<p>In the following example, we use the <code class="docutils literal notranslate"><span class="pre">global</span></code> keyword to explicitly access and use a global variable within a function.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="mi">10</span> 
+
+<span class="k">def</span> <span class="nf">f</span><span class="p">(</span><span class="n">param1</span><span class="p">):</span> 
+    <span class="k">global</span> <span class="n">a</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="mi">20</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;1:&quot;</span><span class="p">,</span><span class="n">param1</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;2:&quot;</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span>
+
+<span class="n">f</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;3:&quot;</span><span class="p">,</span><span class="n">a</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1: 5
+2: 20
+3: 20
+</pre></div>
+</div>
+</div>
+</div>
+<p><a class="reference external" href="https://pythontutor.com/render.html#code=a%20%3D%2010%20%0A%0Adef%20f%28param1%29%3A%20%0A%20%20%20%20global%20a%0A%20%20%20%20a%20%3D%2020%0A%20%20%20%20print%28%221%3A%22,param1%29%0A%20%20%20%20print%28%222%3A%22,%20a%29%0A%0Af%285%29%0Aprint%28%223%3A%22,a%29&amp;cumulative=false&amp;curInstr=0&amp;heapPrimitives=true&amp;mode=display&amp;origin=opt-frontend.js&amp;py=3&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false">Execute this code on PythonTutor</a></p>
+<p>If you ever want to look at the contents of a given namespace, you can use:</p>
+<ul class="simple">
+<li><p>dir(__builtins__)</p></li>
+<li><p>globals()</p></li>
+<li><p>locals()</p></li>
+</ul>
+<p>Try out each of these in the cell below:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">dir</span><span class="p">(</span><span class="n">__builtins__</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[&#39;ArithmeticError&#39;,
+ &#39;AssertionError&#39;,
+ &#39;AttributeError&#39;,
+ &#39;BaseException&#39;,
+ &#39;BlockingIOError&#39;,
+ &#39;BrokenPipeError&#39;,
+ &#39;BufferError&#39;,
+ &#39;BytesWarning&#39;,
+ &#39;ChildProcessError&#39;,
+ &#39;ConnectionAbortedError&#39;,
+ &#39;ConnectionError&#39;,
+ &#39;ConnectionRefusedError&#39;,
+ &#39;ConnectionResetError&#39;,
+ &#39;DeprecationWarning&#39;,
+ &#39;EOFError&#39;,
+ &#39;Ellipsis&#39;,
+ &#39;EncodingWarning&#39;,
+ &#39;EnvironmentError&#39;,
+ &#39;Exception&#39;,
+ &#39;False&#39;,
+ &#39;FileExistsError&#39;,
+ &#39;FileNotFoundError&#39;,
+ &#39;FloatingPointError&#39;,
+ &#39;FutureWarning&#39;,
+ &#39;GeneratorExit&#39;,
+ &#39;IOError&#39;,
+ &#39;ImportError&#39;,
+ &#39;ImportWarning&#39;,
+ &#39;IndentationError&#39;,
+ &#39;IndexError&#39;,
+ &#39;InterruptedError&#39;,
+ &#39;IsADirectoryError&#39;,
+ &#39;KeyError&#39;,
+ &#39;KeyboardInterrupt&#39;,
+ &#39;LookupError&#39;,
+ &#39;MemoryError&#39;,
+ &#39;ModuleNotFoundError&#39;,
+ &#39;NameError&#39;,
+ &#39;None&#39;,
+ &#39;NotADirectoryError&#39;,
+ &#39;NotImplemented&#39;,
+ &#39;NotImplementedError&#39;,
+ &#39;OSError&#39;,
+ &#39;OverflowError&#39;,
+ &#39;PendingDeprecationWarning&#39;,
+ &#39;PermissionError&#39;,
+ &#39;ProcessLookupError&#39;,
+ &#39;RecursionError&#39;,
+ &#39;ReferenceError&#39;,
+ &#39;ResourceWarning&#39;,
+ &#39;RuntimeError&#39;,
+ &#39;RuntimeWarning&#39;,
+ &#39;StopAsyncIteration&#39;,
+ &#39;StopIteration&#39;,
+ &#39;SyntaxError&#39;,
+ &#39;SyntaxWarning&#39;,
+ &#39;SystemError&#39;,
+ &#39;SystemExit&#39;,
+ &#39;TabError&#39;,
+ &#39;TimeoutError&#39;,
+ &#39;True&#39;,
+ &#39;TypeError&#39;,
+ &#39;UnboundLocalError&#39;,
+ &#39;UnicodeDecodeError&#39;,
+ &#39;UnicodeEncodeError&#39;,
+ &#39;UnicodeError&#39;,
+ &#39;UnicodeTranslateError&#39;,
+ &#39;UnicodeWarning&#39;,
+ &#39;UserWarning&#39;,
+ &#39;ValueError&#39;,
+ &#39;Warning&#39;,
+ &#39;ZeroDivisionError&#39;,
+ &#39;__IPYTHON__&#39;,
+ &#39;__build_class__&#39;,
+ &#39;__debug__&#39;,
+ &#39;__doc__&#39;,
+ &#39;__import__&#39;,
+ &#39;__loader__&#39;,
+ &#39;__name__&#39;,
+ &#39;__package__&#39;,
+ &#39;__spec__&#39;,
+ &#39;abs&#39;,
+ &#39;aiter&#39;,
+ &#39;all&#39;,
+ &#39;anext&#39;,
+ &#39;any&#39;,
+ &#39;ascii&#39;,
+ &#39;bin&#39;,
+ &#39;bool&#39;,
+ &#39;breakpoint&#39;,
+ &#39;bytearray&#39;,
+ &#39;bytes&#39;,
+ &#39;callable&#39;,
+ &#39;chr&#39;,
+ &#39;classmethod&#39;,
+ &#39;compile&#39;,
+ &#39;complex&#39;,
+ &#39;copyright&#39;,
+ &#39;credits&#39;,
+ &#39;delattr&#39;,
+ &#39;dict&#39;,
+ &#39;dir&#39;,
+ &#39;display&#39;,
+ &#39;divmod&#39;,
+ &#39;enumerate&#39;,
+ &#39;eval&#39;,
+ &#39;exec&#39;,
+ &#39;execfile&#39;,
+ &#39;filter&#39;,
+ &#39;float&#39;,
+ &#39;format&#39;,
+ &#39;frozenset&#39;,
+ &#39;get_ipython&#39;,
+ &#39;getattr&#39;,
+ &#39;globals&#39;,
+ &#39;hasattr&#39;,
+ &#39;hash&#39;,
+ &#39;help&#39;,
+ &#39;hex&#39;,
+ &#39;id&#39;,
+ &#39;input&#39;,
+ &#39;int&#39;,
+ &#39;isinstance&#39;,
+ &#39;issubclass&#39;,
+ &#39;iter&#39;,
+ &#39;len&#39;,
+ &#39;license&#39;,
+ &#39;list&#39;,
+ &#39;locals&#39;,
+ &#39;map&#39;,
+ &#39;max&#39;,
+ &#39;memoryview&#39;,
+ &#39;min&#39;,
+ &#39;next&#39;,
+ &#39;object&#39;,
+ &#39;oct&#39;,
+ &#39;open&#39;,
+ &#39;ord&#39;,
+ &#39;pow&#39;,
+ &#39;print&#39;,
+ &#39;property&#39;,
+ &#39;range&#39;,
+ &#39;repr&#39;,
+ &#39;reversed&#39;,
+ &#39;round&#39;,
+ &#39;runfile&#39;,
+ &#39;set&#39;,
+ &#39;setattr&#39;,
+ &#39;slice&#39;,
+ &#39;sorted&#39;,
+ &#39;staticmethod&#39;,
+ &#39;str&#39;,
+ &#39;sum&#39;,
+ &#39;super&#39;,
+ &#39;tuple&#39;,
+ &#39;type&#39;,
+ &#39;vars&#39;,
+ &#39;zip&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="the-legb-rule">
+<h2>The LEGB Rule<a class="headerlink" href="#the-legb-rule" title="Permalink to this headline">#</a></h2>
+<p>While not explicitly mentioned in the Python literature, the LEGB Rule is a mnemonic for how the Python interpreter searches the various namespaces for a particular item. As you can see from the diagram above with how namespaces enclose each other, the interpreter searches the namespaces in the following order:</p>
+<ol class="simple">
+<li><p>Local</p></li>
+<li><p>Enclosing</p></li>
+<li><p>Global</p></li>
+<li><p>Built-in</p></li>
+</ol>
+<p>In the following code block, we create an enclosing function g within f to demonstrate an enclosing namespace.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="mi">10</span> 
+
+<span class="k">def</span> <span class="nf">f</span><span class="p">(</span><span class="n">param1</span><span class="p">):</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="mi">5</span>               <span class="c1"># x is local to f</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="mi">3</span>               <span class="c1"># y is local to f</span>
+    
+    <span class="k">def</span> <span class="nf">g</span><span class="p">(</span><span class="n">param2</span><span class="p">):</span>
+        <span class="n">z</span> <span class="o">=</span> <span class="mi">15</span>          <span class="c1"># z is local to g</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;3:&quot;</span><span class="p">,</span><span class="n">x</span><span class="p">)</span>   <span class="c1"># access x from the enclosing namespace</span>
+        <span class="k">nonlocal</span> <span class="n">y</span>      <span class="c1"># tell the Python interpreter to give access to modify y</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="mi">100</span>         <span class="c1"># modify y in the enclosing namespace.  Rerun the this block and delete the previous</span>
+                        <span class="c1"># line to see how the output changes for &quot;5:&quot; changes as y becomes local</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;4:&quot;</span><span class="p">,</span><span class="n">y</span><span class="p">)</span>
+        
+    <span class="k">global</span> <span class="n">a</span>            <span class="c1"># gives access to the global variable a. Comment/delete this line to make local.</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="mi">20</span>              <span class="c1"># modify the global variable a.  </span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;1:&quot;</span><span class="p">,</span><span class="n">param1</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;2:&quot;</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span>
+    <span class="n">g</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;5:&quot;</span><span class="p">,</span><span class="n">y</span><span class="p">)</span>
+
+<span class="n">f</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;6:&quot;</span><span class="p">,</span><span class="n">a</span><span class="p">)</span>     <span class="c1"># access a global</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1: 5
+2: 20
+3: 5
+4: 100
+5: 100
+6: 20
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="passing-arguments-by-object-reference">
+<h2>Passing Arguments: By Object Reference<a class="headerlink" href="#passing-arguments-by-object-reference" title="Permalink to this headline">#</a></h2>
+<p>As everything is an object in Python, the language passes a reference to an object when that object is an argument to a function. From a performance perspective, making complete copies of complex or large objects would be costly.</p>
+<p>If we pass a mutable object to a function, that function could change the object’s properties (e.g., add an element to a list).  As we write functions, we need to avoid unintended side effects on objects passed to us or manipulate global variables.</p>
+<p>In this next code block, the built-in function <code class="docutils literal notranslate"><span class="pre">id()</span></code> returns the identity of an object.  This identity is a unique integer.  When val is assigned 12, a new object is created and assigned to that parameter. <code class="docutils literal notranslate"><span class="pre">a</span></code> was unchanged as it is an immutable type.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Line 2:&quot;</span><span class="p">,</span><span class="nb">id</span><span class="p">(</span><span class="n">a</span><span class="p">))</span>
+
+<span class="k">def</span> <span class="nf">changeImmutableParameter</span><span class="p">(</span><span class="n">val</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Line 5: function called with &quot;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">val</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Line 6:&quot;</span><span class="p">,</span> <span class="nb">id</span><span class="p">(</span><span class="n">val</span><span class="p">))</span>
+    <span class="n">val</span> <span class="o">=</span> <span class="mi">12</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Line 8:&quot;</span><span class="p">,</span> <span class="nb">id</span><span class="p">(</span><span class="n">val</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Line 9: val is now &quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">val</span><span class="p">))</span>
+
+<span class="n">changeImmutableParameter</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Line 12:&quot;</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Line 13:&quot;</span><span class="p">,</span> <span class="nb">id</span><span class="p">(</span><span class="n">a</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Line 2: 4370842128
+Line 5: function called with 10
+Line 6: 4370842128
+Line 8: 4370842192
+Line 9: val is now 12
+Line 12: 10
+Line 13: 4370842128
+</pre></div>
+</div>
+</div>
+</div>
+<p>If you <a class="reference external" href="https://www.google.com/search?q=call+by+reference+vs+call+by+value%20python">search the Internet</a>, you will see several different justifications as to whether or not Python uses “call by value” or “call by reference”.</p>
+<p>“Call by value”  evaluates the arguments and passes their actual values to the called function.[1]</p>
+<p>In “call by reference”, the caller passes a reference (pointer) to the storage address of the actual parameter.[1]
+A pointer is variable that contains an explicit memory address. As discussed in a previous notebook, a reference is a value that points to an object stored in the computer’s memory.  Unlike pointers, we cannot directly access the value of a reference nor change the value of a reference.</p>
+<p>In some other languages, programmers can also pass the address of the actual variable to the function, giving the function an alias to that location.  Python (nor Java) does not provide this capability.</p>
+<p>Others will say that Python is “call by value” when passing immutable objects (integers, floats, strings, tuples, etc.) because any changes made to those parameters within the function are not reflected in the calling function.  Then they will say for mutable objects (lists, dictionaries,etc.), that Python is “call by reference”.  These statements are fundamental misunderstandings and incorrect interpretations.  In both cases, the reference to the object has been passed.</p>
+<p>(This digression may seem overly fastidious, but interviewers often ask how different languages pass parameters. The advice here is not to answer value/reference but rather to explain how Python passes arguments by sending object references.)</p>
+</section>
+<section id="case-study-revisiting-the-system-investment-calculator">
+<h2>Case Study: Revisiting the System Investment Calculator<a class="headerlink" href="#case-study-revisiting-the-system-investment-calculator" title="Permalink to this headline">#</a></h2>
+<p>Now, revisit the process for creating a systematic investment plan (SIP) calculator as presented in a prior notebook. A SIP is an investment product offered by many mutual fund companies. Investors put a fixed amount of money into the SIP periodically (e.g., monthly) to help promote financial discipline and provide dollar cost averaging.</p>
+<p><span class="math notranslate nohighlight">\( FV = P \times \dfrac{(1+i)^n - 1}{i} \times (1 +i) \)</span></p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(FV\)</span> is the future value</p></li>
+<li><p><span class="math notranslate nohighlight">\(P\)</span> is the amount invested at the start of every payment interval</p></li>
+<li><p><span class="math notranslate nohighlight">\(i\)</span> is the periodic interest rate; for a monthly payment, take the (Annual Rate)/12</p></li>
+<li><p><span class="math notranslate nohighlight">\(n\)</span> is the number of payments</p></li>
+</ul>
+<p>Now, create a function to compute this value.  The function needs to have three arguments - <span class="math notranslate nohighlight">\(P\)</span>, <span class="math notranslate nohighlight">\(i\)</span>, and <span class="math notranslate nohighlight">\(n\)</span>.  The function then returns the future value of the investment.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">compute_sip_future_value</span><span class="p">(</span><span class="n">payment</span><span class="p">,</span> <span class="n">periodic_interest_rate</span><span class="p">,</span> <span class="n">num_payments</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">payment</span> <span class="o">*</span> \
+           <span class="p">((</span><span class="mi">1</span> <span class="o">+</span> <span class="n">periodic_interest_rate</span><span class="p">)</span><span class="o">**</span><span class="n">num_payments</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span><span class="o">/</span><span class="n">periodic_interest_rate</span> <span class="o">*</span>\
+           <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">periodic_interest_rate</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># invest $100 monthly for 30 years at 10% interest</span>
+<span class="n">compute_sip_future_value</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mf">.10</span><span class="o">/</span><span class="mi">12</span><span class="p">,</span><span class="mi">30</span><span class="o">*</span><span class="mi">12</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>227932.53241693613
+</pre></div>
+</div>
+</div>
+</div>
+<p>Notes:</p>
+<ol class="simple">
+<li><p>The function only computes and returns the future value. The function has no responsibility to get the input parameters or display the results.  With computer programming / software development, this is known as the <a class="reference external" href="https://en.wikipedia.org/wiki/Single-responsibility_principle">single-responsibility principle</a>.</p></li>
+<li><p>By placing this capability into a function, we now provide an easy-to-use abstraction of computing future values for ourselves. We no longer have to concern ourselves with the exact details and steps of the process.</p></li>
+</ol>
+</section>
+<section id="case-study-mortgage-affordability-calculator">
+<h2>Case Study: Mortgage Affordability Calculator<a class="headerlink" href="#case-study-mortgage-affordability-calculator" title="Permalink to this headline">#</a></h2>
+<p>Suppose as part of building a comprehension personal finance site, you were asked to create a mortgage affordability calculator. The goal of this calculator is to compute the maximum value an individual has to purchase a home.  We’ll use the following conditions:</p>
+<ul class="simple">
+<li><p>Borrowers may only use up 28% of their gross income for housing payments</p></li>
+<li><p>The default annual percentage rate is 3%.  However, this rate is only available to borrows with a perfect credit score of 850.  For borrowers who have less than perfect score, they pay an additional basis point (0.01%) for each point their score is under 850 (provided their credit score is greater than or equal to 700). For borrowers, who have a credit score between 600 and 699, they pay 2 basis points (0.02%) for each point they are under 850.  Borrow who have a credit score between 500 and 599, pay 3 basis points (0.03%) for each point they are under 850. Borrowers with a credit score less than 500 and ineligible for mortgage.</p></li>
+<li><p>The housing payment includes homeowners insurance and property tax.  Homeowners insurance can be assumed to be <span class="math notranslate nohighlight">\(\$1,000\)</span> and the property tax <span class="math notranslate nohighlight">\(\$5,000\)</span> (both annually).</p></li>
+<li><p>Homeowners can provide a down payment.</p></li>
+</ul>
+<p>As you look at those conditions, you should see that we need these input values: annual gross income, credit score, down payment.</p>
+<p>Our output is the maximum home purchase price.</p>
+<p>Programmers often apply a design approach make to decompose a large task into smaller, more easily performed tasks. This approach also supports testing and reusability. As we look at this problem, we have a number of different tasks:</p>
+<ul class="simple">
+<li><p>input annual gross income</p></li>
+<li><p>input credit score</p></li>
+<li><p>input down payment</p></li>
+<li><p>determine loan eligibility</p></li>
+<li><p>determine interest</p></li>
+<li><p>compute initial loan (principal)</p></li>
+<li><p>output maximum home purchase price</p></li>
+</ul>
+<p>Below shows how we can organize this information into an IPO chart:</p>
+<table style='border: 1px solid;'>
+    <tr><td colspan=3 style='border: 1px solid; text-align: left; background-color: #deefff;'><b>Mortgage Affordability: Maximum Home Price</b></td></tr>
+    <tr><td style='border: 1px solid; text-align: left;'>Input</td>
+        <td style='border: 1px solid; text-align: left;'>Processing</td>
+        <td style='border: 1px solid; text-align: left;'>Output</td></tr>
+    <tr><td style='border: 1px solid; text-align: left; background-color: #fff; vertical-align: top;'>annual gross income<br>credit score<br>down payment</td>
+        <td style='border: 1px solid; text-align: left; background-color: #fff; vertical-align: top;'><ul>
+            <li>input annual gross income
+<li>input credit score
+<li>input down payment
+<li>determine loan eligibility
+<li>determine interest 
+<li>compute max payment
+<li>compute initial loan (principal)
+<li>comput maximum home price
+            <li>output maximum home purchase price</ul></td>
+        <td style='border: 1px solid; text-align: left; background-color: #fff; vertical-align: top;'>maximum home purchase price</td></tr> 
+</table><p>Now that we’ve formed an initial design for this process, we begin to look at how we could implement this into code.  One way is simple to put this into a single block of code.  However, this way, while simplistic and straightforward, has a number of issues. First, testing the code becomes increasing more difficult versus smaller, more singular focused code blocks. Making logic changes such as taking into account varying homeowners insurance takes is more difficult as it is harder to determine the impacts of changes.  Additional coding the entire process as a single unit makes reusing any portion of the process more difficult - we would need to copy and paste code, which leads to maintainability issues when changes have to be made in the future.</p>
+<p>The following functions show the individual functions that we can create for each of the processing steps.  Ideally, each of the input functions should have additional logic to validate user input.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">input_annual_gross_income</span><span class="p">():</span> 
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter your annual gross income:&quot;</span><span class="p">))</span>
+
+<span class="k">def</span> <span class="nf">input_credit_score</span><span class="p">():</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter your credit score (0-850)&quot;</span><span class="p">))</span>
+
+<span class="k">def</span> <span class="nf">input_down_payment</span><span class="p">():</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter the amount of money you have available for a down payment:&quot;</span><span class="p">))</span>
+
+<span class="k">def</span> <span class="nf">is_eligible_for_loan</span><span class="p">(</span><span class="n">credit_score</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">credit_score</span> <span class="o">&gt;=</span> <span class="mi">500</span>
+
+<span class="k">def</span> <span class="nf">compute_annual_percentage_rate</span><span class="p">(</span><span class="n">credit_score</span><span class="p">,</span> <span class="n">base_apr</span><span class="p">):</span>
+    <span class="c1"># should check that the credit score is between 500 and 850</span>
+    <span class="k">if</span> <span class="n">credit_score</span> <span class="o">&gt;=</span> <span class="mi">700</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span><span class="mi">850</span> <span class="o">-</span> <span class="n">credit_score</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.0001</span> <span class="o">+</span> <span class="n">base_apr</span>
+    <span class="k">elif</span> <span class="n">credit_score</span> <span class="o">&gt;=</span> <span class="mi">600</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span><span class="mi">850</span> <span class="o">-</span> <span class="n">credit_score</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.0002</span> <span class="o">+</span> <span class="n">base_apr</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span><span class="mi">850</span> <span class="o">-</span> <span class="n">credit_score</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.0003</span> <span class="o">+</span> <span class="n">base_apr</span>
+
+<span class="k">def</span> <span class="nf">compute_max_payment</span><span class="p">(</span><span class="n">annual_gross_income</span><span class="p">):</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">annual_gross_income</span> <span class="o">*</span> <span class="mf">.28</span> <span class="o">/</span> <span class="mi">12</span>  <span class="c1"># max monthly payment is 28% of income</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">result</span> <span class="o">-</span> <span class="mi">1000</span><span class="o">/</span><span class="mi">12</span>                <span class="c1"># substract homeowners insurance</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">result</span> <span class="o">-</span> <span class="mi">5000</span><span class="o">/</span><span class="mi">12</span>                <span class="c1"># substract property tax</span>
+    <span class="k">return</span> <span class="n">result</span>
+
+<span class="k">def</span> <span class="nf">compute_principal</span><span class="p">(</span><span class="n">payment</span><span class="p">,</span> <span class="n">terms_per_year</span><span class="p">,</span> <span class="n">annual_interest_rate</span><span class="p">,</span> <span class="n">years</span><span class="p">):</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">payment</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span><span class="o">-</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">annual_interest_rate</span><span class="o">/</span><span class="n">terms_per_year</span><span class="p">)</span><span class="o">**</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span> <span class="o">*</span> <span class="n">years</span> <span class="o">*</span> <span class="n">terms_per_year</span><span class="p">))</span><span class="o">/</span> <span class="p">(</span> <span class="n">annual_interest_rate</span><span class="o">/</span><span class="n">terms_per_year</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">result</span>
+
+<span class="k">def</span> <span class="nf">compute_max_home_price</span><span class="p">(</span><span class="n">principal</span><span class="p">,</span> <span class="n">down_payment</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">principal</span> <span class="o">+</span> <span class="n">down_payment</span>
+
+<span class="k">def</span> <span class="nf">output_max_home_purchase</span><span class="p">(</span><span class="n">amount</span><span class="p">,</span><span class="n">apr</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Congratulations, you can afford a house worth $&quot;</span><span class="p">,</span> <span class="n">amount</span><span class="p">,</span> <span class="s2">&quot;with a&quot;</span><span class="p">,</span> <span class="n">apr</span><span class="o">*</span><span class="mi">100</span><span class="p">,</span><span class="s2">&quot;</span><span class="si">% lo</span><span class="s2">an&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Now, we create a <code class="docutils literal notranslate"><span class="pre">main</span></code> function to tie all of these together.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">main</span><span class="p">():</span>
+    <span class="n">base_apr</span> <span class="o">=</span> <span class="mf">0.03</span>
+    <span class="n">agi</span> <span class="o">=</span> <span class="n">input_annual_gross_income</span><span class="p">()</span>
+    <span class="n">credit_score</span> <span class="o">=</span> <span class="n">input_credit_score</span><span class="p">()</span>
+    <span class="n">down_payment</span> <span class="o">=</span> <span class="n">input_down_payment</span><span class="p">()</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">is_eligible_for_loan</span><span class="p">(</span><span class="n">credit_score</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Your credit score is too low to qualify for a mortgage&quot;</span><span class="p">)</span>
+        <span class="k">return</span>
+    <span class="n">apr</span> <span class="o">=</span> <span class="n">compute_annual_percentage_rate</span><span class="p">(</span><span class="n">credit_score</span><span class="p">,</span> <span class="n">base_apr</span><span class="p">)</span>
+    <span class="n">max_payment</span> <span class="o">=</span> <span class="n">compute_max_payment</span><span class="p">(</span><span class="n">agi</span><span class="p">)</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">max_payment</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">agi</span> <span class="o">&lt;</span> <span class="mi">6000</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;You do not make enough to pay homeowners insurance and property taxes&quot;</span><span class="p">)</span>
+            <span class="k">return</span>
+        <span class="n">max_payment</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">loan_principal</span> <span class="o">=</span> <span class="n">compute_principal</span><span class="p">(</span><span class="n">max_payment</span><span class="p">,</span><span class="mi">12</span><span class="p">,</span> <span class="n">apr</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
+    <span class="n">max_home_price</span> <span class="o">=</span> <span class="n">compute_max_home_price</span><span class="p">(</span><span class="n">loan_principal</span><span class="p">,</span> <span class="n">down_payment</span><span class="p">)</span>
+    <span class="n">output_max_home_purchase</span><span class="p">(</span><span class="n">max_home_price</span><span class="p">,</span><span class="n">apr</span><span class="p">)</span> 
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">StdinNotImplementedError</span><span class="g g-Whitespace">                  </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">27</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">main</span><span class="p">()</span>
+
+<span class="nn">Cell In[26], line 3,</span> in <span class="ni">main</span><span class="nt">()</span>
+<span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="k">def</span> <span class="nf">main</span><span class="p">():</span>
+<span class="g g-Whitespace">      </span><span class="mi">2</span>     <span class="n">base_apr</span> <span class="o">=</span> <span class="mf">0.03</span>
+<span class="ne">----&gt; </span><span class="mi">3</span>     <span class="n">agi</span> <span class="o">=</span> <span class="n">input_annual_gross_income</span><span class="p">()</span>
+<span class="g g-Whitespace">      </span><span class="mi">4</span>     <span class="n">credit_score</span> <span class="o">=</span> <span class="n">input_credit_score</span><span class="p">()</span>
+<span class="g g-Whitespace">      </span><span class="mi">5</span>     <span class="n">down_payment</span> <span class="o">=</span> <span class="n">input_down_payment</span><span class="p">()</span>
+
+<span class="nn">Cell In[25], line 2,</span> in <span class="ni">input_annual_gross_income</span><span class="nt">()</span>
+<span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="k">def</span> <span class="nf">input_annual_gross_income</span><span class="p">():</span> 
+<span class="ne">----&gt; </span><span class="mi">2</span>     <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter your annual gross income:&quot;</span><span class="p">))</span>
+
+<span class="nn">File ~/Documents/GitHub/jupyternotebooks/venv/lib/python3.10/site-packages/ipykernel/kernelbase.py:1186,</span> in <span class="ni">Kernel.raw_input</span><span class="nt">(self, prompt)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1184</span> <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_allow_stdin</span><span class="p">:</span>
+<span class="g g-Whitespace">   </span><span class="mi">1185</span>     <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;raw_input was called, but this frontend does not support input requests.&quot;</span>
+<span class="ne">-&gt; </span><span class="mi">1186</span>     <span class="k">raise</span> <span class="n">StdinNotImplementedError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1187</span> <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_input_request</span><span class="p">(</span>
+<span class="g g-Whitespace">   </span><span class="mi">1188</span>     <span class="nb">str</span><span class="p">(</span><span class="n">prompt</span><span class="p">),</span>
+<span class="g g-Whitespace">   </span><span class="mi">1189</span>     <span class="bp">self</span><span class="o">.</span><span class="n">_parent_ident</span><span class="p">[</span><span class="s2">&quot;shell&quot;</span><span class="p">],</span>
+<span class="g g-Whitespace">   </span><span class="mi">1190</span>     <span class="bp">self</span><span class="o">.</span><span class="n">get_parent</span><span class="p">(</span><span class="s2">&quot;shell&quot;</span><span class="p">),</span>
+<span class="g g-Whitespace">   </span><span class="mi">1191</span>     <span class="n">password</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1192</span> <span class="p">)</span>
+
+<span class="ne">StdinNotImplementedError</span>: raw_input was called, but this frontend does not support input requests.
+</pre></div>
+</div>
+</div>
+</div>
+<p>Formula for the present value (initial principal of a loan):
+<span class="math notranslate nohighlight">\(P_{0}=\frac{d\left(1-\left(1+\frac{r}{k}\right)^{-Nk}\right)}{\left(\frac{r}{k}\right)}\)</span>
+where</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(P_0\)</span> is the amount of the loan</p></li>
+<li><p><span class="math notranslate nohighlight">\(d\)</span> loan payment</p></li>
+<li><p><span class="math notranslate nohighlight">\(r\)</span> annual interest rate (as a decimal)</p></li>
+<li><p><span class="math notranslate nohighlight">\(k\)</span> number of compounding periods</p></li>
+<li><p><span class="math notranslate nohighlight">\(N\)</span> length of the loan in years</p></li>
+</ul>
+</section>
+<section id="global-variables">
+<h2>Global Variables<a class="headerlink" href="#global-variables" title="Permalink to this headline">#</a></h2>
+<p>Generally speaking, global variables should not be used.  By having global variables, it becomes very difficult to track where changes occur and often leads to unintended side effects with functions.  Additionally, if the global variable can be read and written to by multiple threads, an inappropriate system state may be created where one thread has read an older or partially defined object while another thread is in the process of changing it.</p>
+<p>Using global variables as constant value may be an appropriate use case, but generally we should place those within modules (which will be discussed later).</p>
+</section>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Permalink to this headline">#</a></h2>
+<ol>
+<li><p>Using the formula for compound interest, write a function named compute_compound_interest to compute and return the result.  The function should take three parameters (in this order): the initial principal, the interest rate, and the number of years.  Assume the interest is compounded monthly.</p></li>
+<li><p>Repeat exercise 1, but add an optional parameter that determines the number of periods annually.  The default should be 12.</p></li>
+<li><p>Using the formula to compute monthly payments for a loan, write a function named compute_monthly_payments to compute those payment amounts.  The function should take the following parameters: principal, interest_rate, and number_of_payments.</p>
+<p><span class="math notranslate nohighlight">\( A = P \times \dfrac{r(1+r)^n}{(1+r)^n - 1} \)</span></p>
+</li>
+</ol>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(A\)</span> is the periodic amortization payment</p></li>
+<li><p><span class="math notranslate nohighlight">\(P\)</span> is the principal amount borrowed</p></li>
+<li><p><span class="math notranslate nohighlight">\(r\)</span> is the rate of interest expressed as a fraction; for a monthly payment, take the (Annual Rate)/12</p></li>
+<li><p><span class="math notranslate nohighlight">\(n\)</span> is the number of payments; for monthly payments over 30 years, 12 months x 30 years = 360 payments.</p></li>
+</ul>
+<ol class="simple">
+<li><p>While the standard unit of measurement for mass is the kilogram, many different units exist for measuring mass (and weight).  Create a function called convert_mass with three parameters: <em>value</em> - the number for the current mass, <em>current</em> - the unit currently used for the mass, and <em>target</em> - the unit to convert the mass for the result.  The function should return the number for the current mass expressed in the <em>target</em> unit.  Use the following conversion tables for the possible <em>current</em> and <em>target</em> units.</p></li>
+</ol>
+<table class="colwidths-auto table">
+<thead>
+<tr class="row-odd"><th class="text-align:left head"><p>Unit Name</p></th>
+<th class="text-align:right head"><p>Kilograms</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-align:left"><p>Kilogram</p></td>
+<td class="text-align:right"><p>1.0</p></td>
+</tr>
+<tr class="row-odd"><td class="text-align:left"><p>Pound</p></td>
+<td class="text-align:right"><p>0.453592</p></td>
+</tr>
+<tr class="row-even"><td class="text-align:left"><p>Stone</p></td>
+<td class="text-align:right"><p>6.35029</p></td>
+</tr>
+<tr class="row-odd"><td class="text-align:left"><p>Jin</p></td>
+<td class="text-align:right"><p>0.5</p></td>
+</tr>
+<tr class="row-even"><td class="text-align:left"><p>Seer</p></td>
+<td class="text-align:right"><p>1.25</p></td>
+</tr>
+<tr class="row-odd"><td class="text-align:left"><p>Gram</p></td>
+<td class="text-align:right"><p>0.001</p></td>
+</tr>
+<tr class="row-even"><td class="text-align:left"><p>Oka</p></td>
+<td class="text-align:right"><p>1.2829</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">convert_mass(10,&quot;Jin&quot;,&quot;Pound&quot;)</span></code> returns approximately 11.023</p>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Permalink to this headline">#</a></h2>
+<p>[1] Alfred V. Aho, Ravi Sethi, and Jeffrey D. Ullman. 1986. <em>Compilers: principles, techniques, and tools</em>. Addison-Wesley Longman Publishing Co., Inc., USA.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            kernelName: "python3",
+            path: "./1-Core Python"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+              </div>
+              
+            </main>
+            <footer class="footer-article noprint">
+                
+    <!-- Previous / next buttons -->
+<div class='prev-next-area'>
+    <a class='left-prev' id="prev-link" href="06-Control.html" title="previous page">
+        <i class="fas fa-angle-left"></i>
+        <div class="prev-next-info">
+            <p class="prev-next-subtitle">previous</p>
+            <p class="prev-next-title">Control Statements</p>
+        </div>
+    </a>
+    <a class='right-next' id="next-link" href="08-Strings.html" title="next page">
+    <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Strings</p>
+    </div>
+    <i class="fas fa-angle-right"></i>
+    </a>
+</div>
+            </footer>
+        </div>
+    </div>
+    <div class="footer-content row">
+        <footer class="col footer"><p>
+  
+    By John Slankas<br/>
+  
+      &copy; Copyright 2022.<br/>
+</p>
+        </footer>
+    </div>
+    
+</div>
+
+
+      </div>
+    </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/pydata-sphinx-theme.js?digest=1999514e3f237ded88cf"></script>
+
+
+  </body>
+</html>

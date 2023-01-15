@@ -1,0 +1,1294 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>Introduction &#8212; Python for Financial Technology</title>
+    
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=1999514e3f237ded88cf" rel="stylesheet">
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=1999514e3f237ded88cf" rel="stylesheet">
+
+    
+  <link rel="stylesheet"
+    href="../_static/vendor/fontawesome/5.13.0/css/all.min.css">
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+    href="../_static/vendor/fontawesome/5.13.0/webfonts/fa-solid-900.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+    href="../_static/vendor/fontawesome/5.13.0/webfonts/fa-brands-400.woff2">
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" href="../_static/styles/sphinx-book-theme.css?digest=5115cc725059bd94278eecd172e13a965bf8f5a9" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/design-style.b7bb847fb20b106c3d81b95245e65545.min.css" />
+    
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=1999514e3f237ded88cf">
+
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/clipboard.min.js"></script>
+    <script src="../_static/copybutton.js"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?digest=9c920249402e914e316237a7dbc6769907cce411"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown, .tag_hide_input div.cell_input, .tag_hide-input div.cell_input, .tag_hide_output div.cell_output, .tag_hide-output div.cell_output, .tag_hide_cell.cell, .tag_hide-cell.cell';</script>
+    <script src="../_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="../_static/sphinx-thebe.js"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Problem Solving by Programming" href="02-ProblemSolvingByProgramming.html" />
+    <link rel="prev" title="Preliminaries" href="../00-Preliminaries.html" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="docsearch:language" content="None">
+    
+
+    <!-- Google Analytics -->
+    
+  </head>
+  <body data-spy="scroll" data-target="#bd-toc-nav" data-offset="60">
+<!-- Checkboxes to toggle the left sidebar -->
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle navigation sidebar">
+<label class="overlay overlay-navbar" for="__navigation">
+    <div class="visually-hidden">Toggle navigation sidebar</div>
+</label>
+<!-- Checkboxes to toggle the in-page toc -->
+<input type="checkbox" class="sidebar-toggle" name="__page-toc" id="__page-toc" aria-label="Toggle in-page Table of Contents">
+<label class="overlay overlay-pagetoc" for="__page-toc">
+    <div class="visually-hidden">Toggle in-page Table of Contents</div>
+</label>
+<!-- Headers at the top -->
+<div class="announcement header-item noprint"></div>
+<div class="header header-item noprint"></div>
+
+    
+    <div class="container-fluid" id="banner"></div>
+
+    
+
+    <div class="container-xl">
+      <div class="row">
+          
+<!-- Sidebar -->
+<div class="bd-sidebar noprint" id="site-navigation">
+    <div class="bd-sidebar__content">
+        <div class="bd-sidebar__top"><div class="navbar-brand-box">
+    <a class="navbar-brand text-wrap" href="../index.html">
+      
+        <!-- `logo` is deprecated in Sphinx 4.0, so remove this when we stop supporting 3 -->
+        
+      
+      
+      <img src="../_static/fintech_logo.png" class="logo" alt="logo">
+      
+      
+      <h1 class="site-logo" id="site-title">Python for Financial Technology</h1>
+      
+    </a>
+</div><form class="bd-search d-flex align-items-center" action="../search.html" method="get">
+  <i class="icon fas fa-search"></i>
+  <input type="search" class="form-control" name="q" id="search-input" placeholder="Search this book..." aria-label="Search this book..." autocomplete="off" >
+</form><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Python for Financial Technology
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading">
+ <span class="caption-text">
+  Preliminaries
+ </span>
+</p>
+<ul class="nav bd-sidenav">
+ <li class="toctree-l1">
+  <a class="reference internal" href="../00-Preliminaries.html">
+   Preliminaries
+  </a>
+ </li>
+</ul>
+<p aria-level="2" class="caption" role="heading">
+ <span class="caption-text">
+  Python Basics
+ </span>
+</p>
+<ul class="current nav bd-sidenav">
+ <li class="toctree-l1 current active">
+  <a class="current reference internal" href="#">
+   Introduction
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="02-ProblemSolvingByProgramming.html">
+   Problem Solving by Programming
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="03-Types%2CValues%2CVariables%2CNames.html">
+   Data: Types, Values, Variables, and Names
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="04-Boolean%2CNumbers%2COperations.html">
+   Booleans, Numbers, and Operations
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="05-BasicInputAndOutput.html">
+   Basic Input and Output
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="06-Control.html">
+   Control Statements
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="07-Functions.html">
+   Functions
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="08-Strings.html">
+   Strings
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="08.a-Strings-OtherFunctions.html">
+   Strings - Other Functions
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="09-FormattingStrings.html">
+   Formatting Strings
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="09.a-FormattingStrings-OldStyle.html">
+   Formatting Strings - Old Style
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="09.b-FormattingStrings-fStrings.html">
+   Formatting Strings -  f-strings
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="10-Lists.html">
+   Lists
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="11-Tuples.html">
+   Tuples
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="12-RandomNumbers.html">
+   Random Numbers
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="13-Iteration.html">
+   Iteration
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="14-Dictionaries.html">
+   Dictionaries
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="15-Sets.html">
+   Sets
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="16-Files.html">
+   Files
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="17-FileOperations.html">
+   File Operations
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="18-Recursion.html">
+   Recursion
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="19-Modules.html">
+   Modules
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="20-Validation%2CExceptionsAndErrorHandling.html">
+   Validation, Exceptions, and Error Handling
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="21-Testing.html">
+   Testing
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="22-Debugging.html">
+   Debugging
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="23-ClassesAndObjects.html">
+   Classes and Objects
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="24-ClassesAndObjects-Inheritance.html">
+   Classes: Inheritance
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="25-Comprehensions.html">
+   Comprehensions
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="26-DateTime.html">
+   Dates and Times
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="27-RegularExpressions.html">
+   Finite Automata and Regular Expressions
+  </a>
+ </li>
+</ul>
+
+    </div>
+</nav></div>
+        <div class="bd-sidebar__bottom">
+             <!-- To handle the deprecated key -->
+            
+            <div class="navbar_extra_footer">
+            Powered by <a href="https://jupyterbook.org">Jupyter Book</a>
+            </div>
+            
+        </div>
+    </div>
+    <div id="rtd-footer-container"></div>
+</div>
+
+
+          
+
+
+          
+<!-- A tiny helper pixel to detect if we've scrolled -->
+<div class="sbt-scroll-pixel-helper"></div>
+<!-- Main content -->
+<div class="col py-0 content-container">
+    
+    <div class="header-article row sticky-top noprint">
+        
+
+
+
+<div class="col py-1 d-flex header-article-main">
+    <div class="header-article__left">
+        
+        <label for="__navigation"
+  class="headerbtn"
+  data-toggle="tooltip"
+data-placement="right"
+title="Toggle navigation"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-bars"></i>
+  </span>
+
+</label>
+
+        
+    </div>
+    <div class="header-article__right">
+<button onclick="toggleFullScreen()"
+  class="headerbtn"
+  data-toggle="tooltip"
+data-placement="bottom"
+title="Fullscreen mode"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+<div class="menu-dropdown menu-dropdown-repository-buttons">
+  <button class="headerbtn menu-dropdown__trigger"
+      aria-label="Source repositories">
+      <i class="fab fa-github"></i>
+  </button>
+  <div class="menu-dropdown__content">
+    <ul>
+      <li>
+        <a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks"
+   class="headerbtn"
+   data-toggle="tooltip"
+data-placement="left"
+title="Source repository"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="headerbtn__text-container">repository</span>
+</a>
+
+      </li>
+      
+      <li>
+        <a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks/issues/new?title=Issue%20on%20page%20%2F1-Core Python/01-Introduction.html&body=Your%20issue%20content%20here."
+   class="headerbtn"
+   data-toggle="tooltip"
+data-placement="left"
+title="Open an issue"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="headerbtn__text-container">open issue</span>
+</a>
+
+      </li>
+      
+    </ul>
+  </div>
+</div>
+
+<div class="menu-dropdown menu-dropdown-download-buttons">
+  <button class="headerbtn menu-dropdown__trigger"
+      aria-label="Download this page">
+      <i class="fas fa-download"></i>
+  </button>
+  <div class="menu-dropdown__content">
+    <ul>
+      <li>
+        <a href="../_sources/1-Core Python/01-Introduction.ipynb"
+   class="headerbtn"
+   data-toggle="tooltip"
+data-placement="left"
+title="Download source file"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="headerbtn__text-container">.ipynb</span>
+</a>
+
+      </li>
+      
+      <li>
+        
+<button onclick="printPdf(this)"
+  class="headerbtn"
+  data-toggle="tooltip"
+data-placement="left"
+title="Print to PDF"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="headerbtn__text-container">.pdf</span>
+</button>
+
+      </li>
+      
+    </ul>
+  </div>
+</div>
+<label for="__page-toc"
+  class="headerbtn headerbtn-page-toc"
+  
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-list"></i>
+  </span>
+
+</label>
+
+    </div>
+</div>
+
+<!-- Table of contents -->
+<div class="col-md-3 bd-toc show noprint">
+    <div class="tocsection onthispage pt-5 pb-3">
+        <i class="fas fa-list"></i> Contents
+    </div>
+    <nav id="bd-toc-nav" aria-label="Page">
+        <ul class="visible nav section-nav flex-column">
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#sample-program-the-wayback-machine">
+   Sample Program: The Wayback Machine
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#sample-program-a-google-search">
+   Sample Program: A Google Search
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#sample-program-traveling-salesperson-and-solvability">
+   Sample Program: Traveling Salesperson and Solvability
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#what-is-a-program">
+   What is a Program?
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#abstraction-and-encapsulation">
+   Abstraction and Encapsulation
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#python-documentation">
+   Python Documentation
+  </a>
+ </li>
+</ul>
+
+    </nav>
+</div>
+    </div>
+    <div class="article row">
+        <div class="col pl-md-3 pl-lg-5 content-container">
+            <!-- Table of contents that is only displayed when printing the page -->
+            <div id="jb-print-docs-body" class="onlyprint">
+                <h1>Introduction</h1>
+                <!-- Table of contents -->
+                <div id="print-main-content">
+                    <div id="jb-print-toc">
+                        
+                        <div>
+                            <h2> Contents </h2>
+                        </div>
+                        <nav aria-label="Page">
+                            <ul class="visible nav section-nav flex-column">
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#sample-program-the-wayback-machine">
+   Sample Program: The Wayback Machine
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#sample-program-a-google-search">
+   Sample Program: A Google Search
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#sample-program-traveling-salesperson-and-solvability">
+   Sample Program: Traveling Salesperson and Solvability
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#what-is-a-program">
+   What is a Program?
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#abstraction-and-encapsulation">
+   Abstraction and Encapsulation
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#python-documentation">
+   Python Documentation
+  </a>
+ </li>
+</ul>
+
+                        </nav>
+                    </div>
+                </div>
+            </div>
+            <main id="main-content" role="main">
+                
+              <div>
+                
+  <div class="pagebreak"></div>
+<section class="tex2jax_ignore mathjax_ignore" id="introduction">
+<h1>Introduction<a class="headerlink" href="#introduction" title="Permalink to this headline">#</a></h1>
+<p>Effective programming combines problem-solving skills, domain knowledge, and programming skills; these notebooks will target each of these different areas.  The overall goal, though, is not necessarily to teach you Python but rather how you can solve problems and perform tasks with computer programs.</p>
+<p>A program is a series of instructions to carry out a specific task.  These tasks can run a large gamut of possibilities:</p>
+<ul class="simple">
+<li><p>solving mathematical problems</p></li>
+<li><p>processing images and text</p></li>
+<li><p>playing video games</p></li>
+<li><p>analyzing financial data</p></li>
+<li><p>making decisions (which covers another range from answering simple yes/no questions to driving a car).</p></li>
+</ul>
+<p>Learning to program is not a passive activity.  You cannot simply just read documentation and these notebooks.  Becoming an effective programmer takes targeted practice, and that practice takes time.  These notebooks will present fundamental concepts, how Python implements those concepts, and then how you can solve real problems with those concepts. These notebooks contain a large amount of Python code. Not only should you run this code, but you should also make changes to the code and see what happens. Do not be afraid to make mistakes - try things! The computer does not care and will not make fun of you. You should complete the exercises at the end of each notebook. Yes, we provide many of the answers. However, you will learn more by attempting the exercises on your own. We have written these exercises to reinforce the concepts presented.</p>
+<p>The following notebook presents an approach to solving problems with programming.  The fundamental principle is understanding what occurs and how we can translate that into a series of steps.  And most importantly, plan how to implement that approach before you write any code. Once we have those steps, we can then write code.  As you perform this process, you should have a paper handy to take notes and record your thoughts.</p>
+<p>To start our journey to learn computer programming through Python, this notebook contains three separate programs to demonstrate some of the capabilities of computer programs and some fundamental concepts within computer science. As these are some of the first Python programs you might have seen, we provide detailed explanations. We do not expect that you will now be able to write equivalent programs.</p>
+<section id="sample-program-the-wayback-machine">
+<h2>Sample Program: The Wayback Machine<a class="headerlink" href="#sample-program-the-wayback-machine" title="Permalink to this headline">#</a></h2>
+<p>The following program allows users to enter a particular web address (URL) and date. The program will then query the “Wayback Machine” hosted at <a class="reference external" href="https://archive.org/">https://archive.org/</a> to find a copy of that web address closest to the entered date and then print that URL to the console.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">json</span>
+<span class="kn">from</span> <span class="nn">urllib</span> <span class="kn">import</span> <span class="n">request</span> 
+    
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Let&#39;s find an old website.&quot;</span><span class="p">)</span>
+<span class="n">site</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Type a website URL: &quot;</span><span class="p">)</span>
+<span class="n">era</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Type a year, month, and day, like 20140410: &quot;</span><span class="p">)</span>
+<span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;http://archive.org/wayback/available?url=</span><span class="si">%s</span><span class="s2">&amp;timestamp=</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">site</span><span class="p">,</span> <span class="n">era</span><span class="p">)</span>
+<span class="n">response</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">urlopen</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+<span class="n">contents</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">contents</span><span class="p">)</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">old_site_url</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;archived_snapshots&quot;</span><span class="p">][</span><span class="s2">&quot;closest&quot;</span><span class="p">][</span><span class="s2">&quot;url&quot;</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Found this copy: &quot;</span><span class="p">,</span> <span class="n">old_site_url</span><span class="p">)</span>
+<span class="k">except</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Sorry, no luck accessing&quot;</span><span class="p">,</span> <span class="n">site</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Let&#39;s find an old website.
+</pre></div>
+</div>
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">StdinNotImplementedError</span><span class="g g-Whitespace">                  </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">line</span> <span class="mi">5</span>
+<span class="g g-Whitespace">      </span><span class="mi">2</span> <span class="kn">from</span> <span class="nn">urllib</span> <span class="kn">import</span> <span class="n">request</span> 
+<span class="g g-Whitespace">      </span><span class="mi">4</span> <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Let&#39;s find an old website.&quot;</span><span class="p">)</span>
+<span class="ne">----&gt; </span><span class="mi">5</span> <span class="n">site</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Type a website URL: &quot;</span><span class="p">)</span>
+<span class="g g-Whitespace">      </span><span class="mi">6</span> <span class="n">era</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Type a year, month, and day, like 20140410: &quot;</span><span class="p">)</span>
+<span class="g g-Whitespace">      </span><span class="mi">7</span> <span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;http://archive.org/wayback/available?url=</span><span class="si">%s</span><span class="s2">&amp;timestamp=</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">site</span><span class="p">,</span> <span class="n">era</span><span class="p">)</span>
+
+<span class="nn">File ~/Documents/GitHub/jupyternotebooks/venv/lib/python3.10/site-packages/ipykernel/kernelbase.py:1186,</span> in <span class="ni">Kernel.raw_input</span><span class="nt">(self, prompt)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1184</span> <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_allow_stdin</span><span class="p">:</span>
+<span class="g g-Whitespace">   </span><span class="mi">1185</span>     <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;raw_input was called, but this frontend does not support input requests.&quot;</span>
+<span class="ne">-&gt; </span><span class="mi">1186</span>     <span class="k">raise</span> <span class="n">StdinNotImplementedError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1187</span> <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_input_request</span><span class="p">(</span>
+<span class="g g-Whitespace">   </span><span class="mi">1188</span>     <span class="nb">str</span><span class="p">(</span><span class="n">prompt</span><span class="p">),</span>
+<span class="g g-Whitespace">   </span><span class="mi">1189</span>     <span class="bp">self</span><span class="o">.</span><span class="n">_parent_ident</span><span class="p">[</span><span class="s2">&quot;shell&quot;</span><span class="p">],</span>
+<span class="g g-Whitespace">   </span><span class="mi">1190</span>     <span class="bp">self</span><span class="o">.</span><span class="n">get_parent</span><span class="p">(</span><span class="s2">&quot;shell&quot;</span><span class="p">),</span>
+<span class="g g-Whitespace">   </span><span class="mi">1191</span>     <span class="n">password</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1192</span> <span class="p">)</span>
+
+<span class="ne">StdinNotImplementedError</span>: raw_input was called, but this frontend does not support input requests.
+</pre></div>
+</div>
+</div>
+</div>
+<p>Source: <em>Introducing Python: Modern Computing in Simple Packages, 2nd Ed</em>, Bill Lubanovic <a class="reference external" href="https://learning.oreilly.com/library/view/introducing-python-2nd/9781492051374/">O’Reilly</a> <a class="reference external" href="https://www.amazon.com/Introducing-Python-Modern-Computing-Packages-dp-1492051365/dp/1492051365">Amazon</a></p>
+<p>While you may be new to programming, hopefully you can see how the previous code block worked.</p>
+<p>A few general notes:</p>
+<ol class="simple">
+<li><p>This code makes substantial use of existing modules and functions.  ``json<code class="docutils literal notranslate"><span class="pre">and</span></code>urllib` are modules - collection of code others have written that we can use in our code. One of the benefits of most programming languages is the libraries - both delivered as part of the programming platform (aka, “standard libraries”) as well as those that others have written.  These libraries abstract many of the tasks to perform specific functionality and make doing those tasks much simpler than if we had to entirely write the system.</p></li>
+<li><p>Statements that look like <em>name</em>(<em>value</em>) are  function calls.  These function calls allow us to access code that has been previously written and performs a certain task.</p></li>
+<li><p>Statements that look like <em>name</em>.<em>name</em>(<em>value</em>) are also function calls, but these functions belong to modules.</p></li>
+</ol>
+<p><br>Note: If you need to see line numbers, refer to the previous notebook for instructions to enable them.</p>
+<ul class="simple">
+<li><p>Lines 1 let the program use the <code class="docutils literal notranslate"><span class="pre">json</span></code> library. <a class="reference external" href="https://www.json.org/">JSON</a> has become one of the standards for exchanging data through internet-based APIs. The <code class="docutils literal notranslate"><span class="pre">json</span></code> library provides code to parse the JSON data format.</p></li>
+<li><p>Line 2 allows us to use the <code class="docutils literal notranslate"><span class="pre">request</span></code> module from the <code class="docutils literal notranslate"><span class="pre">urllib</span></code> package.  A package is a just a group of related modules. As you can see from these first three lines, one of Python’s advantages is the large number of included standard libraries and available 3<sup>rd</sup> party open-source libraries.</p></li>
+<li><p>Line 4 prints a message to the console telling the user what the program will do</p></li>
+<li><p>Line 5 allows the user to type in the URL for a particular website.  For this example, I used <code class="docutils literal notranslate"><span class="pre">http://irishwildcat.com</span></code>, an old blog no longer available on the Internet.</p></li>
+<li><p>Line 6 gets a date in a particular format, starting with the year, month, and day.  This representation is based upon an international standard - <a class="reference external" href="https://en.wikipedia.org/wiki/ISO_8601">ISO-8601</a> - for dates and times.</p></li>
+<li><p>Line 7 creates a variable called <code class="docutils literal notranslate"><span class="pre">url</span></code> to point to a location on Wayback Machine at <a class="reference external" href="https://archive.org/">https://archive.org/</a></p></li>
+<li><p>Line 8 opens a connection to that url on <a class="reference external" href="http://archive.org">archive.org</a> and places the result into the variable <code class="docutils literal notranslate"><span class="pre">response</span></code>.  It performs this by calling the <code class="docutils literal notranslate"><span class="pre">urlopen()</span></code> function within the <code class="docutils literal notranslate"><span class="pre">request</span></code> module.</p></li>
+<li><p>Line 9 then reads the text output from that connection, setting the output into the variable <code class="docutils literal notranslate"><span class="pre">contents</span></code></p></li>
+<li><p>Line 10 converts the contents of the text variable (which contains a JSON object) to a Python dictionary.  A dictionary stores data in key-value pairs - we discuss this in much greater detail in a later notebook.</p></li>
+<li><p>In lines 11-15, we execute a code block in a special region.  If a Python error occurs, the interpreter will detect the error and show the user the message in line 15.</p></li>
+<li><p>Line 12 grabs a specific web address (URL) from the results of the Wayback Machine.</p></li>
+<li><p>Line 13 prints that URL</p></li>
+</ul>
+<p>Note: if you want to see the values of some of these intermediate values, you can edit the above source code and insert a line such as the following just after that variable is assigned (before line 10):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">contents</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="sample-program-a-google-search">
+<h2>Sample Program: A Google Search<a class="headerlink" href="#sample-program-a-google-search" title="Permalink to this headline">#</a></h2>
+<p>In this section, the following Python statements will perform a Google search, access one of the pages, and print the extracted text from that page.</p>
+<p>First, we need to make available the functionality to perform the search:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">googlesearch</span> <span class="kn">import</span> <span class="n">search</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>To see help information about the <code class="docutils literal notranslate"><span class="pre">search()</span></code> method from the <code class="docutils literal notranslate"><span class="pre">googlesearch</span></code> module, you can call a built-in function <code class="docutils literal notranslate"><span class="pre">help()</span></code>:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">help</span><span class="p">(</span><span class="n">search</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Help on function search in module googlesearch:
+
+search(query, tld=&#39;com&#39;, lang=&#39;en&#39;, tbs=&#39;0&#39;, safe=&#39;off&#39;, num=10, start=0, stop=None, pause=2.0, country=&#39;&#39;, extra_params=None, user_agent=None, verify_ssl=True)
+    Search the given query string using Google.
+    
+    :param str query: Query string. Must NOT be url-encoded.
+    :param str tld: Top level domain.
+    :param str lang: Language.
+    :param str tbs: Time limits (i.e &quot;qdr:h&quot; =&gt; last hour,
+        &quot;qdr:d&quot; =&gt; last 24 hours, &quot;qdr:m&quot; =&gt; last month).
+    :param str safe: Safe search.
+    :param int num: Number of results per page.
+    :param int start: First result to retrieve.
+    :param int stop: Last result to retrieve.
+        Use None to keep searching forever.
+    :param float pause: Lapse to wait between HTTP requests.
+        A lapse too long will make the search slow, but a lapse too short may
+        cause Google to block your IP. Your mileage may vary!
+    :param str country: Country or region to focus the search on. Similar to
+        changing the TLD, but does not yield exactly the same results.
+        Only Google knows why...
+    :param dict extra_params: A dictionary of extra HTTP GET
+        parameters, which must be URL encoded. For example if you don&#39;t want
+        Google to filter similar results you can set the extra_params to
+        {&#39;filter&#39;: &#39;0&#39;} which will append &#39;&amp;filter=0&#39; to every query.
+    :param str user_agent: User agent for the HTTP requests.
+        Use None for the default.
+    :param bool verify_ssl: Verify the SSL certificate to prevent
+        traffic interception attacks. Defaults to True.
+    
+    :rtype: generator of str
+    :return: Generator (iterator) that yields found URLs.
+        If the stop parameter is None the iterator will loop forever.
+</pre></div>
+</div>
+</div>
+</div>
+<p>Within a Jupyter notebook, we can also use a <code class="docutils literal notranslate"><span class="pre">?</span></code> after an item to see the help.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>search<span class="o">?</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>In the following cell, the program searches Google for the terms “financial technology”. The program then converts that result into a built-in data structure called a list that holds a sequence of “things/data” in a particular order.</p>
+<p>As we call <code class="docutils literal notranslate"><span class="pre">search</span></code>, we pass four arguments:</p>
+<ul class="simple">
+<li><p>query terms</p></li>
+<li><p>num - number of  search results per page</p></li>
+<li><p>stop - last result number to retrieve</p></li>
+<li><p>pause - a time in seconds to wait between making requests to Google.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">search_results</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">search</span><span class="p">(</span><span class="s2">&quot;financial technology&quot;</span><span class="p">,</span> <span class="n">num</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">stop</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">pause</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Note: if you receive the following error message, you need to make Python aware of the root certificates such that the Python interpreter can validate the secure connection to the web server that provides the search results:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">URLError</span><span class="p">:</span> <span class="o">&lt;</span><span class="n">urlopen</span> <span class="n">error</span> <span class="p">[</span><span class="n">SSL</span><span class="p">:</span> <span class="n">CERTIFICATE_VERIFY_FAILED</span><span class="p">]</span> <span class="n">certificate</span> <span class="n">verify</span> <span class="n">failed</span><span class="p">:</span> <span class="n">unable</span> <span class="n">to</span> <span class="n">get</span> <span class="n">local</span> <span class="n">issuer</span> <span class="n">certificate</span> <span class="p">(</span><span class="n">_ssl</span><span class="o">.</span><span class="n">c</span><span class="p">:</span><span class="mi">997</span><span class="p">)</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>On MacOS, open a terminal window and execute the following commands (assumes Python 3.10 is installed):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span>  <span class="o">/</span><span class="n">Applications</span><span class="o">/</span><span class="n">Python</span>\ <span class="mf">3.10</span>
+<span class="o">./</span><span class="n">Install</span>\ <span class="n">Certificates</span><span class="o">.</span><span class="n">command</span>
+</pre></div>
+</div>
+<p>This next cell displays the documentation associated with the type of <code class="docutils literal notranslate"><span class="pre">search_results</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">help</span><span class="p">(</span><span class="n">search_results</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Help on list object:
+
+class list(object)
+ |  list(iterable=(), /)
+ |  
+ |  Built-in mutable sequence.
+ |  
+ |  If no argument is given, the constructor creates a new empty list.
+ |  The argument must be an iterable if specified.
+ |  
+ |  Methods defined here:
+ |  
+ |  __add__(self, value, /)
+ |      Return self+value.
+ |  
+ |  __contains__(self, key, /)
+ |      Return key in self.
+ |  
+ |  __delitem__(self, key, /)
+ |      Delete self[key].
+ |  
+ |  __eq__(self, value, /)
+ |      Return self==value.
+ |  
+ |  __ge__(self, value, /)
+ |      Return self&gt;=value.
+ |  
+ |  __getattribute__(self, name, /)
+ |      Return getattr(self, name).
+ |  
+ |  __getitem__(...)
+ |      x.__getitem__(y) &lt;==&gt; x[y]
+ |  
+ |  __gt__(self, value, /)
+ |      Return self&gt;value.
+ |  
+ |  __iadd__(self, value, /)
+ |      Implement self+=value.
+ |  
+ |  __imul__(self, value, /)
+ |      Implement self*=value.
+ |  
+ |  __init__(self, /, *args, **kwargs)
+ |      Initialize self.  See help(type(self)) for accurate signature.
+ |  
+ |  __iter__(self, /)
+ |      Implement iter(self).
+ |  
+ |  __le__(self, value, /)
+ |      Return self&lt;=value.
+ |  
+ |  __len__(self, /)
+ |      Return len(self).
+ |  
+ |  __lt__(self, value, /)
+ |      Return self&lt;value.
+ |  
+ |  __mul__(self, value, /)
+ |      Return self*value.
+ |  
+ |  __ne__(self, value, /)
+ |      Return self!=value.
+ |  
+ |  __repr__(self, /)
+ |      Return repr(self).
+ |  
+ |  __reversed__(self, /)
+ |      Return a reverse iterator over the list.
+ |  
+ |  __rmul__(self, value, /)
+ |      Return value*self.
+ |  
+ |  __setitem__(self, key, value, /)
+ |      Set self[key] to value.
+ |  
+ |  __sizeof__(self, /)
+ |      Return the size of the list in memory, in bytes.
+ |  
+ |  append(self, object, /)
+ |      Append object to the end of the list.
+ |  
+ |  clear(self, /)
+ |      Remove all items from list.
+ |  
+ |  copy(self, /)
+ |      Return a shallow copy of the list.
+ |  
+ |  count(self, value, /)
+ |      Return number of occurrences of value.
+ |  
+ |  extend(self, iterable, /)
+ |      Extend list by appending elements from the iterable.
+ |  
+ |  index(self, value, start=0, stop=9223372036854775807, /)
+ |      Return first index of value.
+ |      
+ |      Raises ValueError if the value is not present.
+ |  
+ |  insert(self, index, object, /)
+ |      Insert object before index.
+ |  
+ |  pop(self, index=-1, /)
+ |      Remove and return item at index (default last).
+ |      
+ |      Raises IndexError if list is empty or index is out of range.
+ |  
+ |  remove(self, value, /)
+ |      Remove first occurrence of value.
+ |      
+ |      Raises ValueError if the value is not present.
+ |  
+ |  reverse(self, /)
+ |      Reverse *IN PLACE*.
+ |  
+ |  sort(self, /, *, key=None, reverse=False)
+ |      Sort the list in ascending order and return None.
+ |      
+ |      The sort is in-place (i.e. the list itself is modified) and stable (i.e. the
+ |      order of two equal elements is maintained).
+ |      
+ |      If a key function is given, apply it once to each list item and sort them,
+ |      ascending or descending, according to their function values.
+ |      
+ |      The reverse flag can be set to sort in descending order.
+ |  
+ |  ----------------------------------------------------------------------
+ |  Class methods defined here:
+ |  
+ |  __class_getitem__(...) from builtins.type
+ |      See PEP 585
+ |  
+ |  ----------------------------------------------------------------------
+ |  Static methods defined here:
+ |  
+ |  __new__(*args, **kwargs) from builtins.type
+ |      Create and return a new object.  See help(type) for accurate signature.
+ |  
+ |  ----------------------------------------------------------------------
+ |  Data and other attributes defined here:
+ |  
+ |  __hash__ = None
+</pre></div>
+</div>
+</div>
+</div>
+<p>The following code block prints the number of entries in the list <code class="docutils literal notranslate"><span class="pre">search_result</span></code> followed by the entry in the first position.  For largely historical reasons tied to what was a performance optimization, most programming languages start to count things at 0 and then go to length-1 for the last item. <a class="reference external" href="https://en.wikipedia.org/wiki/Zero-based_numbering">Zero-Based Numbering</a></p>
+<p>Try running the following block with different values for <code class="docutils literal notranslate"><span class="pre">0</span></code>.  What happens if <code class="docutils literal notranslate"><span class="pre">[0]</span></code> is removed?</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">search_results</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">search_results</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>30
+https://www.investopedia.com/terms/f/fintech.asp
+</pre></div>
+</div>
+</div>
+</div>
+<p>This next code block takes that particular URL, opens a network connection to that URL, and then reads the results into the variable <code class="docutils literal notranslate"><span class="pre">mystr</span></code>.</p>
+<p>Then the code uses the BeautifulSoup library to parse the returned HTML document. The program then extracts all text content, placing the results in <code class="docutils literal notranslate"><span class="pre">text</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">url</span> <span class="o">=</span> <span class="n">search_results</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+<span class="kn">import</span> <span class="nn">urllib.request</span>
+<span class="kn">from</span> <span class="nn">bs4</span> <span class="kn">import</span> <span class="n">BeautifulSoup</span>
+
+<span class="n">fp</span> <span class="o">=</span> <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlopen</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+<span class="n">mybytes</span> <span class="o">=</span> <span class="n">fp</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+
+<span class="n">mystr</span> <span class="o">=</span> <span class="n">mybytes</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span>   <span class="c1"># convert from bytes into a string representation</span>
+<span class="n">fp</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+
+<span class="n">soup</span> <span class="o">=</span> <span class="n">BeautifulSoup</span><span class="p">(</span><span class="n">mystr</span><span class="p">)</span>
+<span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">extract</span><span class="p">()</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">soup</span><span class="p">([</span><span class="s1">&#39;style&#39;</span><span class="p">,</span> <span class="s1">&#39;script&#39;</span><span class="p">,</span> <span class="s1">&#39;[document]&#39;</span><span class="p">,</span> <span class="s1">&#39;head&#39;</span><span class="p">,</span> <span class="s1">&#39;title&#39;</span><span class="p">])]</span>
+<span class="n">text</span> <span class="o">=</span> <span class="n">soup</span><span class="o">.</span><span class="n">getText</span><span class="p">(</span><span class="n">separator</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="c1"># break into lines and remove leading and trailing space on each</span>
+<span class="n">lines</span> <span class="o">=</span> <span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">text</span><span class="o">.</span><span class="n">splitlines</span><span class="p">())</span>
+<span class="c1"># break multi-headlines into a line each</span>
+<span class="n">chunks</span> <span class="o">=</span> <span class="p">(</span><span class="n">phrase</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">lines</span> <span class="k">for</span> <span class="n">phrase</span> <span class="ow">in</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;  &quot;</span><span class="p">))</span>
+<span class="c1"># drop blank lines</span>
+<span class="n">text</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">chunk</span> <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">chunks</span> <span class="k">if</span> <span class="n">chunk</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Education
+General
+Dictionary
+Economics
+Corporate Finance
+Roth IRA
+Stocks
+Mutual Funds
+ETFs
+401(k)
+Investing/Trading
+Investing Essentials
+Fundamental Analysis
+Portfolio Management
+Trading Essentials
+Technical Analysis
+Risk Management
+News
+Company News
+Markets News
+Cryptocurrency News
+Personal Finance News
+Economic News
+Government News
+Simulator
+Your Money
+Personal Finance
+Wealth Management
+Budgeting/Saving
+Banking
+Credit Cards
+Home Ownership
+Retirement Planning
+Taxes
+Insurance
+Reviews &amp; Ratings
+Best Online Brokers
+Best Savings Accounts
+Best Home Warranties
+Best Credit Cards
+Best Personal Loans
+Best Student Loans
+Best Life Insurance
+Best Auto Insurance
+Advisors
+Your Practice
+Practice Management
+Financial Advisor Careers
+Investopedia 100
+Wealth Management
+Portfolio Construction
+Financial Planning
+Academy
+Popular Courses
+Investing for Beginners
+Become a Day Trader
+Trading for Beginners
+Technical Analysis
+Courses by Topic
+All Courses
+Trading Courses
+Investing Courses
+Financial Professional Courses
+Submit
+Investing
+FinTech
+Open Banking: Definition, How It Works, and Risks
+By
+The Investopedia Team
+Full Bio
+LinkedIn
+Twitter
+Investopedia contributors come from a range of backgrounds, and over 20+ years there have been thousands of expert writers and editors who have contributed.
+Learn about our
+editorial policies
+Updated April 04, 2022
+Reviewed by
+Eric Estevez
+Fact checked by
+Melody Kazel
+What Is Open Banking?
+Open banking is also known as &quot;open bank data.&quot; Open banking is a banking practice that provides third-party financial service providers open access to consumer banking, transaction, and other financial data from banks and non-bank
+financial institutions
+through the use of
+application programming interfaces (APIs)
+. Open banking will allow the networking of accounts and data across institutions for use by consumers, financial institutions, and third-party service providers. Open banking is becoming a major source of innovation that is poised to reshape the banking industry.
+Key Takeaways
+Open banking is the system of allowing access and control of consumer banking and financial accounts through third-party applications.
+Open banking has the potential to reshape the competitive landscape and consumer experience of the banking industry.
+Open banking raises the potential for both promising gains and grave risks to consumers as more of their data is shared more widely.
+Understanding Open Banking
+Under open banking, banks allow access and control of customers personal and financial data to third-party service providers, which are typically tech startups and online financial service vendors. Customers are normally required to grant some kind of consent to let the bank allow such access, such as checking a box on a terms-of-service screen in an online app. Third-party providers APIs can then use the customer&#39;s shared data (and data about the customer&#39;s financial counterparties). Uses might include comparing the customer&#39;s accounts and transaction history to a range of financial service options, aggregating data across participating financial institutions and customers to create marketing profiles, or making new transactions and account changes on the customer&#39;s behalf.
+The Promise of Open Banking
+Open banking is a driving force of innovation in the banking industry. By relying on networks instead of centralization, open banking can help financial services customers to securely share their financial data with other financial institutions. For example, open banking APIs can facilitate the sometimes onerous process of switching from using one bank&#39;s
+checking account
+service to another bank&#39;s. The API can also look at consumers&#39; transaction data to identify the best financial products and services for them, such as a new
+savings account
+that would earn a higher interest rate than the current savings account or a different credit card with a lower interest rate.
+Through the use of networked accounts, open banking could help lenders get a more accurate picture of a consumer&#39;s financial situation and risk level in order to offer more profitable loan terms. It could also help consumers get a more accurate picture of their own finances before taking on debt. An open banking app for customers who want to buy a home could automatically calculate what customers can afford based on all the information in their accounts, perhaps providing a more reliable picture than mortgage lending guidelines currently provide. Another app might help visually impaired customers better understand their finances through voice commands. Open banking can also help small businesses save time through online accounting and help fraud detection companies better monitor customer accounts and identify problems sooner.
+Open banking will force large, established banks to be more competitive with smaller and newer banks, ideally resulting in lower costs, better technology, and better customer service. Established banks will have to do things in new ways that they are not currently set up to handle and spend money to adopt new technology. However, banks can take advantage of this new technology to strengthen customer relationships and customer retention by better helping customers to manage their finances instead of simply facilitating transactions.
+Before banks offered open banking, the closest thing available were aggregation sites like Mint or
+Personal Capital
+that combine users&#39; account information from all their financial institutions so they can see it in one place. Such services accomplish this by requiring users to hand over their usernames and passwords for each account, then scraping the data off the screens of those accounts. This practice has security risks and the results of screen scraping are not always entirely accurate, making it difficult at times for users to identify transactions. In addition, users may find that not all of their financial accounts are compatible with account aggregation services, preventing them from getting a true or complete picture of their finances. APIs are considered a more secure option because they enable applications to share data directly without sharing account credentials.
+Risks of Open Banking
+Open banking may offer benefits in the form of convenient access to financial data and services to consumers and streamlining some costs for financial institutions. However it also potentially poses severe risks to financial privacy and the security of consumers&#39; finances, as well as resulting liabilities to financial institutions. Open banking APIs are not without security risks, such as the potential for a malicious
+third-party
+app to clean out a customer&#39;s account. This would be an extreme (and less likely) threat. Much broader concerns would simply be data breaches due to poor security, hacking, or insider threats that have become relatively widespread in the modern era, including at financial institutions, and will likely remain commonplace as more data becomes interconnected in more ways.
+Open banking is likely to alter the competitive landscape of the financial services industry, which could benefit consumers by increasing competition as described above, but could also have the reverse effect and increase consumer costs if it leads to
+consolidation
+in financial services, due to the natural
+economies of scale
+from big data and
+network effects
+. Resulting market concentration and associate
+pricing power
+could more than offset any cost advantages to consumers. Such market consolidation has already been seen and widely criticized in other internet-based services, such as online shopping, search engines, and social media, in that it is widely believed by consumers and regulators to result in misuse of customers&#39; data by tech giants for their own benefit. Beyond the direct costs of
+market concentration
+, similar misuse of customers private financial data could ultimately raise even greater concerns.
+Article Sources
+Investopedia requires writers to use primary sources to support their work. These include white papers, government data, original reporting, and interviews with industry experts. We also reference original research from other reputable publishers where appropriate. You can learn more about the standards we follow in producing accurate, unbiased content in our
+editorial policy.
+Open Bank Project. &quot;
+Open Banking API Platform
+.&quot;
+Congressional Research Service. &quot;
+Open Banking, Data Sharing, and the CFPB’s 1033 Rulemaking
+.&quot;
+Visa. &quot;
+The Future of Banking Is Open
+,&quot; Pages 2-14.
+Take the Next Step to Invest
+Advertiser Disclosure
+×
+The offers that appear in this table are from partnerships from which Investopedia receives compensation. This compensation may impact how and where listings appear. Investopedia does not include all offers available in the marketplace.
+Service
+Name
+Description
+Related Terms
+Financial Technology (Fintech): Its Uses and Impact on Our Lives
+Fintech, a portmanteau of &quot;financial technology&quot;, is used describe new tech that seeks to improve and automate the delivery and use of financial services.
+more
+Lightning Network Explained: What It Is and How It Works
+The Lightning Network is a layer two network for Bitcoin that enables smart contract functionality for the primary blockchain. Learn more about it.
+more
+Blockchain Facts: What Is It, How It Works, and How It Can Be Used
+A blockchain is a digitally distributed, decentralized, public ledger that exists across a network. It is most noteworthy in its use with cryptocurrencies and NFTs.
+more
+Credit Score: Definition, Factors, and Improving It
+A credit score is a number from 300 to 850 that rates a consumer’s creditworthiness. The higher the score, the better a borrower looks to potential lenders.
+more
+What Is a Checking Account? Here&#39;s Everything You Need To Know
+A checking account is a highly liquid transaction account held at a financial institution that allows deposits and withdrawals.
+more
+Hyperledger Iroha
+Hyperledger Iroha is a business blockchain framework designed for infrastructure projects that need distributed ledger technology.
+more
+Partner Links
+Related Articles
+Banking
+Overcoming Language Barriers in Banking
+Cybersecurity
+Top Problems with Financial Data Aggregation
+Brokers
+Interactive Brokers vs. E*TRADE
+401(k)
+How Blockchain Can Change 401(k)s
+Best Robo Advisor Companies
+Betterment vs. Fidelity Go: Which Is Right for You?
+Banking
+Black-owned Banks by State
+Facebook
+Instagram
+LinkedIn
+Newsletter
+Twitter
+About Us
+Terms of Use
+Dictionary
+Editorial Policy
+Advertise
+News
+Privacy Policy
+Contact Us
+Careers
+Do Not Sell My Personal Information
+#
+A
+B
+C
+D
+E
+F
+G
+H
+I
+J
+K
+L
+M
+N
+O
+P
+Q
+R
+S
+T
+U
+V
+W
+X
+Y
+Z
+Investopedia is part of the
+Dotdash Meredith
+publishing family.
+By clicking “Accept All Cookies”, you agree to the storing of cookies on your device to enhance site navigation, analyze site usage, and assist in our marketing efforts.
+Cookies Settings
+Accept All Cookies
+</pre></div>
+</div>
+</div>
+</div>
+<p>Yes, the output is rather messy.  Part of the challenge with scraping websites is to figure out what to keep and how to combine the results effectively. With a text analysis task such as this, researchers look to see how we can effectively extract the relevant text and then find meaning in that text.</p>
+<p>Again, many different things occur in the previous text book.  Do not worry if it all does not make sense.  Part of these two code samples is to show you possible destinations on this coding journey that you have just started.</p>
+</section>
+<section id="sample-program-traveling-salesperson-and-solvability">
+<h2>Sample Program: Traveling Salesperson and Solvability<a class="headerlink" href="#sample-program-traveling-salesperson-and-solvability" title="Permalink to this headline">#</a></h2>
+<p>Fundamentally, computer science is concerned with asking if a particular problem can be solved and, if it is solvable, how expensive is a specific solution.</p>
+<p>One of the most well-studied problems in computer science is the <a class="reference external" href="https://en.wikipedia.org/wiki/Travelling_salesman_problem">traveling salesperson problem</a>.  Suppose a salesperson has to visit <span class="math notranslate nohighlight">\(n\)</span>  cities and return to that starting point.  What is the shortest route that visits each city exactly once?</p>
+<p>The brute-force method would be to try all possible <a class="reference external" href="https://en.wikipedia.org/wiki/Permutation">permutations</a> of the city routes. With three cities, the following possibilities exist:</p>
+<ul class="simple">
+<li><p>City 1, City 2, City 3</p></li>
+<li><p>City 1, City 3, City 2</p></li>
+<li><p>City 2, City 1, City 3</p></li>
+<li><p>City 2, City 3, City 1</p></li>
+<li><p>City 3, City 1, City 2</p></li>
+<li><p>City 3, City 2, City 1</p></li>
+</ul>
+<p>How long would it take to search all the possibilities to find the optimal answer?</p>
+<p><span class="math notranslate nohighlight">\(n!\)</span> possible permutations exist.</p>
+<p>Assuming we can search one billion possibilities in a second, how much time is required to solve the problem for 20 cities? 100 cities?</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">math</span>
+
+<span class="n">num_sec_in_day</span> <span class="o">=</span> <span class="mi">24</span> <span class="o">*</span> <span class="mi">60</span> <span class="o">*</span> <span class="mi">60</span>
+<span class="n">num_tries_per_second</span> <span class="o">=</span> <span class="mi">1_000_000_000</span>
+<span class="n">num_cities</span> <span class="o">=</span> <span class="mi">20</span>
+<span class="n">num_route_permutations</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">factorial</span><span class="p">(</span><span class="n">num_cities</span><span class="p">)</span>
+<span class="n">num_days</span> <span class="o">=</span> <span class="n">num_route_permutations</span> <span class="o">//</span> <span class="n">num_tries_per_second</span> <span class="o">//</span> <span class="n">num_sec_in_day</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">num_days</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>28,158
+</pre></div>
+</div>
+</div>
+</div>
+<p>Try running the above code block for different values for the number of cities. If you use a small value, the program prints zero as the code uses integral division <code class="docutils literal notranslate"><span class="pre">//</span></code> which discards the remainder (e.g., <code class="docutils literal notranslate"><span class="pre">5</span> <span class="pre">//</span> <span class="pre">2</span></code> has the result of <code class="docutils literal notranslate"><span class="pre">2</span></code>, not <code class="docutils literal notranslate"><span class="pre">2.5</span></code>).  For small values, take out <code class="docutils literal notranslate"><span class="pre">//</span> <span class="pre">num_sec_in_day</span></code> to see the number of seconds or alter the assumption of one billion tries per second. How could you convert the result to the number of years?  Try making these code changes in the above cell and re-running the cell. Part of being a computer scientist is to explore different possibilities.</p>
+<p><a class="reference external" href="https://pythontutor.com/render.html#code=import%20math%0A%0Anum_sec_in_day%20%3D%2024%20*%2060%20*%2060%0Anum_tries_per_second%20%3D%201_000_000_000%0Anum_cities%20%3D%2020%0Anum_route_permutations%20%3D%20math.factorial%28num_cities%29%0Anum_days%20%3D%20num_route_permutations%20//%20num_tries_per_second%20//%20num_sec_in_day%0Aprint%28f%22%7Bnum_days%3A,%7D%22%29&amp;cumulative=false&amp;curInstr=0&amp;heapPrimitives=nevernest&amp;mode=display&amp;origin=opt-frontend.js&amp;py=3&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false">You can also step through the code to see what occurs on each program step</a>.</p>
+<p>The traveling salesperson problem has direct applicability to real-life:</p>
+<ul class="simple">
+<li><p>Creating routes on maps</p></li>
+<li><p>Delivery schedules for companies such as Amazon, FedEx, and UPS.</p></li>
+</ul>
+</section>
+<section id="what-is-a-program">
+<h2>What is a Program?<a class="headerlink" href="#what-is-a-program" title="Permalink to this headline">#</a></h2>
+<p>As mentioned at the start of this notebook, a program is a series of instructions to carry out a specific task.
+As you ran through these different examples, you may have noticed a few commonalities.</p>
+<ol class="simple">
+<li><p>Each of these programs had some sort of input.  The first example asked for the input from the user. The other two had “hard-coded” inputs through the search terms and the number of cities.</p></li>
+<li><p>Each of the programs had some sort of output (result).</p></li>
+<li><p>All three had some form of sequence of commands with assignments, mathematical operations, or other statements.</p></li>
+<li><p>Each program used variables to hold information containing the current state of the program.</p></li>
+<li><p>Each program used existing libraries and functions to produce the desired functionality. One aspect of modern programming is not only learning the syntax (the rules) of a programming language, but learning how to find and use existing libraries.</p></li>
+</ol>
+<p>Additionally, as these notebooks will demonstrate, programs typically contain some form of conditional expression that determines if different blocks of code should execute. Finally, the last fundamental commonality is that programs will regularly have some form of repetition where an action (or sequence of actions) will repeated.</p>
+</section>
+<section id="abstraction-and-encapsulation">
+<h2>Abstraction and Encapsulation<a class="headerlink" href="#abstraction-and-encapsulation" title="Permalink to this headline">#</a></h2>
+<p>One of the keys to successful programming is to apply fundamental programming principles.  In this notebook, we have relied heavily upon two, abstraction and encapsulation, frequently appearing together. Abstraction seeks to distill a concept into its fundamental parts, while encapsulation bundles those parts and hides the implementation’s necessary and sometimes complex details. With abstraction, we focus on the outside view of an object or function, while encapsulation hides the exact details and steps to perform a specific task. For example, to query the Wayback Machine, many details were encapsulated by the <code class="docutils literal notranslate"><span class="pre">urllib</span></code> module. We did not have to concern ourselves with opening a network connection, following the HTTP protocol, and parsing the results. Instead, the <code class="docutils literal notranslate"><span class="pre">urllib</span></code> module handled those tasks with an abstracted (simplified) view to open a URL and read the response - the fundamental operations.</p>
+<p>We take advantage of abstraction, encapsulation, and other programming principles when we use existing classes, modules, and functions. As a result, we can solve real-life problems by focusing on the essential parts without understanding the precise implementation details. Throughout these notebooks, we will apply programming principles to model real-life systems, problems, and tasks.</p>
+</section>
+<section id="python-documentation">
+<h2>Python Documentation<a class="headerlink" href="#python-documentation" title="Permalink to this headline">#</a></h2>
+<p>Python offers substantial documentation - both from within the interpreter with the <code class="docutils literal notranslate"><span class="pre">help()</span></code> function and online.</p>
+<p>The homepage for the Python documentation is at <a class="reference external" href="https://docs.python.org/3/">https://docs.python.org/3/</a><br />
+Visit that site and see what is available.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            kernelName: "python3",
+            path: "./1-Core Python"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+              </div>
+              
+            </main>
+            <footer class="footer-article noprint">
+                
+    <!-- Previous / next buttons -->
+<div class='prev-next-area'>
+    <a class='left-prev' id="prev-link" href="../00-Preliminaries.html" title="previous page">
+        <i class="fas fa-angle-left"></i>
+        <div class="prev-next-info">
+            <p class="prev-next-subtitle">previous</p>
+            <p class="prev-next-title">Preliminaries</p>
+        </div>
+    </a>
+    <a class='right-next' id="next-link" href="02-ProblemSolvingByProgramming.html" title="next page">
+    <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Problem Solving by Programming</p>
+    </div>
+    <i class="fas fa-angle-right"></i>
+    </a>
+</div>
+            </footer>
+        </div>
+    </div>
+    <div class="footer-content row">
+        <footer class="col footer"><p>
+  
+    By John Slankas<br/>
+  
+      &copy; Copyright 2022.<br/>
+</p>
+        </footer>
+    </div>
+    
+</div>
+
+
+      </div>
+    </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/pydata-sphinx-theme.js?digest=1999514e3f237ded88cf"></script>
+
+
+  </body>
+</html>

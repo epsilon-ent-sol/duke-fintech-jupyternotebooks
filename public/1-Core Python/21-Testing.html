@@ -1,0 +1,1706 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>Testing &#8212; Python for Financial Technology</title>
+    
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=1999514e3f237ded88cf" rel="stylesheet">
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=1999514e3f237ded88cf" rel="stylesheet">
+
+    
+  <link rel="stylesheet"
+    href="../_static/vendor/fontawesome/5.13.0/css/all.min.css">
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+    href="../_static/vendor/fontawesome/5.13.0/webfonts/fa-solid-900.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+    href="../_static/vendor/fontawesome/5.13.0/webfonts/fa-brands-400.woff2">
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" href="../_static/styles/sphinx-book-theme.css?digest=5115cc725059bd94278eecd172e13a965bf8f5a9" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/design-style.b7bb847fb20b106c3d81b95245e65545.min.css" />
+    
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=1999514e3f237ded88cf">
+
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/clipboard.min.js"></script>
+    <script src="../_static/copybutton.js"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?digest=9c920249402e914e316237a7dbc6769907cce411"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown, .tag_hide_input div.cell_input, .tag_hide-input div.cell_input, .tag_hide_output div.cell_output, .tag_hide-output div.cell_output, .tag_hide_cell.cell, .tag_hide-cell.cell';</script>
+    <script src="../_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="../_static/sphinx-thebe.js"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Debugging" href="22-Debugging.html" />
+    <link rel="prev" title="Validation, Exceptions, and Error Handling" href="20-Validation%2CExceptionsAndErrorHandling.html" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="docsearch:language" content="None">
+    
+
+    <!-- Google Analytics -->
+    
+  </head>
+  <body data-spy="scroll" data-target="#bd-toc-nav" data-offset="60">
+<!-- Checkboxes to toggle the left sidebar -->
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle navigation sidebar">
+<label class="overlay overlay-navbar" for="__navigation">
+    <div class="visually-hidden">Toggle navigation sidebar</div>
+</label>
+<!-- Checkboxes to toggle the in-page toc -->
+<input type="checkbox" class="sidebar-toggle" name="__page-toc" id="__page-toc" aria-label="Toggle in-page Table of Contents">
+<label class="overlay overlay-pagetoc" for="__page-toc">
+    <div class="visually-hidden">Toggle in-page Table of Contents</div>
+</label>
+<!-- Headers at the top -->
+<div class="announcement header-item noprint"></div>
+<div class="header header-item noprint"></div>
+
+    
+    <div class="container-fluid" id="banner"></div>
+
+    
+
+    <div class="container-xl">
+      <div class="row">
+          
+<!-- Sidebar -->
+<div class="bd-sidebar noprint" id="site-navigation">
+    <div class="bd-sidebar__content">
+        <div class="bd-sidebar__top"><div class="navbar-brand-box">
+    <a class="navbar-brand text-wrap" href="../index.html">
+      
+        <!-- `logo` is deprecated in Sphinx 4.0, so remove this when we stop supporting 3 -->
+        
+      
+      
+      <img src="../_static/fintech_logo.png" class="logo" alt="logo">
+      
+      
+      <h1 class="site-logo" id="site-title">Python for Financial Technology</h1>
+      
+    </a>
+</div><form class="bd-search d-flex align-items-center" action="../search.html" method="get">
+  <i class="icon fas fa-search"></i>
+  <input type="search" class="form-control" name="q" id="search-input" placeholder="Search this book..." aria-label="Search this book..." autocomplete="off" >
+</form><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Python for Financial Technology
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading">
+ <span class="caption-text">
+  Preliminaries
+ </span>
+</p>
+<ul class="nav bd-sidenav">
+ <li class="toctree-l1">
+  <a class="reference internal" href="../00-Preliminaries.html">
+   Preliminaries
+  </a>
+ </li>
+</ul>
+<p aria-level="2" class="caption" role="heading">
+ <span class="caption-text">
+  Python Basics
+ </span>
+</p>
+<ul class="current nav bd-sidenav">
+ <li class="toctree-l1">
+  <a class="reference internal" href="01-Introduction.html">
+   Introduction
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="02-ProblemSolvingByProgramming.html">
+   Problem Solving by Programming
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="03-Types%2CValues%2CVariables%2CNames.html">
+   Data: Types, Values, Variables, and Names
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="04-Boolean%2CNumbers%2COperations.html">
+   Booleans, Numbers, and Operations
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="05-BasicInputAndOutput.html">
+   Basic Input and Output
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="06-Control.html">
+   Control Statements
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="07-Functions.html">
+   Functions
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="08-Strings.html">
+   Strings
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="08.a-Strings-OtherFunctions.html">
+   Strings - Other Functions
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="09-FormattingStrings.html">
+   Formatting Strings
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="09.a-FormattingStrings-OldStyle.html">
+   Formatting Strings - Old Style
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="09.b-FormattingStrings-fStrings.html">
+   Formatting Strings -  f-strings
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="10-Lists.html">
+   Lists
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="11-Tuples.html">
+   Tuples
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="12-RandomNumbers.html">
+   Random Numbers
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="13-Iteration.html">
+   Iteration
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="14-Dictionaries.html">
+   Dictionaries
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="15-Sets.html">
+   Sets
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="16-Files.html">
+   Files
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="17-FileOperations.html">
+   File Operations
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="18-Recursion.html">
+   Recursion
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="19-Modules.html">
+   Modules
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="20-Validation%2CExceptionsAndErrorHandling.html">
+   Validation, Exceptions, and Error Handling
+  </a>
+ </li>
+ <li class="toctree-l1 current active">
+  <a class="current reference internal" href="#">
+   Testing
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="22-Debugging.html">
+   Debugging
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="23-ClassesAndObjects.html">
+   Classes and Objects
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="24-ClassesAndObjects-Inheritance.html">
+   Classes: Inheritance
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="25-Comprehensions.html">
+   Comprehensions
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="26-DateTime.html">
+   Dates and Times
+  </a>
+ </li>
+ <li class="toctree-l1">
+  <a class="reference internal" href="27-RegularExpressions.html">
+   Finite Automata and Regular Expressions
+  </a>
+ </li>
+</ul>
+
+    </div>
+</nav></div>
+        <div class="bd-sidebar__bottom">
+             <!-- To handle the deprecated key -->
+            
+            <div class="navbar_extra_footer">
+            Powered by <a href="https://jupyterbook.org">Jupyter Book</a>
+            </div>
+            
+        </div>
+    </div>
+    <div id="rtd-footer-container"></div>
+</div>
+
+
+          
+
+
+          
+<!-- A tiny helper pixel to detect if we've scrolled -->
+<div class="sbt-scroll-pixel-helper"></div>
+<!-- Main content -->
+<div class="col py-0 content-container">
+    
+    <div class="header-article row sticky-top noprint">
+        
+
+
+
+<div class="col py-1 d-flex header-article-main">
+    <div class="header-article__left">
+        
+        <label for="__navigation"
+  class="headerbtn"
+  data-toggle="tooltip"
+data-placement="right"
+title="Toggle navigation"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-bars"></i>
+  </span>
+
+</label>
+
+        
+    </div>
+    <div class="header-article__right">
+<button onclick="toggleFullScreen()"
+  class="headerbtn"
+  data-toggle="tooltip"
+data-placement="bottom"
+title="Fullscreen mode"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+<div class="menu-dropdown menu-dropdown-repository-buttons">
+  <button class="headerbtn menu-dropdown__trigger"
+      aria-label="Source repositories">
+      <i class="fab fa-github"></i>
+  </button>
+  <div class="menu-dropdown__content">
+    <ul>
+      <li>
+        <a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks"
+   class="headerbtn"
+   data-toggle="tooltip"
+data-placement="left"
+title="Source repository"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="headerbtn__text-container">repository</span>
+</a>
+
+      </li>
+      
+      <li>
+        <a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks/issues/new?title=Issue%20on%20page%20%2F1-Core Python/21-Testing.html&body=Your%20issue%20content%20here."
+   class="headerbtn"
+   data-toggle="tooltip"
+data-placement="left"
+title="Open an issue"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="headerbtn__text-container">open issue</span>
+</a>
+
+      </li>
+      
+    </ul>
+  </div>
+</div>
+
+<div class="menu-dropdown menu-dropdown-download-buttons">
+  <button class="headerbtn menu-dropdown__trigger"
+      aria-label="Download this page">
+      <i class="fas fa-download"></i>
+  </button>
+  <div class="menu-dropdown__content">
+    <ul>
+      <li>
+        <a href="../_sources/1-Core Python/21-Testing.ipynb"
+   class="headerbtn"
+   data-toggle="tooltip"
+data-placement="left"
+title="Download source file"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="headerbtn__text-container">.ipynb</span>
+</a>
+
+      </li>
+      
+      <li>
+        
+<button onclick="printPdf(this)"
+  class="headerbtn"
+  data-toggle="tooltip"
+data-placement="left"
+title="Print to PDF"
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="headerbtn__text-container">.pdf</span>
+</button>
+
+      </li>
+      
+    </ul>
+  </div>
+</div>
+<label for="__page-toc"
+  class="headerbtn headerbtn-page-toc"
+  
+>
+  
+
+<span class="headerbtn__icon-container">
+  <i class="fas fa-list"></i>
+  </span>
+
+</label>
+
+    </div>
+</div>
+
+<!-- Table of contents -->
+<div class="col-md-3 bd-toc show noprint">
+    <div class="tocsection onthispage pt-5 pb-3">
+        <i class="fas fa-list"></i> Contents
+    </div>
+    <nav id="bd-toc-nav" aria-label="Page">
+        <ul class="visible nav section-nav flex-column">
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#case-study-bond-valuation">
+   Case Study: Bond Valuation
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#assertions-and-unittest">
+   Assertions and
+   <code class="docutils literal notranslate">
+    <span class="pre">
+     unittest
+    </span>
+   </code>
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#documenting-test-cases">
+   Documenting Test Cases
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#black-box-and-white-box-testing">
+   Black Box and White Box Testing
+  </a>
+  <ul class="nav section-nav flex-column">
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#black-box-testing-equivalence-classes">
+     Black Box Testing: Equivalence Classes
+    </a>
+   </li>
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#black-box-testing-boundary-value-analysis">
+     Black Box Testing: Boundary Value Analysis
+    </a>
+   </li>
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#white-box-testing-coverage">
+     White Box Testing: Coverage
+    </a>
+   </li>
+  </ul>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#testing-strategies">
+   Testing Strategies
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#how-much-testing">
+   How Much Testing?
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#other-testing-frameworks">
+   Other Testing Frameworks
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#other-testing-approaches">
+   Other Testing Approaches
+  </a>
+  <ul class="nav section-nav flex-column">
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#regression-testing">
+     Regression Testing
+    </a>
+   </li>
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#reviews">
+     Reviews
+    </a>
+   </li>
+  </ul>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#case-study-revisiting-the-mortgage-affordability">
+   Case Study: Revisiting the Mortgage Affordability
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#exercises">
+   Exercises
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#references">
+   References
+  </a>
+ </li>
+</ul>
+
+    </nav>
+</div>
+    </div>
+    <div class="article row">
+        <div class="col pl-md-3 pl-lg-5 content-container">
+            <!-- Table of contents that is only displayed when printing the page -->
+            <div id="jb-print-docs-body" class="onlyprint">
+                <h1>Testing</h1>
+                <!-- Table of contents -->
+                <div id="print-main-content">
+                    <div id="jb-print-toc">
+                        
+                        <div>
+                            <h2> Contents </h2>
+                        </div>
+                        <nav aria-label="Page">
+                            <ul class="visible nav section-nav flex-column">
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#case-study-bond-valuation">
+   Case Study: Bond Valuation
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#assertions-and-unittest">
+   Assertions and
+   <code class="docutils literal notranslate">
+    <span class="pre">
+     unittest
+    </span>
+   </code>
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#documenting-test-cases">
+   Documenting Test Cases
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#black-box-and-white-box-testing">
+   Black Box and White Box Testing
+  </a>
+  <ul class="nav section-nav flex-column">
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#black-box-testing-equivalence-classes">
+     Black Box Testing: Equivalence Classes
+    </a>
+   </li>
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#black-box-testing-boundary-value-analysis">
+     Black Box Testing: Boundary Value Analysis
+    </a>
+   </li>
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#white-box-testing-coverage">
+     White Box Testing: Coverage
+    </a>
+   </li>
+  </ul>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#testing-strategies">
+   Testing Strategies
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#how-much-testing">
+   How Much Testing?
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#other-testing-frameworks">
+   Other Testing Frameworks
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#other-testing-approaches">
+   Other Testing Approaches
+  </a>
+  <ul class="nav section-nav flex-column">
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#regression-testing">
+     Regression Testing
+    </a>
+   </li>
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#reviews">
+     Reviews
+    </a>
+   </li>
+  </ul>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#case-study-revisiting-the-mortgage-affordability">
+   Case Study: Revisiting the Mortgage Affordability
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#exercises">
+   Exercises
+  </a>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#references">
+   References
+  </a>
+ </li>
+</ul>
+
+                        </nav>
+                    </div>
+                </div>
+            </div>
+            <main id="main-content" role="main">
+                
+              <div>
+                
+  <section class="tex2jax_ignore mathjax_ignore" id="testing">
+<h1>Testing<a class="headerlink" href="#testing" title="Permalink to this headline">#</a></h1>
+<p>We perform testing to increase confidence that our programs work correctly and that those programs meet our customer’s expectations. We call this type of testing functional testing as it ensures that the code functions correctly. While it sounds trite, one cannot overstate the importance of software testing. Software and computer systems permeate our daily lives; the correct functionality of those systems is paramount to our safety and well-being. Unless you are reading these words from a dead tree off the grid somewhere, you are either working with a computer system or benefiting from a product (electricity) controlled by a computer system. Not only can software defects waste time as we work through the issues, but those defects can lead to monetary loss (both direct and indirect) and possibly death.</p>
+<p>Testing directly improves product quality, leading to higher customer satisfaction with systems. For example, imagine using a computer that crashes regularly. How long would you continue to use that system? Testing also decreases product development costs, as finding and fixing defects sooner to when they first appear in the system costs less money to fix.</p>
+<p>Formally, <em>The Guide to the Software Engineering Body of Knowledge</em>[1] presents software testing as -</p>
+<blockquote>
+<div><p>Software testing consists of the <em>dynamic</em> verification that a program provides
+<em>expected</em> behaviors on a <em>finite</em> set of test cases, suitably <em>selected</em> from the usually
+infinite execution domain.</p>
+</div></blockquote>
+<p>The guide then breaks down these italicized words:</p>
+<ul class="simple">
+<li><p><em>Dynamic</em>: We execute the program on select inputs</p></li>
+<li><p><em>Expected</em>: We observe the expected outputs of the program and decide if the test was successful or not.</p></li>
+<li><p><em>Finite</em>: Even the simplest of programs can have so many input values that exhaustive testing is infeasible. As such, we can only perform testing on a subset of the possible tests.</p></li>
+<li><p><em>Selected</em>: Selecting different test cases can have different levels of effectiveness. As such, we must seek to create the correct set of test cases to evaluate our programs effectively (minimize time and effort).</p></li>
+</ul>
+<p>Defects will occur in software systems.  Our goal is to both minimize their occurences and reduce the time between when they appear and then subsequently discovered.</p>
+<p><img alt="" src="../_images/faultProgression.png" /></p>
+<p>Latent defects can be extremely dangerous - one way they manifest themselves as zero-day defects that could allow others to access systems illicitly.</p>
+<p>Yes, you can initially get away with manually testing your software as you write code. (In some ways, this is necessary - build a little, test that those parts work, and build some more. Rinse, Lather, Repeat.). However, eventually, you will have significant maintainability issues. As you make changes, how do you ensure those changes do not break something?</p>
+<p>Before the early 2000s, most software and system testing was a manual process. Individuals wrote test scripts that others manually followed. Some developers built unit test cases but then executed those test cases manually. Since then, testing has become predominantly automated (although not universally).</p>
+<p>Several advantages to automated testing:</p>
+<ol class="simple">
+<li><p>Cost-savings.  These test cases can be run repetitively. Yes, higher upfront costs exist to develop test cases, but that is a one-time expense. Over the lifetime of a project, test cases can be executed thousands of times.</p></li>
+<li><p>Faster development timeframes.  As developers make enhancements to a system, existing test cases can be executed to ensure the existing functionality works. (regression testing)</p></li>
+<li><p>Immediate feedback</p></li>
+<li><p>Automation of test case development.  Fuzzing - <a class="reference external" href="https://owasp.org/www-community/Fuzzing">https://owasp.org/www-community/Fuzzing</a></p></li>
+<li><p>Automated testing is foundational to continuous integration, continuous delivery, and other modern <a class="reference external" href="https://about.gitlab.com/topics/devops/">DevOps practices</a>.</p></li>
+<li><p>Oh …  by the way, the automated grading of your program submissions - that’s all unit tests.</p></li>
+</ol>
+<p>This notebook focuses on verification of the code we have been developing - primarily this
+involves unit testing of the code we write. Generally speaking, unit tests check that the software produces the correct output based on a specific input. We compare actual and expected results to determine if an error occurred. We consider a “unit” to be any portion of code testable in isolation. We can call functions and execute them, so functions are units. However, we cannot call specific lines within a function, so they are smaller than a unit. As we examine classes shortly, we can test many of the class components in isolation and, thus, treat classes as units for testing.</p>
+<p>Two other common levels for functional testing:</p>
+<ul class="simple">
+<li><p><em>system testing</em> examines the behavior of an entire system. This includes external interfaces to other systems as well as the operating environment (e.g., operating system) in which the system resides.</p></li>
+<li><p><em>integration testing</em> verifies interactions among software components - how do these units of code work together?</p></li>
+</ul>
+<p>The primary structure of functional tests is relatively consistent. As these tests check that the system produces the correct output for a given input, functions tests following this outline:</p>
+<ol class="simple">
+<li><p>Define inputs</p></li>
+<li><p>Identify the expected output</p></li>
+<li><p>Perform any system preparation to execute the test</p></li>
+<li><p>Execute the test</p></li>
+<li><p>Get the actual output</p></li>
+<li><p>Compare the actual output against the expected output to see if the two match.</p></li>
+</ol>
+<p>This notebook walks through developing test cases to execute on an automated basis. Our overarching goal is two-fold:</p>
+<ol class="simple">
+<li><p>Deliver high-quality products to our customers</p></li>
+<li><p>Reduce costs as much as possible.</p></li>
+</ol>
+<p>We will use Python’s built-in testing framework, <code class="docutils literal notranslate"><span class="pre">unittest</span></code>. This framework provides capabilities to organize test cases, execute code, establish any pre-conditions necessary to perform tests, execute the tests, and remove any artifacts of the testing process. The test cases work by making assertions about the code - does this result match some expected value? An assertion is a statement of fact<sup><a class="reference external" href="https://www.lexico.com/en/definition/assertion">*</a></sup>. As such, if an assertion fails, our assumption is incorrect, or the code produces an incorrect value.</p>
+<p><a class="reference external" href="https://docs.python.org/3/library/unittest.html">unittest documentation</a></p>
+<section id="case-study-bond-valuation">
+<h2>Case Study: Bond Valuation<a class="headerlink" href="#case-study-bond-valuation" title="Permalink to this headline">#</a></h2>
+<p>We will implement several functions to compute various bond yield values to produce some code to test.</p>
+<p>A bond represents a type of corporate debt. A corporation issues a bond with a fixed principal that will be paid to the bond owner at maturity and fixed interest payments at set times. For instance, a corporation can issue a <span class="math notranslate nohighlight">\(\$\)</span>1,000 bond with 10<span class="math notranslate nohighlight">\(\%\)</span> annual interest with a maturity of 10 years. Investors holding on to this bond receive <span class="math notranslate nohighlight">\(\$\)</span>2,000 over the lifetime (10 payments of <span class="math notranslate nohighlight">\(\$\)</span>100 plus <span class="math notranslate nohighlight">\(\$\)</span>1,000 at the end).</p>
+<p>One valuation to examine is the bond yield.  <span class="math notranslate nohighlight">\(bond yield = \frac{annual~coupon~payment}{bond~price} \)</span>  where the <span class="math notranslate nohighlight">\(annual~coupon~payment = face~value * coupon~rate\)</span></p>
+<p>We can then define a function to implement the bond yield.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">compute_bond_yield</span><span class="p">(</span><span class="n">bond_price</span><span class="p">,</span> <span class="n">face_value</span><span class="p">,</span> <span class="n">coupon_rate</span><span class="p">):</span>
+    <span class="n">annual_coupon_payment</span> <span class="o">=</span> <span class="n">face_value</span> <span class="o">*</span> <span class="n">coupon_rate</span>
+    <span class="n">bond_yield</span> <span class="o">=</span> <span class="n">annual_coupon_payment</span> <span class="o">/</span> <span class="n">face_value</span>         <span class="c1"># used face_value instead of bond price</span>
+    <span class="k">return</span> <span class="n">bond_yield</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">compute_bond_yield</span><span class="p">(</span><span class="mi">970</span><span class="p">,</span><span class="mi">1000</span><span class="p">,</span><span class="mf">0.05</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0.05
+</pre></div>
+</div>
+</div>
+</div>
+<p>The result looks correct, but is it really? Ideally, we want to ensure that the output matches the expected. However, if we plug those numbers into a bond yield calculator, we see that the result should be 0.0515.</p>
+<p>To help find issues like this, we need to write unit tests. We can write these tests firsts and then build the function. We know our functions then work when they pass the test cases.</p>
+<p>To use the <code class="docutils literal notranslate"><span class="pre">unittest</span></code> module, we will first need to import that module and then write test cases. As with exceptions, we will need to extend a pre-existing class and then add methods to that class.  The approach will follow this outline:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>    
+<span class="kn">import</span> <span class="nn">unittest</span>
+
+<span class="k">class</span> <span class="nc">Test</span><span class="o">&lt;</span><span class="n">i</span><span class="o">&gt;</span><span class="n">Name</span><span class="o">&lt;/</span><span class="n">i</span><span class="o">&gt;</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">pass</span>
+
+    <span class="k">def</span> <span class="nf">tearDown</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">pass</span>
+
+    <span class="k">def</span> <span class="nf">test_</span><span class="o">&lt;</span><span class="n">i</span><span class="o">&gt;</span><span class="n">name_1</span><span class="o">&lt;/</span><span class="n">i</span><span class="o">&gt;</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="o">...</span>
+    
+    <span class="k">def</span> <span class="nf">test_</span><span class="o">&lt;</span><span class="n">i</span><span class="o">&gt;</span><span class="n">name_2</span><span class="o">&lt;/</span><span class="n">i</span><span class="o">&gt;</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="o">...</span>
+    
+    <span class="k">def</span> <span class="nf">test_</span><span class="o">&lt;</span><span class="n">i</span><span class="o">&gt;</span><span class="n">name_n</span><span class="o">&lt;/</span><span class="n">i</span><span class="o">&gt;</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="o">...</span>
+    
+</pre></div>
+</div>
+<p>Generally, you will want to identify code that contains test cases unmistakably. As such, it makes sense to start the class names for the unit test with “Test”.  Similarly, we will also want to give descriptive names to the individual methods. Many testing frameworks assume that methods starting with <code class="docutils literal notranslate"><span class="pre">test_</span></code> are test cases.  We can also add docstrings to the methods to provide a more detailed description of the test.</p>
+<p>The framework calls the <code class="docutils literal notranslate"><span class="pre">setup()</span></code> method before each test method. Use this capability to allocate resources or set up conditions necessary to execute the test cases.  You can also define a <code class="docutils literal notranslate"><span class="pre">setupClass()</span></code> method that runs once before executing any tests in the class (<a class="reference external" href="https://docs.python.org/3/library/unittest.html#unittest.TestCase.setUpClass">more details</a>).</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">tearDown()</span></code> method is called after each test method, regardless of any exceptions.  Use this method to release any allocated resources or move the system state back before the test case executed. <code class="docutils literal notranslate"><span class="pre">tearDownClass()</span></code> also exists - this executes after all of the tests in the class have been executed.</p>
+<p>It was not necessary to define <code class="docutils literal notranslate"><span class="pre">setup()</span></code> and <code class="docutils literal notranslate"><span class="pre">tearDown()</span></code> in these examples - the default behavior for both does nothing.</p>
+<p>From within a Python program, we can execute the defined test cases with the following method call:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>    
+    <span class="n">unittest</span><span class="o">.</span><span class="n">main</span><span class="p">(</span><span class="n">argv</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;unittest&#39;</span><span class="p">,</span><span class="s1">&#39;Test&lt;i&gt;Name&lt;/i&gt;&#39;</span><span class="p">],</span> <span class="n">verbosity</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">exit</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Remove the ‘Test</i>Name</i>’ element to execute all test cases that have been loaded by the interpreter.</p>
+<p>From the command line, we can execute
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">unittest</span> <span class="pre">TestName</span></code></p>
+<p>To discover all possible tests cases and run those, use
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">unittest</span> <span class="pre">discover</span></code></p>
+<p>Following the test outline, we will write some test cases for the <code class="docutils literal notranslate"><span class="pre">compute_bond_yield()</span></code> function.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">unittest</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">TestBondYield</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+    <span class="s2">&quot;Validates compute_bond_yield&quot;</span>
+    <span class="k">def</span> <span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">pass</span>
+    <span class="k">def</span> <span class="nf">tearDown</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">pass</span>
+    
+    <span class="k">def</span> <span class="nf">test_bond_yield_5_percent</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="s2">&quot;Validate that the computed bond yield approximates 0.0515&quot;</span>
+        <span class="n">bond_yield</span> <span class="o">=</span> <span class="n">compute_bond_yield</span><span class="p">(</span><span class="mi">970</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertAlmostEqual</span><span class="p">(</span><span class="n">bond_yield</span><span class="p">,</span> <span class="mf">0.0515</span><span class="p">,</span> <span class="n">places</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+        
+    <span class="k">def</span> <span class="nf">test_bond_yield_0_percent</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="s2">&quot;Validate that the computed bond yield equals 0 for 0%&quot;</span>
+        <span class="n">bond_yield</span> <span class="o">=</span> <span class="n">compute_bond_yield</span><span class="p">(</span><span class="mi">970</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mf">0.00</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">bond_yield</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>        
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">unittest</span><span class="o">.</span><span class="n">main</span><span class="p">(</span><span class="n">argv</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;unittest&#39;</span><span class="p">,</span><span class="s1">&#39;TestBondYield&#39;</span><span class="p">],</span> <span class="n">verbosity</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">exit</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>test_bond_yield_0_percent (__main__.TestBondYield)
+Validate that the computed bond yield equals 0 for 0% ... 
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ok
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>test_bond_yield_5_percent (__main__.TestBondYield)
+Validate that the computed bond yield approximates 0.0515 ... 
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>FAIL
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>======================================================================
+FAIL: test_bond_yield_5_percent (__main__.TestBondYield)
+Validate that the computed bond yield approximates 0.0515
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File &quot;/var/folders/hg/q9n5b8xj0k38jj5bqjwkcxlr0000gn/T/ipykernel_95077/3752365302.py&quot;, line 11, in test_bond_yield_5_percent
+    self.assertAlmostEqual(bond_yield, 0.0515, places=4)
+AssertionError: 0.05 != 0.0515 within 4 places (0.0014999999999999944 difference)
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (failures=1)
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x10399bd60&gt;
+</pre></div>
+</div>
+</div>
+</div>
+<p>One of the tests passed, while the other test failed. We now need to debug the code to see what occurred. Since this is a relatively small amount of code, we can employ the debug strategy of “read” and then “run”. As we read the source code, does it match up with the formula?  No.  We can also step through the code manually (either with a debugger or using a memory diagram/tracing approach).</p>
+<p>Let’s correct the code and then re-run the test.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">compute_bond_yield</span><span class="p">(</span><span class="n">bond_price</span><span class="p">,</span> <span class="n">face_value</span><span class="p">,</span> <span class="n">coupon_rate</span><span class="p">):</span>
+    <span class="n">annual_coupon_payment</span> <span class="o">=</span> <span class="n">face_value</span> <span class="o">*</span> <span class="n">coupon_rate</span>
+    <span class="n">bond_yield</span> <span class="o">=</span> <span class="n">annual_coupon_payment</span> <span class="o">/</span> <span class="n">bond_price</span>
+    <span class="k">return</span> <span class="n">bond_yield</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">unittest</span><span class="o">.</span><span class="n">main</span><span class="p">(</span><span class="n">argv</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;unittest&#39;</span><span class="p">,</span><span class="s1">&#39;TestBondYield&#39;</span><span class="p">],</span> <span class="n">verbosity</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">exit</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>test_bond_yield_0_percent (__main__.TestBondYield)
+Validate that the computed bond yield equals 0 for 0% ... 
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ok
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>test_bond_yield_5_percent (__main__.TestBondYield)
+Validate that the computed bond yield approximates 0.0515 ... 
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ok
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x103895030&gt;
+</pre></div>
+</div>
+</div>
+</div>
+<p>Another valuation for bonds is the yield to maturity(YTM).  This value is the speculative rate of a return given that an investor purchases a bond a given current market price and then holds the bond until marturity (thus, all interest payments and final payments are made).</p>
+<p>The YTM can be approximated with this formula:</p>
+<p><span class="math notranslate nohighlight">\( YTM = \frac{C + \frac{FV-PV}{t}}{\frac{FV+PV}{2}} \)</span>
+where</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(C\)</span> – Interest/coupon payment</p></li>
+<li><p><span class="math notranslate nohighlight">\(FV\)</span> – Face value of the security</p></li>
+<li><p><span class="math notranslate nohighlight">\(PV\)</span> – Present value/price of the security</p></li>
+<li><p><span class="math notranslate nohighlight">\(t\)</span> – How many years it takes the security to reach maturity</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">calculate_yield_to_maturity</span><span class="p">(</span><span class="n">bond_price</span><span class="p">,</span> <span class="n">face_value</span><span class="p">,</span> <span class="n">coupon_rate</span><span class="p">,</span> <span class="n">t</span><span class="p">):</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">coupon_rate</span> <span class="o">*</span> <span class="n">face_value</span>
+    <span class="n">ytm</span> <span class="o">=</span> <span class="p">(</span><span class="n">c</span> <span class="o">+</span> <span class="p">(</span><span class="n">face_value</span> <span class="o">-</span> <span class="n">bond_price</span><span class="p">)</span><span class="o">/</span><span class="n">t</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span> <span class="p">(</span><span class="n">face_value</span><span class="o">+</span><span class="n">bond_price</span><span class="p">)</span> <span class="o">/</span><span class="mi">2</span> <span class="p">)</span>
+    <span class="k">return</span> <span class="n">ytm</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">compute_bond_yield</span><span class="p">(</span><span class="mi">850</span><span class="p">,</span><span class="mi">1000</span><span class="p">,</span><span class="mf">0.15</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">calculate_yield_to_maturity</span><span class="p">(</span><span class="mi">850</span><span class="p">,</span><span class="mi">1000</span><span class="p">,</span><span class="mf">0.15</span><span class="p">,</span><span class="mi">7</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0.17647058823529413
+0.18532818532818532
+</pre></div>
+</div>
+</div>
+</div>
+<p>We can then develop another set of test cases to test that function:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">TestBondYTM</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">pass</span>
+    <span class="k">def</span> <span class="nf">tearDown</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">pass</span>
+    
+    <span class="k">def</span> <span class="nf">test_bond_ytm_5_per_10_year</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="s2">&quot;Validate that the computed bond yield approximates 0.0515&quot;</span>
+        <span class="n">bond_yield</span> <span class="o">=</span> <span class="n">calculate_yield_to_maturity</span><span class="p">(</span><span class="mi">970</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span><span class="mi">10</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertAlmostEqual</span><span class="p">(</span><span class="n">bond_yield</span><span class="p">,</span> <span class="mf">0.0538</span><span class="p">,</span> <span class="n">places</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+  
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">unittest</span><span class="o">.</span><span class="n">main</span><span class="p">(</span><span class="n">argv</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;unittest&#39;</span><span class="p">,</span><span class="s1">&#39;TestBondYTM&#39;</span><span class="p">],</span> <span class="n">verbosity</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">exit</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>test_bond_ytm_5_per_10_year (__main__.TestBondYTM)
+Validate that the computed bond yield approximates 0.0515 ... 
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ok
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x1039c5240&gt;
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="assertions-and-unittest">
+<h2>Assertions and <code class="docutils literal notranslate"><span class="pre">unittest</span></code><a class="headerlink" href="#assertions-and-unittest" title="Permalink to this headline">#</a></h2>
+<p>As mentioned, <code class="docutils literal notranslate"><span class="pre">unittest</span></code> relies upon assertions - statements of facts - when creating test cases.  The syntax for assertions differs from just plain asserts used in Python:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>    <span class="k">assert</span> <span class="n">expression</span><span class="p">[,</span> <span class="n">assertion</span> <span class="n">message</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>Instead the <code class="docutils literal notranslate"><span class="pre">unittest</span></code> module has defined a series of <code class="docutils literal notranslate"><span class="pre">assert</span></code> methods that should be called to validate the program’s state.  The <code class="docutils literal notranslate"><span class="pre">unittest</span></code> module documentation <a class="reference external" href="https://docs.python.org/3/library/unittest.html">lists the available methods</a>.</p>
+<p>Above, we provided examples for <code class="docutils literal notranslate"><span class="pre">self.assertEqual()</span></code> and <code class="docutils literal notranslate"><span class="pre">self.assertAlmostEqual()</span></code>.  Due the imprecision of floating point numbers, <code class="docutils literal notranslate"><span class="pre">self.assertAlmostEqual()</span></code> should be used when comparing floating point numbers for equality.</p>
+<p>For testing if exceptions are rasied, we can use <code class="docutils literal notranslate"><span class="pre">assertRaises()</span></code>. We should also validate the type (and possibly message) generated in the exception.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">test_bad_list</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Tests a string in the middle of the list&quot;&quot;&quot;</span>
+    <span class="kn">from</span> <span class="nn">max_seq</span> <span class="kn">import</span> <span class="n">max_seq</span>
+    <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">Exception</span><span class="p">)</span> <span class="k">as</span> <span class="n">context</span><span class="p">:</span>
+        <span class="n">max_seq</span><span class="p">([</span> <span class="mi">1</span><span class="p">,</span><span class="mf">2.2</span><span class="p">,</span> <span class="s2">&quot;stringValue&quot;</span><span class="p">,</span><span class="mi">3</span><span class="p">])</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="p">)</span> <span class="o">==</span> <span class="ne">TypeError</span><span class="p">,</span><span class="s2">&quot;Wrong exception type raised&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="documenting-test-cases">
+<h2>Documenting Test Cases<a class="headerlink" href="#documenting-test-cases" title="Permalink to this headline">#</a></h2>
+<p>To document a test case, we generally define this information:</p>
+<ul class="simple">
+<li><p>Unique Identifier</p></li>
+<li><p>Test Inputs</p></li>
+<li><p>Expected Results</p></li>
+<li><p>Actual Results</p></li>
+</ul>
+<p>As you look at the source code, you can see that the <code class="docutils literal notranslate"><span class="pre">unittest</span></code> classes have this information in them already. You should include an identifier in the docstring - this will help you locate test cases in larger projects and possibly provide a hierarchical organization if desired.</p>
+<p>If you do manually test code instead, you should keep track of your tests in a text file. That way, you at least have some reference to how you previously tested the code. However, the <em>right</em> way to do this is to create automated unit tests. The investment will be worth it.</p>
+</section>
+<section id="black-box-and-white-box-testing">
+<h2>Black Box and White Box Testing<a class="headerlink" href="#black-box-and-white-box-testing" title="Permalink to this headline">#</a></h2>
+<p>As we approach functional testing, we can develop test cases based on two approaches: black box and white box. In the black box approach, we do not have any access to the underlying source code - we need to consider the test cases solely based upon the inputs and the corresponding outputs. In contrast, the white box approach assumes that the test developers can see the code and then develop code specific to test paths, conditions, and branches that the code can follow. For unit testing, developers will combine these approaches to build test cases. For user acceptance testing, test cases follow a black-box approach as the users/testers do not have insight into the underlying pinnings as to how a system works.</p>
+<p>Revisiting the definition of software testing from the <a class="reference external" href="http://www.swebok.org">Software Engineering Body of Knowledge</a>:</p>
+<blockquote>
+<div><p>Software testing consists of the dynamic verification that a program provides expected behaviors on a finite set of test cases, suitably selected from the usually infinite execution domain.</p>
+</div></blockquote>
+<p>The definition presents several interesting ideas:</p>
+<ol class="simple">
+<li><p>The input set quite often can be infinite.  Even for the simple examples above, we have endless input values - use different values in the decimal places for the parameters to the functions.</p></li>
+<li><p>We need to choose (create) test cases that are “suitably selected”.  In other words, what test cases are most likely to find potential issues, represent the range of input values, and execute all of the code.</p></li>
+</ol>
+<section id="black-box-testing-equivalence-classes">
+<h3>Black Box Testing: Equivalence Classes<a class="headerlink" href="#black-box-testing-equivalence-classes" title="Permalink to this headline">#</a></h3>
+<p>One strategy for black box testing is to divide the input values into different equivalence classes (partitions).  With this approach, we divide the input space into different regions and then select a representative value from each region.</p>
+<p>For example, U.S. zip codes are five digits long and must contain only numbers.. So we can divide this into the following classes:</p>
+<ul class="simple">
+<li><p>a string less than five characters in length (invalid)</p></li>
+<li><p>a string more than five characters in length (invalid)</p></li>
+<li><p>a string that is five characters long but has non-numeric characters present  (invalid)</p></li>
+<li><p>a string that is five characters long with only digits 0-9 present. (valid)</p></li>
+</ul>
+<p>Using these four classes, we assume inputs within each class are equivalent to each other. E.g., testing “” and “123” will be the same.  Similarly, no value exists for testing the 10,000 valid possibilities beyond just one example.</p>
+<p>With equivalence classes, the goal is not necessarily to create bad input values, but rather to identify values that can be used to limit the number of test cases created. For the zip code example, the non-numeric characters present class was created as the problem statement explicitly mentioned numeric characters only.</p>
+<p>As we use equivalence classes to create test cases, we</p>
+<ol class="simple">
+<li><p>Determine if there are any specified limits and conditions for input values.</p></li>
+<li><p>Break in the input space into different classes to create partitions:</p>
+<ol class="simple">
+<li><p>If the input space is specified as a range condition, then three classes are created: below the range (invalid), in the range (valid), and above the range (invalid).  For example, if the condition is an individual’s age must be between 18 and 65, the classes are below 18, 18 to 65, and above 65.</p></li>
+<li><p>If the input space is a given input, we have at least two classes:  valid input and invalid inputs.</p></li>
+<li><p>If we look at membership within a collection, we have two equivalence classes: the member exists or the member does not exist.  However, if members are treated differently, then additional partitions need to be defined based upon those behaviors.</p></li>
+<li><p>For Boolean values, we have two classes: <code class="docutils literal notranslate"><span class="pre">True</span></code> and <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
+</ol>
+</li>
+<li><p>Write a test case that tests each range’s “middle” input values.</p></li>
+</ol>
+<p>Examples:</p>
+<ul>
+<li><p>We could have a business rule that stock symbols must be between 1 and 5 characters in length.  With these, we would create equivalence classes looking at strings that are 0, 3, and 7 characters in length.</p></li>
+<li><p>Based on temperature and pressure, elements and other substances exist in one of three states - solid, liquid, and gas. Therefore, we would define equivalence classes for the input ranges to test each state.</p></li>
+<li><p>The following table presents the 2022 U.S. Federal Tax Brackets:</p>
+<table class="colwidths-auto table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Income</p></th>
+<th class="text-align:left head"><p>Tax</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>&lt;= <span class="math notranslate nohighlight">\(\$\)</span>10,275</p></td>
+<td class="text-align:left"><p>10% of the taxable income</p></td>
+</tr>
+<tr class="row-odd"><td><p>&gt; <span class="math notranslate nohighlight">\(\$\)</span>10,275 and &lt;= <span class="math notranslate nohighlight">\(\$\)</span>41,775</p></td>
+<td class="text-align:left"><p><span class="math notranslate nohighlight">\(\$\)</span>1,027.50 plus 12% of the excess over <span class="math notranslate nohighlight">\(\$\)</span>10,275</p></td>
+</tr>
+<tr class="row-even"><td><p>&gt; <span class="math notranslate nohighlight">\(\$\)</span>41,775 and &lt;= <span class="math notranslate nohighlight">\(\$\)</span>89,075</p></td>
+<td class="text-align:left"><p><span class="math notranslate nohighlight">\(\$\)</span>4,807.50 plus 22% of the excess over <span class="math notranslate nohighlight">\(\$\)</span>41,775</p></td>
+</tr>
+<tr class="row-odd"><td><p>&gt; <span class="math notranslate nohighlight">\(\$\)</span>89,075 and &lt;= <span class="math notranslate nohighlight">\(\$\)</span>170,050</p></td>
+<td class="text-align:left"><p><span class="math notranslate nohighlight">\(\$\)</span>15,213.50 plus 24% of the excess over <span class="math notranslate nohighlight">\(\$\)</span>89,075</p></td>
+</tr>
+<tr class="row-even"><td><p>&gt; <span class="math notranslate nohighlight">\(\$\)</span>170,050 and &lt;= <span class="math notranslate nohighlight">\(\$\)</span>215,950</p></td>
+<td class="text-align:left"><p><span class="math notranslate nohighlight">\(\$\)</span>34,647.50 plus 32% of the the excess over <span class="math notranslate nohighlight">\(\$\)</span>170,050</p></td>
+</tr>
+<tr class="row-odd"><td><p>&gt; <span class="math notranslate nohighlight">\(\$\)</span>215,950 and &lt;= <span class="math notranslate nohighlight">\(\$\)</span>539,900</p></td>
+<td class="text-align:left"><p><span class="math notranslate nohighlight">\(\$\)</span>49,335.50 plus 35% of the excess over <span class="math notranslate nohighlight">\(\$\)</span>215,950</p></td>
+</tr>
+<tr class="row-even"><td><p>&gt; <span class="math notranslate nohighlight">\(\$\)</span>539,900</p></td>
+<td class="text-align:left"><p><span class="math notranslate nohighlight">\(\$\)</span>162,718 plus 37% of the excess over $539,900</p></td>
+</tr>
+</tbody>
+</table>
+<p>We would use seven equivalence classes to create test cases with these tax brackets. We choose a value in the middle of each range to represent that test case.</p>
+</li>
+</ul>
+</section>
+<section id="black-box-testing-boundary-value-analysis">
+<h3>Black Box Testing: Boundary Value Analysis<a class="headerlink" href="#black-box-testing-boundary-value-analysis" title="Permalink to this headline">#</a></h3>
+<p>Boundary value analysis (boundary testing) is another black box testing strategy that complements equivalence classes. Programmers often make mistakes at the boundaries of input ranges. For example, they may use just a less than <code class="docutils literal notranslate"><span class="pre">&lt;</span></code> comparison operator rather than a less than equals <code class="docutils literal notranslate"><span class="pre">&lt;=</span></code> comparison operator. As such, we create test cases that are just below the boundary, on the boundary, and just above the boundary.</p>
+<p>For testing the US Federal tax brackets, we would use:
+<span class="math notranslate nohighlight">\(\$\)</span>10,274, <span class="math notranslate nohighlight">\(\$\)</span>10,275, <span class="math notranslate nohighlight">\(\$\)</span>10,276, <span class="math notranslate nohighlight">\(\$\)</span>41,774, <span class="math notranslate nohighlight">\(\$\)</span>41,775, <span class="math notranslate nohighlight">\(\$\)</span>41,776, <span class="math notranslate nohighlight">\(\$\)</span>89,074, <span class="math notranslate nohighlight">\(\$\)</span>89,075, <span class="math notranslate nohighlight">\(\$\)</span>89,076,
+<span class="math notranslate nohighlight">\(\$\)</span>170,049, <span class="math notranslate nohighlight">\(\$\)</span>170,050, <span class="math notranslate nohighlight">\(\$\)</span>170,051, <span class="math notranslate nohighlight">\(\$\)</span>215,949, <span class="math notranslate nohighlight">\(\$\)</span>215,950, <span class="math notranslate nohighlight">\(\$\)</span>215,951, <span class="math notranslate nohighlight">\(\$\)</span>539,899, <span class="math notranslate nohighlight">\(\$\)</span>539,900, and
+<span class="math notranslate nohighlight">\(\$\)</span>539,901.</p>
+<p>Whew,  no one ever said U.S. Federal Taxes were easy.  As a side note, payroll is a surprisingly challenging problem domain. Systems have to deal with various employee types, salaries, and pay mechanisms, but they  also have to consider benefits (e.g., 401k) and taxes (country, state, local).</p>
+<p>Another example would be looking at the states (solid, liquid, and gas) of matter. At less than 0 degrees Celsius, water becomes solid. Between 0 degrees Celsius and 100 degrees Celsius, water exists as a liquid. Above 100 degrees Celsius, water becomes a gas. So now, we have -1, 0, 1, 99, 100, and 101 as boundary possibilities.</p>
+<p>As numbers go from negative to positive (-1, 0, -1) is another good location for boundary testing.</p>
+<p>For collections, we would look at if the collection was empty or a single member.</p>
+<p>For lists, look at the starting and ending indexes.</p>
+</section>
+<section id="white-box-testing-coverage">
+<h3>White Box Testing: Coverage<a class="headerlink" href="#white-box-testing-coverage" title="Permalink to this headline">#</a></h3>
+<p>With white box testing, developers examine the source to create test cases. The immediate advantage is the ability to look at the different conditionals within the code and write specific test cases against those conditionals. More importantly, the primary consideration with white box testing is test coverage - having a set of test cases that execute all possible code. To determine how much of the code does execute, we look at several different levels of test coverage:</p>
+<ul class="simple">
+<li><p>statement</p></li>
+<li><p>decision (branch)</p></li>
+<li><p>paths</p></li>
+</ul>
+<p>To help define and understand these coverage concepts, consider the following function <code class="docutils literal notranslate"><span class="pre">calculate_price()</span></code>:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">calculate_price</span><span class="p">(</span><span class="n">stock_price</span><span class="p">,</span> <span class="n">num_items</span><span class="p">,</span> <span class="n">discount</span><span class="p">):</span>
+    <span class="n">quantity_discount</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+    <span class="k">if</span> <span class="n">num_items</span> <span class="o">&gt;=</span> <span class="mi">5</span><span class="p">:</span>
+        <span class="n">quantity_discount</span> <span class="o">=</span> <span class="mi">10</span><span class="p">;</span>
+    <span class="k">elif</span> <span class="n">num_items</span> <span class="o">&gt;=</span> <span class="mi">10</span><span class="p">:</span>          <span class="c1">#ordering mistake deliberately placed in code</span>
+        <span class="n">quantity_discount</span> <span class="o">=</span> <span class="mi">15</span><span class="p">;</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">quantity_discount</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">if</span> <span class="n">discount</span> <span class="o">&gt;</span> <span class="n">quantity_discount</span><span class="p">:</span>
+        <span class="n">quantity_discount</span> <span class="o">=</span> <span class="n">discount</span>
+
+    <span class="n">result</span> <span class="o">=</span> <span class="n">stock_price</span><span class="o">/</span><span class="mf">100.0</span> <span class="o">*</span> <span class="p">(</span><span class="mi">100</span><span class="o">-</span><span class="n">quantity_discountquant</span><span class="p">)</span> <span class="o">*</span> <span class="n">num_items</span><span class="p">;</span>
+
+    <span class="k">return</span> <span class="n">result</span><span class="p">;</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>From this code, we can create a <a class="reference external" href="https://en.wikipedia.org/wiki/Control-flow_graph">control-flow graph</a>, which is a graphical representation of the paths that execution may take through a program. Each node represents a block - a piece of code - that executes as a single unit. The edges represent decisions (or jumps with iteration) in the control flow. The primary difference between a control-flow graph and a flowchart is that the decision node is combined with the predecessor node (if there is only one) as both execute as a unit.</p>
+<p><img alt="" src="../_images/calculate_price_label.png" /></p>
+<p>For full statement coverage, each node must execute. The function does not use the parameter <code class="docutils literal notranslate"><span class="pre">stock_price</span></code> in any conditionals, so we can keep that value constant. We need to use three different values (0, 5, 10) of <code class="docutils literal notranslate"><span class="pre">num_items</span></code> to execute the first set of conditionals. Then we need at least one of the test cases (or a new one) where the discount value is higher than the computed quantity discount. When we test <code class="docutils literal notranslate"><span class="pre">num_items</span></code> =10, we will set <code class="docutils literal notranslate"><span class="pre">discount</span></code> = 20.</p>
+<p>However, after walking through the test case of num_items = 10, we realize that the conditional in node “2” never evaluates to <code class="docutils literal notranslate"><span class="pre">True</span></code>. After executing the three test cases, we can see through coverage analysis that node “4” never executes.  Hence, we can see that a logic error exists.  The statement coverage metric is 87.5% (7/8).</p>
+<ul class="simple">
+<li><p>For <code class="docutils literal notranslate"><span class="pre">num_items</span></code> = 0 and <code class="docutils literal notranslate"><span class="pre">discount</span></code> = 0, we execute nodes 1, 2, 5, 6, 8</p></li>
+<li><p>For <code class="docutils literal notranslate"><span class="pre">num_items</span></code> = 5 and <code class="docutils literal notranslate"><span class="pre">discount</span></code> = 0, we execute nodes 1, 3, 6, 8</p></li>
+<li><p>For <code class="docutils literal notranslate"><span class="pre">num_items</span></code> =10 and <code class="docutils literal notranslate"><span class="pre">discount</span></code> = 20, we execute nodes 1, 2, 5, 6, 7, 8</p></li>
+</ul>
+<p>Decision coverage requires executing all of the possible outcomes of decisions within the program. Using the control-flow graph, this requires traversing each edge in the graph. Using the same set of test cases:</p>
+<ul class="simple">
+<li><p>For <code class="docutils literal notranslate"><span class="pre">num_items</span></code> = 0 and <code class="docutils literal notranslate"><span class="pre">discount</span></code> = 0, we follow edges B, D, G, I</p></li>
+<li><p>For <code class="docutils literal notranslate"><span class="pre">num_items</span></code> = 5 and <code class="docutils literal notranslate"><span class="pre">discount</span></code> = 0, we follow edges A, E, I</p></li>
+<li><p>For <code class="docutils literal notranslate"><span class="pre">num_items</span></code> =10 and <code class="docutils literal notranslate"><span class="pre">discount</span></code> = 20, we follow edges B, D, G, H, J</p></li>
+</ul>
+<p>As before, no possibility exists to follow edges C and F. The branch coverage metric is 80% (8/10).</p>
+<p>Path coverage requires the test cases to follow all possible paths through the control flow graph.<br />
+For paths, we have six possibilities.</p>
+<ul class="simple">
+<li><p>A E H J</p></li>
+<li><p>A E I</p></li>
+<li><p>B C F H J</p></li>
+<li><p>B C F I</p></li>
+<li><p>B D G H J</p></li>
+<li><p>B D G I</p></li>
+</ul>
+<p>One way to compute the total number of paths is to examine the “independent” conditionals within the program.  In this example, our first conditional had three possibilities, while the second conditional had two possibilities. <span class="math notranslate nohighlight">\( 2 * 3 = 6 \)</span></p>
+<p>The number of paths can grow to become very large. For example, the U.S. Federal Tax Bracket has seven initial possibilities assuming we only looked at just the income. Four independent <code class="docutils literal notranslate"><span class="pre">if</span></code> statements within a function creates <span class="math notranslate nohighlight">\(2^4(16)\)</span> possibilities - exponential growth (YIKES!). As you can see, getting to 100% path coverage can become overwhelming with nontrivial code.</p>
+<p>Also, realize that these coverage metrics can be misleading. One test case alone (<code class="docutils literal notranslate"><span class="pre">num_items</span></code> =10 and <code class="docutils literal notranslate"><span class="pre">discount</span></code> = 20) executes 6 of 8 nodes (statements) and 5 of 10 edges (decisions/branches). Assuming, we corrected the code to order the conditionals correctly in the first check:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>    <span class="k">if</span> <span class="n">num_items</span> <span class="o">&gt;=</span> <span class="mi">10</span><span class="p">:</span>
+        <span class="n">quantity_discount</span> <span class="o">=</span> <span class="mi">15</span><span class="p">;</span>
+    <span class="k">elif</span> <span class="n">num_items</span> <span class="o">&gt;=</span> <span class="mi">5</span><span class="p">:</span>       
+        <span class="n">quantity_discount</span> <span class="o">=</span> <span class="mi">10</span><span class="p">;</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">quantity_discount</span> <span class="o">=</span> <span class="mi">0</span>    
+</pre></div>
+</div>
+<p>Our three test cases would then have 100% statement and 100% decision coverage. Assuming we add another three test cases to get to 100% path coverage, it may still be possible to have issues with the code.  What happens when the <code class="docutils literal notranslate"><span class="pre">discount</span></code> is greater than or equal to 100?  Are we giving away products as well as handing out money?</p>
+<p>Additionally, coverage tools only evaluate whether or not code executes - they do not evaluate whether a test case is beneficial. As a result, you can have test cases that execute quite a bit of code but do not perform worthwhile tests or have meaningful assertions. Combining both black box test strategies and white box strategies helps to overcome such gaps in test cases.</p>
+</section>
+</section>
+<section id="testing-strategies">
+<h2>Testing Strategies<a class="headerlink" href="#testing-strategies" title="Permalink to this headline">#</a></h2>
+<p>Many different strategies exist for developing test cases. Paul Gries, Jennifer Campbell, and Jason Montojo presented these strategies:</p>
+<ol class="simple">
+<li><p>Think about size. When a test involves a collection such as a list, string, dictionary, or file, you need to do the following:</p></li>
+<li><p>Test the empty collection.</p></li>
+<li><p>Test a collection with one item in it.</p></li>
+<li><p>Test a general case with several items.</p></li>
+<li><p>Test the smallest interesting case, such as sorting a list containing two values.</p></li>
+<li><p>Think about dichotomies. A dichotomy is a contrast between two things. Examples of dichotomies are empty/full, even/odd, positive/negative, and alphabetic/nonalphabetic. If a function deals with two or more different categories or situations, make sure you test all of them.</p></li>
+<li><p>Think about boundaries. If a function behaves differently around a particular boundary or threshold, test exactly that boundary case.</p></li>
+<li><p>Think about order. If a function behaves differently when values appear in different orders, identify those orders and test each one of them. For the sorting example mentioned earlier, you’ll want one test case where the items are in order and one where they are not.</p></li>
+</ol>
+<p>Source: Paul Gries, Jennifer Campbell, and Jason Montojo. 2017. <em>Practical Programming: An Introduction to Computer Science Using Python 3.6 (3rd. ed.)</em>. Pragmatic Bookshelf.</p>
+<p>Andrew Hunt and David Thomas created an acronym: CORRECT</p>
+<ul class="simple">
+<li><p>Conformance: Does the value conform to an expected format and type?</p></li>
+<li><p>Ordering: Is the set of values ordered or unordered as appropriate?</p></li>
+<li><p>Range: Is the value within reasonable minimum and maximum values?</p></li>
+<li><p>Reference: Does the code reference anything external that is not under the direct control of the code itself?</p></li>
+<li><p>Existence: Does the value exist (is it non-null, nonzero, present in a set, and so on)?</p></li>
+<li><p>Cardinality: Are there exactly enough values?</p></li>
+<li><p>Time (absolute and relative): Is everything happening in order? At the right time? In time?</p></li>
+</ul>
+<p>Source: Andrew Hunt and David Thomas. 2003. <em>Pragmatic Unit Testing in Java with JUnit</em>. The Pragmatic Programmers.</p>
+<p>Some additional guidelines to consider:</p>
+<ul class="simple">
+<li><p>Choose inputs to force the system to generate all error messages</p></li>
+<li><p>Choose inputs to force the system to raise exceptions</p></li>
+<li><p>Test both the “happy” paths as well as as the negative paths.  The “happy” path is the program’s execution assumming no errors exist.</p></li>
+<li><p>Execute APIs with different orderings</p></li>
+<li><p>Look for inputs that may cause overflow issues.  Use extremely large or small values.</p></li>
+<li><p>Look for “off by one” situations, which often occur with lists and boundary values.</p></li>
+<li><p>For data, what happens if you have too many characters or fields on a line?  too few characters or fields?  not enough lines (records) in the file?  too many lines (records) in the file?</p></li>
+<li><p>For sequences/lists of data items, what happens when those items cross boundaries (e.g., 0 or another value identified in boundary value analysis)?</p></li>
+</ul>
+<div style="border: 3px solid black;padding: 10px; border-radius: 10px;">
+    <b>Testing Miss:</b>
+One of the testing misses that one of the authors witnessed looked at checking the 401k deductions that 
+individual could make.  By law, this value is limited to $\$$27,000 for individuals over the age of 50.  While running the code in production, the process failed as one employee (the company CEO) reached the limit on the first paycheck of year.
+</div></section>
+<section id="how-much-testing">
+<h2>How Much Testing?<a class="headerlink" href="#how-much-testing" title="Permalink to this headline">#</a></h2>
+<p>Writing a comprehensive test suite is a time-consuming effort. Unfortunately, how much testing is required is project dependent. Much depends upon the confidence needed that the code is correct. Little testing may be necessary for throw-away code that may be used once or to evaluate a particular design choice. For code used in mission(business) critical systems, much more confidence is needed that the code is correct; therefore, you need to build more test cases. Ideally, you should aim for 100% decision coverage. Testing is an investment that will save you time and resources. You should be able to find issues sooner and confidently make future code changes without breaking existing functionality.</p>
+<p>Very little exists in the literature (academic papers and books) for guidelines.  Fred Books, in his seminal book, <em>The Mythical Man-Month: Essays on Software Engineering</em>, presented this schedule breakdown:</p>
+<ul class="simple">
+<li><p>1/3 design</p></li>
+<li><p>1/6 coding</p></li>
+<li><p>1/2 testing (broken down evenly between unit testing and system testing)</p></li>
+</ul>
+<p>Source: F. P. Brooks, Jr., <em>The Mythical Man-Month: Essays on Software Engineering</em>, Anniversary Edition, Boston: Addison-Wesley, 1995.</p>
+<p>Final thoughts:</p>
+<ul class="simple">
+<li><p>Test early: start testing as soon as parts are implemented</p></li>
+<li><p>Test often: running tests at every reasonable opportunity</p></li>
+</ul>
+</section>
+<section id="other-testing-frameworks">
+<h2>Other Testing Frameworks<a class="headerlink" href="#other-testing-frameworks" title="Permalink to this headline">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">unittest</span></code> is not the only test framework available for Python. Python’s standard library contains <code class="docutils literal notranslate"><span class="pre">unittest</span></code>.  The framework also matches up similarly to the widely-used JUnit framework for Java.</p>
+<p>Other frameworks to examine:</p>
+<ul class="simple">
+<li><p>Pytest: <a class="reference external" href="https://docs.pytest.org/">https://docs.pytest.org/</a></p></li>
+<li><p>Hypothesis: <a class="reference external" href="https://hypothesis.readthedocs.io/">https://hypothesis.readthedocs.io/</a></p></li>
+</ul>
+</section>
+<section id="other-testing-approaches">
+<h2>Other Testing Approaches<a class="headerlink" href="#other-testing-approaches" title="Permalink to this headline">#</a></h2>
+<p>You should also be familiar with regression testing and reviews.</p>
+<section id="regression-testing">
+<h3>Regression Testing<a class="headerlink" href="#regression-testing" title="Permalink to this headline">#</a></h3>
+<p><em>Regression Testing</em> is the re-execution of a set of tests to ensure that some change has not created an unintended side effect through breaking other parts of the system.  Generally, regression testing will be performed on system after any type of a change prior to deployment or distribution.  These changes include, but are not limited to fixing defects, new functionality, and configuration changes.  Ideally, we want to perform these regression test automatically as discussed in this notebook with testing frameworks.  Quite frequently, project teams will establish regression tests to execute at specific times - such as</p>
+<ul class="simple">
+<li><p>after every successful compile (may be problematic for large systems due to execution time)</p></li>
+<li><p>as part of the code check-in process to a code management system.</p></li>
+<li><p>on a regular schedule (nightly/weekly)</p></li>
+</ul>
+<p>In certain circumstances, manual verification may be necessary.  However, as with testing in general, manual regression testing is strongly discouraged due to the repeated effort involved.</p>
+</section>
+<section id="reviews">
+<h3>Reviews<a class="headerlink" href="#reviews" title="Permalink to this headline">#</a></h3>
+<p>Reviews are a prevalent quality assurance technique performed at any point in the software development process. For instance, during the requirements and design phases, team meetings may be held to walk through the proposed documents to examine them for both completeness and correctness.</p>
+<p>Developers and project teams widely utilize code reviews to improve software quality. By having another developer examine the source directly, that developer may be able to find issues missed by the original developer or suggest alternative improvements. In addition, an ancillary benefit exists in that reviewers become familiar with the changes, increasing their knowledge of the system. Reviewers can also act as mentors to the developers whose code is under review. Several different ways exist to perform code reviews:</p>
+<ul class="simple">
+<li><p>Informal</p></li>
+<li><p>Inspection Meeting</p></li>
+<li><p>Change-based</p></li>
+<li><p>Tool-supported</p></li>
+</ul>
+<p>For informal reviews, developers either collaborate through email or in person to walk through the code. Inspection meetings are much more formal. In these cases, a developer will send out a notice with the proposed changes. Reviewers will then inspect the changes. A meeting will then occur where the developer will walk through the code and the reviewers will provide commentary. In change-based reviews as part of the process of updating code in a code management system (e.g., Git), other developers will review the changes and provide commentary in the change(pull) request or issue log. Reviewers can also utilize tools to support their reviews. These tools perform static analysis of the code to find potential problems (e.g., an input value used before any validation) or check the source code to ensure the code follows appropriate style guidelines.</p>
+</section>
+</section>
+<section id="case-study-revisiting-the-mortgage-affordability">
+<h2>Case Study: Revisiting the Mortgage Affordability<a class="headerlink" href="#case-study-revisiting-the-mortgage-affordability" title="Permalink to this headline">#</a></h2>
+<p>In this section we revisit Mortgage Affordability Calculation from the Functions notebook. Our goal here is two-fold:</p>
+<ol class="simple">
+<li><p>Making the code more robust through error handling and input validation</p></li>
+<li><p>Throughly perform unit testing on the code</p></li>
+</ol>
+<p>Below is the code updated to include error handling code and input validation. The code has been refactored(improved) to make testing easier. The input validation has been separated from receiving input from the user. This separation makes testing the validation feasible.  The separation also allows the validation logic to be reused elsewhere. We have also encapsulated the processing code to return the output rather than directly printing the output. Again, this makes this portion easier to test.  You will also notice that we have not tested <code class="docutils literal notranslate"><span class="pre">input()</span></code> and <code class="docutils literal notranslate"><span class="pre">print()</span></code> - as these are built-in Python functions, we assume that they work appropriately. Such assumptions may not hold true universally. In later notebooks, we will present the concept of “mocking” that allows validating results from built-in functions and externally developed code. You should also pay attention to how exceptions were tested and handled.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">input_annual_gross_income</span><span class="p">():</span> 
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">user_value</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter your annual gross income:&quot;</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">validate_positive_integer</span><span class="p">(</span><span class="n">user_value</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">ve</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">ve</span><span class="p">)</span>
+            
+
+<span class="k">def</span> <span class="nf">validate_positive_integer</span><span class="p">(</span><span class="n">test_value</span><span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">test_value</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">result</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">result</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">()</span>   <span class="c1"># we replace this value error with the one raised in the except clause</span>
+    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;You must enter an integer greater than zero. Do not use any commas or other separating characters.&quot;</span><span class="p">)</span>
+    
+<span class="k">def</span> <span class="nf">input_credit_score</span><span class="p">():</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">user_value</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter your credit score (0-850):&quot;</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">validate_integer_range</span><span class="p">(</span><span class="n">user_value</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">850</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">ve</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">ve</span><span class="p">)</span>
+
+
+<span class="k">def</span> <span class="nf">validate_integer_range</span><span class="p">(</span><span class="n">test_value</span><span class="p">,</span><span class="n">start_value</span><span class="p">,</span><span class="n">end_value</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">end_value</span> <span class="o">&lt;</span> <span class="n">start_value</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;range specified in wrong order&quot;</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">test_value</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">start_value</span> <span class="o">&lt;=</span> <span class="n">result</span> <span class="o">&lt;=</span> <span class="n">end_value</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">result</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">()</span>     <span class="c1"># replaced in except clause, which catches this one.</span>
+    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;You must enter an integer between </span><span class="si">{:d}</span><span class="s2"> and </span><span class="si">{:d}</span><span class="s2">. &quot;</span> \
+                         <span class="s2">&quot;Do not use any commas or other separating characters.&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">start_value</span><span class="p">,</span><span class="n">end_value</span><span class="p">))</span>
+
+
+<span class="k">def</span> <span class="nf">input_down_payment</span><span class="p">():</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">user_value</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter the amount of money you have available for a down payment:&quot;</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">validate_positive_integer</span><span class="p">(</span><span class="n">user_value</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">ve</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">ve</span><span class="p">)</span>
+
+
+<span class="k">def</span> <span class="nf">is_eligible_for_loan</span><span class="p">(</span><span class="n">credit_score</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">credit_score</span> <span class="o">&gt;=</span> <span class="mi">500</span>
+
+<span class="k">def</span> <span class="nf">compute_annual_percentage_rate</span><span class="p">(</span><span class="n">credit_score</span><span class="p">,</span> <span class="n">base_apr</span><span class="p">):</span>
+    <span class="c1"># should check that the credit score is between 500 and 850</span>
+    <span class="k">if</span> <span class="n">credit_score</span> <span class="o">&gt;=</span> <span class="mi">700</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span><span class="mi">850</span> <span class="o">-</span> <span class="n">credit_score</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.0001</span> <span class="o">+</span> <span class="n">base_apr</span>
+    <span class="k">elif</span> <span class="n">credit_score</span> <span class="o">&gt;=</span> <span class="mi">600</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span><span class="mi">850</span> <span class="o">-</span> <span class="n">credit_score</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.0002</span> <span class="o">+</span> <span class="n">base_apr</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span><span class="mi">850</span> <span class="o">-</span> <span class="n">credit_score</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.0003</span> <span class="o">+</span> <span class="n">base_apr</span>
+
+<span class="k">def</span> <span class="nf">compute_max_payment</span><span class="p">(</span><span class="n">annual_gross_income</span><span class="p">):</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">annual_gross_income</span> <span class="o">*</span> <span class="mf">.28</span> <span class="o">/</span> <span class="mi">12</span>  <span class="c1"># max monthly payment is 28% of income</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">result</span> <span class="o">-</span> <span class="mi">1000</span><span class="o">/</span><span class="mi">12</span>                <span class="c1"># substract homeowners insurance</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">result</span> <span class="o">-</span> <span class="mi">5000</span><span class="o">/</span><span class="mi">12</span>                <span class="c1"># substract property tax</span>
+    <span class="k">return</span> <span class="n">result</span>
+
+<span class="k">def</span> <span class="nf">compute_principal</span><span class="p">(</span><span class="n">payment</span><span class="p">,</span> <span class="n">terms_per_year</span><span class="p">,</span> <span class="n">annual_interest_rate</span><span class="p">,</span> <span class="n">years</span><span class="p">):</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">payment</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span><span class="o">-</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">annual_interest_rate</span><span class="o">/</span><span class="n">terms_per_year</span><span class="p">)</span><span class="o">**</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span> <span class="o">*</span> <span class="n">years</span> <span class="o">*</span> <span class="n">terms_per_year</span><span class="p">))</span><span class="o">/</span> <span class="p">(</span> <span class="n">annual_interest_rate</span><span class="o">/</span><span class="n">terms_per_year</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">result</span>
+
+<span class="k">def</span> <span class="nf">compute_max_home_price</span><span class="p">(</span><span class="n">principal</span><span class="p">,</span> <span class="n">down_payment</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">principal</span> <span class="o">+</span> <span class="n">down_payment</span>
+
+<span class="k">def</span> <span class="nf">create_message_max_home_purchase</span><span class="p">(</span><span class="n">amount</span><span class="p">,</span><span class="n">apr</span><span class="p">):</span>
+    <span class="k">return</span> <span class="s2">&quot;Congratulations, you can afford a house worth $</span><span class="si">{:,.2f}</span><span class="s2"> with a </span><span class="si">{:.2f}% lo</span><span class="s2">an.&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">amount</span><span class="p">,</span><span class="n">apr</span><span class="o">*</span><span class="mi">100</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">main</span><span class="p">():</span>
+    <span class="n">agi</span> <span class="o">=</span> <span class="n">input_annual_gross_income</span><span class="p">()</span>
+    <span class="n">credit_score</span> <span class="o">=</span> <span class="n">input_credit_score</span><span class="p">()</span>
+    <span class="n">down_payment</span> <span class="o">=</span> <span class="n">input_down_payment</span><span class="p">()</span>
+    <span class="n">output</span> <span class="o">=</span> <span class="n">process</span><span class="p">(</span><span class="n">agi</span><span class="p">,</span><span class="n">credit_score</span><span class="p">,</span><span class="n">down_payment</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>
+
+<span class="k">def</span> <span class="nf">process</span><span class="p">(</span><span class="n">agi</span><span class="p">,</span><span class="n">credit_score</span><span class="p">,</span><span class="n">down_payment</span><span class="p">):</span>
+    <span class="n">base_apr</span> <span class="o">=</span> <span class="mf">0.03</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">is_eligible_for_loan</span><span class="p">(</span><span class="n">credit_score</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">&quot;Your credit score is too low to qualify for a mortgage.&quot;</span><span class="p">;</span>
+    <span class="n">apr</span> <span class="o">=</span> <span class="n">compute_annual_percentage_rate</span><span class="p">(</span><span class="n">credit_score</span><span class="p">,</span> <span class="n">base_apr</span><span class="p">)</span>
+    <span class="n">max_payment</span> <span class="o">=</span> <span class="n">compute_max_payment</span><span class="p">(</span><span class="n">agi</span><span class="p">)</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">max_payment</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">agi</span> <span class="o">&lt;</span> <span class="mi">6000</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">&quot;You do not make enough to pay homeowners insurance and property taxes.&quot;</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">&quot;You do not make enough money to qualify for a loan.&quot;</span>
+    <span class="n">loan_principal</span> <span class="o">=</span> <span class="n">compute_principal</span><span class="p">(</span><span class="n">max_payment</span><span class="p">,</span><span class="mi">12</span><span class="p">,</span> <span class="n">apr</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
+    <span class="n">max_home_price</span> <span class="o">=</span> <span class="n">compute_max_home_price</span><span class="p">(</span><span class="n">loan_principal</span><span class="p">,</span> <span class="n">down_payment</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">create_message_max_home_purchase</span><span class="p">(</span><span class="n">max_home_price</span><span class="p">,</span><span class="n">apr</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">TestAffordabilityInputs</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">test_validate_positive_integer</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">error_message</span> <span class="o">=</span> <span class="s2">&quot;You must enter an integer greater than zero. Do not use any commas or other separating characters.&quot;</span>
+
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">Exception</span><span class="p">)</span> <span class="k">as</span> <span class="n">context</span><span class="p">:</span>
+            <span class="n">validate_positive_integer</span><span class="p">(</span><span class="s2">&quot;asd&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="p">)</span> <span class="o">==</span> <span class="ne">ValueError</span><span class="p">,</span><span class="s2">&quot;Wrong exception type raised&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">error_message</span><span class="p">,</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">Exception</span><span class="p">)</span> <span class="k">as</span> <span class="n">context</span><span class="p">:</span>
+            <span class="n">validate_positive_integer</span><span class="p">(</span><span class="s2">&quot;0&quot;</span><span class="p">)</span>     
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="p">)</span> <span class="o">==</span> <span class="ne">ValueError</span><span class="p">,</span><span class="s2">&quot;Wrong exception type raised&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">error_message</span><span class="p">,</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">validate_positive_integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="mi">1</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">validate_positive_integer</span><span class="p">(</span><span class="s2">&quot;100000&quot;</span><span class="p">),</span><span class="mi">100000</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">test_validate_integer_range</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">error_message</span> <span class="o">=</span> <span class="s2">&quot;You must enter an integer between 0 and 850. Do not use any commas or other separating characters.&quot;</span>
+
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">Exception</span><span class="p">)</span> <span class="k">as</span> <span class="n">context</span><span class="p">:</span>
+            <span class="n">validate_integer_range</span><span class="p">(</span><span class="s2">&quot;asd&quot;</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">850</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="p">)</span> <span class="o">==</span> <span class="ne">ValueError</span><span class="p">,</span><span class="s2">&quot;Wrong exception type raised&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">error_message</span><span class="p">,</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">Exception</span><span class="p">)</span> <span class="k">as</span> <span class="n">context</span><span class="p">:</span>
+            <span class="n">validate_integer_range</span><span class="p">(</span><span class="s2">&quot;-1&quot;</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">850</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="p">)</span> <span class="o">==</span> <span class="ne">ValueError</span><span class="p">,</span><span class="s2">&quot;Wrong exception type raised&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">error_message</span><span class="p">,</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">Exception</span><span class="p">)</span> <span class="k">as</span> <span class="n">context</span><span class="p">:</span>
+            <span class="n">validate_integer_range</span><span class="p">(</span><span class="s2">&quot;851&quot;</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">850</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="p">)</span> <span class="o">==</span> <span class="ne">ValueError</span><span class="p">,</span><span class="s2">&quot;Wrong exception type raised&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">error_message</span><span class="p">,</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">Exception</span><span class="p">)</span> <span class="k">as</span> <span class="n">context</span><span class="p">:</span>
+            <span class="n">validate_integer_range</span><span class="p">(</span><span class="s2">&quot;425&quot;</span><span class="p">,</span><span class="mi">850</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="p">)</span> <span class="o">==</span> <span class="ne">RuntimeError</span><span class="p">,</span><span class="s2">&quot;Wrong exception type raised&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="s2">&quot;range specified in wrong order&quot;</span><span class="p">,</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>        
+        
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">validate_integer_range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">850</span><span class="p">),</span><span class="mi">0</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">validate_integer_range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">850</span><span class="p">),</span><span class="mi">1</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">validate_integer_range</span><span class="p">(</span><span class="mi">425</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">850</span><span class="p">),</span><span class="mi">425</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">validate_integer_range</span><span class="p">(</span><span class="mi">850</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">850</span><span class="p">),</span><span class="mi">850</span><span class="p">)</span>
+            
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">TestAffordabilityLogic</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">test_is_eligible_for_loan</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">is_eligible_for_loan</span><span class="p">(</span><span class="mi">499</span><span class="p">),</span><span class="kc">False</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">is_eligible_for_loan</span><span class="p">(</span><span class="mi">500</span><span class="p">),</span><span class="kc">True</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">is_eligible_for_loan</span><span class="p">(</span><span class="mi">501</span><span class="p">),</span><span class="kc">True</span><span class="p">)</span>
+        
+    <span class="k">def</span> <span class="nf">test_compute_annual_percentage_rate</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">base_rate</span> <span class="o">=</span> <span class="mf">0.03</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">compute_annual_percentage_rate</span><span class="p">(</span><span class="mi">850</span><span class="p">,</span><span class="n">base_rate</span><span class="p">),</span><span class="n">base_rate</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">compute_annual_percentage_rate</span><span class="p">(</span><span class="mi">700</span><span class="p">,</span><span class="n">base_rate</span><span class="p">),</span><span class="n">base_rate</span><span class="o">+</span><span class="mf">0.0150</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">compute_annual_percentage_rate</span><span class="p">(</span><span class="mi">699</span><span class="p">,</span><span class="n">base_rate</span><span class="p">),</span><span class="n">base_rate</span><span class="o">+</span><span class="mf">0.0302</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">compute_annual_percentage_rate</span><span class="p">(</span><span class="mi">600</span><span class="p">,</span><span class="n">base_rate</span><span class="p">),</span><span class="n">base_rate</span><span class="o">+</span><span class="mf">0.0500</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertAlmostEqual</span><span class="p">(</span><span class="n">compute_annual_percentage_rate</span><span class="p">(</span><span class="mi">599</span><span class="p">,</span><span class="n">base_rate</span><span class="p">),</span><span class="n">base_rate</span><span class="o">+</span><span class="mf">0.0753</span><span class="p">,</span><span class="mi">4</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertAlmostEqual</span><span class="p">(</span><span class="n">compute_annual_percentage_rate</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span><span class="n">base_rate</span><span class="p">),</span><span class="n">base_rate</span><span class="o">+</span><span class="mf">0.105</span><span class="p">,</span><span class="mi">4</span><span class="p">)</span>
+        
+    <span class="k">def</span> <span class="nf">test_compute_max_payment</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">compute_max_payment</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="o">-</span><span class="mi">500</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertAlmostEqual</span><span class="p">(</span><span class="n">compute_max_payment</span><span class="p">(</span><span class="mi">21428</span><span class="p">),</span><span class="o">-</span><span class="mf">0.013</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertAlmostEqual</span><span class="p">(</span><span class="n">compute_max_payment</span><span class="p">(</span><span class="mi">21429</span><span class="p">),</span><span class="mf">0.01</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>        
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertAlmostEqual</span><span class="p">(</span><span class="n">compute_max_payment</span><span class="p">(</span><span class="mi">100000</span><span class="p">),</span><span class="mf">1833.33</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
+        
+    <span class="k">def</span> <span class="nf">test_compute_principal</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertAlmostEqual</span><span class="p">(</span><span class="n">compute_principal</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span><span class="mi">12</span><span class="p">,</span><span class="mf">0.03</span><span class="p">,</span><span class="mi">30</span><span class="p">),</span><span class="mf">237189.38</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>  <span class="c1"># manual calculate PV in MS excel</span>
+    
+    <span class="k">def</span> <span class="nf">test_max_home_price</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">compute_max_home_price</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span><span class="mi">1000</span><span class="p">),</span><span class="mi">2000</span><span class="p">)</span>
+        
+    <span class="k">def</span> <span class="nf">test_create_message_max</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">message</span> <span class="o">=</span> <span class="s2">&quot;Congratulations, you can afford a house worth $461,828.79 with a 4.50</span><span class="si">% lo</span><span class="s2">an.&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">create_message_max_home_purchase</span><span class="p">(</span><span class="mf">461828.794444</span><span class="p">,</span><span class="mf">0.045</span><span class="p">),</span><span class="n">message</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">TestAffordabilityProcess</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">test_credit_score_ineligible</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">process</span><span class="p">(</span><span class="mi">100000</span><span class="p">,</span><span class="mi">499</span><span class="p">,</span><span class="mi">100000</span><span class="p">),</span><span class="s2">&quot;Your credit score is too low to qualify for a mortgage.&quot;</span><span class="p">)</span>
+    <span class="k">def</span> <span class="nf">test_income_to_low_for_ins_tax</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">process</span><span class="p">(</span><span class="mi">5999</span><span class="p">,</span><span class="mi">700</span><span class="p">,</span><span class="mi">100000</span><span class="p">),</span><span class="s2">&quot;You do not make enough to pay homeowners insurance and property taxes.&quot;</span><span class="p">)</span>
+    <span class="k">def</span> <span class="nf">test_income_to_low_for_loan</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">process</span><span class="p">(</span><span class="mi">6000</span><span class="p">,</span><span class="mi">700</span><span class="p">,</span><span class="mi">10000</span><span class="p">),</span><span class="s2">&quot;You do not make enough money to qualify for a loan.&quot;</span><span class="p">)</span>
+    <span class="k">def</span> <span class="nf">test_process_good</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">process</span><span class="p">(</span><span class="mi">100000</span><span class="p">,</span><span class="mi">700</span><span class="p">,</span><span class="mi">100000</span><span class="p">),</span><span class="s2">&quot;Congratulations, you can afford a house worth $461,828.79 with a 4.50</span><span class="si">% lo</span><span class="s2">an.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">unittest</span><span class="o">.</span><span class="n">main</span><span class="p">(</span><span class="n">argv</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;unittest&#39;</span><span class="p">,</span><span class="s1">&#39;TestAffordabilityInputs&#39;</span><span class="p">,</span><span class="s1">&#39;TestAffordabilityLogic&#39;</span><span class="p">,</span><span class="s1">&#39;TestAffordabilityProcess&#39;</span><span class="p">],</span> 
+              <span class="n">verbosity</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">exit</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>test_validate_integer_range (__main__.TestAffordabilityInputs) ... 
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ok
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>test_validate_positive_integer (__main__.TestAffordabilityInputs) ... 
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ok
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>test_compute_annual_percentage_rate (__main__.TestAffordabilityLogic) ... 
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ok
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>test_compute_max_payment (__main__.TestAffordabilityLogic) ... 
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ok
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>test_compute_principal (__main__.TestAffordabilityLogic) ... 
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ok
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>test_create_message_max (__main__.TestAffordabilityLogic) ... 
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ok
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>test_is_eligible_for_loan (__main__.TestAffordabilityLogic) ... 
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ok
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>test_max_home_price (__main__.TestAffordabilityLogic) ... 
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ok
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>test_credit_score_ineligible (__main__.TestAffordabilityProcess) ... 
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ok
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>test_income_to_low_for_ins_tax (__main__.TestAffordabilityProcess) ... 
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ok
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>test_income_to_low_for_loan (__main__.TestAffordabilityProcess) ... 
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ok
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>test_process_good (__main__.TestAffordabilityProcess) ... 
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ok
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>----------------------------------------------------------------------
+Ran 12 tests in 0.004s
+
+OK
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x1039ea650&gt;
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Permalink to this headline">#</a></h2>
+<ol class="simple">
+<li><p>For the following problem, determine the equivalence classes and provide a representative value:  For orders below <span class="math notranslate nohighlight">\(\$\)</span>100,000 no discount is available.  For orders up to <span class="math notranslate nohighlight">\(\$\)</span>200,000, a discount of 10%.  For orders up to <span class="math notranslate nohighlight">\(\$\)</span>350,000, a discount of 15% is available.  For orders over <span class="math notranslate nohighlight">\(\$\)</span>350,000, a 20% is offered.</p></li>
+<li><p>For the values in the previous problem, what order values are needed to test the boundary conditions?</p></li>
+<li><p>What are the boundary values to test for the individual’s ‘s age must be between 18 and 65?</p></li>
+<li><p>Write the function <code class="docutils literal notranslate"><span class="pre">compute_price(order_total)</span></code> and create a <code class="docutils literal notranslate"><span class="pre">unittest</span></code> class for both the boundary conditions and equivalence classes.</p></li>
+<li><p>Write a function <code class="docutils literal notranslate"><span class="pre">strip_digits(str)</span></code> that removes any digits from the string parameter and then returns the result. Write a <code class="docutils literal notranslate"><span class="pre">unittest</span></code> class for the function.  You should test the following conditions:</p>
+<ul class="simple">
+<li><p>empty string</p></li>
+<li><p>string with no digits present</p></li>
+<li><p>string with only digits present</p></li>
+<li><p>string with a mixture of digits and other characters.</p></li>
+</ul>
+</li>
+<li><p>Given the following function, <code class="docutils literal notranslate"><span class="pre">median(l)</span></code>, which returns the median value for the items in a list, create a <code class="docutils literal notranslate"><span class="pre">unittest</span></code> class that has 100% statement coverage and 100% decision coverage.  How many paths are possible?</p></li>
+</ol>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">median</span><span class="p">(</span><span class="n">l</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Finds the median value of the list&quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">l</span><span class="p">:</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">s_list</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">l</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">s_list</span><span class="p">)</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">s_list</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">s_list</span><span class="p">)</span><span class="o">//</span><span class="mi">2</span><span class="p">]</span> 
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">s_list</span><span class="p">)</span><span class="o">//</span><span class="mi">2</span><span class="p">)</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="p">(</span><span class="n">s_list</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">s_list</span><span class="p">)</span><span class="o">//</span><span class="mi">2</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">s_list</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">s_list</span><span class="p">)</span><span class="o">//</span><span class="mi">2</span><span class="p">])</span><span class="o">/</span><span class="mi">2</span>
+        <span class="k">return</span> <span class="n">result</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;list empty&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><img alt="" src="../_images/median.png" /></p>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Permalink to this headline">#</a></h2>
+<p>[1] P. Bourque and R.E. Fairley, eds., <em>Guide to the Software Engineering Body of Knowledge, Version 3.0</em>, 2014. IEEE Computer Society, <a class="reference external" href="http://www.swebok.org">www.swebok.org</a></p>
+<pre>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            kernelName: "python3",
+            path: "./1-Core Python"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+              </div>
+              
+            </main>
+            <footer class="footer-article noprint">
+                
+    <!-- Previous / next buttons -->
+<div class='prev-next-area'>
+    <a class='left-prev' id="prev-link" href="20-Validation%2CExceptionsAndErrorHandling.html" title="previous page">
+        <i class="fas fa-angle-left"></i>
+        <div class="prev-next-info">
+            <p class="prev-next-subtitle">previous</p>
+            <p class="prev-next-title">Validation, Exceptions, and Error Handling</p>
+        </div>
+    </a>
+    <a class='right-next' id="next-link" href="22-Debugging.html" title="next page">
+    <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Debugging</p>
+    </div>
+    <i class="fas fa-angle-right"></i>
+    </a>
+</div>
+            </footer>
+        </div>
+    </div>
+    <div class="footer-content row">
+        <footer class="col footer"><p>
+  
+    By John Slankas<br/>
+  
+      &copy; Copyright 2022.<br/>
+</p>
+        </footer>
+    </div>
+    
+</div>
+
+
+      </div>
+    </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/pydata-sphinx-theme.js?digest=1999514e3f237ded88cf"></script>
+
+
+  </body>
+</html>
