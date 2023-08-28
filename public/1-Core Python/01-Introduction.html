@@ -565,12 +565,17 @@ search(query, tld=&#39;com&#39;, lang=&#39;en&#39;, tbs=&#39;0&#39;, safe=&#39;o
 </pre></div>
 </div>
 <p>This next cell displays the documentation associated with the type of <code class="docutils literal notranslate"><span class="pre">search_results</span></code>.</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
+<div class="cell tag_hide-output docutils container">
+<div class="cell_input above-output-prompt docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">help</span><span class="p">(</span><span class="n">search_results</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
+<details class="hide below-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell output</span>
+<span class="expanded">Hide code cell output</span>
+</summary>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Help on list object:
 
@@ -716,6 +721,7 @@ class list(object)
 </pre></div>
 </div>
 </div>
+</details>
 </div>
 <p>The following code block prints the number of entries in the list <code class="docutils literal notranslate"><span class="pre">search_result</span></code> followed by the entry in the first position.  For largely historical reasons tied to what was a performance optimization, most programming languages start to count things at 0 and then go to length-1 for the last item. <a class="reference external" href="https://en.wikipedia.org/wiki/Zero-based_numbering">Zero-Based Numbering</a></p>
 <p>Try running the following block with different values for <code class="docutils literal notranslate"><span class="pre">0</span></code>.  What happens if <code class="docutils literal notranslate"><span class="pre">[0]</span></code> is removed?</p>
@@ -735,8 +741,8 @@ https://www.investopedia.com/terms/f/fintech.asp
 </div>
 <p>This next code block takes that particular URL, opens a network connection to that URL, and then reads the results into the variable <code class="docutils literal notranslate"><span class="pre">mystr</span></code>.</p>
 <p>Then the code uses the BeautifulSoup library to parse the returned HTML document. The program then extracts all text content, placing the results in <code class="docutils literal notranslate"><span class="pre">text</span></code>.</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
+<div class="cell tag_hide-output docutils container">
+<div class="cell_input above-output-prompt docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">url</span> <span class="o">=</span> <span class="n">search_results</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
 <span class="kn">import</span> <span class="nn">urllib.request</span>
 <span class="kn">from</span> <span class="nn">bs4</span> <span class="kn">import</span> <span class="n">BeautifulSoup</span>
@@ -761,6 +767,11 @@ https://www.investopedia.com/terms/f/fintech.asp
 </pre></div>
 </div>
 </div>
+<details class="hide below-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell output</span>
+<span class="expanded">Hide code cell output</span>
+</summary>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Investing
 Stocks
@@ -1266,6 +1277,7 @@ Accept All Cookies
 </pre></div>
 </div>
 </div>
+</details>
 </div>
 <p>Yes, the output is rather messy.  Part of the challenge with scraping websites is to figure out what to keep and how to combine the results effectively. With a text analysis task such as this, researchers look to see how we can effectively extract the relevant text and then find meaning in that text.</p>
 <p>Again, many different things occur in the previous text book.  Do not worry if it all does not make sense.  Part of these two code samples is to show you possible destinations on this coding journey that you have just started.</p>
