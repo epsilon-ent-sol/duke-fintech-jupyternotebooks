@@ -1,0 +1,1253 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Dates and Times &#8212; Python for Financial Technology</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=e353d410970836974a52" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=e353d410970836974a52" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=e353d410970836974a52" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.1.2/css/all.min.css?digest=e353d410970836974a52" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.1.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.1.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.1.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" href="../_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=e353d410970836974a52" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=e353d410970836974a52" />
+
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/clipboard.min.js"></script>
+    <script src="../_static/copybutton.js"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="../_static/sphinx-thebe.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '1-Core Python/27-DateTime';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Finite Automata and Regular Expressions" href="28-RegularExpressions.html" />
+    <link rel="prev" title="Comprehensions" href="26-Comprehensions.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__primary"
+          id="__primary"/>
+  <label class="overlay overlay-primary" for="__primary"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__secondary"
+          id="__secondary"/>
+  <label class="overlay overlay-secondary" for="__secondary"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+  
+    <nav class="bd-header navbar navbar-expand-lg bd-navbar">
+    </nav>
+  
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/fintech_logo.png" class="logo__image only-light" alt="Logo image"/>
+    <script>document.write(`<img src="../_static/fintech_logo.png" class="logo__image only-dark" alt="Logo image"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Python for Financial Technology
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Preliminaries</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../00-Preliminaries.html">Preliminaries</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Python Basics</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01-Introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02-ProblemSolvingByProgramming.html">Problem Solving by Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03-Types%2CValues%2CVariables%2CNames.html">Data: Types, Values, Variables, and Names</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04-Boolean%2CNumbers%2COperations.html">Booleans, Numbers, and Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05-BasicInputAndOutput.html">Basic Input and Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-Control.html">Control Statements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07-Functions.html">Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08-Strings.html">Strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08.a-Strings-OtherFunctions.html">Strings - Other Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09-FormattingStrings.html">Formatting Strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09.a-FormattingStrings-OldStyle.html">Formatting Strings - Old Style</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09.b-FormattingStrings-fStrings.html">Formatting Strings -  f-strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10-Lists.html">Lists</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11-Tuples.html">Tuples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="12-RandomNumbers.html">Random Numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13-Iteration.html">Iteration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="14-Dictionaries.html">Dictionaries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="15-Sets.html">Sets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="16-Miscellaneous.html">Miscellaneous Topics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="17-Files.html">Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="18-FileOperations.html">File Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="19-Recursion.html">Recursion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="20-Modules.html">Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="21-Validation%2CExceptionsAndErrorHandling.html">Validation, Exceptions, and Error Handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="22-Testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="23-Debugging.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="24-ClassesAndObjects.html">Classes and Objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="25-ClassesAndObjects-Inheritance.html">Classes: Inheritance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="26-Comprehensions.html">Comprehensions</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Dates and Times</a></li>
+<li class="toctree-l1"><a class="reference internal" href="28-RegularExpressions.html">Finite Automata and Regular Expressions</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-gitlab"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/1-Core Python/27-DateTime.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+<script>
+document.write(`
+  <button class="theme-switch-button btn btn-sm btn-outline-primary navbar-btn rounded-circle" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="theme-switch" data-mode="light"><i class="fa-solid fa-sun"></i></span>
+    <span class="theme-switch" data-mode="dark"><i class="fa-solid fa-moon"></i></span>
+    <span class="theme-switch" data-mode="auto"><i class="fa-solid fa-circle-half-stroke"></i></span>
+  </button>
+`);
+</script>
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+  </button>
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Dates and Times</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-datetime-module">The <code class="docutils literal notranslate"><span class="pre">datetime</span></code> Module</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#date"><code class="docutils literal notranslate"><span class="pre">date</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#time"><code class="docutils literal notranslate"><span class="pre">time</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#datetime"><code class="docutils literal notranslate"><span class="pre">datetime</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#datetime-arithmetic">DateTime Arithmetic</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#formatting-and-parsing">Formatting and Parsing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pendulum">Pendulum</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#best-practices">Best Practices</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#studying-the-python-source-code">Studying the Python Source Code</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#datetime-myths">Datetime Myths</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article" role="main">
+                  
+  <div class="pagebreak"></div>
+<section class="tex2jax_ignore mathjax_ignore" id="dates-and-times">
+<h1>Dates and Times<a class="headerlink" href="#dates-and-times" title="Permalink to this heading">#</a></h1>
+<p>Dates and times exist in a vast number of different applications. At a minimum, log messages have datetime values to show when an event occurred.</p>
+<p>Datetime representation and functionality seems to be a problem with straightforward solutions, but underneath the surface, implementing datetime has been surprisingly problematic to get correct.</p>
+<p>One problem stems from how we represent dates in our daily lives -</p>
+<ul class="simple">
+<li><p>October 5, 2005</p></li>
+<li><p>Oct. 5, 2005</p></li>
+<li><p>5 Oct 2005</p></li>
+<li><p>5/10/2005</p></li>
+<li><p>10/5/2005</p></li>
+<li><p>20051005</p></li>
+</ul>
+<p>So many formats?  Which comes first - the day or the month? Do we start counting at 0 or 1?   What about time zones?  Does  Arizona still not follow daylight savings time? You can not confuse coyotes. When did the cows in Indiana start following daylight savings time? Leap years occur every four years, except at the century mark, unless divisible by 400.  What about leap seconds?  When are those applied?  When was the last one applied?  Western civilization follows the Gregorian calendar, but what about the dates before its introduction in 1582?  What do other societies use?</p>
+<p>Most computer systems track datetime based upon <a class="reference external" href="https://en.wikipedia.org/wiki/Unix_time">Unix Epoch</a>, the number of seconds since January 1st, 1970 at 00:00:00 UTC.   Some implementations will also use finer-grained representations such as milliseconds and nanoseconds. Due to the size of most computer systems when this approach was adopted, systems represented the DateTime type with a signed 32-bit integer, limiting the acceptable date range from December 13, 1901 to January 19, 2038. Using 64-bit numbers in modern systems means these limits are no longer a practical concern.</p>
+<p>Reference: View current Epoch time and perform conversions: <a class="reference external" href="https://currentmillis.com/">https://currentmillis.com/</a></p>
+<p>For string representations of dates and times, you should strive to follow <a class="reference external" href="https://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a>.  The format expresses dates and times from the largest to the smallest unit. Python’s datetime module uses the following format for ISO (though several alternatives exist): 2005-10-05T22:40:32.123456+00:00  (YYYYMMDDTHHmmSS.sssuuu+00:00) where</p>
+<ul class="simple">
+<li><p>YYYY: 4-digit year</p></li>
+<li><p>MM: 2-digit month from 01 to 12</p></li>
+<li><p>DD: 2-digit day from 01 to 31</p></li>
+<li><p>T: separator of the date and time portions.  Time portions can also be separated by :</p></li>
+<li><p>HH: 2-digit hours from 00 to 23</p></li>
+<li><p>mm: 2-digit minutes from 00 to 59</p></li>
+<li><p>SS: 2-digit seconds from 00 to 59</p></li>
+<li><p>sssuuu: 3-digits for milliseconds and 3-digits for microseconds.</p></li>
+<li><p>+00:00: offset from the GMT/UTC timezone.  This value may be negative. Expressed in hours and then minutes.</p></li>
+</ul>
+<section id="the-datetime-module">
+<h2>The <code class="docutils literal notranslate"><span class="pre">datetime</span></code> Module<a class="headerlink" href="#the-datetime-module" title="Permalink to this heading">#</a></h2>
+<p>Python’s <code class="docutils literal notranslate"><span class="pre">datetime</span></code> module provides functionality to support dates and times.  The module defines four primary classes:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">date</span></code>: represents just dates</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">time</span></code>: represents time, but no dates.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">datetime</span></code>: represents the date and time together</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">timedelta</span></code>: used for the difference/interval between dates and/or times</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">datetime</span> <span class="k">as</span> <span class="nn">dt</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># run a command to see what&#39;s available within the datetime/dt module</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>You should have seen at least the four main classes listed in the output. Ideally, you can see the online information available from within Python on these classes.</p>
+<section id="date">
+<h3><code class="docutils literal notranslate"><span class="pre">date</span></code><a class="headerlink" href="#date" title="Permalink to this heading">#</a></h3>
+<p>Several different methods exist to create a date object:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">datetime</span> <span class="kn">import</span> <span class="n">date</span>
+
+<span class="c1"># From the current date</span>
+<span class="n">today</span> <span class="o">=</span> <span class="n">date</span><span class="o">.</span><span class="n">today</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">today</span><span class="p">)</span>
+
+<span class="c1"># From a specific year, month and date</span>
+<span class="n">someday</span> <span class="o">=</span> <span class="n">date</span><span class="p">(</span><span class="mi">2005</span><span class="p">,</span><span class="mi">10</span><span class="p">,</span><span class="mi">5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">someday</span><span class="p">)</span>
+
+<span class="c1"># From Unix epoch time value</span>
+<span class="n">anotherday</span> <span class="o">=</span> <span class="n">date</span><span class="o">.</span><span class="n">fromtimestamp</span><span class="p">(</span><span class="mi">1656549504</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">anotherday</span><span class="p">)</span>
+
+<span class="c1"># From an isoformat string</span>
+<span class="n">aday</span> <span class="o">=</span> <span class="n">date</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="s2">&quot;2021-12-02&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">aday</span><span class="p">)</span>
+
+<span class="c1"># from the number of days since January 1st, 0001.</span>
+<span class="n">oday</span> <span class="o">=</span> <span class="n">date</span><span class="o">.</span><span class="n">fromordinal</span><span class="p">(</span><span class="mi">738340</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">oday</span><span class="p">)</span>
+
+<span class="c1"># Show the min and max values possibles for date</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Minimum date:&quot;</span><span class="p">,</span><span class="n">date</span><span class="o">.</span><span class="n">min</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Maximum date:&quot;</span><span class="p">,</span><span class="n">date</span><span class="o">.</span><span class="n">max</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2023-08-27
+2005-10-05
+2022-06-29
+2021-12-02
+2022-07-04
+Minimum date: 0001-01-01
+Maximum date: 9999-12-31
+</pre></div>
+</div>
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">date</span></code> object supports the comparison operators: ==, !=, &lt;, &lt;=, &gt;=, &gt;</p>
+<p>You can subtract two date objects to get a <code class="docutils literal notranslate"><span class="pre">timedelta</span></code> object representing the difference between dates.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="n">today</span><span class="o">-</span><span class="n">oday</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;class &#39;datetime.timedelta&#39;&gt;
+419 days, 0:00:00
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="time">
+<h3><code class="docutils literal notranslate"><span class="pre">time</span></code><a class="headerlink" href="#time" title="Permalink to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">time</span></code> object represents time.  As with the <code class="docutils literal notranslate"><span class="pre">date</span></code> object, we have several ways to construct a <code class="docutils literal notranslate"><span class="pre">time</span></code> object.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">datetime</span> <span class="kn">import</span> <span class="n">time</span>
+
+<span class="c1"># from the current datetime, extract the time portion </span>
+<span class="c1">#(can do this with any datetime object)</span>
+<span class="n">t</span> <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Current time:&quot;</span><span class="p">,</span><span class="n">t</span><span class="p">)</span>
+
+<span class="c1"># from a specific time</span>
+<span class="n">spec_time</span> <span class="o">=</span> <span class="n">time</span><span class="p">(</span><span class="mi">23</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">30</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">spec_time</span><span class="p">)</span>
+
+<span class="c1"># from a specific time, using microseconds</span>
+<span class="n">spec_time</span> <span class="o">=</span> <span class="n">time</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">24</span><span class="p">,</span><span class="mi">123456</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">spec_time</span><span class="p">)</span>
+
+<span class="c1"># display the minimum and maximum values</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Minimum time:&quot;</span><span class="p">,</span> <span class="n">time</span><span class="o">.</span><span class="n">min</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Maximum time:&quot;</span><span class="p">,</span> <span class="n">time</span><span class="o">.</span><span class="n">max</span><span class="p">)</span>
+
+<span class="c1"># Access the time attributes</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;hour:&quot;</span><span class="p">,</span> <span class="n">t</span><span class="o">.</span><span class="n">hour</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;minute:&quot;</span><span class="p">,</span> <span class="n">t</span><span class="o">.</span><span class="n">minute</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;second:&quot;</span><span class="p">,</span> <span class="n">t</span><span class="o">.</span><span class="n">second</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;microsecond:&quot;</span><span class="p">,</span> <span class="n">t</span><span class="o">.</span><span class="n">microsecond</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;class &#39;datetime.time&#39;&gt;
+Current time: 22:33:04.939570
+23:04:30
+11:05:24.123456
+Minimum time: 00:00:00
+Maximum time: 23:59:59.999999
+hour: 22
+minute: 33
+second: 4
+microsecond: 939570
+</pre></div>
+</div>
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">time</span></code> object supports the comparison operators: ==, !=, &lt;, &lt;=, &gt;=, &gt;</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">time</span></code> object does not support the subtraction operator.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">time</span></code> object does support time zones, covered in the next section.</p>
+</section>
+<section id="datetime">
+<h3><code class="docutils literal notranslate"><span class="pre">datetime</span></code><a class="headerlink" href="#datetime" title="Permalink to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">datetime</span></code> class inherits from the <code class="docutils literal notranslate"><span class="pre">date</span></code> class, adding the capabilities to represent time.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># main constructor from</span>
+<span class="n">a</span> <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2014</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">28</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">342380</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;year =&quot;</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">year</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;month =&quot;</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">month</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;hour =&quot;</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">hour</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;minute =&quot;</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">minute</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;timestamp =&quot;</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">timestamp</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">()</span>
+
+<span class="c1"># create datetime from the current date and time</span>
+<span class="n">now</span> <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
+<span class="n">utcnow</span> <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">utcnow</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">now</span><span class="o">.</span><span class="n">isoformat</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">utcnow</span><span class="o">.</span><span class="n">isoformat</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">()</span>
+
+<span class="c1"># Construct date from an iso formatted string</span>
+<span class="n">iso</span> <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="s2">&quot;2022-06-30T20:19:56+05:00&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">iso</span><span class="o">.</span><span class="n">isoformat</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>year = 2014
+month = 11
+hour = 17
+minute = 10
+timestamp = 1417212630.34238
+
+2023-08-27T22:33:04.944723
+2023-08-28T02:33:04.944735
+
+2022-06-30T20:19:56+05:00
+</pre></div>
+</div>
+</div>
+</div>
+<p>If you notice in the above code, the datetime objects do not have an associated timezone unless you explicitly specify one. While datetime.now() returns the current time in the local timezone, the datetime object is unaware of that timezone by default. Python considers these two types of datetime objects as aware and naive. Aware datetime objects include timezone information. Naive objects do not have timezone information. Aware objects can unambiguously define a specific moment in time, and the interpreter can compute a difference from another aware datetime object. A naive datetime object has neither of those two properties - the program and its logic determine the exact meaning of time. The lesson - always use timezones when you work with datetime objects.</p>
+<p>The following code returns the local timezone as a <code class="docutils literal notranslate"><span class="pre">datetime.timezone</span></code> object.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">LOCAL_TIMEZONE</span> <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">astimezone</span><span class="p">()</span><span class="o">.</span><span class="n">tzinfo</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Time Zone:&quot;</span><span class="p">,</span><span class="n">LOCAL_TIMEZONE</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Type:&quot;</span><span class="p">,</span><span class="nb">type</span><span class="p">(</span><span class="n">LOCAL_TIMEZONE</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Time Zone: EDT
+Type: &lt;class &#39;datetime.timezone&#39;&gt;
+</pre></div>
+</div>
+</div>
+</div>
+<p>A recommended approach to creating UTC current datetime objects:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">utc</span> <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">dt</span><span class="o">.</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">utc</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2023-08-28 02:33:04.951921+00:00
+</pre></div>
+</div>
+</div>
+</div>
+<p>The next block defines a function that converts a datetime to a specific timezone.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">utc_to_timezone</span><span class="p">(</span><span class="n">utc_dt</span><span class="p">,</span><span class="n">time_zone</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Converts a datetime assumed to be in UTC timezone to a specific time zone. </span>
+<span class="sd">       If the timezone is not defined, then the local timezone is assumed.&quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">utc_dt</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">tzinfo</span><span class="o">=</span><span class="n">dt</span><span class="o">.</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span><span class="o">.</span><span class="n">astimezone</span><span class="p">(</span><span class="n">tz</span><span class="o">=</span><span class="n">time_zone</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># get the current time and convert to the local timezone.</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">utc_to_timezone</span><span class="p">(</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">utcnow</span><span class="p">()))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2023-08-27 22:33:04.958627-04:00
+</pre></div>
+</div>
+</div>
+</div>
+<p>In the following code, we use the <code class="docutils literal notranslate"><span class="pre">zoneinfo</span></code> package (available in Python versions 3.9 and later).</p>
+<p>With this module, we can instantiate timezone objects based upon a <a class="reference external" href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones">time zone name</a> - the available ones for Python can be found through <code class="docutils literal notranslate"><span class="pre">zoneinfo.available_timezones()</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">zoneinfo</span>
+
+<span class="c1"># produces a set of timezone names</span>
+<span class="n">zones</span> <span class="o">=</span> <span class="n">zoneinfo</span><span class="o">.</span><span class="n">available_timezones</span><span class="p">()</span>
+
+<span class="c1"># convert the curent datetime to Hong Kong&#39;s timezone</span>
+<span class="n">hk_tz</span> <span class="o">=</span> <span class="n">zoneinfo</span><span class="o">.</span><span class="n">ZoneInfo</span><span class="p">(</span><span class="s1">&#39;HongKong&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">utc_to_timezone</span><span class="p">(</span><span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">utcnow</span><span class="p">(),</span><span class="n">hk_tz</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2023-08-28 10:33:04.979696+08:00
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="datetime-arithmetic">
+<h2>DateTime Arithmetic<a class="headerlink" href="#datetime-arithmetic" title="Permalink to this heading">#</a></h2>
+<p>Python supports some DateTime arithmetic operations. For example, we can subtract two dates to find the period (interval) between them. However, we cannot add two datetime objects. If you reflect on the addition, what does it actually mean to add two dates? What is July 17, 2022 plus August 15, 2022?   We can add and subtract periods (intervals) from datetime objects. Python uses the <code class="docutils literal notranslate"><span class="pre">timedelta</span></code> to represent periods.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">t4</span> <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">(</span><span class="n">year</span> <span class="o">=</span> <span class="mi">2019</span><span class="p">,</span> <span class="n">month</span> <span class="o">=</span> <span class="mi">7</span><span class="p">,</span> <span class="n">day</span> <span class="o">=</span> <span class="mi">12</span><span class="p">,</span> <span class="n">hour</span> <span class="o">=</span> <span class="mi">7</span><span class="p">,</span> <span class="n">minute</span> <span class="o">=</span> <span class="mi">9</span><span class="p">,</span> <span class="n">second</span> <span class="o">=</span> <span class="mi">33</span><span class="p">)</span>
+<span class="n">t5</span> <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="p">(</span><span class="n">year</span> <span class="o">=</span> <span class="mi">2019</span><span class="p">,</span> <span class="n">month</span> <span class="o">=</span> <span class="mi">6</span><span class="p">,</span> <span class="n">day</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span> <span class="n">hour</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span> <span class="n">minute</span> <span class="o">=</span> <span class="mi">55</span><span class="p">,</span> <span class="n">second</span> <span class="o">=</span> <span class="mi">13</span><span class="p">)</span>
+<span class="n">difference</span> <span class="o">=</span> <span class="n">t4</span> <span class="o">-</span> <span class="n">t5</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;difference =&quot;</span><span class="p">,</span> <span class="n">difference</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Tomorrow: &quot;</span><span class="p">,</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">dt</span><span class="o">.</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span> <span class="o">+</span> <span class="n">dt</span><span class="o">.</span><span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Tomorrow: &quot;</span><span class="p">,</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">dt</span><span class="o">.</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span> <span class="o">+</span> <span class="n">dt</span><span class="o">.</span><span class="n">timedelta</span><span class="p">(</span><span class="n">hours</span><span class="o">=</span><span class="mi">24</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>difference = 32 days, 1:14:20
+Tomorrow:  2023-08-29 02:33:04.983372+00:00
+Tomorrow:  2023-08-29 02:33:04.983396+00:00
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="formatting-and-parsing">
+<h2>Formatting and Parsing<a class="headerlink" href="#formatting-and-parsing" title="Permalink to this heading">#</a></h2>
+<p>As with many other programming languages, Python allows you to define custom formats to display datetime objects and parse strings for those formats.</p>
+<p>Use the <code class="docutils literal notranslate"><span class="pre">strftime</span></code> function to convert datetime into a specific formatted string.  The format string defines a series of format codes that correspond to the different parts of a date as well as different ways to display that part.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">utcnow</span> <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">utcnow</span><span class="p">()</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">tzinfo</span><span class="o">=</span><span class="n">dt</span><span class="o">.</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">utcnow</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">&quot;%m/</span><span class="si">%d</span><span class="s2">/%Y, %H:%M:%S %Z&quot;</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>08/28/2023, 02:33:04 UTC
+</pre></div>
+</div>
+</div>
+</div>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 43%">
+<col style="width: 32%">
+<col style="width: 9%">
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Directive</p></th>
+<th class="head"><p>Meaning</p></th>
+<th class="head"><p>Example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">%y</span></code></p></td>
+<td><p>Year without century as a
+zero-padded decimal number.</p></td>
+<td><p>00, 01, …, 99</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">%Y</span></code></p></td>
+<td><p>Year with century as a decimal
+number.</p></td>
+<td><p>0001, 0002, …, 2013,
+2014, …, 9998, 9999</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">%b</span></code></p></td>
+<td><p>Month as locale’s abbreviated
+name.</p></td>
+<td><div class="line-block">
+<div class="line">Jan, Feb, …, Dec
+(en_US);</div>
+<div class="line">Jan, Feb, …, Dez
+(de_DE)</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">%B</span></code></p></td>
+<td><p>Month as locale’s full name.</p></td>
+<td><div class="line-block">
+<div class="line">January, February,
+…, December (en_US);</div>
+<div class="line">Januar, Februar, …,
+Dezember (de_DE)</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">%m</span></code></p></td>
+<td><p>Month as a zero-padded
+decimal number.</p></td>
+<td><p>01, 02, …, 12</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">%d</span></code></p></td>
+<td><p>Day of the month as a
+zero-padded decimal number.</p></td>
+<td><p>01, 02, …, 31</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">%H</span></code></p></td>
+<td><p>Hour (24-hour clock) as a
+zero-padded decimal number.</p></td>
+<td><p>00, 01, …, 23</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">%I</span></code></p></td>
+<td><p>Hour (12-hour clock) as a
+zero-padded decimal number.</p></td>
+<td><p>01, 02, …, 12</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">%p</span></code></p></td>
+<td><p>Locale’s equivalent of either
+AM or PM.</p></td>
+<td><div class="line-block">
+<div class="line">AM, PM (en_US);</div>
+<div class="line">am, pm (de_DE)</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">%M</span></code></p></td>
+<td><p>Minute as a zero-padded
+decimal number.</p></td>
+<td><p>00, 01, …, 59</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">%S</span></code></p></td>
+<td><p>Second as a zero-padded
+decimal number.</p></td>
+<td><p>00, 01, …, 59</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">%z</span></code></p></td>
+<td><p>UTC offset in the form
+<code class="docutils literal notranslate"><span class="pre">±HHMM[SS[.ffffff]]</span></code> (empty
+string if the object is
+naive).</p></td>
+<td><p>(empty), +0000,
+-0400, +1030,
++063415,
+-030712.345216</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">%Z</span></code></p></td>
+<td><p>Time zone name (empty string
+if the object is naive).</p></td>
+<td><p>(empty), UTC, GMT</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">%%</span></code></p></td>
+<td><p>A literal <code class="docutils literal notranslate"><span class="pre">'%'</span></code> character.</p></td>
+<td><p>%</p></td>
+</tr>
+</tbody>
+</table>
+Source: <a href='https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes'>https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes</a>
+<br> The above table only shows the more commonly used formats. Python adopted these codes  from the 1989 C Standard.<p>Similarly, we can use <code class="docutils literal notranslate"><span class="pre">strptime</span></code> to parse datetime objects from a string.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;07/01/2022, 12:20:04 UTC&#39;</span>
+<span class="n">mydate</span> <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span><span class="s2">&quot;%m/</span><span class="si">%d</span><span class="s2">/%Y, %H:%M:%S %Z&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">mydate</span><span class="p">,</span> <span class="n">mydate</span><span class="o">.</span><span class="n">tzinfo</span><span class="p">)</span>    <span class="c1">## Notice that mydate is not an aware datetime</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2022-07-01 12:20:04 None
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="pendulum">
+<h2>Pendulum<a class="headerlink" href="#pendulum" title="Permalink to this heading">#</a></h2>
+<p>Several other developers and groups have written alternate libraries for datetime functionality within Python</p>
+<p><a class="reference external" href="https://pendulum.eustace.io/">Pendulum</a> is a drop-in replacement for the datetime library. Besides a cleaner API, the Pendulum library creates timezone-aware objects by default.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Tests to see if we are running in the Google Colaboratory environment</span>
+<span class="c1"># If so, ensure pendulum is installed</span>
+<span class="k">try</span><span class="p">:</span>
+  <span class="kn">import</span> <span class="nn">google.colab</span>
+  <span class="o">%</span><span class="k">pip</span> install pendulum
+<span class="k">except</span><span class="p">:</span>
+  <span class="k">pass</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">pendulum</span>
+<span class="n">now</span> <span class="o">=</span> <span class="n">pendulum</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">now</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">now</span><span class="o">.</span><span class="n">timezone</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pendulum</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="s1">&#39;UTC&#39;</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2023-08-27T22:33:05.005345-04:00
+Timezone(&#39;America/New_York&#39;)
+2023-08-28T02:33:05.005445+00:00
+</pre></div>
+</div>
+</div>
+</div>
+<p>Using the method resolution order function <code class="docutils literal notranslate"><span class="pre">mro()</span></code>, we can see the inheritance hierarchy and notice that Pendulum’s classes extend Python’s <code class="docutils literal notranslate"><span class="pre">datetime</span></code> objects.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">now</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="n">mro</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">now</span><span class="o">.</span><span class="n">timezone</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="n">mro</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[&lt;class &#39;pendulum.datetime.DateTime&#39;&gt;, &lt;class &#39;datetime.datetime&#39;&gt;, &lt;class &#39;pendulum.date.Date&#39;&gt;, &lt;class &#39;pendulum.mixins.default.FormattableMixin&#39;&gt;, &lt;class &#39;datetime.date&#39;&gt;, &lt;class &#39;object&#39;&gt;]
+
+[&lt;class &#39;pendulum.tz.timezone.Timezone&#39;&gt;, &lt;class &#39;datetime.tzinfo&#39;&gt;, &lt;class &#39;object&#39;&gt;]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Converting to iso8601 format</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">now</span><span class="o">.</span><span class="n">to_iso8601_string</span><span class="p">())</span>
+
+<span class="c1"># Date arithimetic </span>
+<span class="nb">print</span><span class="p">(</span><span class="n">now</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+
+<span class="c1"># Definining a duration  (length of time)</span>
+<span class="n">dur</span> <span class="o">=</span> <span class="n">pendulum</span><span class="o">.</span><span class="n">duration</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">hours</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dur</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;dur.weeks:&quot;</span><span class="p">,</span><span class="n">dur</span><span class="o">.</span><span class="n">weeks</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;dur.days:&quot;</span><span class="p">,</span><span class="n">dur</span><span class="o">.</span><span class="n">days</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;dur.hours:&quot;</span><span class="p">,</span><span class="n">dur</span><span class="o">.</span><span class="n">hours</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dur</span><span class="o">.</span><span class="n">in_hours</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dur</span><span class="o">.</span><span class="n">in_words</span><span class="p">(</span><span class="n">locale</span><span class="o">=</span><span class="s2">&quot;zh&quot;</span><span class="p">))</span>
+
+<span class="c1">#Using the duration in datetime arithmetic</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">now</span> <span class="o">-</span> <span class="n">dur</span><span class="p">)</span>
+
+<span class="c1"># A period is the difference between 2 datetime instances.</span>
+<span class="c1"># it maintains a reference to those datetimes</span>
+<span class="n">period</span> <span class="o">=</span> <span class="n">now</span> <span class="o">-</span> <span class="n">now</span><span class="o">.</span><span class="n">subtract</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">period</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">period</span><span class="o">.</span><span class="n">in_seconds</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">period</span><span class="o">.</span><span class="n">in_days</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">now</span> <span class="o">-</span> <span class="n">period</span> <span class="o">-</span> <span class="n">period</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2023-08-27T22:33:05.005345-04:00
+2023-08-29T22:33:05.005345-04:00
+1 week 3 days 5 hours
+dur.weeks: 1
+dur.days: 10
+dur.hours: 5
+245
+1周 3天 5小时
+2023-08-17T17:33:05.005345-04:00
+&lt;Period [2023-08-24T22:33:05.005345-04:00 -&gt; 2023-08-27T22:33:05.005345-04:00]&gt;
+259200
+3
+2023-08-21T22:33:05.005345-04:00
+</pre></div>
+</div>
+</div>
+</div>
+<p>Pendulum also supports an alternative format to convert date time values to objects. Many other languages and libraries use this formatting approach.</p>
+<p><a class="reference external" href="https://github.com/sdispater/pendulum/blob/master/docs/docs/string_formatting.md">Further details and available tokens</a></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">now</span> <span class="o">=</span> <span class="n">pendulum</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">now</span><span class="p">)</span>
+<span class="n">now</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s1">&#39;YYYY-MM-DD HH:mm:ssZ&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2023-08-27T22:33:05.015929-04:00
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&#39;2023-08-27 22:33:05-04:00&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">parsed</span> <span class="o">=</span> <span class="n">pendulum</span><span class="o">.</span><span class="n">from_format</span><span class="p">(</span><span class="s1">&#39;2022-07-01 08:44:39-04:00&#39;</span><span class="p">,</span><span class="s1">&#39;YYYY-MM-DD HH:mm:ssZ&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">parsed</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2022-07-01T08:44:39-04:00
+</pre></div>
+</div>
+</div>
+</div>
+<p><a class="reference external" href="https://arrow.readthedocs.io/en/latest/">Arrow</a> is another popular alternative to Python’s datetime module.</p>
+</section>
+<section id="best-practices">
+<h2>Best Practices<a class="headerlink" href="#best-practices" title="Permalink to this heading">#</a></h2>
+<p>Generally speaking, you should process datetime objects with the UTC timezone and then display datetime values to users in their local timezone (and show that timezone). For web applications, the timezone conversion should occur within the client’s browser.</p>
+<p>Storing datetime objects can be a bit more complicated. UTC with the timezone offset is the most appropriate for dates that have already occurred. For datetime values in the future, the situation is not necessarily unambiguous - the problem arises when changes are made to timezone rules after a datetime has been saved. <a class="reference external" href="https://web.archive.org/web/20220623083001/http://www.creativedeletion.com/2015/03/19/persisting_future_datetimes.html">Saving datetimes for the future</a> You’ll want to store the timezone name in addition to the datetime in UTC/offset.  By having the timezone name, you can check if the offset has subsequently changed. Provided you can map the event location back to a timezone, the event location suffices.</p>
+<p>For data science applications, most datetime values will have occurred in the past so storing those dates with the relevant timezone is appropriate.  That relevant timezone is where the record occurred (or where the given user was). However, you will also want to create additional features for either visualization or machine learning purposes.  This includes -</p>
+<ul class="simple">
+<li><p>day of the week</p></li>
+<li><p>weekend flag</p></li>
+<li><p>holiday flag</p></li>
+<li><p>local date and time</p></li>
+<li><p>local hour</p></li>
+<li><p>time before an event</p></li>
+</ul>
+<p>And last but certainly not least, use a library to process dates and times.</p>
+</section>
+<section id="studying-the-python-source-code">
+<h2>Studying the Python Source Code<a class="headerlink" href="#studying-the-python-source-code" title="Permalink to this heading">#</a></h2>
+<p>One way to improve your program is to study other people’s source code. The difficulty with this approach, though, is finding good examples. The various application programming interfaces (APIs) for programming languages are good places to look for examples. Typically these APIs have been implemented by multiple developers and undergone a rigorous review process to be included in the language’s distribution.
+In the following code block, we have copied portions of Python’s datetime module to examine how the class implementation. Within this class, the developers made many noteworthy choices.</p>
+<ol class="arabic simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">datetime</span></code> class is immutable. The class uses  <code class="docutils literal notranslate"><span class="pre">__new__</span></code> not <code class="docutils literal notranslate"><span class="pre">__init__</span></code> to initialize the object’s state.</p></li>
+<li><p>The class validates parameters to <code class="docutils literal notranslate"><span class="pre">__new__</span></code>. The code checks that the individual data fields are within the expected bounds (e.g., the month between 1 and 12). The call to <code class="docutils literal notranslate"><span class="pre">_index()</span></code> enforces that the parameters are integers.</p></li>
+<li><p>The days_in_months array has been offset by 1. In other words, the array has a dummy value at index 0. This offset avoids having to subtract one for every access to the array.</p></li>
+<li><p>The function <code class="docutils literal notranslate"><span class="pre">_days_in_month</span></code> has an assertion that used as a sanity check to ensure the month value is in the correct range. Based on the code’s logic, this check does occur before any call to <code class="docutils literal notranslate"><span class="pre">_days_in_month</span></code>.  The assertion provides an additional safety net.</p></li>
+<li><p>The class lazily initializes the hash value. By lazily initialized, the class does not calculate the hash value until the first time it is requested. After that, the computed value is stored and used for subsequent calls.</p></li>
+<li><p>The class defines property methods to access the various attributes</p></li>
+<li><p>The class defines static constructors.  These constructors call each other. This pattern reduces the amount of code needed to support multiple ways to define an object.  This pattern also allows for constructors with different arguments to be used.</p></li>
+<li><p>The developers used docstrings for the class itself and then for the different methods within the class.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">__sub__</span></code> method checks the type of arguments passed and alters its behavior based on those types.</p></li>
+</ol>
+<p>Source: <a class="github reference external" href="https://github.com/python/cpython/blob/main/Lib/datetime.py">python/cpython</a></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">operator</span> <span class="kn">import</span> <span class="n">index</span> <span class="k">as</span> <span class="n">_index</span>
+<span class="k">class</span> <span class="nc">date</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Concrete date type.</span>
+<span class="sd">    Constructors:</span>
+<span class="sd">    __new__()</span>
+<span class="sd">    fromtimestamp()</span>
+<span class="sd">    today()</span>
+<span class="sd">    fromordinal()</span>
+<span class="sd">    Operators:</span>
+<span class="sd">    __repr__, __str__</span>
+<span class="sd">    __eq__, __le__, __lt__, __ge__, __gt__, __hash__</span>
+<span class="sd">    __add__, __radd__, __sub__ (add/radd only with timedelta arg)</span>
+<span class="sd">    Methods:</span>
+<span class="sd">    timetuple(), toordinal(), weekday(),  isoweekday(), isocalendar(), isoformat()</span>
+<span class="sd">    ctime(), strftime()</span>
+<span class="sd">    Properties (readonly):</span>
+<span class="sd">    year, month, day</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="s1">&#39;_year&#39;</span><span class="p">,</span> <span class="s1">&#39;_month&#39;</span><span class="p">,</span> <span class="s1">&#39;_day&#39;</span><span class="p">,</span> <span class="s1">&#39;_hashcode&#39;</span>
+
+    <span class="k">def</span> <span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">year</span><span class="p">,</span> <span class="n">month</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">day</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructor.</span>
+<span class="sd">        Arguments:</span>
+<span class="sd">        year, month, day (required, base 1)</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1">### removed &quot;pickle code&quot; ...</span>
+        <span class="n">year</span><span class="p">,</span> <span class="n">month</span><span class="p">,</span> <span class="n">day</span> <span class="o">=</span> <span class="n">_check_date_fields</span><span class="p">(</span><span class="n">year</span><span class="p">,</span> <span class="n">month</span><span class="p">,</span> <span class="n">day</span><span class="p">)</span>
+        <span class="bp">self</span> <span class="o">=</span> <span class="nb">object</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_year</span> <span class="o">=</span> <span class="n">year</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_month</span> <span class="o">=</span> <span class="n">month</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_day</span> <span class="o">=</span> <span class="n">day</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_hashcode</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="c1"># Additional constructors</span>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span> <span class="nf">fromtimestamp</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">t</span><span class="p">):</span>
+        <span class="s2">&quot;Construct a date from a POSIX timestamp (like time.time()).&quot;</span>
+        <span class="n">y</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">hh</span><span class="p">,</span> <span class="n">mm</span><span class="p">,</span> <span class="n">ss</span><span class="p">,</span> <span class="n">weekday</span><span class="p">,</span> <span class="n">jday</span><span class="p">,</span> <span class="n">dst</span> <span class="o">=</span> <span class="n">_time</span><span class="o">.</span><span class="n">localtime</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span> <span class="nf">today</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+        <span class="s2">&quot;Construct a date from time.time().&quot;</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">_time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">fromtimestamp</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+    
+    
+    <span class="k">def</span> <span class="nf">isoformat</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the date formatted according to ISO.  This is &#39;YYYY-MM-DD&#39;.&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="s2">&quot;</span><span class="si">%04d</span><span class="s2">-</span><span class="si">%02d</span><span class="s2">-</span><span class="si">%02d</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_year</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_month</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_day</span><span class="p">)</span>
+        
+    <span class="c1"># Read-only field accessors</span>
+    <span class="nd">@property</span>
+    <span class="k">def</span> <span class="nf">year</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;year (1-9999)&quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_year</span>   
+        
+    <span class="k">def</span> <span class="fm">__sub__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Subtract two dates, or a date and a timedelta.&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">timedelta</span><span class="p">):</span>
+            <span class="k">return</span> <span class="bp">self</span> <span class="o">+</span> <span class="n">timedelta</span><span class="p">(</span><span class="o">-</span><span class="n">other</span><span class="o">.</span><span class="n">days</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">date</span><span class="p">):</span>
+            <span class="n">days1</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">toordinal</span><span class="p">()</span>
+            <span class="n">days2</span> <span class="o">=</span> <span class="n">other</span><span class="o">.</span><span class="n">toordinal</span><span class="p">()</span>
+            <span class="k">return</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">days1</span> <span class="o">-</span> <span class="n">days2</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">NotImplemented</span>
+
+    <span class="k">def</span> <span class="fm">__hash__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="s2">&quot;Hash.&quot;</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_hashcode</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_hashcode</span> <span class="o">=</span> <span class="nb">hash</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_getstate</span><span class="p">())</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_hashcode</span>
+        
+    <span class="k">def</span> <span class="nf">_getstate</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">yhi</span><span class="p">,</span> <span class="n">ylo</span> <span class="o">=</span> <span class="nb">divmod</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_year</span><span class="p">,</span> <span class="mi">256</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">bytes</span><span class="p">([</span><span class="n">yhi</span><span class="p">,</span> <span class="n">ylo</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_month</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_day</span><span class="p">])</span>
+        
+<span class="k">def</span> <span class="nf">_check_date_fields</span><span class="p">(</span><span class="n">year</span><span class="p">,</span> <span class="n">month</span><span class="p">,</span> <span class="n">day</span><span class="p">):</span>
+    <span class="n">year</span> <span class="o">=</span> <span class="n">_index</span><span class="p">(</span><span class="n">year</span><span class="p">)</span>
+    <span class="n">month</span> <span class="o">=</span> <span class="n">_index</span><span class="p">(</span><span class="n">month</span><span class="p">)</span>
+    <span class="n">day</span> <span class="o">=</span> <span class="n">_index</span><span class="p">(</span><span class="n">day</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">MINYEAR</span> <span class="o">&lt;=</span> <span class="n">year</span> <span class="o">&lt;=</span> <span class="n">MAXYEAR</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;year must be in </span><span class="si">%d</span><span class="s1">..</span><span class="si">%d</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="n">MINYEAR</span><span class="p">,</span> <span class="n">MAXYEAR</span><span class="p">),</span> <span class="n">year</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="n">month</span> <span class="o">&lt;=</span> <span class="mi">12</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;month must be in 1..12&#39;</span><span class="p">,</span> <span class="n">month</span><span class="p">)</span>
+    <span class="n">dim</span> <span class="o">=</span> <span class="n">_days_in_month</span><span class="p">(</span><span class="n">year</span><span class="p">,</span> <span class="n">month</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="n">day</span> <span class="o">&lt;=</span> <span class="n">dim</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;day must be in 1..</span><span class="si">%d</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="n">dim</span><span class="p">,</span> <span class="n">day</span><span class="p">)</span>
+        
+<span class="k">def</span> <span class="nf">_is_leap</span><span class="p">(</span><span class="n">year</span><span class="p">):</span>
+    <span class="s2">&quot;year -&gt; 1 if leap year, else 0.&quot;</span>
+    <span class="k">return</span> <span class="n">year</span> <span class="o">%</span> <span class="mi">4</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="p">(</span><span class="n">year</span> <span class="o">%</span> <span class="mi">100</span> <span class="o">!=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">year</span> <span class="o">%</span> <span class="mi">400</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
+
+<span class="c1"># -1 is a placeholder for indexing purposes.</span>
+<span class="n">_DAYS_IN_MONTH</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">31</span><span class="p">,</span> <span class="mi">28</span><span class="p">,</span> <span class="mi">31</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">31</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">31</span><span class="p">,</span> <span class="mi">31</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">31</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">31</span><span class="p">]</span>
+
+<span class="k">def</span> <span class="nf">_days_in_month</span><span class="p">(</span><span class="n">year</span><span class="p">,</span> <span class="n">month</span><span class="p">):</span>
+    <span class="s2">&quot;year, month -&gt; number of days in that month in that year.&quot;</span>
+    <span class="k">assert</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="n">month</span> <span class="o">&lt;=</span> <span class="mi">12</span><span class="p">,</span> <span class="n">month</span>
+    <span class="k">if</span> <span class="n">month</span> <span class="o">==</span> <span class="mi">2</span> <span class="ow">and</span> <span class="n">_is_leap</span><span class="p">(</span><span class="n">year</span><span class="p">):</span>
+        <span class="k">return</span> <span class="mi">29</span>
+    <span class="k">return</span> <span class="n">_DAYS_IN_MONTH</span><span class="p">[</span><span class="n">month</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="datetime-myths">
+<h2>Datetime Myths<a class="headerlink" href="#datetime-myths" title="Permalink to this heading">#</a></h2>
+<p>Processing dates correctly is much easier said than done. Many “gotchas” exist and relying upon a well implemented, test and used library is critical. The following two pages should many of the “myths” programmers naively believe when looking at dates and times:</p>
+<p><a class="reference external" href="https://web.archive.org/web/20230210111903/https://infiniteundo.com/post/25326999628/falsehoods-programmers-believe-about-time">Falsehoods Programmers Believe about Time</a></p>
+<p><a class="reference external" href="https://web.archive.org/web/20230210111905/https://infiniteundo.com/post/25509354022/more-falsehoods-programmers-believe-about-time">More Falsehood Programmers Believe about Time</a></p>
+</section>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Permalink to this heading">#</a></h2>
+<p>TODO</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./1-Core Python"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+                <footer class="bd-footer-article">
+                  
+<div class="footer-article-items footer-article__inner">
+  
+    <div class="footer-article-item"><!-- Previous / next buttons -->
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="26-Comprehensions.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Comprehensions</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="28-RegularExpressions.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Finite Automata and Regular Expressions</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div></div>
+  
+</div>
+
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-datetime-module">The <code class="docutils literal notranslate"><span class="pre">datetime</span></code> Module</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#date"><code class="docutils literal notranslate"><span class="pre">date</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#time"><code class="docutils literal notranslate"><span class="pre">time</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#datetime"><code class="docutils literal notranslate"><span class="pre">datetime</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#datetime-arithmetic">DateTime Arithmetic</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#formatting-and-parsing">Formatting and Parsing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pendulum">Pendulum</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#best-practices">Best Practices</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#studying-the-python-source-code">Studying the Python Source Code</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#datetime-myths">Datetime Myths</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By FinTech Course Staff
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>
+License: <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/'>CC BY-NC-SA 4.0</a>
+</p>
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=e353d410970836974a52"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=e353d410970836974a52"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

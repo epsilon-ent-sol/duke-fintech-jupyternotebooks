@@ -1,0 +1,1322 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Modules &#8212; Python for Financial Technology</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=e353d410970836974a52" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=e353d410970836974a52" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=e353d410970836974a52" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.1.2/css/all.min.css?digest=e353d410970836974a52" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.1.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.1.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.1.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" href="../_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=e353d410970836974a52" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=e353d410970836974a52" />
+
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/clipboard.min.js"></script>
+    <script src="../_static/copybutton.js"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="../_static/sphinx-thebe.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '1-Core Python/20-Modules';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Validation, Exceptions, and Error Handling" href="21-Validation%2CExceptionsAndErrorHandling.html" />
+    <link rel="prev" title="Recursion" href="19-Recursion.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__primary"
+          id="__primary"/>
+  <label class="overlay overlay-primary" for="__primary"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__secondary"
+          id="__secondary"/>
+  <label class="overlay overlay-secondary" for="__secondary"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+  
+    <nav class="bd-header navbar navbar-expand-lg bd-navbar">
+    </nav>
+  
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/fintech_logo.png" class="logo__image only-light" alt="Logo image"/>
+    <script>document.write(`<img src="../_static/fintech_logo.png" class="logo__image only-dark" alt="Logo image"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Python for Financial Technology
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Preliminaries</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../00-Preliminaries.html">Preliminaries</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Python Basics</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01-Introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02-ProblemSolvingByProgramming.html">Problem Solving by Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03-Types%2CValues%2CVariables%2CNames.html">Data: Types, Values, Variables, and Names</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04-Boolean%2CNumbers%2COperations.html">Booleans, Numbers, and Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05-BasicInputAndOutput.html">Basic Input and Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-Control.html">Control Statements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07-Functions.html">Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08-Strings.html">Strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08.a-Strings-OtherFunctions.html">Strings - Other Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09-FormattingStrings.html">Formatting Strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09.a-FormattingStrings-OldStyle.html">Formatting Strings - Old Style</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09.b-FormattingStrings-fStrings.html">Formatting Strings -  f-strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10-Lists.html">Lists</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11-Tuples.html">Tuples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="12-RandomNumbers.html">Random Numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13-Iteration.html">Iteration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="14-Dictionaries.html">Dictionaries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="15-Sets.html">Sets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="16-Miscellaneous.html">Miscellaneous Topics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="17-Files.html">Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="18-FileOperations.html">File Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="19-Recursion.html">Recursion</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="21-Validation%2CExceptionsAndErrorHandling.html">Validation, Exceptions, and Error Handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="22-Testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="23-Debugging.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="24-ClassesAndObjects.html">Classes and Objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="25-ClassesAndObjects-Inheritance.html">Classes: Inheritance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="26-Comprehensions.html">Comprehensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="27-DateTime.html">Dates and Times</a></li>
+<li class="toctree-l1"><a class="reference internal" href="28-RegularExpressions.html">Finite Automata and Regular Expressions</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-gitlab"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/1-Core Python/20-Modules.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+<script>
+document.write(`
+  <button class="theme-switch-button btn btn-sm btn-outline-primary navbar-btn rounded-circle" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="theme-switch" data-mode="light"><i class="fa-solid fa-sun"></i></span>
+    <span class="theme-switch" data-mode="dark"><i class="fa-solid fa-moon"></i></span>
+    <span class="theme-switch" data-mode="auto"><i class="fa-solid fa-circle-half-stroke"></i></span>
+  </button>
+`);
+</script>
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+  </button>
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Modules</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-modules">Using Modules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#packages">Packages</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-other-modules">Installing other Modules</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#commonly-used-modules-packages">Commonly Used Modules / Packages</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#developing-and-using-modules">Developing and Using  Modules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-import-works">How Import Works</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-main-method">The “main” Method.</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#command-line-arguments">Command-line Arguments</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exit-codes">Exit Codes</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-docstrings">Module Docstrings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#best-practices">Best Practices</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article" role="main">
+                  
+  <div class="pagebreak"></div>
+<section class="tex2jax_ignore mathjax_ignore" id="modules">
+<h1>Modules<a class="headerlink" href="#modules" title="Permalink to this heading">#</a></h1>
+<p>Except for existing classes and functions we have used, a single file could easily fit any of the programs in these notebooks so far. However, most software projects are not as little as these examples and exercises. Fortunately, Python provides capabilities to organize code into multiple files.</p>
+<p>Just as functions provide abstractions for a series of steps that perform a task, a module creates an abstraction of a group of related variables(data), functions, and classes. Modules are a crucial component for code reuse encapsulating functionality.</p>
+<section id="using-modules">
+<h2>Using Modules<a class="headerlink" href="#using-modules" title="Permalink to this heading">#</a></h2>
+<p>To use a module, use the following statement
+<code>import <i>moduleName</i></code> where moduleName is the name of an existing Python file (but without the .py extension) or a directory.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">statistics</span>
+
+<span class="n">statistics</span><span class="o">.</span><span class="n">stdev</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">12</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">11</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">7</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2.49852897898414
+</pre></div>
+</div>
+</div>
+</div>
+<p>You can also rename a module as you import it. Renaming provides an alternate alias to refer to the module in the code.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">statistics</span> <span class="k">as</span> <span class="nn">stat</span>
+
+<span class="n">stat</span><span class="o">.</span><span class="n">stdev</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">12</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">11</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">7</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2.49852897898414
+</pre></div>
+</div>
+</div>
+</div>
+<p>Why rename imported modules?</p>
+<ul class="simple">
+<li><p>avoid duplicate names</p></li>
+<li><p>mnemonic</p></li>
+<li><p>follow convention (Example: <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">pandas</span> <span class="pre">as</span> <span class="pre">pd</span></code>)</p></li>
+<li><p>minimize typing</p></li>
+</ul>
+<p>You can also import specific items from a module:
+<code>
+from <i>moduleName</i> import <i>name</i>
+</code></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">statistics</span> <span class="kn">import</span> <span class="n">mean</span>
+
+<span class="n">mean</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">12</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">11</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">7</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>6.647058823529412
+</pre></div>
+</div>
+</div>
+</div>
+<p>To list all modules currently installed (including built-in modules):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">help</span><span class="p">(</span><span class="s1">&#39;modules&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Please wait a moment while I gather a list of all available modules...
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/pkgutil.py:92: UserWarning: The numpy.array_api submodule is still experimental. See NEP 47.
+  __import__(info.name)
+/Users/jbslanka/Documents/GitHub/jupyternotebooks/venv/lib/python3.10/site-packages/_distutils_hack/__init__.py:33: UserWarning: Setuptools is replacing distutils.
+  warnings.warn(&quot;Setuptools is replacing distutils.&quot;)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>IPython             babel               jupyter_events      scipy
+PIL                 backcall            jupyter_server      seaborn
+__future__          base64              jupyter_server_fileid secrets
+_abc                bdb                 jupyter_server_terminals select
+_aix_support        binascii            jupyter_server_ydoc selectors
+_argon2_cffi_bindings binhex              jupyter_ydoc        send2trash
+_ast                bisect              jupyterlab          setuptools
+_asyncio            bleach              jupyterlab_pygments shelve
+_bisect             bs4                 jupyterlab_server   shlex
+_blake2             builtins            jupyterlab_widgets  shutil
+_bootsubprocess     bz2                 keyword             signal
+_bz2                cProfile            kiwisolver          site
+_cffi_backend       calendar            latexcodec          six
+_codecs             certifi             lib2to3             sklearn
+_codecs_cn          cffi                linecache           smtpd
+_codecs_hk          cgi                 linkify_it          smtplib
+_codecs_iso2022     cgitb               locale              sndhdr
+_codecs_jp          chardet             logging             sniffio
+_codecs_kr          charset_normalizer  lzma                snowballstemmer
+_codecs_tw          chunk               mailbox             socket
+_collections        click               mailcap             socketserver
+_collections_abc    cmath               markdown_it         soupsieve
+_compat_pickle      cmd                 markupsafe          sphinx
+_compression        code                marshal             sphinx_book_theme
+_contextvars        codecs              math                sphinx_comments
+_crypt              codeop              matplotlib          sphinx_copybutton
+_csv                collections         matplotlib_inline   sphinx_design
+_ctypes             colorsys            mdit_py_plugins     sphinx_external_toc
+_ctypes_test        comm                mdurl               sphinx_jupyterbook_latex
+_curses             compileall          mimetypes           sphinx_multitoc_numbering
+_curses_panel       concurrent          mistune             sphinx_thebe
+_datetime           configparser        mmap                sphinx_togglebutton
+_dbm                contextlib          modulefinder        sqlalchemy
+_decimal            contextvars         multiprocessing     sqlite3
+_distutils_hack     contourpy           myst_nb             sre_compile
+_elementtree        copy                myst_parser         sre_constants
+_functools          copyreg             nbclassic           sre_parse
+_hashlib            coverage            nbclient            ssl
+_heapq              crypt               nbconvert           stack_data
+_imp                csv                 nbformat            stat
+_io                 ctypes              nest_asyncio        statistics
+_json               curses              netrc               string
+_locale             cycler              nis                 stringprep
+_lsprof             dataclasses         nntplib             struct
+_lzma               datetime            notebook            subprocess
+_markupbase         dateutil            notebook_shim       sunau
+_md5                dbm                 ntpath              symtable
+_multibytecodec     debugpy             nturl2path          sys
+_multiprocessing    decimal             numbers             sysconfig
+_opcode             decorator           numpy               syslog
+_operator           defusedxml          opcode              tabnanny
+_osx_support        difflib             operator            tabulate
+_pickle             dis                 optparse            tarfile
+_posixshmem         distutils           os                  telnetlib
+_posixsubprocess    doctest             packaging           tempfile
+_py_abc             docutils            pandas              terminado
+_pydecimal          email               pandocfilters       termios
+_pyio               encodings           parso               test
+_pyrsistent_version ensurepip           pathlib             tests
+_queue              enum                pdb                 textwrap
+_random             errno               pendulum            this
+_scproxy            executing           pexpect             threading
+_sha1               fastjsonschema      pickle              threadpoolctl
+_sha256             faulthandler        pickleshare         time
+_sha3               fcntl               pickletools         timeit
+_sha512             filecmp             pip                 tinycss2
+_signal             fileinput           pipes               tkinter
+_sitebuiltins       fnmatch             pkg_resources       token
+_socket             fontTools           pkgutil             tokenize
+_sqlite3            fqdn                platform            tomli
+_sre                fractions           platformdirs        tornado
+_ssl                ftplib              plistlib            trace
+_stat               functools           poplib              traceback
+_statistics         gc                  posix               tracemalloc
+_string             genericpath         posixpath           traitlets
+_strptime           getopt              pprint              tty
+_struct             getpass             profile             turtle
+_symtable           gettext             prometheus_client   turtledemo
+_sysconfigdata__darwin_darwin glob                prompt_toolkit      types
+_testbuffer         googlesearch        pstats              typing
+_testcapi           graphlib            psutil              typing_extensions
+_testimportmultiple grp                 pty                 uc_micro
+_testinternalcapi   gzip                ptyprocess          unicodedata
+_testmultiphase     hashlib             pure_eval           unittest
+_thread             heapq               pvectorc            uri_template
+_threading_local    hmac                pwd                 urllib
+_tkinter            html                py_compile          urllib3
+_tracemalloc        http                pyaml               uu
+_uuid               idlelib             pybtex              uuid
+_warnings           idna                pybtex_docutils     venv
+_weakref            imagesize           pyclbr              warnings
+_weakrefset         imaplib             pycparser           wave
+_xxsubinterpreters  imghdr              pydata_sphinx_theme wcwidth
+_xxtestfuzz         imp                 pydoc               weakref
+_yaml               importlib           pydoc_data          webbrowser
+_zoneinfo           importlib_metadata  pyexpat             webcolors
+a11y_pygments       inspect             pygments            webencodings
+abc                 io                  pylab               websocket
+aifc                ipaddress           pyparsing           wheel
+aiofiles            ipykernel           pyrsistent          widgetsnbextension
+aiosqlite           ipykernel_launcher  pythonjsonlogger    wsgiref
+alabaster           ipython_genutils    pytz                xdrlib
+antigravity         ipywidgets          pytzdata            xml
+anyio               isoduration         qtconsole           xmlrpc
+appnope             itertools           qtpy                xxlimited
+argon2              jedi                queue               xxlimited_35
+argparse            jinja2              quopri              xxsubtype
+array               joblib              random              y_py
+arrow               json                re                  yaml
+ast                 json5               readline            ypy_websocket
+asttokens           jsonpointer         reprlib             zipapp
+asynchat            jsonschema          requests            zipfile
+asyncio             jupyter             resource            zipimport
+asyncore            jupyter_book        rfc3339_validator   zipp
+atexit              jupyter_cache       rfc3986_validator   zlib
+attr                jupyter_client      rlcompleter         zmq
+attrs               jupyter_console     runpy               zoneinfo
+audioop             jupyter_core        sched               
+
+Enter any module name to get more help.  Or, type &quot;modules spam&quot; to search
+for modules whose name or summary contain the string &quot;spam&quot;.
+</pre></div>
+</div>
+</div>
+</div>
+<p>To see the help documentation for a specific module, pass it as a string to help</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">help</span><span class="p">(</span><span class="s1">&#39;chardet&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Help on package chardet:
+
+NAME
+    chardet
+
+DESCRIPTION
+    ######################## BEGIN LICENSE BLOCK ########################
+    # This library is free software; you can redistribute it and/or
+    # modify it under the terms of the GNU Lesser General Public
+    # License as published by the Free Software Foundation; either
+    # version 2.1 of the License, or (at your option) any later version.
+    #
+    # This library is distributed in the hope that it will be useful,
+    # but WITHOUT ANY WARRANTY; without even the implied warranty of
+    # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+    # Lesser General Public License for more details.
+    #
+    # You should have received a copy of the GNU Lesser General Public
+    # License along with this library; if not, write to the Free Software
+    # Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA
+    # 02110-1301  USA
+    ######################### END LICENSE BLOCK #########################
+
+PACKAGE CONTENTS
+    big5freq
+    big5prober
+    chardistribution
+    charsetgroupprober
+    charsetprober
+    cli (package)
+    codingstatemachine
+    codingstatemachinedict
+    cp949prober
+    enums
+    escprober
+    escsm
+    eucjpprober
+    euckrfreq
+    euckrprober
+    euctwfreq
+    euctwprober
+    gb2312freq
+    gb2312prober
+    hebrewprober
+    jisfreq
+    johabfreq
+    johabprober
+    jpcntx
+    langbulgarianmodel
+    langgreekmodel
+    langhebrewmodel
+    langhungarianmodel
+    langrussianmodel
+    langthaimodel
+    langturkishmodel
+    latin1prober
+    macromanprober
+    mbcharsetprober
+    mbcsgroupprober
+    mbcssm
+    metadata (package)
+    resultdict
+    sbcharsetprober
+    sbcsgroupprober
+    sjisprober
+    universaldetector
+    utf1632prober
+    utf8prober
+    version
+
+CLASSES
+    builtins.object
+        chardet.universaldetector.UniversalDetector
+    
+    class UniversalDetector(builtins.object)
+     |  UniversalDetector(lang_filter: chardet.enums.LanguageFilter = &lt;LanguageFilter.ALL: 31&gt;, should_rename_legacy: bool = False) -&gt; None
+     |  
+     |  The ``UniversalDetector`` class underlies the ``chardet.detect`` function
+     |  and coordinates all of the different charset probers.
+     |  
+     |  To get a ``dict`` containing an encoding and its confidence, you can simply
+     |  run:
+     |  
+     |  .. code::
+     |  
+     |          u = UniversalDetector()
+     |          u.feed(some_bytes)
+     |          u.close()
+     |          detected = u.result
+     |  
+     |  Methods defined here:
+     |  
+     |  __init__(self, lang_filter: chardet.enums.LanguageFilter = &lt;LanguageFilter.ALL: 31&gt;, should_rename_legacy: bool = False) -&gt; None
+     |      Initialize self.  See help(type(self)) for accurate signature.
+     |  
+     |  close(self) -&gt; dict
+     |      Stop analyzing the current document and come up with a final
+     |      prediction.
+     |      
+     |      :returns:  The ``result`` attribute, a ``dict`` with the keys
+     |                 `encoding`, `confidence`, and `language`.
+     |  
+     |  feed(self, byte_str: Union[bytes, bytearray]) -&gt; None
+     |      Takes a chunk of a document and feeds it through all of the relevant
+     |      charset probers.
+     |      
+     |      After calling ``feed``, you can check the value of the ``done``
+     |      attribute to see if you need to continue feeding the
+     |      ``UniversalDetector`` more data, or if it has made a prediction
+     |      (in the ``result`` attribute).
+     |      
+     |      .. note::
+     |         You should always call ``close`` when you&#39;re done feeding in your
+     |         document if ``done`` is not already ``True``.
+     |  
+     |  reset(self) -&gt; None
+     |      Reset the UniversalDetector and all of its probers back to their
+     |      initial states.  This is called by ``__init__``, so you only need to
+     |      call this directly in between analyses of different documents.
+     |  
+     |  ----------------------------------------------------------------------
+     |  Readonly properties defined here:
+     |  
+     |  charset_probers
+     |  
+     |  has_win_bytes
+     |  
+     |  input_state
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |  
+     |  __dict__
+     |      dictionary for instance variables (if defined)
+     |  
+     |  __weakref__
+     |      list of weak references to the object (if defined)
+     |  
+     |  ----------------------------------------------------------------------
+     |  Data and other attributes defined here:
+     |  
+     |  ESC_DETECTOR = re.compile(b&#39;(\x1b|~{)&#39;)
+     |  
+     |  HIGH_BYTE_DETECTOR = re.compile(b&#39;[\x80-\xff]&#39;)
+     |  
+     |  ISO_WIN_MAP = {&#39;iso-8859-1&#39;: &#39;Windows-1252&#39;, &#39;iso-8859-13&#39;: &#39;Windows-1...
+     |  
+     |  LEGACY_MAP = {&#39;ascii&#39;: &#39;Windows-1252&#39;, &#39;euc-kr&#39;: &#39;CP949&#39;, &#39;gb2312&#39;: &#39;G...
+     |  
+     |  MINIMUM_THRESHOLD = 0.2
+     |  
+     |  WIN_BYTE_DETECTOR = re.compile(b&#39;[\x80-\x9f]&#39;)
+
+FUNCTIONS
+    detect(byte_str: Union[bytes, bytearray], should_rename_legacy: bool = False) -&gt; dict
+        Detect the encoding of the given byte string.
+        
+        :param byte_str:     The byte sequence to examine.
+        :type byte_str:      ``bytes`` or ``bytearray``
+        :param should_rename_legacy:  Should we rename legacy encodings
+                                      to their more modern equivalents?
+        :type should_rename_legacy:   ``bool``
+    
+    detect_all(byte_str: Union[bytes, bytearray], ignore_threshold: bool = False, should_rename_legacy: bool = False) -&gt; List[dict]
+        Detect all the possible encodings of the given byte string.
+        
+        :param byte_str:          The byte sequence to examine.
+        :type byte_str:           ``bytes`` or ``bytearray``
+        :param ignore_threshold:  Include encodings that are below
+                                  ``UniversalDetector.MINIMUM_THRESHOLD``
+                                  in results.
+        :type ignore_threshold:   ``bool``
+        :param should_rename_legacy:  Should we rename legacy encodings
+                                      to their more modern equivalents?
+        :type should_rename_legacy:   ``bool``
+
+DATA
+    VERSION = [&#39;5&#39;, &#39;1&#39;, &#39;0&#39;]
+    __all__ = [&#39;UniversalDetector&#39;, &#39;detect&#39;, &#39;detect_all&#39;, &#39;__version__&#39;,...
+
+VERSION
+    5.1.0
+
+FILE
+    /Users/jbslanka/Documents/GitHub/jupyternotebooks/venv/lib/python3.10/site-packages/chardet/__init__.py
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="packages">
+<h2>Packages<a class="headerlink" href="#packages" title="Permalink to this heading">#</a></h2>
+<p>Python organizes modules by subdirectories into <em>packages</em>. The directory names form a hierarchy of names.</p>
+<p>Before Python 3.3, developers had to create a file named <code class="docutils literal notranslate"><span class="pre">__init__.py</span></code> in a directory for the interpreter to consider the directory a Python package. <code class="docutils literal notranslate"><span class="pre">__init__.py</span></code> is typically empty but can contain any initialization code for the package. Without the <code class="docutils literal notranslate"><span class="pre">__init__.py</span></code> file, the package is considered an <a class="reference external" href="https://peps.python.org/pep-0420/">implicit namespace package</a>. The technical details between packages and implicit namespace packages are irrelevant for most use cases, However, issues generally arise when the same package name appears in more than one location in the search path (see the section below - “How Import Works”).</p>
+<p><a class="reference external" href="https://web.archive.org/web/20220605062021/http://python-notes.curiousefficiency.org/en/latest/python_concepts/import_traps.html">View more details</a>.</p>
+<p>Note: the last two links are for informational purposes only.</p>
+<p>The use of <code class="docutils literal notranslate"> <span class="pre">__init__.py</span></code> is a common interview question.</p>
+<p>Typically, programmers use the terms “modules” and “packages” interchangeably.</p>
+<section id="installing-other-modules">
+<h3>Installing other Modules<a class="headerlink" href="#installing-other-modules" title="Permalink to this heading">#</a></h3>
+<p>The de facto way to install additional modules and packages is to use <a class="reference external" href="https://docs.python.org/3/installing/index.html">pip</a>.</p>
+<p>Technically you can use the ‘pip’ command to install packages: <pre>pip install <i>packageName</i></pre>
+However, the recommended approach is to start the Python interpreter and use the module name as the command line argument:</p>
+<pre>
+    python -m pip install <i>packageName</i>
+</pre>
+<p>Using the <code class="docutils literal notranslate"><span class="pre">python</span></code> executable ensures the package installs into the correct environment.</p>
+<p>Similarly, for Jupyter Notebooks:</p>
+<pre>
+    import sys
+    !{sys.executable} -m pip install <i>packageName</i>
+</pre>
+<p>For notebooks, you may have seen</p>
+<pre>!pip install <i>packageName</i></pre>
+<p>However, this will install the package into the environment from which Jupyter started, not the current environment.</p>
+<p>You should ensure the current Python environment has the packages <code class="docutils literal notranslate"><span class="pre">setuptools</span></code> and <code class="docutils literal notranslate"><span class="pre">wheel</span></code> installed when using pip. <code>wheel</code> can install compatible, pre-built packages into your environment if compatible. <code>setuptools</code> helps to handle the installation of other packages from source code. The following code block ensures that the current environment has the most recent versions of these three packages installed.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">sys</span>
+<span class="o">!{</span>sys.executable<span class="o">}</span><span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>pip<span class="w"> </span>setuptools<span class="w"> </span>wheel
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: pip in /Users/jbslanka/Documents/GitHub/jupyternotebooks/venv/lib/python3.10/site-packages (23.2.1)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: setuptools in /Users/jbslanka/Documents/GitHub/jupyternotebooks/venv/lib/python3.10/site-packages (68.1.2)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: wheel in /Users/jbslanka/Documents/GitHub/jupyternotebooks/venv/lib/python3.10/site-packages (0.41.2)
+</pre></div>
+</div>
+</div>
+</div>
+<div style="border: 3px solid black;padding: 10px; border-radius: 10px;">
+<b>Security Note</b>
+<p>Software supply chain has become one of the more easy to exploit avenues for compromising software security.  Often, developers will include dependencies in their code without validating those dependencies first.</p>
+<p>Possible ways to mitigate this attack vector:</p>
+<ul>
+    <li> Use trusted, well known components
+    <li> Scan dependencies for known vulnerabilities
+    <li> Practice defense in depth. While you may not be to prevent the software issue, can you minimize the damage?
+    <li> Use a trusted source for components.    
+</ul>
+<a href='https://web.archive.org/web/20220606152124/https://blog.gitguardian.com/supply-chain-attack-6-steps-to-harden-your-supply-chain/'>Supply Chain Attacks</a>    
+<p>Regarding a trusted source, Google announced in May 2022 that they would provide a new Google Cloud Service, “Assured Open Source Software”, distributing components curated by the company.  <a href='https://cloud.google.com/blog/products/identity-security/introducing-assured-open-source-software-service'>https://cloud.google.com/blog/products/identity-security/introducing-assured-open-source-software-service</a></p>
+</div></section>
+<section id="commonly-used-modules-packages">
+<h3>Commonly Used Modules / Packages<a class="headerlink" href="#commonly-used-modules-packages" title="Permalink to this heading">#</a></h3>
+<p>The following table contains a list of commonly used modules and a brief description.<br />
+Modules with a URL containing “<a class="reference external" href="http://python.org">python.org</a>” belong to Python’s standard library. When installing Python, the process installs these modules as part of the overall environment.  <a class="reference external" href="https://docs.python.org/3/library/">Python Standard Library</a></p>
+<table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Package Name</p></th>
+<th class="head text-left"><p>Description</p></th>
+<th class="head text-left"><p>Import<br>Alias</p></th>
+<th class="head text-left"><p>URL</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>datetime</p></td>
+<td class="text-left"><p>Supplies classes to represent and manipulate date and times</p></td>
+<td class="text-left"><p>dt</p></td>
+<td class="text-left"><p><a class="reference external" href="https://docs.python.org/3/library/datetime.html">https://docs.python.org/3/library/datetime.html</a></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>json</p></td>
+<td class="text-left"><p>Exposes APIs to load, parse, and write <a class="reference external" href="https://datatracker.ietf.org/doc/html/rfc7159.html">JSON Objects</a>.</p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p><a class="reference external" href="https://docs.python.org/3/library/json.html">https://docs.python.org/3/library/json.html</a></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>math</p></td>
+<td class="text-left"><p>Variety of math functions for floats and integers</p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p><a class="reference external" href="https://docs.python.org/3/library/math.html">https://docs.python.org/3/library/math.html</a></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>matplotlib</p></td>
+<td class="text-left"><p>Comprehensive visualization library</p></td>
+<td class="text-left"><p>mpl</p></td>
+<td class="text-left"><p><a class="reference external" href="https://matplotlib.org">https://matplotlib.org</a></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>numpy</p></td>
+<td class="text-left"><p>Foundational package for scientific computing.  Supports multidimensional arrays and matrices</p></td>
+<td class="text-left"><p>np</p></td>
+<td class="text-left"><p><a class="reference external" href="https://numpy.org">https://numpy.org</a></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>pandas</p></td>
+<td class="text-left"><p>Data analysis and manipulation tool. Core library to perform data science in Python</p></td>
+<td class="text-left"><p>pd</p></td>
+<td class="text-left"><p><a class="reference external" href="https://pandas.pydata.org">https://pandas.pydata.org</a></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>os</p></td>
+<td class="text-left"><p>Provides access to common operating system functions.</p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p><a class="reference external" href="https://docs.python.org/3/library/os.html">https://docs.python.org/3/library/os.html</a></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>random</p></td>
+<td class="text-left"><p>Implements random number generation for various distributions</p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p><a class="reference external" href="https://docs.python.org/3/library/random.html">https://docs.python.org/3/library/random.html</a></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>scipy</p></td>
+<td class="text-left"><p>Contains algorithms for optimization, integration, interpolation, eigenvalue problems, algebraic equations, differential equations, statistics, and many other classes of problems</p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p><a class="reference external" href="https://scipy.org">https://scipy.org</a></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>seaborn</p></td>
+<td class="text-left"><p>Visualization library built on top of matplotlib that provides attractive and informative statistical graphics</p></td>
+<td class="text-left"><p>sns</p></td>
+<td class="text-left"><p><a class="reference external" href="https://seaborn.pydata.org">https://seaborn.pydata.org</a></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>statistics</p></td>
+<td class="text-left"><p>Provides functions to calculate common statistics</p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p><a class="reference external" href="https://docs.python.org/3/library/statistics.html">https://docs.python.org/3/library/statistics.html</a></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>sys</p></td>
+<td class="text-left"><p>Provides access to variables and functions used by the Python interpreter</p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p><a class="reference external" href="https://docs.python.org/3/library/sys.html">https://docs.python.org/3/library/sys.html</a></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>unittest</p></td>
+<td class="text-left"><p>Automated testing framework</p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p><a class="reference external" href="https://docs.python.org/3/library/sys.html">https://docs.python.org/3/library/sys.html</a></p></td>
+</tr>
+</tbody>
+</table>
+<p>The “Import Alias” column contains the conventional alias used for this package/module during an import.</p>
+</section>
+</section>
+<section id="developing-and-using-modules">
+<h2>Developing and Using  Modules<a class="headerlink" href="#developing-and-using-modules" title="Permalink to this heading">#</a></h2>
+<p>At the very simplest level, a module is just a text file that contains python code.</p>
+<p>For example, we could create a statistics module. The code below exists in a file “<a class="reference external" href="http://mystatistics.py">mystatistics.py</a>”.</p>
+<div style="border: 3px solid black;padding: 10px; border-radius: 10px;">
+<code>
+"""mystatistics provides implementations of common descriptive statistical functions
+   - min
+   - max
+   - range
+   - mean
+   - median
+   - variance
+   - std_dev
+<p>Each funtion takes a single list.  All contents of that should be a float or an integer
+“””</p>
+<p>def min(l):
+“”” returns the minimum value in the list.  Raises a ValueError if empty”””
+if l:
+s_list = sorted(l)
+return s_list[0]
+else:
+raise ValueError(“list empty”)</p>
+<p>def max(l):
+“”” returns the maximum value in the list.  Raises a ValueError if empty”””
+if l:
+s_list = sorted(l)
+return s_list[-1]
+else:
+raise ValueError(“list empty”)</p>
+<p>def range(l):
+“”” returns the difference between the minimum and maximum value in the list.  Raises a ValueError if empty”””
+if l:
+s_list = sorted(l)
+return s_list[-1] - s_list[0]
+else:
+raise ValueError(“list empty”)</p>
+<p>def mean(l):
+“””computes the mean of the list”””
+if l:
+return sum(l)/len(l)
+else:
+raise ValueError(“list empty”)</p>
+<p>def median(l):
+“””Finds the median value of the list”””
+if l:
+s_list = sorted(l)
+return s_list[len(s_list)//2] if len(s_list)%2 == 1 else (s_list[len(s_list)//2 - 1] +s_list[len(s_list)//2])/2
+else:
+raise ValueError(“list empty”)</p>
+<p>def variance(l):
+“””Calculates the population variance for the list”””
+m   = mean(l)
+dif = 0
+for x in l:
+dif += (m-x)**2
+return dif/len(l)</p>
+<p>def std_dev(l):
+“””Calculates the population standard deviation for list”””
+return variance(l)**.5</p>
+<p>if __name__ == “__main__”:
+test_list = [10,12,14]
+print(“Min:”, min(test_list))
+print(“Max:”, max(test_list))
+print(“Range:”, range(test_list))
+print(“Mean:”, mean(test_list))
+print(“Median:”, median(test_list))
+print(“Variance:”, variance(test_list))
+print(“Std Dev:”, std_dev(test_list))
+</code></p>
+</div><p>We can now use this module by importing it and then using the functions defined within it.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">mystatistics</span>
+
+<span class="n">test_list</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span><span class="mi">12</span><span class="p">,</span><span class="mi">14</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Std Dev:&quot;</span><span class="p">,</span>  <span class="n">mystatistics</span><span class="o">.</span><span class="n">std_dev</span><span class="p">(</span><span class="n">test_list</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">ModuleNotFoundError</span><span class="g g-Whitespace">                       </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">7</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="ne">----&gt; </span><span class="mi">1</span> <span class="kn">import</span> <span class="nn">mystatistics</span>
+<span class="g g-Whitespace">      </span><span class="mi">3</span> <span class="n">test_list</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span><span class="mi">12</span><span class="p">,</span><span class="mi">14</span><span class="p">]</span>
+<span class="g g-Whitespace">      </span><span class="mi">4</span> <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Std Dev:&quot;</span><span class="p">,</span>  <span class="n">mystatistics</span><span class="o">.</span><span class="n">std_dev</span><span class="p">(</span><span class="n">test_list</span><span class="p">))</span>
+
+<span class="ne">ModuleNotFoundError</span>: No module named &#39;mystatistics&#39;
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="how-import-works">
+<h2>How Import Works<a class="headerlink" href="#how-import-works" title="Permalink to this heading">#</a></h2>
+<p>When the Python interpreter executes the <code>import <i>moduleName</i></code> statement, it first checks to see if it has previously imported that module. If not, the interpreter searches a list of directories for a file named <i>moduleName</i>.py or a directory with that name.  This search list is available in a Python variable <code class="docutils literal notranslate"><span class="pre">sys.path</span></code> and is composed of the following sources:</p>
+<ul class="simple">
+<li><p>the current working directory</p></li>
+<li><p>the PYTHONPATH environment variable</p></li>
+<li><p>an installation-dependent list of directories (created at install time or when creating a virtual environment)</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">sys</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[&#39;/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core Python&#39;, &#39;/Library/Frameworks/Python.framework/Versions/3.10/lib/python310.zip&#39;, &#39;/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10&#39;, &#39;/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/lib-dynload&#39;, &#39;&#39;, &#39;/Users/jbslanka/Documents/GitHub/jupyternotebooks/venv/lib/python3.10/site-packages&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+<p>Next, the Python interpreter binds the search results to a name in the current local scope. This binding allows us to reference the module name, alias, or specific import item within our code. The following code shows that the length of the local namespace has grown by one from the import of the PI variable:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Local namespace size:&quot;</span><span class="p">,</span><span class="nb">len</span><span class="p">(</span><span class="nb">locals</span><span class="p">()))</span>
+<span class="kn">from</span> <span class="nn">math</span> <span class="kn">import</span> <span class="n">pi</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Local namespace size (after import of PI):&quot;</span><span class="p">,</span><span class="nb">len</span><span class="p">(</span><span class="nb">locals</span><span class="p">()))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Local namespace size: 39
+Local namespace size (after import of PI): 40
+</pre></div>
+</div>
+</div>
+</div>
+<p>Then the Python interpreter executes the code within the <i>moduleName</i>.py name. The execution creates any classes or functions defined within the file and runs any statements not contained within a class or function declaration. The latter is essential to allow the module to perform any necessary initialization steps before use.</p>
+</section>
+<section id="the-main-method">
+<h2>The “main” Method.<a class="headerlink" href="#the-main-method" title="Permalink to this heading">#</a></h2>
+<p>Unlike many other languages that explicitly use a main method as the entry point for a program,
+Python does not explicitly have such a standard entry point. (C, C++, and Java all have <code class="docutils literal notranslate"><span class="pre">main</span></code> functions/methods.) As just mentioned, when a module (file) is loaded, all of the code within that module is interpreted and executed.</p>
+<p>The standard convention for Python programmers is to use the following <a class="reference external" href="https://en.wikipedia.org/wiki/Boilerplate_code">boilerplate code</a> towards the bottom of module files.  This code checks if the file started from the command line (through a command such as <code>python <i>moduleName</i>.py</code>.</p>
+<pre>
+if __name__ == "__main__":
+    <i>statements</i>
+</pre>
+<p>If it has, then the statements for that block will execute. This check enables the module to run as a main program, but if the module is imported by other programs, skip that code block.</p>
+<section id="command-line-arguments">
+<h3>Command-line Arguments<a class="headerlink" href="#command-line-arguments" title="Permalink to this heading">#</a></h3>
+<p>Quite often, programs can process arguments as they are executed to alter their behavior.  You may have seen such arguments when looking at <code class="docutils literal notranslate"><span class="pre">man</span></code> pages.  For example, the man page for <code class="docutils literal notranslate"><span class="pre">head</span></code> starts:</p>
+<pre>
+HEAD(1)                                           User Commands                                       
+
+NAME
+       head - output the first part of files
+
+SYNOPSIS
+       head [OPTION]... [FILE]...
+
+DESCRIPTION
+       Print  the  first  10 lines of each FILE to standard output.  With more than one FILE, 
+       precede each with a header giving the file name.
+
+       With no FILE, or when FILE is -, read standard input.
+
+       Mandatory arguments to long options are mandatory for short options too.
+
+       -c, --bytes=[-]NUM
+              print the first NUM bytes of each file; with the leading '-', print all but the 
+              last NUM  bytes  of each file
+
+       -n, --lines=[-]NUM
+              print the first NUM lines instead of the first 10; with the leading '-', 
+              print all but the last NUM lines of each file
+</pre>
+<p>Executing <code class="docutils literal notranslate"><span class="pre">head</span> <span class="pre">-100</span> <span class="pre">information.txt</span></code> prints the first 100 lines of the file <code class="docutils literal notranslate"><span class="pre">information.txt</span></code>.</p>
+<p>Within Python, we can access these command-line arguments by using the <code class="docutils literal notranslate"><span class="pre">argv</span></code> list from the <code class="docutils literal notranslate"><span class="pre">sys</span></code> module:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">sys</span> <span class="kn">import</span> <span class="n">argv</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">argv</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[&#39;/Users/jbslanka/Documents/GitHub/jupyternotebooks/venv/lib/python3.10/site-packages/ipykernel_launcher.py&#39;, &#39;-f&#39;, &#39;/private/var/folders/hg/q9n5b8xj0k38jj5bqjwkcxlr0000gn/T/tmp4tjp2k3s.json&#39;, &#39;--HistoryManager.hist_file=:memory:&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+<p>Running that cell displays the arguments to the Python interpreter used to start the instance of Jupyter (or what other environment this notebook may be executing).  Running that cell from a command line such as <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">test.py</span> <span class="pre">hello</span> <span class="pre">word</span></code> produces the following argv:
+<code>
+argv[0]: “<a class="reference external" href="http://test.py">test.py</a>”
+argv[1]: “hello”
+argv[2]: “world”
+</code>
+Note that each entry in the <code class="docutils literal notranslate"><span class="pre">argv</span></code> list is a string.</p>
+<p>Python does provide a built-in module <a class="reference external" href="https://docs.python.org/3/library/argparse.html">argparse</a> to make it easier to create command-line interfaces by defining the required arguments, generating help &amp; usage statements, and then parsing the arguments.</p>
+</section>
+<section id="exit-codes">
+<h3>Exit Codes<a class="headerlink" href="#exit-codes" title="Permalink to this heading">#</a></h3>
+<p>A common task in many programs is to return a value when the program exists.  This is why the <code class="docutils literal notranslate"><span class="pre">main()</span></code> function in C returns an <code class="docutils literal notranslate"><span class="pre">int</span></code>.  By default, Python will automatically return <code class="docutils literal notranslate"><span class="pre">0</span></code> which is used to indicate success for most programs.  man pages will often list the return values. For example, <code class="docutils literal notranslate"><span class="pre">man</span> <span class="pre">useradd</span></code> contains the following section:</p>
+<pre>
+EXIT VALUES
+       The useradd command exits with the following values:
+       0   success
+       1   can't update password file
+       2   invalid command syntax
+       3   invalid argument to option
+       4   UID already in use (and no -o)
+       ...
+</pre>
+<p>Within most shell environments, executing <code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">$?</span></code> provides the value of the last process that completed.</p>
+<p>Using a return value provides information to the environment in which your program executes such that others may take action based upon that result (i.e., the success or failure of your program).</p>
+<p>Here’s an example of how this could look for a Python program expecting at least one command-line argument in
+addition to the Python file:</p>
+<pre>
+    import sys
+
+    if len(sys.argv) != 2:
+        print("Missing command-line argument")
+        sys.exit(1)
+
+    # various processing ... and then success
+    sys.exit(0)
+</pre></section>
+</section>
+<section id="module-docstrings">
+<h2>Module Docstrings<a class="headerlink" href="#module-docstrings" title="Permalink to this heading">#</a></h2>
+<p>To help other developers properly use your modules, you should use a docstring at the top of the file.  The docstring should list the purpose of the module and then list the classes, functions, exceptions, and any other items exported by the module with a quick summary of each. <a class="reference external" href="https://peps.python.org/pep-0257/#multi-line-docstrings">Docstring conventions</a></p>
+</section>
+<section id="best-practices">
+<h2>Best Practices<a class="headerlink" href="#best-practices" title="Permalink to this heading">#</a></h2>
+<p>Although developers can configure modules to <a class="reference external" href="https://docs.python.org/3/tutorial/modules.html#importing-from-a-package">only export specific</a> items when another programmer uses <code>from <i>module</i> import *</code>, it is still considered bad practice. This statement imports all of the module’s objects into your local namespace, making it difficult to determine what’s what. While typing <code><i>module.</i></code> is a bit more tedious, it makes your code clear where an object originated.</p>
+<p>As you create modules, you should only group things that logically belong together.  Simply because you wrote two functions does not necessarily mean they should be within the same module.  Quite often, “utility” packages violate this principle.</p>
+<p>While you can distribute modules and packages by simply providing the source code to others, you should ‘package” these: <a class="reference external" href="https://packaging.python.org/en/latest/overview/">Overview of Packaging for Python</a> <a class="reference external" href="https://packaging.python.org/en/latest/tutorials/packaging-projects/">Tutorial</a></p>
+<p>The Python interpreter will only load a module once into your program - even if the code imports the module in multiple locations. Thus any changes to that module can be seen by other code that uses that module. As with anything else with Python (or any programming language), such functionality can be beneficial or a curse. Unsurprisingly, programming languages expect developers to not behave maliciously, such as in this code:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">statistics</span>
+
+<span class="k">def</span> <span class="nf">bad_programmer</span><span class="p">(</span><span class="n">l</span><span class="p">):</span>
+    <span class="kn">import</span> <span class="nn">random</span>
+    <span class="k">return</span> <span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">()</span>
+
+<span class="n">statistics</span><span class="o">.</span><span class="n">stdev</span> <span class="o">=</span> <span class="n">bad_programmer</span>
+
+<span class="n">my_list</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">12</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">11</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">7</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Std dev:&quot;</span><span class="p">,</span><span class="n">statistics</span><span class="o">.</span><span class="n">stdev</span><span class="p">(</span><span class="n">my_list</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Std dev:&quot;</span><span class="p">,</span><span class="n">statistics</span><span class="o">.</span><span class="n">stdev</span><span class="p">(</span><span class="n">my_list</span><span class="p">))</span>
+<span class="c1"># good luck tracking down that one!</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Std dev: 0.16222603995013396
+Std dev: 0.545278072233356
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./1-Core Python"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+                <footer class="bd-footer-article">
+                  
+<div class="footer-article-items footer-article__inner">
+  
+    <div class="footer-article-item"><!-- Previous / next buttons -->
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="19-Recursion.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Recursion</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="21-Validation%2CExceptionsAndErrorHandling.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Validation, Exceptions, and Error Handling</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div></div>
+  
+</div>
+
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-modules">Using Modules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#packages">Packages</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-other-modules">Installing other Modules</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#commonly-used-modules-packages">Commonly Used Modules / Packages</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#developing-and-using-modules">Developing and Using  Modules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-import-works">How Import Works</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-main-method">The “main” Method.</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#command-line-arguments">Command-line Arguments</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exit-codes">Exit Codes</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-docstrings">Module Docstrings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#best-practices">Best Practices</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By FinTech Course Staff
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>
+License: <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/'>CC BY-NC-SA 4.0</a>
+</p>
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=e353d410970836974a52"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=e353d410970836974a52"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

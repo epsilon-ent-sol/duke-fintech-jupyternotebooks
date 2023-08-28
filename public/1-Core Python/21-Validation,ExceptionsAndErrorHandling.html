@@ -1,0 +1,1386 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>Validation, Exceptions, and Error Handling &#8212; Python for Financial Technology</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=e353d410970836974a52" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=e353d410970836974a52" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=e353d410970836974a52" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.1.2/css/all.min.css?digest=e353d410970836974a52" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.1.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.1.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.1.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" href="../_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=e353d410970836974a52" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=e353d410970836974a52" />
+
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/clipboard.min.js"></script>
+    <script src="../_static/copybutton.js"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="../_static/sphinx-thebe.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '1-Core Python/21-Validation,ExceptionsAndErrorHandling';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Testing" href="22-Testing.html" />
+    <link rel="prev" title="Modules" href="20-Modules.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__primary"
+          id="__primary"/>
+  <label class="overlay overlay-primary" for="__primary"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__secondary"
+          id="__secondary"/>
+  <label class="overlay overlay-secondary" for="__secondary"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+  
+    <nav class="bd-header navbar navbar-expand-lg bd-navbar">
+    </nav>
+  
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/fintech_logo.png" class="logo__image only-light" alt="Logo image"/>
+    <script>document.write(`<img src="../_static/fintech_logo.png" class="logo__image only-dark" alt="Logo image"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Python for Financial Technology
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Preliminaries</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../00-Preliminaries.html">Preliminaries</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Python Basics</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01-Introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02-ProblemSolvingByProgramming.html">Problem Solving by Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03-Types%2CValues%2CVariables%2CNames.html">Data: Types, Values, Variables, and Names</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04-Boolean%2CNumbers%2COperations.html">Booleans, Numbers, and Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05-BasicInputAndOutput.html">Basic Input and Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-Control.html">Control Statements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07-Functions.html">Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08-Strings.html">Strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08.a-Strings-OtherFunctions.html">Strings - Other Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09-FormattingStrings.html">Formatting Strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09.a-FormattingStrings-OldStyle.html">Formatting Strings - Old Style</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09.b-FormattingStrings-fStrings.html">Formatting Strings -  f-strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10-Lists.html">Lists</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11-Tuples.html">Tuples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="12-RandomNumbers.html">Random Numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13-Iteration.html">Iteration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="14-Dictionaries.html">Dictionaries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="15-Sets.html">Sets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="16-Miscellaneous.html">Miscellaneous Topics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="17-Files.html">Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="18-FileOperations.html">File Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="19-Recursion.html">Recursion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="20-Modules.html">Modules</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Validation, Exceptions, and Error Handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="22-Testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="23-Debugging.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="24-ClassesAndObjects.html">Classes and Objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="25-ClassesAndObjects-Inheritance.html">Classes: Inheritance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="26-Comprehensions.html">Comprehensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="27-DateTime.html">Dates and Times</a></li>
+<li class="toctree-l1"><a class="reference internal" href="28-RegularExpressions.html">Finite Automata and Regular Expressions</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-gitlab"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/1-Core Python/21-Validation,ExceptionsAndErrorHandling.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+<script>
+document.write(`
+  <button class="theme-switch-button btn btn-sm btn-outline-primary navbar-btn rounded-circle" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="theme-switch" data-mode="light"><i class="fa-solid fa-sun"></i></span>
+    <span class="theme-switch" data-mode="dark"><i class="fa-solid fa-moon"></i></span>
+    <span class="theme-switch" data-mode="auto"><i class="fa-solid fa-circle-half-stroke"></i></span>
+  </button>
+`);
+</script>
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+  </button>
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Validation, Exceptions, and Error Handling</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#revisiting-user-input">Revisiting User Input</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exceptions">Exceptions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#handling-errors">Handling Errors</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#handle-by-type">Handle by Type</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finally-clause"><code class="docutils literal notranslate"><span class="pre">finally</span></code> clause</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#raising-exceptions">Raising Exceptions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-exceptions">Creating Exceptions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stack-traces">Stack Traces</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exception-best-practices">Exception Best Practices</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#error-handling-techniques">Error Handling Techniques</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#return-or-use-a-neutral-default-value">Return or use a neutral /default value</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#substitute-the-next-piece-of-data">Substitute the next piece of data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#substitute-the-previous-data-value">Substitute the previous data value</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#substitute-the-closest-legal-value-interpolate">Substitute the closest legal value / Interpolate</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#log-the-error">Log the error</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#return-an-error-code">Return an error code</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#call-an-error-processing-routine-class">Call an error-processing routine/class</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#display-an-error-message">Display an error message</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#be-situational">Be Situational</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shut-down">Shut down</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checking-parameter-values">Checking Parameter Values</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preconditions-postconditions-invariants-and-assertions">Preconditions, Postconditions, Invariants, and Assertions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#assertion-example">Assertion Example</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#assertion-syntax">Assertion Syntax</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#discussion">Discussion</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article" role="main">
+                  
+  <div class="pagebreak"></div>
+<section class="tex2jax_ignore mathjax_ignore" id="validation-exceptions-and-error-handling">
+<h1>Validation, Exceptions, and Error Handling<a class="headerlink" href="#validation-exceptions-and-error-handling" title="Permalink to this heading">#</a></h1>
+<p><em>aka Developing Robust Code</em></p>
+<p>So far, in our code, we have followed the “happy” path where everything works, and we assume our input values are correct. If something went wrong, we either re-ran our code (e.g., the user entered an incorrect input value) or made a code fix and re-ran the code.</p>
+<p>Software needs to be reliable and robust. That means that it needs to prevent errors when possible, detect situations when errors do occur, and then recover from errors when possible.</p>
+<p>Throughout these notebooks, we have seen many errors and their associated messages, sometimes intentionally, sometimes accidentally, and sometimes just incorrect logic (semantic errors).</p>
+<p>Now we need to make a few decisions:</p>
+<ol class="arabic simple">
+<li><p>When do we want to validate input?</p></li>
+<li><p>How do we want to validate input?</p></li>
+<li><p>How do we want to prevent errors?</p></li>
+<li><p>How do we want to react and recover from errors?</p></li>
+</ol>
+<p>No obvious, fixed solutions exist for these questions.  As with many things with system design, the answers will depend upon the context.</p>
+<p>For scripts that we write for ourselves, ignoring errors may be acceptable in some circumstances. However, we must ensure our code performs robustly for code or results that others use.</p>
+<p>Input validation depends upon the source, the potential harm of using the data unchecked, and the ability of the exception handling to detect and handle the message. Nevertheless, input validation, while often annoying and time-consuming, is the best way to produce robust code with minimal security flaws.</p>
+<p>Our programs should validate any data received from external sources. Validation includes checking -</p>
+<ul class="simple">
+<li><p>that data falls within allowable(expected) ranges</p></li>
+<li><p>that the system can handle numeric values. While Python does not limit integers’ size, the language does for floats. If you are using a database system to persist data, most likely, that system will have more stringent limits.</p></li>
+<li><p>for strings, we need to look at their length as well as any patterns that data might represent (e.g., Visa and Master credit cards have a format of NNNN NNNN NNNN NNNN where N is a digit from 0 to 9.)</p></li>
+<li><p>malformed input designed to perform an injection attack when the data is used without proper validation or escaping <a class="reference external" href="https://docs.python.org/3/library/html.html">see <code class="docutils literal notranslate"><span class="pre">html.escape()</span></code></a>.</p></li>
+</ul>
+<p>You should consider checking the values of input parameters to functions and methods.</p>
+<div style="border: 3px solid black;padding: 10px; border-radius: 10px;">
+    <b>Software Security Flaws</b><br>
+    The <a href="https://owasp.org">Open Web Application Security Project</a> has run an awareness project over the past 20 years to identify the top security issues facing developers in web applications. Examining these security categories 
+    <a href='https://web.archive.org/web/20220511193851/https://www.hahwul.com/cullinan/history-of-owasp-top-10/'>over time</a>, many are directly related to the lack of input validation or sanitization (the process of removing illegal characters from input or replacing potential dangerous character sequences with safe ones): Buffer Overflow, Cross-Site Request Forgery (CSRF), Cross Site Scripting (XSS), Injection, Injection Flaws, Server-Side Request Forgery, Unvalidated Input, and Unvalidated Redirects. The project has now combined most of these issues into the "injection" category.
+    <p>Python contains two potentially dangerous built-in functions: <code>eval()</code> and <code>exec()</code>.
+<code>eval()</code> evaluates a string assuming it is an expression. Remember - a function 
+call is an expression!. <code>exec()</code> executes the contents of the string as if it 
+represents one or more Python statements.  While legitimate use cases exist for both functions,
+developers must use extreme care to ensure that any string values passed to these functions 
+ are safe to execute.
+    <p>As an example, create a code cell and execute the following:
+    <pre>eval('exec("import os; print(os.listdir(\'.\'))")')
+    </pre>
+    Listing a directory's contents seems innocuous, but the results could give valuable information to an attacker.  And if
+    someone could execute that code, they could execute far more malicious code.
+</div><p>
+As we detect errors, we also need to determine who is responsible for recovering from the error as well as how to react and recover. Are these activities performed within the current routine/function? Or passed back up the caller stack? How is the user informed? How does this differ among programs deployed as command-line tools, local GUIs, and web applications?<p>A phrase long used in computer science has been “garbage in, garbage out”. Input quality directly influences output quality (results). Therefore, use unvalidated data at your own peril.</p>
+<section id="revisiting-user-input">
+<h2>Revisiting User Input<a class="headerlink" href="#revisiting-user-input" title="Permalink to this heading">#</a></h2>
+<p>In this below code snippet from the <a class="reference internal" href="13-Iteration.html"><span class="doc std std-doc">Iteration Notebook</span></a>, the user enters grades until they are complete, which they signify by entering a negative number. We had already added some error checking to see if the user entered at least one grade before calculating the average - this prevented a division by zero. However, what occurs if they enter a value that’s not an integer? Let’s try -</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">num_entries</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+    <span class="n">grade</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter a grade: &quot;</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">grade</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">break</span>
+    <span class="n">total</span> <span class="o">+=</span> <span class="n">grade</span>
+    <span class="n">num_entries</span> <span class="o">+=</span> <span class="mi">1</span>
+
+<span class="k">if</span> <span class="n">num_entries</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Average:&quot;</span><span class="p">,</span><span class="n">total</span><span class="o">/</span><span class="n">num_entries</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;no grades entered&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">StdinNotImplementedError</span><span class="g g-Whitespace">                  </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">line</span> <span class="mi">5</span>
+<span class="g g-Whitespace">      </span><span class="mi">2</span> <span class="n">num_entries</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="g g-Whitespace">      </span><span class="mi">4</span> <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+<span class="ne">----&gt; </span><span class="mi">5</span>     <span class="n">grade</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter a grade: &quot;</span><span class="p">))</span>
+<span class="g g-Whitespace">      </span><span class="mi">6</span>     <span class="k">if</span> <span class="n">grade</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+<span class="g g-Whitespace">      </span><span class="mi">7</span>         <span class="k">break</span>
+
+<span class="nn">File ~/Documents/GitHub/jupyternotebooks/venv/lib/python3.10/site-packages/ipykernel/kernelbase.py:1181,</span> in <span class="ni">Kernel.raw_input</span><span class="nt">(self, prompt)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1179</span> <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_allow_stdin</span><span class="p">:</span>
+<span class="g g-Whitespace">   </span><span class="mi">1180</span>     <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;raw_input was called, but this frontend does not support input requests.&quot;</span>
+<span class="ne">-&gt; </span><span class="mi">1181</span>     <span class="k">raise</span> <span class="n">StdinNotImplementedError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1182</span> <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_input_request</span><span class="p">(</span>
+<span class="g g-Whitespace">   </span><span class="mi">1183</span>     <span class="nb">str</span><span class="p">(</span><span class="n">prompt</span><span class="p">),</span>
+<span class="g g-Whitespace">   </span><span class="mi">1184</span>     <span class="bp">self</span><span class="o">.</span><span class="n">_parent_ident</span><span class="p">[</span><span class="s2">&quot;shell&quot;</span><span class="p">],</span>
+<span class="g g-Whitespace">   </span><span class="mi">1185</span>     <span class="bp">self</span><span class="o">.</span><span class="n">get_parent</span><span class="p">(</span><span class="s2">&quot;shell&quot;</span><span class="p">),</span>
+<span class="g g-Whitespace">   </span><span class="mi">1186</span>     <span class="n">password</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1187</span> <span class="p">)</span>
+
+<span class="ne">StdinNotImplementedError</span>: raw_input was called, but this frontend does not support input requests.
+</pre></div>
+</div>
+</div>
+</div>
+<p>Whether you entered a string literal or a float literal, you should have received a “ValueError” that occurs when Python attempts to convert the string return value from input into an integer.</p>
+<p>Another error that could have occurred if we ran this script from a shell session is an “EOFError” if the input stream was closed (e.g., the user typed ctrl+d). Within Jupyter, it is not possible to replicate this issue - the environment does not provide any mechanism to close the input stream.</p>
+<p>Several possibilities exist to validate that a string does represent an integer.</p>
+<p>One possibility is to create some custom logic to ensure that each character in the string is a valid digit between 0 and 9. This option needs a check that the leading character could be a negative sign. With this approach, we would want to create a function such that other parts of our code (or even other programs) could reuse this logic.</p>
+<p>When possible, though, we should try to reuse code. Are there any methods in Python’s <a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#string-methods">string class</a>?  Looking at that documentation, several possibilities may exist: <code class="docutils literal notranslate"><span class="pre">isdecimal()</span></code>, <code class="docutils literal notranslate"><span class="pre">isdigit()</span></code>, and <code class="docutils literal notranslate"><span class="pre">isnumerical()</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">isdecimal()</span></code> returns true as long as the string is composed of any character in the <a class="reference external" href="https://www.fileformat.info/info/unicode/category/Nd/list.htm">‘Unicode General Category ND’ </a>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">test_strings</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;65536&#39;</span><span class="p">,</span><span class="s1">&#39;00123&#39;</span><span class="p">,</span><span class="s1">&#39;-2&#39;</span><span class="p">,</span><span class="s1">&#39;0.124&#39;</span><span class="p">,</span><span class="s1">&#39;life42&#39;</span><span class="p">,</span><span class="s1">&#39;42life&#39;</span><span class="p">,</span><span class="s1">&#39;</span><span class="se">\u00BD</span><span class="s1">&#39;</span><span class="p">,</span><span class="s1">&#39;</span><span class="se">\u1C43</span><span class="s1">&#39;</span><span class="p">,</span><span class="s1">&#39;</span><span class="se">\u2460</span><span class="s1">&#39;</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">test_strings</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{:&gt;10}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="n">s</span><span class="o">.</span><span class="n">isdecimal</span><span class="p">(),)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>     65536 True
+     00123 True
+        -2 False
+     0.124 False
+    life42 False
+    42life False
+         ½ False
+         ᱃ True
+         ① False
+</pre></div>
+</div>
+</div>
+</div>
+<p>This method does well, although it cannot handle a negative number. We could still deal with that, though, by stripping the leading <code class="docutils literal notranslate"><span class="pre">-</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">isdigit()</span></code> still does not handle negative numbers.  It also accepts numbers that are not base 10, such as ①.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">test_strings</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{:&gt;10}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="n">s</span><span class="o">.</span><span class="n">isdigit</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>     65536 True
+     00123 True
+        -2 False
+     0.124 False
+    life42 False
+    42life False
+         ½ False
+         ᱃ True
+         ① True
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">int</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\u2460</span><span class="s1">&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">ValueError</span><span class="g g-Whitespace">                                </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="ne">----&gt; </span><span class="mi">1</span> <span class="nb">int</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\u2460</span><span class="s1">&#39;</span><span class="p">)</span>
+
+<span class="ne">ValueError</span>: invalid literal for int() with base 10: &#39;①&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">isnumeric()</span></code> is even further away from the right solution. The function accepts anything that can represent a number - including fractions.  And, no, it does not handle negative numbers.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">test_strings</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{:&gt;10}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="n">s</span><span class="o">.</span><span class="n">isnumeric</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>     65536 True
+     00123 True
+        -2 False
+     0.124 False
+    life42 False
+    42life False
+         ½ True
+         ᱃ True
+         ① True
+</pre></div>
+</div>
+</div>
+</div>
+<p>Another possibility covered in a later notebook is to use a regular expression. Through a powerful notational grammar, regular expressions can find simple and complex text patterns.</p>
+<p>For this situation (to test if a string represents an integer), we will use the regular expression <code class="docutils literal notranslate"><span class="pre">^[-+]?[\d]+$</span></code>. The expression works as follows:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">^</span></code> means to match the start of the string</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">[+-]</span></code> is a character class consisting of either the plus <code class="docutils literal notranslate"><span class="pre">+</span></code> sign or the minus <code class="docutils literal notranslate"><span class="pre">-</span></code> sign.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">?</span></code> makes that previous character optional</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">[\d]</span></code> matches any numeric decimal character (similar to <code class="docutils literal notranslate"><span class="pre">isdecimal()</span></code>).  This match includes characters from 0 to 9 and the equivalent characters in other language writing systems.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">+</span></code> means that previous character (or any member of the character class [0-9]) must be present one or more times. i.e., at least once</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">$</span></code> means to match the end of the string</p></li>
+</ul>
+<p>From this regular expression, we can see that when we convert a string to an integer, we can have an arbitrary number of leading zeros. However, as demonstrated earlier, the <code class="docutils literal notranslate"><span class="pre">int()</span></code> function can parse leading zeros while the Python interpreter cannot parse integer literals (values embedded in the program) with leading zeros.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">re</span>
+<span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">test_strings</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{:&gt;10}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="nb">bool</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;^[-+]?[\d]+$&quot;</span><span class="p">,</span><span class="n">s</span><span class="p">)))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>     65536 True
+     00123 True
+        -2 True
+     0.124 False
+    life42 False
+    42life False
+         ½ False
+         ᱃ True
+         ① False
+</pre></div>
+</div>
+</div>
+</div>
+<p>The final solution to examine goes back to that pesky <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>.  Fortunately, Python allows us to capture and handle these types of errors.</p>
+</section>
+<section id="exceptions">
+<h2>Exceptions<a class="headerlink" href="#exceptions" title="Permalink to this heading">#</a></h2>
+<p>An exception is an error that occurs as a program executes, causing the normal execution sequence to stop processing and for control to pass to the nearest block designated to handle that type of error. The Python interpreter will print a traceback (stack trace) and stop the program if no such handler is present.</p>
+<p>Another way to define an exception is an error that prevents a program from continuing normal execution.</p>
+<section id="handling-errors">
+<h3>Handling Errors<a class="headerlink" href="#handling-errors" title="Permalink to this heading">#</a></h3>
+<p>Python provides the <code class="docutils literal notranslate"><span class="pre">try</span> <span class="pre">except</span></code> statement to handle errors.  The <code class="docutils literal notranslate"><span class="pre">try</span></code> block contains code in which an error may occur.  The <code class="docutils literal notranslate"><span class="pre">except</span></code> block provides the necessary error handling. However, you may still need more code outside the except block to recover from the error appropriately.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="s2">&quot;hello&quot;</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="k">except</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;&#39;</span><span class="si">{:s}</span><span class="s2">&#39; is not a valid number.&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">s</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&#39;hello&#39; is not a valid number.
+</pre></div>
+</div>
+</div>
+</div>
+<p>With no other details on the <code class="docutils literal notranslate"><span class="pre">except</span></code> line, that <code class="docutils literal notranslate"><span class="pre">except</span></code> block is a catch-all for any error type.</p>
+<p>For the grade average example, we need to determine what type of action to take when the user enters a string that is not an integer.  Ideally, we want the user to be able to recover from any inadvertent mistakes.  We also need a mechanism to allow the user to indicate they have finished  entering data - typically accomplished through a <a class="reference external" href="https://en.wikipedia.org/wiki/Sentinel_value">sentinel value</a>.  Our initial sentinel value was any negative number, but was that the most appropriate choice?</p>
+<p>Rather than starting from our existing, let’s revisit the pseudocode for this process:</p>
+<pre><i>
+    set running total to 0
+    set number of grade entries to 0
+    while the user has more grade entries:
+        read next grade
+        add grade to running total
+        increment number of entries by 1
+    if there's at least one grade entry
+        compute and display average
+    otherwise
+        state no grades entered
+</i></pre>
+<p>We have a straightforward conversion for most of the pseudocode except for the loop. Let’s expand that -</p>
+<pre><i>
+    ...
+    while true:
+        read next grade
+        if sentinel entered, exit loop
+        if valid grade (an integer)
+            add grade to running total
+            increment number of entries by 1
+        else 
+            display error message
+    ...
+</i></pre>
+<p>Now, convert the pseudocode to Python code.  Since we are changing our logic, rather than relying upon a negative integer for the sentinel, let’s use the string “q”.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">num_entries</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+    <span class="n">grade</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter a grade(&#39;q&#39; to quit): &quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">grade</span> <span class="o">==</span> <span class="s1">&#39;q&#39;</span><span class="p">:</span>
+        <span class="k">break</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">grade</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">grade</span><span class="p">)</span>
+        <span class="n">total</span> <span class="o">+=</span> <span class="n">grade</span>
+        <span class="n">num_entries</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">except</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Invalid grade entered: &quot;</span><span class="p">,</span><span class="n">grade</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">num_entries</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Average:&quot;</span><span class="p">,</span><span class="n">total</span><span class="o">/</span><span class="n">num_entries</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;no grades entered&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">StdinNotImplementedError</span><span class="g g-Whitespace">                  </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">8</span><span class="p">],</span> <span class="n">line</span> <span class="mi">5</span>
+<span class="g g-Whitespace">      </span><span class="mi">2</span> <span class="n">num_entries</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="g g-Whitespace">      </span><span class="mi">4</span> <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+<span class="ne">----&gt; </span><span class="mi">5</span>     <span class="n">grade</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter a grade(&#39;q&#39; to quit): &quot;</span><span class="p">)</span>
+<span class="g g-Whitespace">      </span><span class="mi">6</span>     <span class="k">if</span> <span class="n">grade</span> <span class="o">==</span> <span class="s1">&#39;q&#39;</span><span class="p">:</span>
+<span class="g g-Whitespace">      </span><span class="mi">7</span>         <span class="k">break</span>
+
+<span class="nn">File ~/Documents/GitHub/jupyternotebooks/venv/lib/python3.10/site-packages/ipykernel/kernelbase.py:1181,</span> in <span class="ni">Kernel.raw_input</span><span class="nt">(self, prompt)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1179</span> <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_allow_stdin</span><span class="p">:</span>
+<span class="g g-Whitespace">   </span><span class="mi">1180</span>     <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;raw_input was called, but this frontend does not support input requests.&quot;</span>
+<span class="ne">-&gt; </span><span class="mi">1181</span>     <span class="k">raise</span> <span class="n">StdinNotImplementedError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1182</span> <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_input_request</span><span class="p">(</span>
+<span class="g g-Whitespace">   </span><span class="mi">1183</span>     <span class="nb">str</span><span class="p">(</span><span class="n">prompt</span><span class="p">),</span>
+<span class="g g-Whitespace">   </span><span class="mi">1184</span>     <span class="bp">self</span><span class="o">.</span><span class="n">_parent_ident</span><span class="p">[</span><span class="s2">&quot;shell&quot;</span><span class="p">],</span>
+<span class="g g-Whitespace">   </span><span class="mi">1185</span>     <span class="bp">self</span><span class="o">.</span><span class="n">get_parent</span><span class="p">(</span><span class="s2">&quot;shell&quot;</span><span class="p">),</span>
+<span class="g g-Whitespace">   </span><span class="mi">1186</span>     <span class="n">password</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1187</span> <span class="p">)</span>
+
+<span class="ne">StdinNotImplementedError</span>: raw_input was called, but this frontend does not support input requests.
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="handle-by-type">
+<h3>Handle by Type<a class="headerlink" href="#handle-by-type" title="Permalink to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">except</span></code> clause with just the keyword itself catches all errors by default. However, in certain circumstances, our code may only want to handle a specific error, making it the caller’s responsibility to handle (or not!) any other errors that may exist.</p>
+<p>For example, what a file contained the grades, one entry per line, and we had this code to compute averages:</p>
+<pre>
+with open("test.txt") as f:
+    total = 0
+    num_entries = 0
+    for line in f:
+        total += int(line)
+        num_entries += 1
+    print(total/num_entries)
+</pre><p>What errors may occur?</p>
+<ul class="simple">
+<li><p>The file does not exist</p></li>
+<li><p>The file uses a different encoding</p></li>
+<li><p>The file contains data other than integers</p></li>
+<li><p>The file is empty</p></li>
+</ul>
+<p>Now, we need to determine how to handle these different errors.</p>
+<p>Python provides the capability to handle a specific error by specifying that error type after the <code class="docutils literal notranslate"><span class="pre">except</span></code>.  <a class="reference external" href="https://docs.python.org/3/library/exceptions.html">View Python’s Built-in Exceptions</a></p>
+<p>As you can see below, Python allows for multiple <code class="docutils literal notranslate"><span class="pre">except</span></code> blocks for each <code class="docutils literal notranslate"><span class="pre">try</span></code> statement. Once an <code class="docutils literal notranslate"><span class="pre">except</span></code> block executes for a <code class="docutils literal notranslate"><span class="pre">try</span></code> statement, the interpreter skips checking the remaining <code class="docutils literal notranslate"><span class="pre">except</span></code> blocks. Because of this logic, it is also necessary to list <code class="docutils literal notranslate"><span class="pre">except</span></code> blocks in order of most specific to the most general.</p>
+<p>Python allows us to specify a variable name after the exception. By referencing the exception object, we can query the exception’s state (it is just an object) to access additional details.</p>
+<p>The following code block contains several errors.  While the comments provide the corrections, you should run the code first.  Then fix the associated error. Repeat until the average is printed.   Finally, remove the inner most try/except handling to see how the code reacts.  What occurred?</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">filename</span> <span class="o">=</span> <span class="s2">&quot;data/grade.txt&quot;</span>       <span class="c1"># Correct filename is data/grades.txt</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_name</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>    <span class="c1"># Variable name has not been defined</span>
+        <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">num_entries</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">line_count</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+            <span class="n">line_count</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">total</span> <span class="o">+=</span> <span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+                <span class="n">num_entries</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bad integer value on line </span><span class="si">{:d}</span><span class="s2">: </span><span class="si">{:s}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">line_count</span><span class="p">,</span><span class="n">line</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Average: </span><span class="si">{:.2f}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">total</span><span class="o">/</span><span class="n">num_entries</span><span class="p">))</span>
+<span class="k">except</span> <span class="ne">FileNotFoundError</span> <span class="k">as</span> <span class="n">file_error</span><span class="p">:</span>
+    <span class="c1"># show additional attributes for &quot;FileNotFoundError&quot;</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">file_error</span><span class="o">.</span><span class="n">filename</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">file_error</span><span class="o">.</span><span class="n">errno</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">file_error</span><span class="o">.</span><span class="n">strerror</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Unable to find:&quot;</span><span class="p">,</span> <span class="n">filename</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Unknown error:&quot;</span><span class="p">,</span> <span class="n">err</span><span class="p">)</span>    <span class="c1"># this prints the excpetion&#39;s default error message</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Error Type:&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">err</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Unknown error: name &#39;file_name&#39; is not defined
+Error Type: &lt;class &#39;NameError&#39;&gt;
+</pre></div>
+</div>
+</div>
+</div>
+<p>Programmers can specify multiple exceptions with the same except block:</p>
+<pre>
+filename = "data/grade.txt"       # Correct filename is data/grades.txt
+try:
+    ...
+except (FileNotFoundError, IOError) as os_error:
+    # Handle OS related errors in this block
+    ...
+except Exception as err:
+    # Handle other errors in this block
+    ...
+</pre></section>
+<section id="finally-clause">
+<h3><code class="docutils literal notranslate"><span class="pre">finally</span></code> clause<a class="headerlink" href="#finally-clause" title="Permalink to this heading">#</a></h3>
+<p>Additionally, the <code class="docutils literal notranslate"><span class="pre">try</span></code>/<code class="docutils literal notranslate"><span class="pre">except</span></code> statement can have an optional <code class="docutils literal notranslate"><span class="pre">finally</span></code> clause which
+excecutes after the try block and the except block(s). I.e., the
+<code class="docutils literal notranslate"><span class="pre">finally</span></code> clause executes as the last item of a <code class="docutils literal notranslate"><span class="pre">try</span></code>/<code class="docutils literal notranslate"><span class="pre">except</span></code> statement.  The purpose is to
+perform any necessary cleanup operations.  Code in the <code class="docutils literal notranslate"><span class="pre">finally</span></code> clause always executes.</p>
+<pre>
+try:
+    <i>statement</i>
+    <i>statement</i>
+    <i>...</i>
+except <i>ExceptionName</i>:
+    <i>statement</i>
+    <i>statement</i>
+    <i>...</i>
+finally:
+    <i>statement</i>
+    <i>statement</i>
+    <i>...</i>
+</pre></section>
+<section id="raising-exceptions">
+<h3>Raising Exceptions<a class="headerlink" href="#raising-exceptions" title="Permalink to this heading">#</a></h3>
+<p>With Python, we can force a specified exception to occur through the <code class="docutils literal notranslate"><span class="pre">raise</span></code> statement:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">raise</span> <span class="ne">NameError</span><span class="p">(</span><span class="s2">&quot;code initiated exception&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">NameError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">10</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="ne">----&gt; </span><span class="mi">1</span> <span class="k">raise</span> <span class="ne">NameError</span><span class="p">(</span><span class="s2">&quot;code initiated exception&quot;</span><span class="p">)</span>
+
+<span class="ne">NameError</span>: code initiated exception
+</pre></div>
+</div>
+</div>
+</div>
+<p>We can catch these exception ourselves as well as re-raise them (any type of an exception can be re-raised). By re-raising an exception, we can perform some initial error handling and then delegate the rest of the error handling to the caller.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">NameError</span><span class="p">(</span><span class="s2">&quot;code initiated exception&quot;</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">NameError</span> <span class="k">as</span> <span class="n">ne</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Our raised exception:&quot;</span><span class="p">,</span><span class="n">ne</span><span class="p">)</span>
+    <span class="k">raise</span> <span class="n">ne</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Our raised exception: code initiated exception
+</pre></div>
+</div>
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">NameError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">11</span><span class="p">],</span> <span class="n">line</span> <span class="mi">5</span>
+<span class="g g-Whitespace">      </span><span class="mi">3</span> <span class="k">except</span> <span class="ne">NameError</span> <span class="k">as</span> <span class="n">ne</span><span class="p">:</span>
+<span class="g g-Whitespace">      </span><span class="mi">4</span>     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Our raised exception:&quot;</span><span class="p">,</span><span class="n">ne</span><span class="p">)</span>
+<span class="ne">----&gt; </span><span class="mi">5</span>     <span class="k">raise</span> <span class="n">ne</span>
+
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">11</span><span class="p">],</span> <span class="n">line</span> <span class="mi">2</span>
+<span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="k">try</span><span class="p">:</span>
+<span class="ne">----&gt; </span><span class="mi">2</span>     <span class="k">raise</span> <span class="ne">NameError</span><span class="p">(</span><span class="s2">&quot;code initiated exception&quot;</span><span class="p">)</span>
+<span class="g g-Whitespace">      </span><span class="mi">3</span> <span class="k">except</span> <span class="ne">NameError</span> <span class="k">as</span> <span class="n">ne</span><span class="p">:</span>
+<span class="g g-Whitespace">      </span><span class="mi">4</span>     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Our raised exception:&quot;</span><span class="p">,</span><span class="n">ne</span><span class="p">)</span>
+
+<span class="ne">NameError</span>: code initiated exception
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="creating-exceptions">
+<h3>Creating Exceptions<a class="headerlink" href="#creating-exceptions" title="Permalink to this heading">#</a></h3>
+<p>While Python contains many <a class="reference external" href="https://docs.python.org/3/library/exceptions.html">built-in exception types</a> that we can utilize, we can also define new exception types more specific to the situations that may arise in our programs.</p>
+<p>The built-in exceptions are classes within Python - to define our own, we need to define a class that inherits from one of those built-in exception types.  (We cover the details of classes and inherits in a few notebooks.)</p>
+<p>The following code block creates a new exception type called <code class="docutils literal notranslate"><span class="pre">MyException</span></code>.  The <code class="docutils literal notranslate"><span class="pre">pass</span></code> statement implies that the class is empty and will use the state and behavior of the parent class (<code class="docutils literal notranslate"><span class="pre">Exception</span></code>).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">MyException</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+    <span class="k">pass</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Based on some condition in our program, we could raise and catch this new exception type.</p>
+<p>Note: The code does not have to catch the exception immediately.  This example catches <code class="docutils literal notranslate"><span class="pre">MyException</span></code> immediately to demonstrate the capability.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="n">MyException</span><span class="p">(</span><span class="s1">&#39;panic&#39;</span><span class="p">)</span>
+<span class="k">except</span> <span class="n">MyException</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">exc</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>panic
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="stack-traces">
+<h3>Stack Traces<a class="headerlink" href="#stack-traces" title="Permalink to this heading">#</a></h3>
+<p>When a program does not catch an exception, the Python interpreter produces the stack trace (Traceback) of the function/method calls that led to the issue. It is also possible to programmatically process stack traces in code. For example, when the following code executes:</p>
+<p>When the following code executes:</p>
+<pre>
+def a():
+    print ("called")
+    raise Exception("Showing something that happened")
+    
+def b():
+    # some processing
+    a()
+    # more processing
+    
+print("starting")
+b()
+print("complete")
+</pre>
+<p>It produces the following result:</p>
+<pre>
+starting
+called
+---------------------------------------------------------------------------
+Exception                                 Traceback (most recent call last)
+Input In [14], in &lt;cell line: 11&gt;()
+      8     # more processing
+     10 print("starting")
+---> 11 b()
+     12 print("complete")
+
+Input In [14], in b()
+      5 def b():
+      6     # some processing
+----> 7     a()
+
+Input In [14], in a()
+      1 def a():
+      2     print ("called")
+----> 3     raise Exception("Showing something that happened")
+
+Exception: Showing something that happened
+</pre><p>The very bottom of the code shows the line where an exception occurs.  We can see the function name <code class="docutils literal notranslate"><span class="pre">a</span></code> and the lines immediately before the exception.  We can then move upwards in the output to see the function that called <code class="docutils literal notranslate"><span class="pre">a</span></code> and so forth to the top.  Similarly, we can start at the top.  On line 11, our initial code routine called the function <code class="docutils literal notranslate"><span class="pre">b</span></code>.  Then on line 7, <code class="docutils literal notranslate"><span class="pre">b</span></code> called function <code class="docutils literal notranslate"><span class="pre">a</span></code>. Then, on line 3 within <code class="docutils literal notranslate"><span class="pre">a</span></code>, an exception occurred.</p>
+<p>Following the code through these stack traces (tracebacks) is essential to understanding why exceptions occurred and then developing code to prevent these issues.</p>
+</section>
+<section id="exception-best-practices">
+<h3>Exception Best Practices<a class="headerlink" href="#exception-best-practices" title="Permalink to this heading">#</a></h3>
+<p>As with any other programming technique, exceptions can be used wisely and abused.</p>
+<p>Ideally, we should add exception handling anywhere an exception may occur. Nevertheless, we must catch and handle exceptions to resolve the underlying conditions. You should not just “use an exception to pass the buck”. Instead, determine the best place to handle the error. Sometimes this will be as close to the error as possible, other times it will be where the data was entered that eventually led to the exception. For exceptions caused by input data (e.g., a user entered the wrong file name), then the exception needs to be resolved in a way that the user can correct the issue - this may be several calls up the stack.</p>
+<p>Also, for production code, we may want to include a default handler at the very top of our processing code to catch possible errors. With a default handler, we can log these errors for future investigation.  Similarly, in processing loops for web applications, we may want to have a handle for the entry points. This handler can provide a more appropriate error message to the user and log unhandled exceptions.</p>
+<p>Exceptions can notify other parts of the program to handle errors.</p>
+<p>Throw exceptions only for truly exceptional conditions.  If some other coding practice (validating input) can detect the condition, use that.  For example, if we are computing the average of numbers in a list, we can check that the list is not empty to prevent a division by zero error.</p>
+<p>When creating the exception, include all of the necessary details. For example, for an index out of bounds error with a list, you could document what variable held the list, the current size, and the requested index that was out of bounds. By having all these details, programmers can more easily debug the situation to determine what went wrong and then create more robust code to prevent future problems.</p>
+<p>Avoid empty <code class="docutils literal notranslate"><span class="pre">except</span></code> blocks. Suppose the situation can handle the exception without any special processing. In that case, log the error message and comment on why no error handling was present.</p>
+</section>
+</section>
+<section id="error-handling-techniques">
+<h2>Error Handling Techniques<a class="headerlink" href="#error-handling-techniques" title="Permalink to this heading">#</a></h2>
+<p>This section summarizes many different techniques to handle errors. The right approach differs based on the current situation.  It may be appropriate to use several of these techniques in combination. [1]</p>
+<p>Whatever mechanism(s) you utilize, document the error handling approach within function, module, or class by placing the information into docstrings.</p>
+<section id="return-or-use-a-neutral-default-value">
+<h3>Return or use a neutral /default value<a class="headerlink" href="#return-or-use-a-neutral-default-value" title="Permalink to this heading">#</a></h3>
+<p>One possibility is to return a value known to be harmless or devoid of meaning. For numbers, a numeric result might be zero. For strings, an empty string. For collections, return an empty collection.</p>
+<p>Within routines, if a parameter is invalid, it may be better to default to a particular value or action. For example, a video game could show a default background color and let the operation continue.</p>
+</section>
+<section id="substitute-the-next-piece-of-data">
+<h3>Substitute the next piece of data<a class="headerlink" href="#substitute-the-next-piece-of-data" title="Permalink to this heading">#</a></h3>
+<p>If processing a stream or file of data, skip invalid records and return the next legitimate record. Often, we will combine this technique with “log the error”.</p>
+</section>
+<section id="substitute-the-previous-data-value">
+<h3>Substitute the previous data value<a class="headerlink" href="#substitute-the-previous-data-value" title="Permalink to this heading">#</a></h3>
+<p>Again, if processing a stream of data, such as temperature or heart rate, and you do not receive a valid value, one possibility is to return the most recent legitimate value.</p>
+<p>However, you may also need to keep track of successive errors and raise a warning when a certain threshold (count) has passed.</p>
+</section>
+<section id="substitute-the-closest-legal-value-interpolate">
+<h3>Substitute the closest legal value / Interpolate<a class="headerlink" href="#substitute-the-closest-legal-value-interpolate" title="Permalink to this heading">#</a></h3>
+<p>In other cases, when processing data, you could choose to return the closest legal value. Or, if you have a piece of missing data, interpolate between the values immediately before and after.</p>
+<p>If you are measuring radiation levels, this may not be the best idea - <a class="reference external" href="https://en.wikipedia.org/wiki/Chernobyl_disaster">Chernobyl Disaster</a>. The Geiger counters on-site at the time of the accident could only report radiation levels up to a certain amount. Unfortunately, the actual radiation levels far exceeded that amount.</p>
+</section>
+<section id="log-the-error">
+<h3>Log the error<a class="headerlink" href="#log-the-error" title="Permalink to this heading">#</a></h3>
+<p>You can log the error to a file when your program detects incorrect data and then continue processing. Often, you will want to use this method in conjunction with one of the other listed methods.</p>
+<p>As you log data, consider any potential harm that data may cause. For example, was the data rejected because it could lead to an injection attack? Could the data leak sensitive or private information?</p>
+</section>
+<section id="return-an-error-code">
+<h3>Return an error code<a class="headerlink" href="#return-an-error-code" title="Permalink to this heading">#</a></h3>
+<p>Rather than the routine trying to handle an error itself, the routine can report an error and let the routine’s callers determine how to best respond to the situation. Several ways exist to perform this notification:</p>
+<ul class="simple">
+<li><p>return an error status as the function’s return value.</p></li>
+<li><p>raise an exception</p></li>
+<li><p>set a status variable</p></li>
+</ul>
+</section>
+<section id="call-an-error-processing-routine-class">
+<h3>Call an error-processing routine/class<a class="headerlink" href="#call-an-error-processing-routine-class" title="Permalink to this heading">#</a></h3>
+<p>In this approach, programmers centralize error handling in a global function or class. By centralizing, the responsibility to handle errors only exists within one location. The primary advantage is that it becomes easier to investigate issues and debug problems. The downside to this approach is that the entire system becomes tethered to this capability.</p>
+</section>
+<section id="display-an-error-message">
+<h3>Display an error message<a class="headerlink" href="#display-an-error-message" title="Permalink to this heading">#</a></h3>
+<p>When an error occurs, alert the user to what happened, why it happened, and how to proceed.</p>
+<p>
+<div style="border: 3px solid black;padding: 10px; border-radius: 10px;">
+<b>Error messages</b><p>
+Providing well-crafted and helpful error messages is essential to any modern computer system. However, developers often fail to achieve that goal. For instance, Jupyter Lab produced the following error message::
+<pre>
+Launcher Error Cannot read properties of undefined (reading 'path')
+Error Invalid response: 400 Bad Request
+</pre>
+Not helpful to say the least. 
+<p>Good error messages need to be -</p>
+<ul class="simple">
+<li><p>Explicit and visible. At an absolute minimum, users must know that something has gone awry.  That email lost in the Internet?  Good luck just finding that it has disappeared.</p></li>
+<li><p>Human readable. Avoid obscure codes and abbreviations.  It may be necessary to include a code to provide support, but that should come at the end of the message.</p></li>
+<li><p>Polite phrasing. Please do not blame the user or imply that they did something wrong.</p></li>
+<li><p>Accurate  description.  What exactly was the problem? In some security situations, such details may be inappropriate to provide.</p></li>
+<li><p>Advice.  Provide constructive advice on how to fix the problem or how to proceed with the next action.</p></li>
+</ul>
+<p><a class="reference external" href="https://web.archive.org/web/20220616061138/https://xd.adobe.com/ideas/process/information-architecture/error-message-design-ux/">Guidelines for Error Messages</a></p>
+</div></section>
+<section id="be-situational">
+<h3>Be Situational<a class="headerlink" href="#be-situational" title="Permalink to this heading">#</a></h3>
+<p>Error handling is not a one-size fits all approach. Instead, choose the appropriate mechanism for the current situation.</p>
+<p>While this approach provides flexibility, it may create risk in systems requiring certain robustness or safety levels.</p>
+</section>
+<section id="shut-down">
+<h3>Shut down<a class="headerlink" href="#shut-down" title="Permalink to this heading">#</a></h3>
+<p>Depending upon the situation, the best approach may be to generate an error log message and shut down the system immediately. For example, if you have software that controls radiation doses to patients as part of chemotherapy treatment, what should occur if an error situation arises? Using one of the techniques listed here for imputing data is not safe. The only safe alternative is to shut down until someone can appropriately investigate and resolve the situation.</p>
+<p><a class="reference external" href="https://en.wikipedia.org/wiki/Therac-25">Therac-25</a> is an often used example of this situation. Unfortunately, this radiation therapy machine killed several patients due to software issues. Nancy Leveson has written an <a class="reference download internal" download="" href="../_downloads/d4492678615809504becd5baf836649a/therac25.pdf"><span class="xref download myst">extensive paper</span></a> on this situation.</p>
+</section>
+</section>
+<section id="checking-parameter-values">
+<h2>Checking Parameter Values<a class="headerlink" href="#checking-parameter-values" title="Permalink to this heading">#</a></h2>
+<p>At the start of these notebooks, we presented the documentation to produce as we create an algorithm to solve a problem:</p>
+<ul class="simple">
+<li><p>Inputs to the routine</p></li>
+<li><p>Outputs from the routine</p></li>
+<li><p>Pseudocode (steps in the routine)</p></li>
+</ul>
+<p>Often, these inputs are a function’s parameters. As such, we should verify that these parameters meet the expected values. If the parameters are incorrect, we need to follow one or more of the error handling techniques.</p>
+<p>For example, what issues may occur in the following method to compute the average of a list of values?</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">compute_average</span><span class="p">(</span><span class="n">l</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">l</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>What happens if the data is not numeric?  What happens if we pass an empty list?</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">compute_average</span><span class="p">([</span><span class="mi">100</span><span class="p">,</span><span class="mi">90</span><span class="p">,</span><span class="mi">80</span><span class="p">,</span><span class="s2">&quot;c&quot;</span><span class="p">])</span>     <span class="c1"># raises type error, can not use &#39;+&#39; on numbers and strings</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">TypeError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">15</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">compute_average</span><span class="p">([</span><span class="mi">100</span><span class="p">,</span><span class="mi">90</span><span class="p">,</span><span class="mi">80</span><span class="p">,</span><span class="s2">&quot;c&quot;</span><span class="p">])</span>     <span class="c1"># raises type error, can not use &#39;+&#39; on numbers and strings</span>
+
+<span class="nn">Cell In[14], line 2,</span> in <span class="ni">compute_average</span><span class="nt">(l)</span>
+<span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="k">def</span> <span class="nf">compute_average</span><span class="p">(</span><span class="n">l</span><span class="p">):</span>
+<span class="ne">----&gt; </span><span class="mi">2</span>     <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">l</span><span class="p">)</span>
+
+<span class="ne">TypeError</span>: unsupported operand type(s) for +: &#39;int&#39; and &#39;str&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">compute_average</span><span class="p">([])</span>          <span class="c1"># raises division by zero error</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">ZeroDivisionError</span><span class="g g-Whitespace">                         </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">16</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">compute_average</span><span class="p">([])</span>          <span class="c1"># raises division by zero error</span>
+
+<span class="nn">Cell In[14], line 2,</span> in <span class="ni">compute_average</span><span class="nt">(l)</span>
+<span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="k">def</span> <span class="nf">compute_average</span><span class="p">(</span><span class="n">l</span><span class="p">):</span>
+<span class="ne">----&gt; </span><span class="mi">2</span>     <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">l</span><span class="p">)</span>
+
+<span class="ne">ZeroDivisionError</span>: division by zero
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="preconditions-postconditions-invariants-and-assertions">
+<h2>Preconditions, Postconditions, Invariants, and Assertions<a class="headerlink" href="#preconditions-postconditions-invariants-and-assertions" title="Permalink to this heading">#</a></h2>
+<p>While this section title seems long, it is ultimately the same underlying principle at work in different ways - checking if a condition holds or not.</p>
+<p>Building on top of the documentation for an algorithm, we can add two items: <em>preconditions</em> to the routine and <em>postconditions</em> of the routine.</p>
+<p><em>Preconditions</em> are conditions guaranteed to be true before the routine. These conditions
+include such things as inputs in appropriate ranges and files initialized and ready for
+input/output. <em>Preconditions</em> are the client code’s obligations to the routine that it
+calls. For example, if we create a shape such as a circle or a square, the radius or
+side length must be a nonnegative number. As we write code, we should check that these
+preconditions hold. If not, an appropriate error handling technique is needed, such as
+logging the issue, returning an error code, or raising an exception.</p>
+<p><em>Postconditions</em> are the conditions(items) guaranteed to be true before control returns to the caller. These conditions are the routine’s/class’s obligations to the code that uses it. For example, if a routine adds an element to a list, a postcondition is that the list is not empty. Or, more strongly, the length of a list is one more than the length of that list when the routine started.</p>
+<p><em>Invariants</em> are a set of conditions(assumptions) that must always hold true during the life of a program (or, more narrowly, by the life of an object). You can consider this to be a combined precondition and postcondition - it must be valid before and after a call to a method. However, while executing a routine that changes the relevant state/attributes for the condition, the invariant may not necessarily be true. Invariants should hold during the object’s lifetime - from the end of its constructor to the end of its destructor. (We will present the object’s lifcycle  in a few notebooks.) As an example, the radius of a circle must always be nonnegative. We also apply the term invariant to a sequence of operations. In this user, the invariant is the set of conditions that remain true during these operations.</p>
+<p><em>Assertions</em> are a series of statements used during development that allows a program to check itself as it runs. Think of an assertion as a statement of fact<sup><a class="reference external" href="https://www.lexico.com/en/definition/assertion">*</a></sup>. As such, if an assertion fails, our assumption is incorrect, or the code produces an incorrect value. We use <em>assertions</em> as sanity checks that conditions hold true and to document assumptions we have made in the code explicitly. Primarily, we use <em>assertions</em> as a development/debugging tool - it is possible to turn off these checks completely. Do not use assert statements for necessary checks (data validation, authorization). However, as we will see in a couple of notebooks, we will also use assertions for our tests.</p>
+<section id="assertion-example">
+<h3>Assertion Example<a class="headerlink" href="#assertion-example" title="Permalink to this heading">#</a></h3>
+<p>Suppose we build an online stock market system and need to compute the purchase price of a stock. As part of the business rules, the company can offer incentives such as a discount on the transaction cost for special promotions such as new customer enticement.</p>
+<pre>
+def compute_charge(num_shares, price_per_share, commission_charge, bonus_offer):
+    amount = num_shares * price_per_share + commission_charge - bonus_offer
+    return amount
+</pre>
+<p>However, what happens if <code class="docutils literal notranslate"><span class="pre">bonus_offer</span> <span class="pre">&gt;</span> <span class="pre">num_shares</span> <span class="pre">*</span> <span class="pre">price_per_share</span> <span class="pre">+</span> <span class="pre">commission_charge</span></code>? Do we owe the client money due to the client buying stocks?  In this situation, we need an assertion that the amount is positive.  We could also add another assertion that the <code class="docutils literal notranslate"><span class="pre">amount</span></code> is less than or equal to the <code>num_shares * price_per_share + commission_charge</code>. (This covers negative values passed in <code class="docutils literal notranslate"><span class="pre">bonus_offer</span></code>.)</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">compute_charge</span><span class="p">(</span><span class="n">num_shares</span><span class="p">,</span> <span class="n">price_per_share</span><span class="p">,</span> <span class="n">commission_charge</span><span class="p">,</span> <span class="n">bonus_offer</span><span class="p">):</span>
+    <span class="n">amount</span> <span class="o">=</span> <span class="n">num_shares</span> <span class="o">*</span> <span class="n">price_per_share</span> <span class="o">+</span> <span class="n">commission_charge</span> <span class="o">-</span> <span class="n">bonus_offer</span>
+    <span class="k">assert</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">amount</span> <span class="o">&lt;=</span> <span class="n">num_shares</span> <span class="o">*</span> <span class="n">price_per_share</span> <span class="o">+</span> <span class="n">commission_charge</span>
+    <span class="k">return</span> <span class="n">amount</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">compute_charge</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mf">10.00</span><span class="p">,</span> <span class="mf">7.95</span><span class="p">,</span> <span class="mf">200.00</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>807.95
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">compute_charge</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mf">10.00</span><span class="p">,</span> <span class="mf">7.95</span><span class="p">,</span> <span class="o">-</span><span class="mf">200.00</span><span class="p">)</span>  <span class="c1"># Will raise an AssertionError as the bonus offer is negative</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">AssertionError</span><span class="g g-Whitespace">                            </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">19</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">compute_charge</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mf">10.00</span><span class="p">,</span> <span class="mf">7.95</span><span class="p">,</span> <span class="o">-</span><span class="mf">200.00</span><span class="p">)</span>  <span class="c1"># Will raise an AssertionError as the bonus offer is negative</span>
+
+<span class="nn">Cell In[17], line 3,</span> in <span class="ni">compute_charge</span><span class="nt">(num_shares, price_per_share, commission_charge, bonus_offer)</span>
+<span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="k">def</span> <span class="nf">compute_charge</span><span class="p">(</span><span class="n">num_shares</span><span class="p">,</span> <span class="n">price_per_share</span><span class="p">,</span> <span class="n">commission_charge</span><span class="p">,</span> <span class="n">bonus_offer</span><span class="p">):</span>
+<span class="g g-Whitespace">      </span><span class="mi">2</span>     <span class="n">amount</span> <span class="o">=</span> <span class="n">num_shares</span> <span class="o">*</span> <span class="n">price_per_share</span> <span class="o">+</span> <span class="n">commission_charge</span> <span class="o">-</span> <span class="n">bonus_offer</span>
+<span class="ne">----&gt; </span><span class="mi">3</span>     <span class="k">assert</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">amount</span> <span class="o">&lt;=</span> <span class="n">num_shares</span> <span class="o">*</span> <span class="n">price_per_share</span> <span class="o">+</span> <span class="n">commission_charge</span>
+<span class="g g-Whitespace">      </span><span class="mi">4</span>     <span class="k">return</span> <span class="n">amount</span>
+
+<span class="ne">AssertionError</span>: 
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">compute_charge</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mf">10.00</span><span class="p">,</span> <span class="mf">7.95</span><span class="p">,</span> <span class="mf">1500.00</span><span class="p">)</span>  <span class="c1"># raises an assertion error as amount &lt; 0</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">AssertionError</span><span class="g g-Whitespace">                            </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">20</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">compute_charge</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mf">10.00</span><span class="p">,</span> <span class="mf">7.95</span><span class="p">,</span> <span class="mf">1500.00</span><span class="p">)</span>  <span class="c1"># raises an assertion error as amount &lt; 0</span>
+
+<span class="nn">Cell In[17], line 3,</span> in <span class="ni">compute_charge</span><span class="nt">(num_shares, price_per_share, commission_charge, bonus_offer)</span>
+<span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="k">def</span> <span class="nf">compute_charge</span><span class="p">(</span><span class="n">num_shares</span><span class="p">,</span> <span class="n">price_per_share</span><span class="p">,</span> <span class="n">commission_charge</span><span class="p">,</span> <span class="n">bonus_offer</span><span class="p">):</span>
+<span class="g g-Whitespace">      </span><span class="mi">2</span>     <span class="n">amount</span> <span class="o">=</span> <span class="n">num_shares</span> <span class="o">*</span> <span class="n">price_per_share</span> <span class="o">+</span> <span class="n">commission_charge</span> <span class="o">-</span> <span class="n">bonus_offer</span>
+<span class="ne">----&gt; </span><span class="mi">3</span>     <span class="k">assert</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">amount</span> <span class="o">&lt;=</span> <span class="n">num_shares</span> <span class="o">*</span> <span class="n">price_per_share</span> <span class="o">+</span> <span class="n">commission_charge</span>
+<span class="g g-Whitespace">      </span><span class="mi">4</span>     <span class="k">return</span> <span class="n">amount</span>
+
+<span class="ne">AssertionError</span>: 
+</pre></div>
+</div>
+</div>
+</div>
+<p>Fixing the last condition requires a check to be added to compute_charge that prevents a negative. For a negative bonus offer, we could choose among several different possibilities. We could add validation for each of the function’s parameters. We could also simply not choose to perform any validation as the call came from within our program.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">compute_charge</span><span class="p">(</span><span class="n">num_shares</span><span class="p">,</span> <span class="n">price_per_share</span><span class="p">,</span> <span class="n">commission_charge</span><span class="p">,</span> <span class="n">bonus_offer</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">bonus_offer</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;bonus_offer cannot be negative&quot;</span><span class="p">)</span>
+    <span class="n">amount</span> <span class="o">=</span> <span class="n">num_shares</span> <span class="o">*</span> <span class="n">price_per_share</span> <span class="o">+</span> <span class="n">commission_charge</span> <span class="o">-</span> <span class="n">bonus_offer</span>
+    <span class="k">if</span> <span class="n">amount</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">amount</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">assert</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">amount</span> <span class="o">&lt;=</span> <span class="n">num_shares</span> <span class="o">*</span> <span class="n">price_per_share</span> <span class="o">+</span> <span class="n">commission_charge</span>
+    <span class="k">return</span> <span class="n">amount</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">compute_charge</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mf">10.00</span><span class="p">,</span> <span class="mf">7.95</span><span class="p">,</span> <span class="mf">1500.00</span><span class="p">)</span> 
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="assertion-syntax">
+<h3>Assertion Syntax<a class="headerlink" href="#assertion-syntax" title="Permalink to this heading">#</a></h3>
+<p>The assert syntax follows this format:</p>
+<pre>
+    assert <i>expression</i>[, <i>message</i>]
+</pre>
+<p>At a minimum, assert needs an expression that evaluates to True or False. The second portion is optional and provides an error message if the assertion fails.</p>
+<p>Assertions are an underutilized tool in many programmers’ arsenals. By documenting assumptions, asserts can help programmers identify situations that violate those assumptions. Pay careful attention, though, when using assertions - they are not a mechanism for detecting run-time errors, as they can be globally disabled through the Python interpreter. Also, do not use asserts to implement application functionality (e.g., data validation).</p>
+</section>
+</section>
+<section id="discussion">
+<h2>Discussion<a class="headerlink" href="#discussion" title="Permalink to this heading">#</a></h2>
+<p>Programmers should strive to develop robust programs that can continue to operate in a safe state when issues do arise. If an executing program can not be put back into a safe state after an error, then the program must stop itself safely.</p>
+<p>Trade-offs exist with the amount of error handling code added to our programs. In some cases, too much can be as much of a curse as too little. However, data validation is absolutely critical when it comes to validating external inputs into our systems - especially in online applications.</p>
+</section>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Permalink to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Rewrite the compute_average routine to handle non-numeric data, and an empty list is passed. Your function docstring should describe the applied error handling approach(es).</p></li>
+</ol>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Permalink to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Steve McConnell. 2004. <em>Code Complete</em>, Second Edition. Microsoft Press, USA. <a class="reference external" href="https://learning.oreilly.com/library/view/code-complete-2nd/0735619670/">O’Reilly</a></p></li>
+</ol>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./1-Core Python"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+                <footer class="bd-footer-article">
+                  
+<div class="footer-article-items footer-article__inner">
+  
+    <div class="footer-article-item"><!-- Previous / next buttons -->
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="20-Modules.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Modules</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="22-Testing.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Testing</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div></div>
+  
+</div>
+
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#revisiting-user-input">Revisiting User Input</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exceptions">Exceptions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#handling-errors">Handling Errors</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#handle-by-type">Handle by Type</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finally-clause"><code class="docutils literal notranslate"><span class="pre">finally</span></code> clause</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#raising-exceptions">Raising Exceptions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-exceptions">Creating Exceptions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stack-traces">Stack Traces</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exception-best-practices">Exception Best Practices</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#error-handling-techniques">Error Handling Techniques</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#return-or-use-a-neutral-default-value">Return or use a neutral /default value</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#substitute-the-next-piece-of-data">Substitute the next piece of data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#substitute-the-previous-data-value">Substitute the previous data value</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#substitute-the-closest-legal-value-interpolate">Substitute the closest legal value / Interpolate</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#log-the-error">Log the error</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#return-an-error-code">Return an error code</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#call-an-error-processing-routine-class">Call an error-processing routine/class</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#display-an-error-message">Display an error message</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#be-situational">Be Situational</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shut-down">Shut down</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checking-parameter-values">Checking Parameter Values</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preconditions-postconditions-invariants-and-assertions">Preconditions, Postconditions, Invariants, and Assertions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#assertion-example">Assertion Example</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#assertion-syntax">Assertion Syntax</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#discussion">Discussion</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By FinTech Course Staff
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>
+License: <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/'>CC BY-NC-SA 4.0</a>
+</p>
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=e353d410970836974a52"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=e353d410970836974a52"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

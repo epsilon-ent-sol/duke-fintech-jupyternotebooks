@@ -13,6 +13,9 @@ for the notebooks right now.
 To create the single HTML:
 jupyter-book build --all . --builder singlehtml
 
+To publish on gitlab
+jupyter-book build --all . --builder html
+copy to public directory
 
 Note: When printing to a PDF, will need to increase the font size used by the browser
 

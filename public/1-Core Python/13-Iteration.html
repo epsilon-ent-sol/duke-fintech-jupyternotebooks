@@ -1,49 +1,60 @@
 
+
 <!DOCTYPE html>
 
-<html>
+
+<html lang="en" >
+
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
 
     <title>Iteration &#8212; Python for Financial Technology</title>
-    
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=1999514e3f237ded88cf" rel="stylesheet">
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=1999514e3f237ded88cf" rel="stylesheet">
+  <link href="../_static/styles/theme.css?digest=e353d410970836974a52" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=e353d410970836974a52" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=e353d410970836974a52" rel="stylesheet" />
 
-    
-  <link rel="stylesheet"
-    href="../_static/vendor/fontawesome/5.13.0/css/all.min.css">
-  <link rel="preload" as="font" type="font/woff2" crossorigin
-    href="../_static/vendor/fontawesome/5.13.0/webfonts/fa-solid-900.woff2">
-  <link rel="preload" as="font" type="font/woff2" crossorigin
-    href="../_static/vendor/fontawesome/5.13.0/webfonts/fa-brands-400.woff2">
+  
+  <link href="../_static/vendor/fontawesome/6.1.2/css/all.min.css?digest=e353d410970836974a52" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.1.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.1.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.1.2/webfonts/fa-regular-400.woff2" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
-    <link rel="stylesheet" href="../_static/styles/sphinx-book-theme.css?digest=5115cc725059bd94278eecd172e13a965bf8f5a9" type="text/css" />
+    <link rel="stylesheet" href="../_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/design-style.b7bb847fb20b106c3d81b95245e65545.min.css" />
-    
+    <link rel="stylesheet" type="text/css" href="../_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
+  
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=1999514e3f237ded88cf">
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=e353d410970836974a52" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=e353d410970836974a52" />
 
     <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
     <script src="../_static/jquery.js"></script>
     <script src="../_static/underscore.js"></script>
+    <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
     <script src="../_static/doctools.js"></script>
     <script src="../_static/clipboard.min.js"></script>
     <script src="../_static/copybutton.js"></script>
-    <script src="../_static/scripts/sphinx-book-theme.js?digest=9c920249402e914e316237a7dbc6769907cce411"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="../_static/togglebutton.js"></script>
-    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown, .tag_hide_input div.cell_input, .tag_hide-input div.cell_input, .tag_hide_output div.cell_output, .tag_hide-output div.cell_output, .tag_hide_cell.cell, .tag_hide-cell.cell';</script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../_static/design-tabs.js"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
 const thebe_selector = ".thebe,.cell"
@@ -53,61 +64,93 @@ const thebe_selector_output = ".output, .cell_output"
     <script async="async" src="../_static/sphinx-thebe.js"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '1-Core Python/13-Iteration';</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Dictionaries" href="14-Dictionaries.html" />
     <link rel="prev" title="Random Numbers" href="12-RandomNumbers.html" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="docsearch:language" content="None">
-    
-
-    <!-- Google Analytics -->
-    
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
   </head>
-  <body data-spy="scroll" data-target="#bd-toc-nav" data-offset="60">
-<!-- Checkboxes to toggle the left sidebar -->
-<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle navigation sidebar">
-<label class="overlay overlay-navbar" for="__navigation">
-    <div class="visually-hidden">Toggle navigation sidebar</div>
-</label>
-<!-- Checkboxes to toggle the in-page toc -->
-<input type="checkbox" class="sidebar-toggle" name="__page-toc" id="__page-toc" aria-label="Toggle in-page Table of Contents">
-<label class="overlay overlay-pagetoc" for="__page-toc">
-    <div class="visually-hidden">Toggle in-page Table of Contents</div>
-</label>
-<!-- Headers at the top -->
-<div class="announcement header-item noprint"></div>
-<div class="header header-item noprint"></div>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
 
-    
-    <div class="container-fluid" id="banner"></div>
-
-    
-
-    <div class="container-xl">
-      <div class="row">
-          
-<!-- Sidebar -->
-<div class="bd-sidebar noprint" id="site-navigation">
-    <div class="bd-sidebar__content">
-        <div class="bd-sidebar__top"><div class="navbar-brand-box">
-    <a class="navbar-brand text-wrap" href="../index.html">
+  
+  
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__primary"
+          id="__primary"/>
+  <label class="overlay overlay-primary" for="__primary"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__secondary"
+          id="__secondary"/>
+  <label class="overlay overlay-secondary" for="__secondary"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+  
+    <nav class="bd-header navbar navbar-expand-lg bd-navbar">
+    </nav>
+  
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
       
-        <!-- `logo` is deprecated in Sphinx 4.0, so remove this when we stop supporting 3 -->
+      <div class="bd-sidebar-primary bd-sidebar">
         
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+    
+    
       
-      
-      <img src="../_static/fintech_logo.png" class="logo" alt="logo">
-      
-      
-      <h1 class="site-logo" id="site-title">Python for Financial Technology</h1>
-      
-    </a>
-</div><form class="bd-search d-flex align-items-center" action="../search.html" method="get">
-  <i class="icon fas fa-search"></i>
-  <input type="search" class="form-control" name="q" id="search-input" placeholder="Search this book..." aria-label="Search this book..." autocomplete="off" >
-</form><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
-    <div class="bd-toc-item active">
+    
+    
+    <img src="../_static/fintech_logo.png" class="logo__image only-light" alt="Logo image"/>
+    <script>document.write(`<img src="../_static/fintech_logo.png" class="logo__image only-dark" alt="Logo image"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
         
         <ul class="nav bd-sidenav bd-sidenav__home-link">
             <li class="toctree-l1">
@@ -116,655 +159,250 @@ const thebe_selector_output = ".output, .cell_output"
                 </a>
             </li>
         </ul>
-        <p aria-level="2" class="caption" role="heading">
- <span class="caption-text">
-  Preliminaries
- </span>
-</p>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Preliminaries</span></p>
 <ul class="nav bd-sidenav">
- <li class="toctree-l1">
-  <a class="reference internal" href="../00-Preliminaries.html">
-   Preliminaries
-  </a>
- </li>
+<li class="toctree-l1"><a class="reference internal" href="../00-Preliminaries.html">Preliminaries</a></li>
 </ul>
-<p aria-level="2" class="caption" role="heading">
- <span class="caption-text">
-  Python Basics
- </span>
-</p>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Python Basics</span></p>
 <ul class="current nav bd-sidenav">
- <li class="toctree-l1">
-  <a class="reference internal" href="01-Introduction.html">
-   Introduction
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="02-ProblemSolvingByProgramming.html">
-   Problem Solving by Programming
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="03-Types%2CValues%2CVariables%2CNames.html">
-   Data: Types, Values, Variables, and Names
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="04-Boolean%2CNumbers%2COperations.html">
-   Booleans, Numbers, and Operations
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="05-BasicInputAndOutput.html">
-   Basic Input and Output
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="06-Control.html">
-   Control Statements
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="07-Functions.html">
-   Functions
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="08-Strings.html">
-   Strings
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="08.a-Strings-OtherFunctions.html">
-   Strings - Other Functions
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="09-FormattingStrings.html">
-   Formatting Strings
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="09.a-FormattingStrings-OldStyle.html">
-   Formatting Strings - Old Style
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="09.b-FormattingStrings-fStrings.html">
-   Formatting Strings -  f-strings
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="10-Lists.html">
-   Lists
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="11-Tuples.html">
-   Tuples
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="12-RandomNumbers.html">
-   Random Numbers
-  </a>
- </li>
- <li class="toctree-l1 current active">
-  <a class="current reference internal" href="#">
-   Iteration
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="14-Dictionaries.html">
-   Dictionaries
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="15-Sets.html">
-   Sets
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="16-Files.html">
-   Files
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="17-FileOperations.html">
-   File Operations
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="18-Recursion.html">
-   Recursion
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="19-Modules.html">
-   Modules
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="20-Validation%2CExceptionsAndErrorHandling.html">
-   Validation, Exceptions, and Error Handling
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="21-Testing.html">
-   Testing
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="22-Debugging.html">
-   Debugging
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="23-ClassesAndObjects.html">
-   Classes and Objects
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="24-ClassesAndObjects-Inheritance.html">
-   Classes: Inheritance
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="25-Comprehensions.html">
-   Comprehensions
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="26-DateTime.html">
-   Dates and Times
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="27-RegularExpressions.html">
-   Finite Automata and Regular Expressions
-  </a>
- </li>
+<li class="toctree-l1"><a class="reference internal" href="01-Introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02-ProblemSolvingByProgramming.html">Problem Solving by Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03-Types%2CValues%2CVariables%2CNames.html">Data: Types, Values, Variables, and Names</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04-Boolean%2CNumbers%2COperations.html">Booleans, Numbers, and Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05-BasicInputAndOutput.html">Basic Input and Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-Control.html">Control Statements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07-Functions.html">Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08-Strings.html">Strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08.a-Strings-OtherFunctions.html">Strings - Other Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09-FormattingStrings.html">Formatting Strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09.a-FormattingStrings-OldStyle.html">Formatting Strings - Old Style</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09.b-FormattingStrings-fStrings.html">Formatting Strings -  f-strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10-Lists.html">Lists</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11-Tuples.html">Tuples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="12-RandomNumbers.html">Random Numbers</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Iteration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="14-Dictionaries.html">Dictionaries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="15-Sets.html">Sets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="16-Miscellaneous.html">Miscellaneous Topics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="17-Files.html">Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="18-FileOperations.html">File Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="19-Recursion.html">Recursion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="20-Modules.html">Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="21-Validation%2CExceptionsAndErrorHandling.html">Validation, Exceptions, and Error Handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="22-Testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="23-Debugging.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="24-ClassesAndObjects.html">Classes and Objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="25-ClassesAndObjects-Inheritance.html">Classes: Inheritance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="26-Comprehensions.html">Comprehensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="27-DateTime.html">Dates and Times</a></li>
+<li class="toctree-l1"><a class="reference internal" href="28-RegularExpressions.html">Finite Automata and Regular Expressions</a></li>
 </ul>
 
     </div>
 </nav></div>
-        <div class="bd-sidebar__bottom">
-             <!-- To handle the deprecated key -->
-            
-            <div class="navbar_extra_footer">
-            Powered by <a href="https://jupyterbook.org">Jupyter Book</a>
-            </div>
-            
-        </div>
     </div>
-    <div id="rtd-footer-container"></div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-gitlab"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/1-Core Python/13-Iteration.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
 </div>
 
 
-          
 
 
-          
-<!-- A tiny helper pixel to detect if we've scrolled -->
-<div class="sbt-scroll-pixel-helper"></div>
-<!-- Main content -->
-<div class="col py-0 content-container">
-    
-    <div class="header-article row sticky-top noprint">
-        
-
-
-
-<div class="col py-1 d-flex header-article-main">
-    <div class="header-article__left">
-        
-        <label for="__navigation"
-  class="headerbtn"
-  data-toggle="tooltip"
-data-placement="right"
-title="Toggle navigation"
->
-  
-
-<span class="headerbtn__icon-container">
-  <i class="fas fa-bars"></i>
-  </span>
-
-</label>
-
-        
-    </div>
-    <div class="header-article__right">
 <button onclick="toggleFullScreen()"
-  class="headerbtn"
-  data-toggle="tooltip"
-data-placement="bottom"
-title="Fullscreen mode"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
   
 
-<span class="headerbtn__icon-container">
+<span class="btn__icon-container">
   <i class="fas fa-expand"></i>
   </span>
 
 </button>
 
-<div class="menu-dropdown menu-dropdown-repository-buttons">
-  <button class="headerbtn menu-dropdown__trigger"
-      aria-label="Source repositories">
-      <i class="fab fa-github"></i>
+
+<script>
+document.write(`
+  <button class="theme-switch-button btn btn-sm btn-outline-primary navbar-btn rounded-circle" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="theme-switch" data-mode="light"><i class="fa-solid fa-sun"></i></span>
+    <span class="theme-switch" data-mode="dark"><i class="fa-solid fa-moon"></i></span>
+    <span class="theme-switch" data-mode="auto"><i class="fa-solid fa-circle-half-stroke"></i></span>
   </button>
-  <div class="menu-dropdown__content">
-    <ul>
-      <li>
-        <a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks"
-   class="headerbtn"
-   data-toggle="tooltip"
-data-placement="left"
-title="Source repository"
->
-  
+`);
+</script>
 
-<span class="headerbtn__icon-container">
-  <i class="fab fa-github"></i>
-  </span>
-<span class="headerbtn__text-container">repository</span>
-</a>
-
-      </li>
-      
-      <li>
-        <a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks/issues/new?title=Issue%20on%20page%20%2F1-Core Python/13-Iteration.html&body=Your%20issue%20content%20here."
-   class="headerbtn"
-   data-toggle="tooltip"
-data-placement="left"
-title="Open an issue"
->
-  
-
-<span class="headerbtn__icon-container">
-  <i class="fas fa-lightbulb"></i>
-  </span>
-<span class="headerbtn__text-container">open issue</span>
-</a>
-
-      </li>
-      
-    </ul>
-  </div>
-</div>
-
-<div class="menu-dropdown menu-dropdown-download-buttons">
-  <button class="headerbtn menu-dropdown__trigger"
-      aria-label="Download this page">
-      <i class="fas fa-download"></i>
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
   </button>
-  <div class="menu-dropdown__content">
-    <ul>
-      <li>
-        <a href="../_sources/1-Core Python/13-Iteration.ipynb"
-   class="headerbtn"
-   data-toggle="tooltip"
-data-placement="left"
-title="Download source file"
->
-  
-
-<span class="headerbtn__icon-container">
-  <i class="fas fa-file"></i>
-  </span>
-<span class="headerbtn__text-container">.ipynb</span>
-</a>
-
-      </li>
-      
-      <li>
-        
-<button onclick="printPdf(this)"
-  class="headerbtn"
-  data-toggle="tooltip"
-data-placement="left"
-title="Print to PDF"
->
-  
-
-<span class="headerbtn__icon-container">
-  <i class="fas fa-file-pdf"></i>
-  </span>
-<span class="headerbtn__text-container">.pdf</span>
-</button>
-
-      </li>
-      
-    </ul>
-  </div>
-</div>
-<label for="__page-toc"
-  class="headerbtn headerbtn-page-toc"
-  
->
-  
-
-<span class="headerbtn__icon-container">
-  <i class="fas fa-list"></i>
-  </span>
-
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
 </label>
-
+</div></div>
+      
     </div>
+  
 </div>
-
-<!-- Table of contents -->
-<div class="col-md-3 bd-toc show noprint">
-    <div class="tocsection onthispage pt-5 pb-3">
-        <i class="fas fa-list"></i> Contents
-    </div>
-    <nav id="bd-toc-nav" aria-label="Page">
-        <ul class="visible nav section-nav flex-column">
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#looping-with-while">
-   Looping with while
-  </a>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#break-and-continue">
-   Break and Continue
-  </a>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#while-example-fibonacci-series">
-   While Example: Fibonacci Series
-  </a>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#the-infinite-while-loop">
-   The Infinite While Loop
-  </a>
-  <ul class="nav section-nav flex-column">
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#loop-and-a-half-problem">
-     Loop and a half problem
-    </a>
-   </li>
-  </ul>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#sentinel-value">
-   Sentinel Value
-  </a>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#the-for-loop">
-   The for loop
-  </a>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#generating-number-sequences-range">
-   Generating Number Sequences: range()
-  </a>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#indexes-and-values-with-the-for-loop">
-   Indexes and Values with the for loop
-  </a>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#revisiting-the-sudoku-board">
-   Revisiting the Sudoku Board
-  </a>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#case-study-revisiting-the-systematic-investment-plan">
-   Case Study: Revisiting the Systematic Investment Plan
-  </a>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#case-study-monte-carlo-simulation">
-   Case Study: Monte Carlo Simulation
-  </a>
-  <ul class="nav section-nav flex-column">
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#visualize-results">
-     Visualize Results
-    </a>
-   </li>
-  </ul>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#seven-steps-translating-to-code">
-   Seven Steps: Translating to Code
-  </a>
-  <ul class="nav section-nav flex-column">
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#names">
-     Names
-    </a>
-   </li>
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#input">
-     Input
-    </a>
-   </li>
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#output">
-     Output
-    </a>
-   </li>
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#computations-and-changing-data">
-     Computations and Changing Data
-    </a>
-   </li>
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#sequence">
-     Sequence
-    </a>
-   </li>
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#selection">
-     Selection
-    </a>
-   </li>
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#id1">
-     Iteration
-    </a>
-   </li>
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#answers">
-     Answers
-    </a>
-   </li>
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#complicated-stuff">
-     Complicated “Stuff”
-    </a>
-   </li>
-  </ul>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#composition">
-   Composition
-  </a>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#exercises">
-   Exercises
-  </a>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#references">
-   References
-  </a>
- </li>
-</ul>
-
-    </nav>
 </div>
-    </div>
-    <div class="article row">
-        <div class="col pl-md-3 pl-lg-5 content-container">
-            <!-- Table of contents that is only displayed when printing the page -->
-            <div id="jb-print-docs-body" class="onlyprint">
-                <h1>Iteration</h1>
-                <!-- Table of contents -->
-                <div id="print-main-content">
-                    <div id="jb-print-toc">
-                        
-                        <div>
-                            <h2> Contents </h2>
-                        </div>
-                        <nav aria-label="Page">
-                            <ul class="visible nav section-nav flex-column">
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#looping-with-while">
-   Looping with while
-  </a>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#break-and-continue">
-   Break and Continue
-  </a>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#while-example-fibonacci-series">
-   While Example: Fibonacci Series
-  </a>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#the-infinite-while-loop">
-   The Infinite While Loop
-  </a>
-  <ul class="nav section-nav flex-column">
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#loop-and-a-half-problem">
-     Loop and a half problem
-    </a>
-   </li>
-  </ul>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#sentinel-value">
-   Sentinel Value
-  </a>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#the-for-loop">
-   The for loop
-  </a>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#generating-number-sequences-range">
-   Generating Number Sequences: range()
-  </a>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#indexes-and-values-with-the-for-loop">
-   Indexes and Values with the for loop
-  </a>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#revisiting-the-sudoku-board">
-   Revisiting the Sudoku Board
-  </a>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#case-study-revisiting-the-systematic-investment-plan">
-   Case Study: Revisiting the Systematic Investment Plan
-  </a>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#case-study-monte-carlo-simulation">
-   Case Study: Monte Carlo Simulation
-  </a>
-  <ul class="nav section-nav flex-column">
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#visualize-results">
-     Visualize Results
-    </a>
-   </li>
-  </ul>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#seven-steps-translating-to-code">
-   Seven Steps: Translating to Code
-  </a>
-  <ul class="nav section-nav flex-column">
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#names">
-     Names
-    </a>
-   </li>
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#input">
-     Input
-    </a>
-   </li>
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#output">
-     Output
-    </a>
-   </li>
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#computations-and-changing-data">
-     Computations and Changing Data
-    </a>
-   </li>
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#sequence">
-     Sequence
-    </a>
-   </li>
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#selection">
-     Selection
-    </a>
-   </li>
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#id1">
-     Iteration
-    </a>
-   </li>
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#answers">
-     Answers
-    </a>
-   </li>
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#complicated-stuff">
-     Complicated “Stuff”
-    </a>
-   </li>
-  </ul>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#composition">
-   Composition
-  </a>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#exercises">
-   Exercises
-  </a>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#references">
-   References
-  </a>
- </li>
-</ul>
+              
+              
 
-                        </nav>
-                    </div>
-                </div>
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Iteration</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
             </div>
-            <main id="main-content" role="main">
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#looping-with-while">Looping with while</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#break-and-continue">Break and Continue</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#while-example-fibonacci-series">While Example: Fibonacci Series</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-infinite-while-loop">The Infinite While Loop</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#loop-and-a-half-problem">Loop and a half problem</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sentinel-value">Sentinel Value</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-for-loop">The for loop</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-number-sequences-range">Generating Number Sequences: range()</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#indexes-and-values-with-the-for-loop">Indexes and Values with the for loop</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#revisiting-the-sudoku-board">Revisiting the Sudoku Board</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#case-study-revisiting-the-systematic-investment-plan">Case Study: Revisiting the Systematic Investment Plan</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#case-study-monte-carlo-simulation">Case Study: Monte Carlo Simulation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualize-results">Visualize Results</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seven-steps-translating-to-code">Seven Steps: Translating to Code</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#names">Names</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#input">Input</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#output">Output</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#computations-and-changing-data">Computations and Changing Data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sequence">Sequence</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#selection">Selection</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Iteration</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#answers">Answers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#complicated-stuff">Complicated “Stuff”</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#composition">Composition</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
                 
-              <div>
-                
+<div id="searchbox"></div>
+                <article class="bd-article" role="main">
+                  
   <div class="pagebreak"></div>
 <section class="tex2jax_ignore mathjax_ignore" id="iteration">
-<h1>Iteration<a class="headerlink" href="#iteration" title="Permalink to this headline">#</a></h1>
+<h1>Iteration<a class="headerlink" href="#iteration" title="Permalink to this heading">#</a></h1>
 <p>In previous notebooks, we discussed control statements (e.g., <code class="docutils literal notranslate"><span class="pre">if</span></code>) to decide which block of code to execute.</p>
 <p>From a structured programming point of view, three basic building blocks exist to construct algorithms:</p>
 <ul class="simple">
@@ -776,13 +414,13 @@ title="Print to PDF"
 <p>Fortunately for us, computers do not tire or complain about doing the same thing time and time again. Many programming tasks are naturally repetitive. For example, suppose we did not know the formula for compounding interest. In that case, we could execute the base calculation (adding the interest earned to the principal) a specific number of times. Painfully tedious for us, just something else for a computer to do.</p>
 <p>Returning to the Seven Steps, we looked for ways to generalize our algorithm in the third step.  Finding repetitive patterns or behavior is another tool in this process.</p>
 <p>Generally speaking, two basic types of iteration exist:</p>
-<ol class="simple">
+<ol class="arabic simple">
 <li><p><em>Indefinite</em>:  a code block repeats as long a particular condition is true</p></li>
 <li><p><em>Definite</em>: a code block repeats a fixed number of times.</p></li>
 </ol>
 <p>In this notebook, we will examine the <code class="docutils literal notranslate"><span class="pre">while</span></code> statement as that is how Python implements the first type and then the <code class="docutils literal notranslate"><span class="pre">for</span></code> loop which roughly implements the second type.</p>
 <section id="looping-with-while">
-<h2>Looping with while<a class="headerlink" href="#looping-with-while" title="Permalink to this headline">#</a></h2>
+<h2>Looping with while<a class="headerlink" href="#looping-with-while" title="Permalink to this heading">#</a></h2>
 <p>The while loop is a relatively simple looping mechanism that allows us to repeat a code block as long as the condition for the while statement remains <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p>
 <p>Suppose you are a fan of <em>Getting Things Done</em> and maintain a list of current “to-do items” while at your computer. A pseudocode example for processing that list might look like this -</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">while</span> <span class="n">todo_list</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">empty</span>
@@ -821,7 +459,7 @@ title="Print to PDF"
 <p>As with the <code class="docutils literal notranslate"><span class="pre">if</span></code> statement, the condition is any expression that evaluates to <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code>. In addition to Boolean values, this includes numbers, strings, lists, and tuples.</p>
 </section>
 <section id="break-and-continue">
-<h2>Break and Continue<a class="headerlink" href="#break-and-continue" title="Permalink to this headline">#</a></h2>
+<h2>Break and Continue<a class="headerlink" href="#break-and-continue" title="Permalink to this heading">#</a></h2>
 <p>As with many other programming languages, Python has two statements that can affect the loop execution from within the block (as opposed to just the while condition).</p>
 <p>With the <code class="docutils literal notranslate"><span class="pre">break</span></code> statement, execution immediately exits the block, and execution proceeds with the statement after the loop.</p>
 <p>In the following example, we add a check that if i is divisible by 3, we exit the loop immediately.</p>
@@ -888,7 +526,7 @@ After the while loop
 <p>To avoid infinite loops such as the above, the statements within the <code class="docutils literal notranslate"><span class="pre">while</span></code> block should occur such that the test condition eventually evaluates to <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
 </section>
 <section id="while-example-fibonacci-series">
-<h2>While Example: Fibonacci Series<a class="headerlink" href="#while-example-fibonacci-series" title="Permalink to this headline">#</a></h2>
+<h2>While Example: Fibonacci Series<a class="headerlink" href="#while-example-fibonacci-series" title="Permalink to this heading">#</a></h2>
 <p>The following code fragment prints out the first nine numbers of a <a class="reference external" href="https://en.wikipedia.org/wiki/Fibonacci_number">Fibonacci series</a> starting at zero.</p>
 <p>Source: <a class="reference external" href="https://docs.python.org/3/tutorial/introduction.html#first-steps-towards-programming">Python Tutorial</a></p>
 <div class="cell docutils container">
@@ -977,7 +615,7 @@ After the while loop
 </div>
 </section>
 <section id="the-infinite-while-loop">
-<h2>The Infinite While Loop<a class="headerlink" href="#the-infinite-while-loop" title="Permalink to this headline">#</a></h2>
+<h2>The Infinite While Loop<a class="headerlink" href="#the-infinite-while-loop" title="Permalink to this heading">#</a></h2>
 <p>A relatively common iteration pattern is to loop forever. In Python, such loops would have this pattern:</p>
 <pre>
 while True:
@@ -1009,7 +647,7 @@ establish logging
 create server socket to listen for requests
 </pre></i>
 </div><section id="loop-and-a-half-problem">
-<h3>Loop and a half problem<a class="headerlink" href="#loop-and-a-half-problem" title="Permalink to this headline">#</a></h3>
+<h3>Loop and a half problem<a class="headerlink" href="#loop-and-a-half-problem" title="Permalink to this heading">#</a></h3>
 <p>Another common occurrence with while loops is the “loop and a half” problem. In these cases, we need to perform some processing for an indeterminate number of iterations.</p>
 <p>Example: Continually read grades from a user until they enter a negative value which signifies they have finished entering grades. (The negative value operates as a sentinel, a distinct value to mark the end of a series of inputs or values. Sentinels need to be distinctive from expected values in the series.)</p>
 <p>One approach would be to read the first input before entering the loop:</p>
@@ -1041,16 +679,16 @@ create server socket to listen for requests
 <span class="g g-Whitespace">      </span><span class="mi">5</span> <span class="k">while</span> <span class="n">grade</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
 <span class="g g-Whitespace">      </span><span class="mi">6</span>     <span class="n">total</span> <span class="o">+=</span> <span class="n">grade</span>
 
-<span class="nn">File ~/Documents/GitHub/jupyternotebooks/venv/lib/python3.10/site-packages/ipykernel/kernelbase.py:1186,</span> in <span class="ni">Kernel.raw_input</span><span class="nt">(self, prompt)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1184</span> <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_allow_stdin</span><span class="p">:</span>
-<span class="g g-Whitespace">   </span><span class="mi">1185</span>     <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;raw_input was called, but this frontend does not support input requests.&quot;</span>
-<span class="ne">-&gt; </span><span class="mi">1186</span>     <span class="k">raise</span> <span class="n">StdinNotImplementedError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1187</span> <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_input_request</span><span class="p">(</span>
-<span class="g g-Whitespace">   </span><span class="mi">1188</span>     <span class="nb">str</span><span class="p">(</span><span class="n">prompt</span><span class="p">),</span>
-<span class="g g-Whitespace">   </span><span class="mi">1189</span>     <span class="bp">self</span><span class="o">.</span><span class="n">_parent_ident</span><span class="p">[</span><span class="s2">&quot;shell&quot;</span><span class="p">],</span>
-<span class="g g-Whitespace">   </span><span class="mi">1190</span>     <span class="bp">self</span><span class="o">.</span><span class="n">get_parent</span><span class="p">(</span><span class="s2">&quot;shell&quot;</span><span class="p">),</span>
-<span class="g g-Whitespace">   </span><span class="mi">1191</span>     <span class="n">password</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1192</span> <span class="p">)</span>
+<span class="nn">File ~/Documents/GitHub/jupyternotebooks/venv/lib/python3.10/site-packages/ipykernel/kernelbase.py:1181,</span> in <span class="ni">Kernel.raw_input</span><span class="nt">(self, prompt)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1179</span> <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_allow_stdin</span><span class="p">:</span>
+<span class="g g-Whitespace">   </span><span class="mi">1180</span>     <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;raw_input was called, but this frontend does not support input requests.&quot;</span>
+<span class="ne">-&gt; </span><span class="mi">1181</span>     <span class="k">raise</span> <span class="n">StdinNotImplementedError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1182</span> <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_input_request</span><span class="p">(</span>
+<span class="g g-Whitespace">   </span><span class="mi">1183</span>     <span class="nb">str</span><span class="p">(</span><span class="n">prompt</span><span class="p">),</span>
+<span class="g g-Whitespace">   </span><span class="mi">1184</span>     <span class="bp">self</span><span class="o">.</span><span class="n">_parent_ident</span><span class="p">[</span><span class="s2">&quot;shell&quot;</span><span class="p">],</span>
+<span class="g g-Whitespace">   </span><span class="mi">1185</span>     <span class="bp">self</span><span class="o">.</span><span class="n">get_parent</span><span class="p">(</span><span class="s2">&quot;shell&quot;</span><span class="p">),</span>
+<span class="g g-Whitespace">   </span><span class="mi">1186</span>     <span class="n">password</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1187</span> <span class="p">)</span>
 
 <span class="ne">StdinNotImplementedError</span>: raw_input was called, but this frontend does not support input requests.
 </pre></div>
@@ -1088,16 +726,16 @@ create server socket to listen for requests
 <span class="g g-Whitespace">      </span><span class="mi">6</span>     <span class="k">if</span> <span class="n">grade</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
 <span class="g g-Whitespace">      </span><span class="mi">7</span>         <span class="k">break</span>
 
-<span class="nn">File ~/Documents/GitHub/jupyternotebooks/venv/lib/python3.10/site-packages/ipykernel/kernelbase.py:1186,</span> in <span class="ni">Kernel.raw_input</span><span class="nt">(self, prompt)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1184</span> <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_allow_stdin</span><span class="p">:</span>
-<span class="g g-Whitespace">   </span><span class="mi">1185</span>     <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;raw_input was called, but this frontend does not support input requests.&quot;</span>
-<span class="ne">-&gt; </span><span class="mi">1186</span>     <span class="k">raise</span> <span class="n">StdinNotImplementedError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1187</span> <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_input_request</span><span class="p">(</span>
-<span class="g g-Whitespace">   </span><span class="mi">1188</span>     <span class="nb">str</span><span class="p">(</span><span class="n">prompt</span><span class="p">),</span>
-<span class="g g-Whitespace">   </span><span class="mi">1189</span>     <span class="bp">self</span><span class="o">.</span><span class="n">_parent_ident</span><span class="p">[</span><span class="s2">&quot;shell&quot;</span><span class="p">],</span>
-<span class="g g-Whitespace">   </span><span class="mi">1190</span>     <span class="bp">self</span><span class="o">.</span><span class="n">get_parent</span><span class="p">(</span><span class="s2">&quot;shell&quot;</span><span class="p">),</span>
-<span class="g g-Whitespace">   </span><span class="mi">1191</span>     <span class="n">password</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1192</span> <span class="p">)</span>
+<span class="nn">File ~/Documents/GitHub/jupyternotebooks/venv/lib/python3.10/site-packages/ipykernel/kernelbase.py:1181,</span> in <span class="ni">Kernel.raw_input</span><span class="nt">(self, prompt)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1179</span> <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_allow_stdin</span><span class="p">:</span>
+<span class="g g-Whitespace">   </span><span class="mi">1180</span>     <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;raw_input was called, but this frontend does not support input requests.&quot;</span>
+<span class="ne">-&gt; </span><span class="mi">1181</span>     <span class="k">raise</span> <span class="n">StdinNotImplementedError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1182</span> <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_input_request</span><span class="p">(</span>
+<span class="g g-Whitespace">   </span><span class="mi">1183</span>     <span class="nb">str</span><span class="p">(</span><span class="n">prompt</span><span class="p">),</span>
+<span class="g g-Whitespace">   </span><span class="mi">1184</span>     <span class="bp">self</span><span class="o">.</span><span class="n">_parent_ident</span><span class="p">[</span><span class="s2">&quot;shell&quot;</span><span class="p">],</span>
+<span class="g g-Whitespace">   </span><span class="mi">1185</span>     <span class="bp">self</span><span class="o">.</span><span class="n">get_parent</span><span class="p">(</span><span class="s2">&quot;shell&quot;</span><span class="p">),</span>
+<span class="g g-Whitespace">   </span><span class="mi">1186</span>     <span class="n">password</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1187</span> <span class="p">)</span>
 
 <span class="ne">StdinNotImplementedError</span>: raw_input was called, but this frontend does not support input requests.
 </pre></div>
@@ -1107,11 +745,11 @@ create server socket to listen for requests
 </section>
 </section>
 <section id="sentinel-value">
-<h2>Sentinel Value<a class="headerlink" href="#sentinel-value" title="Permalink to this headline">#</a></h2>
+<h2>Sentinel Value<a class="headerlink" href="#sentinel-value" title="Permalink to this heading">#</a></h2>
 <p>Sentinel values can be used for more reasons than marking the end of an input stream within loops.  We can also use these values as flags signify a certain condition has been met or not.  For example, if we need to compare values as we loop through a list, we can use the sentinel to check whether or not a valid value has been seen.  Within Python, programmers often use the <code class="docutils literal notranslate"><span class="pre">None</span></code> object as a sentinel for such a condition. Sentinel values for input data need to be a value that is is not valid (e.g., a negative value or a string when an int/float is expected).</p>
 </section>
 <section id="the-for-loop">
-<h2>The for loop<a class="headerlink" href="#the-for-loop" title="Permalink to this headline">#</a></h2>
+<h2>The for loop<a class="headerlink" href="#the-for-loop" title="Permalink to this heading">#</a></h2>
 <p>Python’s for loop differs from the for loops in other languages such as C, although it is roughly comparable to Java’s for each loop.</p>
 <p>With this looping statement, we iterate over the items of an iterable - the sequences we have seen (string, list, and tuple) are iterables.</p>
 <p>The for loop has the following syntax:</p>
@@ -1141,7 +779,7 @@ Clemson
 <p>As with the <code class="docutils literal notranslate"><span class="pre">while</span></code> loop, the <code class="docutils literal notranslate"><span class="pre">for</span></code> loop can contain <code class="docutils literal notranslate"><span class="pre">break</span></code> and <code class="docutils literal notranslate"><span class="pre">continue</span></code> statements</p>
 </section>
 <section id="generating-number-sequences-range">
-<h2>Generating Number Sequences: range()<a class="headerlink" href="#generating-number-sequences-range" title="Permalink to this headline">#</a></h2>
+<h2>Generating Number Sequences: range()<a class="headerlink" href="#generating-number-sequences-range" title="Permalink to this heading">#</a></h2>
 <p>Python offers a built-in function <code class="docutils literal notranslate"><span class="pre">range</span></code> to generate a stream of numbers.  We call <code class="docutils literal notranslate"><span class="pre">range()</span></code> similarly to how we used slices:  <code>range(<i>start</i>, <i>stop</i>, <i>step</i>)</code>.</p>
 <p>Only the <em>stop</em> parameter is required.  If the <em>start</em> parameter is not present, the range starts at 0.  The range ends just before the value of <em>stop</em>.  The <em>step</em> parameter has a default value of 1, but we can use any nonzero integer.</p>
 <div class="cell docutils container">
@@ -1240,7 +878,7 @@ Clemson
 </div>
 </section>
 <section id="indexes-and-values-with-the-for-loop">
-<h2>Indexes and Values with the for loop<a class="headerlink" href="#indexes-and-values-with-the-for-loop" title="Permalink to this headline">#</a></h2>
+<h2>Indexes and Values with the for loop<a class="headerlink" href="#indexes-and-values-with-the-for-loop" title="Permalink to this heading">#</a></h2>
 <p>Generally speaking, it is an inferior practice to explicitly use an index variable to iterate through a sequence. However, use cases exist where the programmer needs both the index and value of an item while looping. We can use the built-in function <code class="docutils literal notranslate"><span class="pre">enumerate()</span></code> to wrap the iterable to use a <code class="docutils literal notranslate"><span class="pre">for</span></code> loop.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -1263,7 +901,7 @@ Clemson
 </div>
 </section>
 <section id="revisiting-the-sudoku-board">
-<h2>Revisiting the Sudoku Board<a class="headerlink" href="#revisiting-the-sudoku-board" title="Permalink to this headline">#</a></h2>
+<h2>Revisiting the Sudoku Board<a class="headerlink" href="#revisiting-the-sudoku-board" title="Permalink to this heading">#</a></h2>
 <p>In the <em>Lists</em> notebook, we discussed how a <a class="reference external" href="https://en.wikipedia.org/wiki/Sudoku">Sudoku</a> board could be represented as a list of lists.</p>
 <p><img alt="" src="../_images/suduko.png" /></p>
 <p>Now that we know a bit more Python, we can more easily create the representation and display the board:</p>
@@ -1311,7 +949,7 @@ Clemson
 </div>
 </section>
 <section id="case-study-revisiting-the-systematic-investment-plan">
-<h2>Case Study: Revisiting the Systematic Investment Plan<a class="headerlink" href="#case-study-revisiting-the-systematic-investment-plan" title="Permalink to this headline">#</a></h2>
+<h2>Case Study: Revisiting the Systematic Investment Plan<a class="headerlink" href="#case-study-revisiting-the-systematic-investment-plan" title="Permalink to this heading">#</a></h2>
 <p>In the notebook on Basic Input and Output, we explored developing and writing the corresponding code to find the future value of a systematic investment plan. In that case, we assumed we could use an existing and well-known formula. However, what if we decided to perform the calculations manually? At the time, we did not have any mechanisms to repeat code. For example, if we had one hundred payments, we would have had one hundred statements, each adding a payment and the corresponding interest earned. However, with the iteration statements in this notebook, a Python script could easily do that work.</p>
 <p>Problem: Write a function called future_value_sytematic_investment that computes the future value of a SIP for a given payment, annual interest rate, number of payments, and the number of periods per year.</p>
 <p>We will repeat the Seven Steps design process:[1]
@@ -1423,9 +1061,7 @@ Future value: $508.40
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>100.0
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>-300.0
+-300.0
 1300.0
 -5100.0
 20500.0
@@ -1474,7 +1110,7 @@ Future value: $20,500.00
 </div>
 </section>
 <section id="case-study-monte-carlo-simulation">
-<h2>Case Study: Monte Carlo Simulation<a class="headerlink" href="#case-study-monte-carlo-simulation" title="Permalink to this headline">#</a></h2>
+<h2>Case Study: Monte Carlo Simulation<a class="headerlink" href="#case-study-monte-carlo-simulation" title="Permalink to this heading">#</a></h2>
 <p>A common approach to determine whether or not an investment strategy will produce sufficient funds for retirement is to use a <a class="reference external" href="https://en.wikipedia.org/wiki/Monte_Carlo_method">Monte Carlo Simulation</a> of investment returns.</p>
 <p>We can apply this method to our <code class="docutils literal notranslate"><span class="pre">future_value_systematic_investment()</span></code> function. However, we can randomly select return values rather than assuming a fixed interest rate.  One possibility would be to select a random historical return of the DJIA. Another possibility is to use random numbers from a Gaussian distribution defined with a given mean and standard deviation.</p>
 <p>Let’s modify our future value function to use a random interest rate annually. We will also simplify our method by only using one interest rate per year.</p>
@@ -1566,7 +1202,7 @@ Future value: $20,500.00
 </div>
 </div>
 <section id="visualize-results">
-<h3>Visualize Results<a class="headerlink" href="#visualize-results" title="Permalink to this headline">#</a></h3>
+<h3>Visualize Results<a class="headerlink" href="#visualize-results" title="Permalink to this heading">#</a></h3>
 <p>We use a visualization library, <a class="reference external" href="https://seaborn.pydata.org/">seaborn</a>, to see the distribution of future values and the <a class="reference external" href="https://en.wikipedia.org/wiki/Empirical_distribution_function">empirical cumulative distribution</a>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -1593,7 +1229,7 @@ Future value: $20,500.00
  Text(0.5, 1.0, &#39;Systematic Investment Plan Distribution&#39;)]
 </pre></div>
 </div>
-<img alt="../_images/13-Iteration_60_1.png" src="../_images/13-Iteration_60_1.png" />
+<img alt="../_images/4480e04755e39bed50484603dda23022d9a072ed74c09afb26e3ec6d0957db9f.png" src="../_images/4480e04755e39bed50484603dda23022d9a072ed74c09afb26e3ec6d0957db9f.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -1611,7 +1247,7 @@ Future value: $20,500.00
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(0.0, 500000.0)
 </pre></div>
 </div>
-<img alt="../_images/13-Iteration_61_1.png" src="../_images/13-Iteration_61_1.png" />
+<img alt="../_images/a8a5f4866e84cda143358f6a8d417903ed2033e1c8f1437fb4e621ccacde9ad6.png" src="../_images/a8a5f4866e84cda143358f6a8d417903ed2033e1c8f1437fb4e621ccacde9ad6.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -1630,13 +1266,13 @@ Future value: $20,500.00
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(0.0, 200000.0)
 </pre></div>
 </div>
-<img alt="../_images/13-Iteration_62_1.png" src="../_images/13-Iteration_62_1.png" />
+<img alt="../_images/dca00eac25aac8757559dec24288e83d954f7294086dfb43872b7d57a82c776c.png" src="../_images/dca00eac25aac8757559dec24288e83d954f7294086dfb43872b7d57a82c776c.png" />
 </div>
 </div>
 </section>
 </section>
 <section id="seven-steps-translating-to-code">
-<h2>Seven Steps: Translating to Code<a class="headerlink" href="#seven-steps-translating-to-code" title="Permalink to this headline">#</a></h2>
+<h2>Seven Steps: Translating to Code<a class="headerlink" href="#seven-steps-translating-to-code" title="Permalink to this heading">#</a></h2>
 <p>This material has been adapted from Chapter 4 of <em>All of Programming</em>, by Andrew Hilton and Anne Bracy, <a class="reference external" href="https://aop.cs.cornell.edu/index.html">https://aop.cs.cornell.edu/index.html</a></p>
 <p>At this point in these notebooks, we’ve seen the basic building blocks for programming:</p>
 <ul class="simple">
@@ -1648,13 +1284,13 @@ Future value: $20,500.00
 </ul>
 <p>The following subsections present heuristics for converting your pseudocode algorithms into code:</p>
 <section id="names">
-<h3>Names<a class="headerlink" href="#names" title="Permalink to this headline">#</a></h3>
+<h3>Names<a class="headerlink" href="#names" title="Permalink to this heading">#</a></h3>
 <p>When you explicitly name a value in your algorithm, that indicates a need to define a variable.
 While Python does not require us to define explicit types for variables, you should consider the most appropriate tpye to use. In Python, this definition occurs when we make the initial assignment to the variable.</p>
 <p>Give your variables meaningful names.</p>
 </section>
 <section id="input">
-<h3>Input<a class="headerlink" href="#input" title="Permalink to this headline">#</a></h3>
+<h3>Input<a class="headerlink" href="#input" title="Permalink to this heading">#</a></h3>
 <p>If your algorithm asks for input, that will typically involve receiving data from several different possibilities:</p>
 <ul class="simple">
 <li><p>a text-based prompt with an input() statement</p></li>
@@ -1664,7 +1300,7 @@ While Python does not require us to define explicit types for variables, you sho
 </ul>
 </section>
 <section id="output">
-<h3>Output<a class="headerlink" href="#output" title="Permalink to this headline">#</a></h3>
+<h3>Output<a class="headerlink" href="#output" title="Permalink to this heading">#</a></h3>
 <p>Similar to input, if your algorithm displays a result back to the user, this may occur in several different ways:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">print()</span></code> for console output</p></li>
@@ -1674,19 +1310,19 @@ While Python does not require us to define explicit types for variables, you sho
 </ul>
 </section>
 <section id="computations-and-changing-data">
-<h3>Computations and Changing Data<a class="headerlink" href="#computations-and-changing-data" title="Permalink to this headline">#</a></h3>
+<h3>Computations and Changing Data<a class="headerlink" href="#computations-and-changing-data" title="Permalink to this heading">#</a></h3>
 <p>When your algorithm has a mathematical formula or changes the data(values), compute that result and assign the result to a variable (or output/return the result).</p>
 </section>
 <section id="sequence">
-<h3>Sequence<a class="headerlink" href="#sequence" title="Permalink to this headline">#</a></h3>
+<h3>Sequence<a class="headerlink" href="#sequence" title="Permalink to this heading">#</a></h3>
 <p>When your algorithm executes a series of steps together, those steps form a code block. If those steps are repeated elsewhere in the algorithm, then consider putting those steps within a function to avoid code duplication.</p>
 </section>
 <section id="selection">
-<h3>Selection<a class="headerlink" href="#selection" title="Permalink to this headline">#</a></h3>
+<h3>Selection<a class="headerlink" href="#selection" title="Permalink to this heading">#</a></h3>
 <p>When the algorithm has some type of decision to make, that involves using some form of the <code class="docutils literal notranslate"><span class="pre">if</span></code> statement based upon the different conditions involved. Make sure you order those conditions appropriately.</p>
 </section>
 <section id="id1">
-<h3>Iteration<a class="headerlink" href="#id1" title="Permalink to this headline">#</a></h3>
+<h3>Iteration<a class="headerlink" href="#id1" title="Permalink to this heading">#</a></h3>
 <p>When you find the algorithm repetitively performs a specific task, that indicates some form of a loop.</p>
 <p>Within Python, if you iterate over a loop or a fixed series of numbers (e.g., from <code class="docutils literal notranslate"><span class="pre">range()</span></code>), usually that is some form of a definitive loop, and we will use a <code class="docutils literal notranslate"><span class="pre">for</span></code> loop.</p>
 <p>If you iterate over a series of items based upon some condition, that indicates a <code class="docutils literal notranslate"><span class="pre">while</span></code> loop where the condition comes after the <code class="docutils literal notranslate"><span class="pre">while</span></code> keyword.</p>
@@ -1694,11 +1330,11 @@ While Python does not require us to define explicit types for variables, you sho
 <p>If the algorithm states stop doing this, that could indicate the need for a <code class="docutils literal notranslate"><span class="pre">break</span></code> statement to exit the loop. Similarly, if the algorithm needs to stop the current loop and start a new loop, that becomes a <code class="docutils literal notranslate"><span class="pre">continue</span></code> statement.</p>
 </section>
 <section id="answers">
-<h3>Answers<a class="headerlink" href="#answers" title="Permalink to this headline">#</a></h3>
+<h3>Answers<a class="headerlink" href="#answers" title="Permalink to this heading">#</a></h3>
 <p>If the algorithm produces a result, that may indicate a <code class="docutils literal notranslate"><span class="pre">return</span></code> within in function.  Remember, functions are a named, reusable block of code that exist to perform a specific task.  If that task has a result, <code class="docutils literal notranslate"><span class="pre">return</span></code> the result.</p>
 </section>
 <section id="complicated-stuff">
-<h3>Complicated “Stuff”<a class="headerlink" href="#complicated-stuff" title="Permalink to this headline">#</a></h3>
+<h3>Complicated “Stuff”<a class="headerlink" href="#complicated-stuff" title="Permalink to this heading">#</a></h3>
 <p>If your algorithm contains a line that is too complicated to be directly translated into code based on the heuristics in this section, you should look to break down those steps further.  Additionally, this often indicates a need to put that line (and the broken-down steps) into a separate function.</p>
 <p>When possible, seek to reuse existing code and libraries rather than create a new function.</p>
 <p>When existing functionality does not exist, determine the function’s parameters and return values. Then determine the behavior that the function needs to contain.</p>
@@ -1713,7 +1349,7 @@ While Python does not require us to define explicit types for variables, you sho
 </section>
 </section>
 <section id="composition">
-<h2>Composition<a class="headerlink" href="#composition" title="Permalink to this headline">#</a></h2>
+<h2>Composition<a class="headerlink" href="#composition" title="Permalink to this heading">#</a></h2>
 <p>One computer science principle that we will see in several different fashions within software development is composition.  Composition is the ability to combine multiple items into a common unit.</p>
 <p>If you think about the Lego example from an earlier notebook, we can combine bricks in a myriad of ways due to the design of the bricks. Similarly, in software development, we can combine things due to existing rules and practices.</p>
 <p>At the lowest level, composition is demonstrated through Python’s syntax grammar. This grammar forms the rules of a legally syntactic Python program.  As demonstrated in the portion of the grammar below, <code class="docutils literal notranslate"><span class="pre">statements</span></code> are composed of 1 or more <code class="docutils literal notranslate"><span class="pre">statement</span></code> in a sequence. (The <code class="docutils literal notranslate"><span class="pre">+</span></code> sign in grammars means one or more.). Each <code class="docutils literal notranslate"><span class="pre">statement</span></code> is either a <code class="docutils literal notranslate"><span class="pre">compound_stmt</span></code> or a <code class="docutils literal notranslate"><span class="pre">simple_stmt</span></code>.  The <code class="docutils literal notranslate"><span class="pre">simple_stmt</span></code> ends with either a newline or <code class="docutils literal notranslate"><span class="pre">;</span></code> (semi-colon). By having this composability, we can put together a multitude of different statements and expect them to work as expected.</p>
@@ -1796,15 +1432,15 @@ compound_stmt:
 <p>In future notebooks, we will also see composition appear in object-oriented programming as we combine different objects into a single unit.  From a larger-scale perspective, different components of a system can be composed. For instance, a web application is often composed of a database (to store data), a web application (to respond to user events), and a front-end application (to show the user information, often through web pages).</p>
 </section>
 <section id="exercises">
-<h2>Exercises<a class="headerlink" href="#exercises" title="Permalink to this headline">#</a></h2>
-<ol class="simple">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Permalink to this heading">#</a></h2>
+<ol class="arabic simple">
 <li><p>Write a function greater_than_x that takes two parameters: a list and a number.  The function should return a new list consisting of any entries in the list greater than the number.  Assume all entries in the list are numbers.</p></li>
 <li><p>Given this list of closing stock prices, create functions to compute the mean, median, and standard deviation.  Assume we have a sample, but you can also write your function to make this an optional flag. (Population vs. sample determines whether or not we divide by <span class="math notranslate nohighlight">\(N\)</span> (the number of elements) for a population, or <span class="math notranslate nohighlight">\(N-1\)</span> for a sample.</p></li>
 </ol>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">stock_prices</span> <span class="o">=</span> <span class="p">[</span> <span class="mf">123.75</span><span class="p">,</span> <span class="mf">124.38</span><span class="p">,</span> <span class="mf">121.78</span><span class="p">,</span> <span class="mf">123.24</span><span class="p">,</span> <span class="mf">122.41</span><span class="p">,</span> <span class="mf">121.78</span><span class="p">,</span> <span class="mf">127.88</span><span class="p">,</span> <span class="mf">127.81</span><span class="p">,</span> <span class="mf">128.70</span><span class="p">,</span> <span class="mf">131.88</span><span class="p">]</span>
 </pre></div>
 </div>
-<ol class="simple">
+<ol class="arabic simple" start="3">
 <li><p>Generate a range that produces the following numbers: 10, 12, 14, 16, 18, and 20.</p></li>
 <li><p>Create a guessing game.  Generate a random number between 1 and 100.  Have the user guess.  Print a message if the guess is too high, too low, or correct. Repeat until the user guesses the number. Print the number of guesses.  You can use the following code to create the random number:<br></p></li>
 </ol>
@@ -1812,7 +1448,7 @@ compound_stmt:
 <span class="n">number</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
 </pre></div>
 </div>
-<ol class="simple">
+<ol class="arabic simple" start="5">
 <li><p>Produce a compound interest chart for ten years using 1 to 15% for the interest rate.  The x-axis should be the interest rate, with the y-axis being the years.  Right justify the numbers.  Assume $100.00 is the initial principle.</p></li>
 <li><p>Read two strings from the user.  The first string is a text block.  The second string is a character, series of characters, or a word to find within each word of the text block.  Split the first string by whitespace and then keep only those words that contain the second string.  Join the remaining words together into a string, separated by a comma.</p></li>
 <li><p>Given the following lists, generated random sentences by combining random words from each list in this order: <em>article noun verb preposition article noun</em>.<br></p></li>
@@ -1829,13 +1465,13 @@ compound_stmt:
 </pre></div>
 </div>
 <p>How would you repeat this five times?</p>
-<ol class="simple">
+<ol class="arabic simple" start="8">
 <li><p>Write a function that converts an integer to a string with a specific base.<br>
 <code class="docutils literal notranslate"><span class="pre">def</span> <span class="pre">convert_int_to_base(i,</span> <span class="pre">base=10):</span></code></p></li>
 </ol>
 </section>
 <section id="references">
-<h2>References<a class="headerlink" href="#references" title="Permalink to this headline">#</a></h2>
+<h2>References<a class="headerlink" href="#references" title="Permalink to this heading">#</a></h2>
 <p>[1] Andrew D. Hilton, Genevieve M. Lipp, and Susan H. Rodger. 2019. <em>Translation from Problem to Code in Seven Steps</em>. In Proceedings of the ACM Conference on Global Computing Education (CompEd ‘19). Association for Computing Machinery, New York, NY, USA, 78–84. <a class="reference external" href="https://doi-org.prox.lib.ncsu.edu/10.1145/3300115.3309508">https://doi-org.prox.lib.ncsu.edu/10.1145/3300115.3309508</a></p>
 </section>
 </section>
@@ -1852,7 +1488,7 @@ compound_stmt:
             mode: "python"
         },
         kernelOptions: {
-            kernelName: "python3",
+            name: "python3",
             path: "./1-Core Python"
         },
         predefinedOutput: true
@@ -1860,55 +1496,135 @@ compound_stmt:
     </script>
     <script>kernelName = 'python3'</script>
 
-              </div>
+                </article>
               
-            </main>
-            <footer class="footer-article noprint">
-                
-    <!-- Previous / next buttons -->
-<div class='prev-next-area'>
-    <a class='left-prev' id="prev-link" href="12-RandomNumbers.html" title="previous page">
-        <i class="fas fa-angle-left"></i>
-        <div class="prev-next-info">
-            <p class="prev-next-subtitle">previous</p>
-            <p class="prev-next-title">Random Numbers</p>
-        </div>
+
+              
+              
+                <footer class="bd-footer-article">
+                  
+<div class="footer-article-items footer-article__inner">
+  
+    <div class="footer-article-item"><!-- Previous / next buttons -->
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="12-RandomNumbers.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Random Numbers</p>
+      </div>
     </a>
-    <a class='right-next' id="next-link" href="14-Dictionaries.html" title="next page">
-    <div class="prev-next-info">
+    <a class="right-next"
+       href="14-Dictionaries.html"
+       title="next page">
+      <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
         <p class="prev-next-title">Dictionaries</p>
-    </div>
-    <i class="fas fa-angle-right"></i>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
     </a>
+</div></div>
+  
 </div>
-            </footer>
-        </div>
-    </div>
-    <div class="footer-content row">
-        <footer class="col footer"><p>
+
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#looping-with-while">Looping with while</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#break-and-continue">Break and Continue</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#while-example-fibonacci-series">While Example: Fibonacci Series</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-infinite-while-loop">The Infinite While Loop</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#loop-and-a-half-problem">Loop and a half problem</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sentinel-value">Sentinel Value</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-for-loop">The for loop</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-number-sequences-range">Generating Number Sequences: range()</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#indexes-and-values-with-the-for-loop">Indexes and Values with the for loop</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#revisiting-the-sudoku-board">Revisiting the Sudoku Board</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#case-study-revisiting-the-systematic-investment-plan">Case Study: Revisiting the Systematic Investment Plan</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#case-study-monte-carlo-simulation">Case Study: Monte Carlo Simulation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualize-results">Visualize Results</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seven-steps-translating-to-code">Seven Steps: Translating to Code</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#names">Names</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#input">Input</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#output">Output</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#computations-and-changing-data">Computations and Changing Data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sequence">Sequence</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#selection">Selection</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Iteration</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#answers">Answers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#complicated-stuff">Complicated “Stuff”</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#composition">Composition</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
   
-    By FinTech Course Staff<br/>
+  <div class="footer-item">
+    
+<p class="component-author">
+By FinTech Course Staff
+</p>
+
+  </div>
   
-    <div class="extra_footer">
-      <p>
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>
 License: <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/'>CC BY-NC-SA 4.0</a>
 </p>
 
-    </div>
-</p>
-        </footer>
-    </div>
-    
 </div>
+  </div>
+  
+</div>
+          </footer>
+        
 
-
-      </div>
+      </main>
     </div>
+  </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script src="../_static/scripts/pydata-sphinx-theme.js?digest=1999514e3f237ded88cf"></script>
+  <script src="../_static/scripts/bootstrap.js?digest=e353d410970836974a52"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=e353d410970836974a52"></script>
 
-
+  <footer class="bd-footer">
+  </footer>
   </body>
 </html>
