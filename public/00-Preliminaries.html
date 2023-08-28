@@ -416,8 +416,8 @@ If you execute notebooks within VS Code, press <span class="keys"><kbd class="ke
 <div class="cell tag_hide-output docutils container">
 <div class="cell_input above-output-prompt docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">sys</span>
-<span class="o">!{</span>sys.executable<span class="o">}</span><span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>pip<span class="w"> </span>setuptools<span class="w"> </span>wheel
-<span class="o">!{</span>sys.executable<span class="o">}</span><span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+<span class="o">!{</span>sys.executable<span class="o">}</span> -m pip install --upgrade pip setuptools wheel
+<span class="o">!{</span>sys.executable<span class="o">}</span> -m pip install -r requirements.txt
 </pre></div>
 </div>
 </div>
@@ -427,164 +427,171 @@ If you execute notebooks within VS Code, press <span class="keys"><kbd class="ke
 <span class="expanded">Hide code cell output</span>
 </summary>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: pip in ./venv/lib/python3.10/site-packages (23.2.1)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: pip in /Users/jbslanka/classenv/lib/python3.10/site-packages (23.1.2)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: setuptools in ./venv/lib/python3.10/site-packages (68.1.2)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Collecting pip
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: wheel in ./venv/lib/python3.10/site-packages (0.41.2)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  Using cached pip-23.2.1-py3-none-any.whl (2.1 MB)
+Requirement already satisfied: setuptools in /Users/jbslanka/classenv/lib/python3.10/site-packages (65.4.1)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: seaborn in ./venv/lib/python3.10/site-packages (from -r requirements.txt (line 1)) (0.12.2)
-Requirement already satisfied: google in ./venv/lib/python3.10/site-packages (from -r requirements.txt (line 2)) (3.0.0)
-Requirement already satisfied: scikit-learn in ./venv/lib/python3.10/site-packages (from -r requirements.txt (line 3)) (1.2.1)
-Requirement already satisfied: certifi in ./venv/lib/python3.10/site-packages (from -r requirements.txt (line 4)) (2022.12.7)
-Requirement already satisfied: pendulum in ./venv/lib/python3.10/site-packages (from -r requirements.txt (line 5)) (2.1.2)
-Requirement already satisfied: chardet in ./venv/lib/python3.10/site-packages (from -r requirements.txt (line 6)) (5.1.0)
-Requirement already satisfied: jupyter in ./venv/lib/python3.10/site-packages (from -r requirements.txt (line 7)) (1.0.0)
-Requirement already satisfied: jupyterlab in ./venv/lib/python3.10/site-packages (from -r requirements.txt (line 8)) (3.6.1)
-Requirement already satisfied: coverage in ./venv/lib/python3.10/site-packages (from -r requirements.txt (line 9)) (7.1.0)
-Requirement already satisfied: pyaml in ./venv/lib/python3.10/site-packages (from -r requirements.txt (line 10)) (21.10.1)
-Requirement already satisfied: sqlalchemy in ./venv/lib/python3.10/site-packages (from -r requirements.txt (line 11)) (2.0.4)
-Requirement already satisfied: numpy!=1.24.0,&gt;=1.17 in ./venv/lib/python3.10/site-packages (from seaborn-&gt;-r requirements.txt (line 1)) (1.24.2)
-Requirement already satisfied: pandas&gt;=0.25 in ./venv/lib/python3.10/site-packages (from seaborn-&gt;-r requirements.txt (line 1)) (1.5.3)
-Requirement already satisfied: matplotlib!=3.6.1,&gt;=3.1 in ./venv/lib/python3.10/site-packages (from seaborn-&gt;-r requirements.txt (line 1)) (3.7.0)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Collecting setuptools
+  Using cached setuptools-68.1.2-py3-none-any.whl (805 kB)
+Requirement already satisfied: wheel in /Users/jbslanka/classenv/lib/python3.10/site-packages (0.37.1)
+Collecting wheel
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: beautifulsoup4 in ./venv/lib/python3.10/site-packages (from google-&gt;-r requirements.txt (line 2)) (4.11.2)
-Requirement already satisfied: scipy&gt;=1.3.2 in ./venv/lib/python3.10/site-packages (from scikit-learn-&gt;-r requirements.txt (line 3)) (1.10.0)
-Requirement already satisfied: joblib&gt;=1.1.1 in ./venv/lib/python3.10/site-packages (from scikit-learn-&gt;-r requirements.txt (line 3)) (1.2.0)
-Requirement already satisfied: threadpoolctl&gt;=2.0.0 in ./venv/lib/python3.10/site-packages (from scikit-learn-&gt;-r requirements.txt (line 3)) (3.1.0)
-Requirement already satisfied: python-dateutil&lt;3.0,&gt;=2.6 in ./venv/lib/python3.10/site-packages (from pendulum-&gt;-r requirements.txt (line 5)) (2.8.2)
-Requirement already satisfied: pytzdata&gt;=2020.1 in ./venv/lib/python3.10/site-packages (from pendulum-&gt;-r requirements.txt (line 5)) (2020.1)
-Requirement already satisfied: notebook in ./venv/lib/python3.10/site-packages (from jupyter-&gt;-r requirements.txt (line 7)) (6.5.2)
-Requirement already satisfied: qtconsole in ./venv/lib/python3.10/site-packages (from jupyter-&gt;-r requirements.txt (line 7)) (5.4.0)
-Requirement already satisfied: jupyter-console in ./venv/lib/python3.10/site-packages (from jupyter-&gt;-r requirements.txt (line 7)) (6.5.1)
-Requirement already satisfied: nbconvert in ./venv/lib/python3.10/site-packages (from jupyter-&gt;-r requirements.txt (line 7)) (7.2.9)
-Requirement already satisfied: ipykernel in ./venv/lib/python3.10/site-packages (from jupyter-&gt;-r requirements.txt (line 7)) (6.21.2)
-Requirement already satisfied: ipywidgets in ./venv/lib/python3.10/site-packages (from jupyter-&gt;-r requirements.txt (line 7)) (8.0.4)
-Requirement already satisfied: ipython in ./venv/lib/python3.10/site-packages (from jupyterlab-&gt;-r requirements.txt (line 8)) (8.10.0)
-Requirement already satisfied: packaging in ./venv/lib/python3.10/site-packages (from jupyterlab-&gt;-r requirements.txt (line 8)) (23.0)
-Requirement already satisfied: tornado&gt;=6.1.0 in ./venv/lib/python3.10/site-packages (from jupyterlab-&gt;-r requirements.txt (line 8)) (6.2)
-Requirement already satisfied: jupyter-core in ./venv/lib/python3.10/site-packages (from jupyterlab-&gt;-r requirements.txt (line 8)) (5.2.0)
-Requirement already satisfied: jupyterlab-server~=2.19 in ./venv/lib/python3.10/site-packages (from jupyterlab-&gt;-r requirements.txt (line 8)) (2.19.0)
-Requirement already satisfied: jupyter-server&lt;3,&gt;=1.16.0 in ./venv/lib/python3.10/site-packages (from jupyterlab-&gt;-r requirements.txt (line 8)) (2.3.0)
-Requirement already satisfied: jupyter-ydoc~=0.2.2 in ./venv/lib/python3.10/site-packages (from jupyterlab-&gt;-r requirements.txt (line 8)) (0.2.2)
-Requirement already satisfied: jupyter-server-ydoc&lt;0.7.0,&gt;=0.6.0 in ./venv/lib/python3.10/site-packages (from jupyterlab-&gt;-r requirements.txt (line 8)) (0.6.1)
-Requirement already satisfied: nbclassic in ./venv/lib/python3.10/site-packages (from jupyterlab-&gt;-r requirements.txt (line 8)) (0.5.1)
-Requirement already satisfied: jinja2&gt;=2.1 in ./venv/lib/python3.10/site-packages (from jupyterlab-&gt;-r requirements.txt (line 8)) (3.1.2)
-Requirement already satisfied: tomli in ./venv/lib/python3.10/site-packages (from jupyterlab-&gt;-r requirements.txt (line 8)) (2.0.1)
-Requirement already satisfied: PyYAML in ./venv/lib/python3.10/site-packages (from pyaml-&gt;-r requirements.txt (line 10)) (6.0)
-Requirement already satisfied: typing-extensions&gt;=4.2.0 in ./venv/lib/python3.10/site-packages (from sqlalchemy-&gt;-r requirements.txt (line 11)) (4.5.0)
-Requirement already satisfied: MarkupSafe&gt;=2.0 in ./venv/lib/python3.10/site-packages (from jinja2&gt;=2.1-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (2.1.2)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  Using cached wheel-0.41.2-py3-none-any.whl (64 kB)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: anyio&gt;=3.1.0 in ./venv/lib/python3.10/site-packages (from jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (3.6.2)
-Requirement already satisfied: argon2-cffi in ./venv/lib/python3.10/site-packages (from jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (21.3.0)
-Requirement already satisfied: jupyter-client&gt;=7.4.4 in ./venv/lib/python3.10/site-packages (from jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (8.0.3)
-Requirement already satisfied: jupyter-events&gt;=0.4.0 in ./venv/lib/python3.10/site-packages (from jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.6.3)
-Requirement already satisfied: jupyter-server-terminals in ./venv/lib/python3.10/site-packages (from jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.4.4)
-Requirement already satisfied: nbformat&gt;=5.3.0 in ./venv/lib/python3.10/site-packages (from jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (5.7.3)
-Requirement already satisfied: prometheus-client in ./venv/lib/python3.10/site-packages (from jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.16.0)
-Requirement already satisfied: pyzmq&gt;=24 in ./venv/lib/python3.10/site-packages (from jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (25.0.0)
-Requirement already satisfied: send2trash in ./venv/lib/python3.10/site-packages (from jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (1.8.0)
-Requirement already satisfied: terminado&gt;=0.8.3 in ./venv/lib/python3.10/site-packages (from jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.17.1)
-Requirement already satisfied: traitlets&gt;=5.6.0 in ./venv/lib/python3.10/site-packages (from jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (5.9.0)
-Requirement already satisfied: websocket-client in ./venv/lib/python3.10/site-packages (from jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (1.5.1)
-Requirement already satisfied: platformdirs&gt;=2.5 in ./venv/lib/python3.10/site-packages (from jupyter-core-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (3.0.0)
-Requirement already satisfied: jupyter-server-fileid&lt;1,&gt;=0.6.0 in ./venv/lib/python3.10/site-packages (from jupyter-server-ydoc&lt;0.7.0,&gt;=0.6.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.7.0)
-Requirement already satisfied: ypy-websocket&lt;0.9.0,&gt;=0.8.2 in ./venv/lib/python3.10/site-packages (from jupyter-server-ydoc&lt;0.7.0,&gt;=0.6.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.8.2)
-Requirement already satisfied: y-py&lt;0.6.0,&gt;=0.5.3 in ./venv/lib/python3.10/site-packages (from jupyter-ydoc~=0.2.2-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.5.5)
-Requirement already satisfied: babel&gt;=2.10 in ./venv/lib/python3.10/site-packages (from jupyterlab-server~=2.19-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (2.11.0)
-Requirement already satisfied: json5&gt;=0.9.0 in ./venv/lib/python3.10/site-packages (from jupyterlab-server~=2.19-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.9.11)
-Requirement already satisfied: jsonschema&gt;=4.17.3 in ./venv/lib/python3.10/site-packages (from jupyterlab-server~=2.19-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (4.17.3)
-Requirement already satisfied: requests&gt;=2.28 in ./venv/lib/python3.10/site-packages (from jupyterlab-server~=2.19-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (2.28.2)
-Requirement already satisfied: contourpy&gt;=1.0.1 in ./venv/lib/python3.10/site-packages (from matplotlib!=3.6.1,&gt;=3.1-&gt;seaborn-&gt;-r requirements.txt (line 1)) (1.0.7)
-Requirement already satisfied: cycler&gt;=0.10 in ./venv/lib/python3.10/site-packages (from matplotlib!=3.6.1,&gt;=3.1-&gt;seaborn-&gt;-r requirements.txt (line 1)) (0.11.0)
-Requirement already satisfied: fonttools&gt;=4.22.0 in ./venv/lib/python3.10/site-packages (from matplotlib!=3.6.1,&gt;=3.1-&gt;seaborn-&gt;-r requirements.txt (line 1)) (4.38.0)
-Requirement already satisfied: kiwisolver&gt;=1.0.1 in ./venv/lib/python3.10/site-packages (from matplotlib!=3.6.1,&gt;=3.1-&gt;seaborn-&gt;-r requirements.txt (line 1)) (1.4.4)
-Requirement already satisfied: pillow&gt;=6.2.0 in ./venv/lib/python3.10/site-packages (from matplotlib!=3.6.1,&gt;=3.1-&gt;seaborn-&gt;-r requirements.txt (line 1)) (9.4.0)
-Requirement already satisfied: pyparsing&gt;=2.3.1 in ./venv/lib/python3.10/site-packages (from matplotlib!=3.6.1,&gt;=3.1-&gt;seaborn-&gt;-r requirements.txt (line 1)) (3.0.9)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Installing collected packages: wheel, setuptools, pip
+  Attempting uninstall: wheel
+    Found existing installation: wheel 0.37.1
+    Uninstalling wheel-0.37.1:
+      Successfully uninstalled wheel-0.37.1
+  Attempting uninstall: setuptools
+    Found existing installation: setuptools 65.4.1
+    Uninstalling setuptools-65.4.1:
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: bleach in ./venv/lib/python3.10/site-packages (from nbconvert-&gt;jupyter-&gt;-r requirements.txt (line 7)) (6.0.0)
-Requirement already satisfied: defusedxml in ./venv/lib/python3.10/site-packages (from nbconvert-&gt;jupyter-&gt;-r requirements.txt (line 7)) (0.7.1)
-Requirement already satisfied: jupyterlab-pygments in ./venv/lib/python3.10/site-packages (from nbconvert-&gt;jupyter-&gt;-r requirements.txt (line 7)) (0.2.2)
-Requirement already satisfied: mistune&lt;3,&gt;=2.0.3 in ./venv/lib/python3.10/site-packages (from nbconvert-&gt;jupyter-&gt;-r requirements.txt (line 7)) (2.0.5)
-Requirement already satisfied: nbclient&gt;=0.5.0 in ./venv/lib/python3.10/site-packages (from nbconvert-&gt;jupyter-&gt;-r requirements.txt (line 7)) (0.7.2)
-Requirement already satisfied: pandocfilters&gt;=1.4.1 in ./venv/lib/python3.10/site-packages (from nbconvert-&gt;jupyter-&gt;-r requirements.txt (line 7)) (1.5.0)
-Requirement already satisfied: pygments&gt;=2.4.1 in ./venv/lib/python3.10/site-packages (from nbconvert-&gt;jupyter-&gt;-r requirements.txt (line 7)) (2.14.0)
-Requirement already satisfied: tinycss2 in ./venv/lib/python3.10/site-packages (from nbconvert-&gt;jupyter-&gt;-r requirements.txt (line 7)) (1.2.1)
-Requirement already satisfied: ipython-genutils in ./venv/lib/python3.10/site-packages (from notebook-&gt;jupyter-&gt;-r requirements.txt (line 7)) (0.2.0)
-Requirement already satisfied: nest-asyncio&gt;=1.5 in ./venv/lib/python3.10/site-packages (from notebook-&gt;jupyter-&gt;-r requirements.txt (line 7)) (1.5.6)
-Requirement already satisfied: notebook-shim&gt;=0.1.0 in ./venv/lib/python3.10/site-packages (from nbclassic-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.2.2)
-Requirement already satisfied: pytz&gt;=2020.1 in ./venv/lib/python3.10/site-packages (from pandas&gt;=0.25-&gt;seaborn-&gt;-r requirements.txt (line 1)) (2022.7.1)
-Requirement already satisfied: six&gt;=1.5 in ./venv/lib/python3.10/site-packages (from python-dateutil&lt;3.0,&gt;=2.6-&gt;pendulum-&gt;-r requirements.txt (line 5)) (1.16.0)
-Requirement already satisfied: soupsieve&gt;1.2 in ./venv/lib/python3.10/site-packages (from beautifulsoup4-&gt;google-&gt;-r requirements.txt (line 2)) (2.4)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>      Successfully uninstalled setuptools-65.4.1
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: appnope in ./venv/lib/python3.10/site-packages (from ipykernel-&gt;jupyter-&gt;-r requirements.txt (line 7)) (0.1.3)
-Requirement already satisfied: comm&gt;=0.1.1 in ./venv/lib/python3.10/site-packages (from ipykernel-&gt;jupyter-&gt;-r requirements.txt (line 7)) (0.1.2)
-Requirement already satisfied: debugpy&gt;=1.6.5 in ./venv/lib/python3.10/site-packages (from ipykernel-&gt;jupyter-&gt;-r requirements.txt (line 7)) (1.6.6)
-Requirement already satisfied: matplotlib-inline&gt;=0.1 in ./venv/lib/python3.10/site-packages (from ipykernel-&gt;jupyter-&gt;-r requirements.txt (line 7)) (0.1.6)
-Requirement already satisfied: psutil in ./venv/lib/python3.10/site-packages (from ipykernel-&gt;jupyter-&gt;-r requirements.txt (line 7)) (5.9.4)
-Requirement already satisfied: backcall in ./venv/lib/python3.10/site-packages (from ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.2.0)
-Requirement already satisfied: decorator in ./venv/lib/python3.10/site-packages (from ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (5.1.1)
-Requirement already satisfied: jedi&gt;=0.16 in ./venv/lib/python3.10/site-packages (from ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.18.2)
-Requirement already satisfied: pickleshare in ./venv/lib/python3.10/site-packages (from ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.7.5)
-Requirement already satisfied: prompt-toolkit&lt;3.1.0,&gt;=3.0.30 in ./venv/lib/python3.10/site-packages (from ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (3.0.36)
-Requirement already satisfied: stack-data in ./venv/lib/python3.10/site-packages (from ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.6.2)
-Requirement already satisfied: pexpect&gt;4.3 in ./venv/lib/python3.10/site-packages (from ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (4.8.0)
-Requirement already satisfied: widgetsnbextension~=4.0 in ./venv/lib/python3.10/site-packages (from ipywidgets-&gt;jupyter-&gt;-r requirements.txt (line 7)) (4.0.5)
-Requirement already satisfied: jupyterlab-widgets~=3.0 in ./venv/lib/python3.10/site-packages (from ipywidgets-&gt;jupyter-&gt;-r requirements.txt (line 7)) (3.0.5)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  Attempting uninstall: pip
+    Found existing installation: pip 23.1.2
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: qtpy&gt;=2.0.1 in ./venv/lib/python3.10/site-packages (from qtconsole-&gt;jupyter-&gt;-r requirements.txt (line 7)) (2.3.0)
-Requirement already satisfied: idna&gt;=2.8 in ./venv/lib/python3.10/site-packages (from anyio&gt;=3.1.0-&gt;jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (3.4)
-Requirement already satisfied: sniffio&gt;=1.1 in ./venv/lib/python3.10/site-packages (from anyio&gt;=3.1.0-&gt;jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (1.3.0)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>    Uninstalling pip-23.1.2:
+      Successfully uninstalled pip-23.1.2
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: parso&lt;0.9.0,&gt;=0.8.0 in ./venv/lib/python3.10/site-packages (from jedi&gt;=0.16-&gt;ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.8.3)
-Requirement already satisfied: attrs&gt;=17.4.0 in ./venv/lib/python3.10/site-packages (from jsonschema&gt;=4.17.3-&gt;jupyterlab-server~=2.19-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (22.2.0)
-Requirement already satisfied: pyrsistent!=0.17.0,!=0.17.1,!=0.17.2,&gt;=0.14.0 in ./venv/lib/python3.10/site-packages (from jsonschema&gt;=4.17.3-&gt;jupyterlab-server~=2.19-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.19.3)
-Requirement already satisfied: python-json-logger&gt;=2.0.4 in ./venv/lib/python3.10/site-packages (from jupyter-events&gt;=0.4.0-&gt;jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (2.0.6)
-Requirement already satisfied: rfc3339-validator in ./venv/lib/python3.10/site-packages (from jupyter-events&gt;=0.4.0-&gt;jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.1.4)
-Requirement already satisfied: rfc3986-validator&gt;=0.1.1 in ./venv/lib/python3.10/site-packages (from jupyter-events&gt;=0.4.0-&gt;jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.1.1)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Successfully installed pip-23.2.1 setuptools-68.1.2 wheel-0.41.2
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: fastjsonschema in ./venv/lib/python3.10/site-packages (from nbformat&gt;=5.3.0-&gt;jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (2.16.2)
-Requirement already satisfied: ptyprocess&gt;=0.5 in ./venv/lib/python3.10/site-packages (from pexpect&gt;4.3-&gt;ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.7.0)
-Requirement already satisfied: wcwidth in ./venv/lib/python3.10/site-packages (from prompt-toolkit&lt;3.1.0,&gt;=3.0.30-&gt;ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.2.6)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: seaborn in /Users/jbslanka/classenv/lib/python3.10/site-packages (from -r requirements.txt (line 1)) (0.12.2)
+Requirement already satisfied: google in /Users/jbslanka/classenv/lib/python3.10/site-packages (from -r requirements.txt (line 2)) (3.0.0)
+Requirement already satisfied: scikit-learn in /Users/jbslanka/classenv/lib/python3.10/site-packages (from -r requirements.txt (line 3)) (1.2.2)
+Requirement already satisfied: certifi in /Users/jbslanka/classenv/lib/python3.10/site-packages (from -r requirements.txt (line 4)) (2022.9.24)
+Requirement already satisfied: pendulum in /Users/jbslanka/classenv/lib/python3.10/site-packages (from -r requirements.txt (line 5)) (2.1.2)
+Requirement already satisfied: chardet in /Users/jbslanka/classenv/lib/python3.10/site-packages (from -r requirements.txt (line 6)) (5.0.0)
+Requirement already satisfied: jupyter in /Users/jbslanka/classenv/lib/python3.10/site-packages (from -r requirements.txt (line 7)) (1.0.0)
+Requirement already satisfied: jupyterlab in /Users/jbslanka/classenv/lib/python3.10/site-packages (from -r requirements.txt (line 8)) (3.4.8)
+Requirement already satisfied: coverage in /Users/jbslanka/classenv/lib/python3.10/site-packages (from -r requirements.txt (line 9)) (6.5.0)
+Requirement already satisfied: pyaml in /Users/jbslanka/classenv/lib/python3.10/site-packages (from -r requirements.txt (line 10)) (21.10.1)
+Requirement already satisfied: sqlalchemy in /Users/jbslanka/classenv/lib/python3.10/site-packages (from -r requirements.txt (line 11)) (2.0.20)
+Requirement already satisfied: numpy!=1.24.0,&gt;=1.17 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from seaborn-&gt;-r requirements.txt (line 1)) (1.23.3)
+Requirement already satisfied: pandas&gt;=0.25 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from seaborn-&gt;-r requirements.txt (line 1)) (1.5.0)
+Requirement already satisfied: matplotlib!=3.6.1,&gt;=3.1 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from seaborn-&gt;-r requirements.txt (line 1)) (3.6.0)
+Requirement already satisfied: beautifulsoup4 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from google-&gt;-r requirements.txt (line 2)) (4.11.1)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: charset-normalizer&lt;4,&gt;=2 in ./venv/lib/python3.10/site-packages (from requests&gt;=2.28-&gt;jupyterlab-server~=2.19-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (3.0.1)
-Requirement already satisfied: urllib3&lt;1.27,&gt;=1.21.1 in ./venv/lib/python3.10/site-packages (from requests&gt;=2.28-&gt;jupyterlab-server~=2.19-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (1.26.14)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: scipy&gt;=1.3.2 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from scikit-learn-&gt;-r requirements.txt (line 3)) (1.9.1)
+Requirement already satisfied: joblib&gt;=1.1.1 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from scikit-learn-&gt;-r requirements.txt (line 3)) (1.2.0)
+Requirement already satisfied: threadpoolctl&gt;=2.0.0 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from scikit-learn-&gt;-r requirements.txt (line 3)) (3.1.0)
+Requirement already satisfied: python-dateutil&lt;3.0,&gt;=2.6 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from pendulum-&gt;-r requirements.txt (line 5)) (2.8.2)
+Requirement already satisfied: pytzdata&gt;=2020.1 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from pendulum-&gt;-r requirements.txt (line 5)) (2020.1)
+Requirement already satisfied: notebook in /Users/jbslanka/classenv/lib/python3.10/site-packages (from jupyter-&gt;-r requirements.txt (line 7)) (6.4.12)
+Requirement already satisfied: qtconsole in /Users/jbslanka/classenv/lib/python3.10/site-packages (from jupyter-&gt;-r requirements.txt (line 7)) (5.3.2)
+Requirement already satisfied: jupyter-console in /Users/jbslanka/classenv/lib/python3.10/site-packages (from jupyter-&gt;-r requirements.txt (line 7)) (6.4.4)
+Requirement already satisfied: nbconvert in /Users/jbslanka/classenv/lib/python3.10/site-packages (from jupyter-&gt;-r requirements.txt (line 7)) (7.1.0)
+Requirement already satisfied: ipykernel in /Users/jbslanka/classenv/lib/python3.10/site-packages (from jupyter-&gt;-r requirements.txt (line 7)) (6.16.0)
+Requirement already satisfied: ipywidgets in /Users/jbslanka/classenv/lib/python3.10/site-packages (from jupyter-&gt;-r requirements.txt (line 7)) (8.0.2)
+Requirement already satisfied: ipython in /Users/jbslanka/classenv/lib/python3.10/site-packages (from jupyterlab-&gt;-r requirements.txt (line 8)) (8.5.0)
+Requirement already satisfied: packaging in /Users/jbslanka/classenv/lib/python3.10/site-packages (from jupyterlab-&gt;-r requirements.txt (line 8)) (21.3)
+Requirement already satisfied: tornado&gt;=6.1.0 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from jupyterlab-&gt;-r requirements.txt (line 8)) (6.2)
+Requirement already satisfied: jupyter-core in /Users/jbslanka/classenv/lib/python3.10/site-packages (from jupyterlab-&gt;-r requirements.txt (line 8)) (4.11.1)
+Requirement already satisfied: jupyterlab-server~=2.10 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from jupyterlab-&gt;-r requirements.txt (line 8)) (2.15.2)
+Requirement already satisfied: jupyter-server~=1.16 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from jupyterlab-&gt;-r requirements.txt (line 8)) (1.19.1)
+Requirement already satisfied: nbclassic in /Users/jbslanka/classenv/lib/python3.10/site-packages (from jupyterlab-&gt;-r requirements.txt (line 8)) (0.4.4)
+Requirement already satisfied: jinja2&gt;=2.1 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from jupyterlab-&gt;-r requirements.txt (line 8)) (3.1.2)
+Requirement already satisfied: tomli in /Users/jbslanka/classenv/lib/python3.10/site-packages (from jupyterlab-&gt;-r requirements.txt (line 8)) (2.0.1)
+Requirement already satisfied: PyYAML in /Users/jbslanka/classenv/lib/python3.10/site-packages (from pyaml-&gt;-r requirements.txt (line 10)) (6.0)
+Requirement already satisfied: typing-extensions&gt;=4.2.0 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from sqlalchemy-&gt;-r requirements.txt (line 11)) (4.7.1)
+Requirement already satisfied: MarkupSafe&gt;=2.0 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from jinja2&gt;=2.1-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (2.1.1)
+Requirement already satisfied: anyio&lt;4,&gt;=3.1.0 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from jupyter-server~=1.16-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (3.6.1)
+Requirement already satisfied: argon2-cffi in /Users/jbslanka/classenv/lib/python3.10/site-packages (from jupyter-server~=1.16-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (21.3.0)
+Requirement already satisfied: jupyter-client&gt;=6.1.12 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from jupyter-server~=1.16-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (7.3.5)
+Requirement already satisfied: nbformat&gt;=5.2.0 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from jupyter-server~=1.16-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (5.6.1)
+Requirement already satisfied: prometheus-client in /Users/jbslanka/classenv/lib/python3.10/site-packages (from jupyter-server~=1.16-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.14.1)
+Requirement already satisfied: pyzmq&gt;=17 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from jupyter-server~=1.16-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (24.0.1)
+Requirement already satisfied: Send2Trash in /Users/jbslanka/classenv/lib/python3.10/site-packages (from jupyter-server~=1.16-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (1.8.0)
+Requirement already satisfied: terminado&gt;=0.8.3 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from jupyter-server~=1.16-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.16.0)
+Requirement already satisfied: traitlets&gt;=5.1 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from jupyter-server~=1.16-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (5.4.0)
+Requirement already satisfied: websocket-client in /Users/jbslanka/classenv/lib/python3.10/site-packages (from jupyter-server~=1.16-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (1.4.1)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: aiofiles&lt;23,&gt;=22.1.0 in ./venv/lib/python3.10/site-packages (from ypy-websocket&lt;0.9.0,&gt;=0.8.2-&gt;jupyter-server-ydoc&lt;0.7.0,&gt;=0.6.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (22.1.0)
-Requirement already satisfied: aiosqlite&lt;1,&gt;=0.17.0 in ./venv/lib/python3.10/site-packages (from ypy-websocket&lt;0.9.0,&gt;=0.8.2-&gt;jupyter-server-ydoc&lt;0.7.0,&gt;=0.6.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.18.0)
-Requirement already satisfied: argon2-cffi-bindings in ./venv/lib/python3.10/site-packages (from argon2-cffi-&gt;jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (21.2.0)
-Requirement already satisfied: webencodings in ./venv/lib/python3.10/site-packages (from bleach-&gt;nbconvert-&gt;jupyter-&gt;-r requirements.txt (line 7)) (0.5.1)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: babel in /Users/jbslanka/classenv/lib/python3.10/site-packages (from jupyterlab-server~=2.10-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (2.10.3)
+Requirement already satisfied: json5 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from jupyterlab-server~=2.10-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.9.10)
+Requirement already satisfied: jsonschema&gt;=3.0.1 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from jupyterlab-server~=2.10-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (4.16.0)
+Requirement already satisfied: requests in /Users/jbslanka/classenv/lib/python3.10/site-packages (from jupyterlab-server~=2.10-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (2.28.1)
+Requirement already satisfied: contourpy&gt;=1.0.1 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from matplotlib!=3.6.1,&gt;=3.1-&gt;seaborn-&gt;-r requirements.txt (line 1)) (1.0.5)
+Requirement already satisfied: cycler&gt;=0.10 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from matplotlib!=3.6.1,&gt;=3.1-&gt;seaborn-&gt;-r requirements.txt (line 1)) (0.11.0)
+Requirement already satisfied: fonttools&gt;=4.22.0 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from matplotlib!=3.6.1,&gt;=3.1-&gt;seaborn-&gt;-r requirements.txt (line 1)) (4.37.4)
+Requirement already satisfied: kiwisolver&gt;=1.0.1 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from matplotlib!=3.6.1,&gt;=3.1-&gt;seaborn-&gt;-r requirements.txt (line 1)) (1.4.4)
+Requirement already satisfied: pillow&gt;=6.2.0 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from matplotlib!=3.6.1,&gt;=3.1-&gt;seaborn-&gt;-r requirements.txt (line 1)) (9.2.0)
+Requirement already satisfied: pyparsing&gt;=2.2.1 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from matplotlib!=3.6.1,&gt;=3.1-&gt;seaborn-&gt;-r requirements.txt (line 1)) (3.0.9)
+Requirement already satisfied: bleach in /Users/jbslanka/classenv/lib/python3.10/site-packages (from nbconvert-&gt;jupyter-&gt;-r requirements.txt (line 7)) (5.0.1)
+Requirement already satisfied: defusedxml in /Users/jbslanka/classenv/lib/python3.10/site-packages (from nbconvert-&gt;jupyter-&gt;-r requirements.txt (line 7)) (0.7.1)
+Requirement already satisfied: jupyterlab-pygments in /Users/jbslanka/classenv/lib/python3.10/site-packages (from nbconvert-&gt;jupyter-&gt;-r requirements.txt (line 7)) (0.2.2)
+Requirement already satisfied: mistune&lt;3,&gt;=2.0.3 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from nbconvert-&gt;jupyter-&gt;-r requirements.txt (line 7)) (2.0.4)
+Requirement already satisfied: nbclient&gt;=0.5.0 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from nbconvert-&gt;jupyter-&gt;-r requirements.txt (line 7)) (0.6.8)
+Requirement already satisfied: pandocfilters&gt;=1.4.1 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from nbconvert-&gt;jupyter-&gt;-r requirements.txt (line 7)) (1.5.0)
+Requirement already satisfied: pygments&gt;=2.4.1 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from nbconvert-&gt;jupyter-&gt;-r requirements.txt (line 7)) (2.13.0)
+Requirement already satisfied: tinycss2 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from nbconvert-&gt;jupyter-&gt;-r requirements.txt (line 7)) (1.1.1)
+Requirement already satisfied: ipython-genutils in /Users/jbslanka/classenv/lib/python3.10/site-packages (from notebook-&gt;jupyter-&gt;-r requirements.txt (line 7)) (0.2.0)
+Requirement already satisfied: nest-asyncio&gt;=1.5 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from notebook-&gt;jupyter-&gt;-r requirements.txt (line 7)) (1.5.6)
+Requirement already satisfied: pytz&gt;=2020.1 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from pandas&gt;=0.25-&gt;seaborn-&gt;-r requirements.txt (line 1)) (2022.4)
+Requirement already satisfied: six&gt;=1.5 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from python-dateutil&lt;3.0,&gt;=2.6-&gt;pendulum-&gt;-r requirements.txt (line 5)) (1.16.0)
+Requirement already satisfied: soupsieve&gt;1.2 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from beautifulsoup4-&gt;google-&gt;-r requirements.txt (line 2)) (2.3.2.post1)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: executing&gt;=1.2.0 in ./venv/lib/python3.10/site-packages (from stack-data-&gt;ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (1.2.0)
-Requirement already satisfied: asttokens&gt;=2.1.0 in ./venv/lib/python3.10/site-packages (from stack-data-&gt;ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (2.2.1)
-Requirement already satisfied: pure-eval in ./venv/lib/python3.10/site-packages (from stack-data-&gt;ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.2.2)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: appnope in /Users/jbslanka/classenv/lib/python3.10/site-packages (from ipykernel-&gt;jupyter-&gt;-r requirements.txt (line 7)) (0.1.3)
+Requirement already satisfied: debugpy&gt;=1.0 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from ipykernel-&gt;jupyter-&gt;-r requirements.txt (line 7)) (1.6.3)
+Requirement already satisfied: matplotlib-inline&gt;=0.1 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from ipykernel-&gt;jupyter-&gt;-r requirements.txt (line 7)) (0.1.6)
+Requirement already satisfied: psutil in /Users/jbslanka/classenv/lib/python3.10/site-packages (from ipykernel-&gt;jupyter-&gt;-r requirements.txt (line 7)) (5.9.2)
+Requirement already satisfied: backcall in /Users/jbslanka/classenv/lib/python3.10/site-packages (from ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.2.0)
+Requirement already satisfied: decorator in /Users/jbslanka/classenv/lib/python3.10/site-packages (from ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (5.1.1)
+Requirement already satisfied: jedi&gt;=0.16 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.18.1)
+Requirement already satisfied: pickleshare in /Users/jbslanka/classenv/lib/python3.10/site-packages (from ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.7.5)
+Requirement already satisfied: prompt-toolkit&lt;3.1.0,&gt;3.0.1 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (3.0.31)
+Requirement already satisfied: stack-data in /Users/jbslanka/classenv/lib/python3.10/site-packages (from ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.5.1)
+Requirement already satisfied: pexpect&gt;4.3 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (4.8.0)
+Requirement already satisfied: widgetsnbextension~=4.0 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from ipywidgets-&gt;jupyter-&gt;-r requirements.txt (line 7)) (4.0.3)
+Requirement already satisfied: jupyterlab-widgets~=3.0 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from ipywidgets-&gt;jupyter-&gt;-r requirements.txt (line 7)) (3.0.3)
+Requirement already satisfied: notebook-shim&gt;=0.1.0 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from nbclassic-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.1.0)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: fqdn in ./venv/lib/python3.10/site-packages (from jsonschema&gt;=4.17.3-&gt;jupyterlab-server~=2.19-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (1.5.1)
-Requirement already satisfied: isoduration in ./venv/lib/python3.10/site-packages (from jsonschema&gt;=4.17.3-&gt;jupyterlab-server~=2.19-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (20.11.0)
-Requirement already satisfied: jsonpointer&gt;1.13 in ./venv/lib/python3.10/site-packages (from jsonschema&gt;=4.17.3-&gt;jupyterlab-server~=2.19-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (2.3)
-Requirement already satisfied: uri-template in ./venv/lib/python3.10/site-packages (from jsonschema&gt;=4.17.3-&gt;jupyterlab-server~=2.19-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (1.2.0)
-Requirement already satisfied: webcolors&gt;=1.11 in ./venv/lib/python3.10/site-packages (from jsonschema&gt;=4.17.3-&gt;jupyterlab-server~=2.19-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (1.12)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: qtpy&gt;=2.0.1 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from qtconsole-&gt;jupyter-&gt;-r requirements.txt (line 7)) (2.2.1)
+Requirement already satisfied: idna&gt;=2.8 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from anyio&lt;4,&gt;=3.1.0-&gt;jupyter-server~=1.16-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (3.4)
+Requirement already satisfied: sniffio&gt;=1.1 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from anyio&lt;4,&gt;=3.1.0-&gt;jupyter-server~=1.16-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (1.3.0)
+Requirement already satisfied: parso&lt;0.9.0,&gt;=0.8.0 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from jedi&gt;=0.16-&gt;ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.8.3)
+Requirement already satisfied: attrs&gt;=17.4.0 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from jsonschema&gt;=3.0.1-&gt;jupyterlab-server~=2.10-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (22.1.0)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: cffi&gt;=1.0.1 in ./venv/lib/python3.10/site-packages (from argon2-cffi-bindings-&gt;argon2-cffi-&gt;jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (1.15.1)
-Requirement already satisfied: pycparser in ./venv/lib/python3.10/site-packages (from cffi&gt;=1.0.1-&gt;argon2-cffi-bindings-&gt;argon2-cffi-&gt;jupyter-server&lt;3,&gt;=1.16.0-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (2.21)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: pyrsistent!=0.17.0,!=0.17.1,!=0.17.2,&gt;=0.14.0 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from jsonschema&gt;=3.0.1-&gt;jupyterlab-server~=2.10-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.18.1)
+Requirement already satisfied: entrypoints in /Users/jbslanka/classenv/lib/python3.10/site-packages (from jupyter-client&gt;=6.1.12-&gt;jupyter-server~=1.16-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.4)
+Requirement already satisfied: fastjsonschema in /Users/jbslanka/classenv/lib/python3.10/site-packages (from nbformat&gt;=5.2.0-&gt;jupyter-server~=1.16-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (2.16.2)
+Requirement already satisfied: ptyprocess&gt;=0.5 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from pexpect&gt;4.3-&gt;ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.7.0)
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: arrow&gt;=0.15.0 in ./venv/lib/python3.10/site-packages (from isoduration-&gt;jsonschema&gt;=4.17.3-&gt;jupyterlab-server~=2.19-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (1.2.3)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: wcwidth in /Users/jbslanka/classenv/lib/python3.10/site-packages (from prompt-toolkit&lt;3.1.0,&gt;3.0.1-&gt;ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.2.5)
+Requirement already satisfied: argon2-cffi-bindings in /Users/jbslanka/classenv/lib/python3.10/site-packages (from argon2-cffi-&gt;jupyter-server~=1.16-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (21.2.0)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: webencodings in /Users/jbslanka/classenv/lib/python3.10/site-packages (from bleach-&gt;nbconvert-&gt;jupyter-&gt;-r requirements.txt (line 7)) (0.5.1)
+Requirement already satisfied: charset-normalizer&lt;3,&gt;=2 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from requests-&gt;jupyterlab-server~=2.10-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (2.1.1)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: urllib3&lt;1.27,&gt;=1.21.1 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from requests-&gt;jupyterlab-server~=2.10-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (1.26.12)
+Requirement already satisfied: executing in /Users/jbslanka/classenv/lib/python3.10/site-packages (from stack-data-&gt;ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (1.1.0)
+Requirement already satisfied: asttokens in /Users/jbslanka/classenv/lib/python3.10/site-packages (from stack-data-&gt;ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (2.0.8)
+Requirement already satisfied: pure-eval in /Users/jbslanka/classenv/lib/python3.10/site-packages (from stack-data-&gt;ipython-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (0.2.2)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: cffi&gt;=1.0.1 in /Users/jbslanka/classenv/lib/python3.10/site-packages (from argon2-cffi-bindings-&gt;argon2-cffi-&gt;jupyter-server~=1.16-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (1.15.1)
+Requirement already satisfied: pycparser in /Users/jbslanka/classenv/lib/python3.10/site-packages (from cffi&gt;=1.0.1-&gt;argon2-cffi-bindings-&gt;argon2-cffi-&gt;jupyter-server~=1.16-&gt;jupyterlab-&gt;-r requirements.txt (line 8)) (2.21)
 </pre></div>
 </div>
 </div>
