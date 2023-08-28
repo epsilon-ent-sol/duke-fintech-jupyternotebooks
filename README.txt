@@ -27,3 +27,7 @@ hide-cell: hides the entire cell, both input and output
 
 
 Can also use "remove", which takes it away from output
+
+
+Put this on input cells
+ raises-exception and remove-output
