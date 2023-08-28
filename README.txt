@@ -16,3 +16,11 @@ jupyter-book build --all . --builder singlehtml
 
 Note: When printing to a PDF, will need to increase the font size used by the browser
 
+
+raises-exception
+hide-output
+
+hide-cell: hides the entire cell, both input and output
+
+
+Can also use "remove", which takes it away from output
