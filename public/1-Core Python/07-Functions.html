@@ -433,7 +433,7 @@ def <i>function_name</i>(<i>parameter</i>):
 </div>
 <p>The first line of a function is called the <em>function header</em>, which specficies the name of the name of the function and any parameters to to the function.  The <em>function header</em> starts with the keyword <code class="docutils literal notranslate"><span class="pre">def</span></code> and ends with the colon.  The portion following is the header is known as the <em>block</em>, which is the set of statements executed when the function is called.</p>
 <p>If a function lists one or more parameters in its definition, you must pass the required number of corresponding arguments. Not passing a required argument causes a “TypeError”.</p>
-<div class="cell docutils container">
+<div class="cell tag_raises-exception docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">say_greeting</span><span class="p">()</span>      <span class="c1"># raises a TypeError</span>
 </pre></div>
@@ -442,8 +442,8 @@ def <i>function_name</i>(<i>parameter</i>):
 <div class="cell_output docutils container">
 <div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
 <span class="ne">TypeError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
-<span class="n">Cell</span> <span class="n">In</span> <span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
-<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">say_greeting</span><span class="p">()</span>
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">say_greeting</span><span class="p">()</span>      <span class="c1"># raises a TypeError</span>
 
 <span class="ne">TypeError</span>: say_greeting() missing 1 required positional argument: &#39;name&#39;
 </pre></div>
@@ -574,14 +574,14 @@ Pat has a light green car
 </div>
 </div>
 </div>
-<div class="cell docutils container">
+<div class="cell tag_raises-exception docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">print_message</span><span class="p">(</span><span class="n">thing</span><span class="o">=</span><span class="s2">&quot;phone&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;red&quot;</span><span class="p">,</span><span class="s2">&quot;Joseph&quot;</span><span class="p">)</span>   <span class="c1"># Raises a syntax error.</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span>  <span class="n">Cell</span> <span class="n">In</span> <span class="p">[</span><span class="mi">10</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span>  <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">10</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
     <span class="n">print_message</span><span class="p">(</span><span class="n">thing</span><span class="o">=</span><span class="s2">&quot;phone&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;red&quot;</span><span class="p">,</span><span class="s2">&quot;Joseph&quot;</span><span class="p">)</span>   <span class="c1"># Raises a syntax error.</span>
                                                      <span class="o">^</span>
 <span class="ne">SyntaxError</span>: positional argument follows keyword argument
@@ -693,7 +693,7 @@ True
 <h2>Local Variables<a class="headerlink" href="#local-variables" title="Permalink to this heading">#</a></h2>
 <p>We’ve seen how parameters function similarly to variables in the previous code examples.  In addition to using those parameters, we can also define new variables within functions.  A variable defined within a function is <em>local variable</em> and can only be accessed(used) within that function.  Other functions may define local variables with the same name, but those variables are unique to the enclosing function.  Further, once a function returns a local variable can no longer be accessed.</p>
 <p>In this example, we define a function to square a particular number.  In that function, we create a local variable <code class="docutils literal notranslate"><span class="pre">result</span></code> to temporary store the computation. The main code then calls <code class="docutils literal notranslate"><span class="pre">square</span></code> and a local variable <code class="docutils literal notranslate"><span class="pre">result</span></code> is is initialized with the result of 5*5 (25).  The function then returns the result.  The main code then prints out the return value from square. In the last line, we demonstrate the error that occurs when we try to access <code class="docutils literal notranslate"><span class="pre">result</span></code>.</p>
-<div class="cell docutils container">
+<div class="cell tag_raises-exception docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">square</span><span class="p">(</span><span class="n">a</span><span class="p">):</span>
     <span class="n">result</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="n">a</span>
@@ -710,10 +710,10 @@ True
 </div>
 <div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
 <span class="ne">NameError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
-<span class="n">Cell</span> <span class="n">In</span> <span class="p">[</span><span class="mi">14</span><span class="p">],</span> <span class="n">line</span> <span class="mi">6</span>
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">14</span><span class="p">],</span> <span class="n">line</span> <span class="mi">6</span>
 <span class="g g-Whitespace">      </span><span class="mi">3</span>     <span class="k">return</span> <span class="n">result</span>
 <span class="g g-Whitespace">      </span><span class="mi">5</span> <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Square of 5:&quot;</span><span class="p">,</span><span class="n">square</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
-<span class="ne">----&gt; </span><span class="mi">6</span> <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+<span class="ne">----&gt; </span><span class="mi">6</span> <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>      <span class="c1"># raises a NameError as result is not visible outside of the function square</span>
 
 <span class="ne">NameError</span>: name &#39;result&#39; is not defined
 </pre></div>
@@ -731,7 +731,7 @@ True
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">calculate_mortgage_payment</span><span class="p">(</span><span class="n">principal</span><span class="p">,</span> <span class="n">interest_rate</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;Provides a simple mortgage calculator to compute the monthly payment for a 30-year fixed mortgage&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Provides a simple mortgage calculator to compute the monthly payment for a 30-year fixed mortgage&quot;&quot;&quot;</span>
     
     <span class="n">rate</span> <span class="o">=</span> <span class="n">interest_rate</span> <span class="o">/</span> <span class="mi">12</span>
     <span class="n">num_payments</span> <span class="o">=</span> <span class="mi">360</span>
@@ -766,7 +766,7 @@ Provides a simple mortgage calculator to compute the monthly payment for a 30-ye
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">play_golf</span><span class="p">(</span><span class="n">outlook</span><span class="o">=</span><span class="s2">&quot;overcast&quot;</span><span class="p">,</span> <span class="n">windy</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">humidity</span><span class="o">=</span><span class="s2">&quot;normal&quot;</span><span class="p">):</span>
-    <span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    play_golf determines whether or not a golfer should play </span>
 <span class="sd">    golf based on the current weather conditions.</span>
 <span class="sd">    </span>
@@ -867,10 +867,10 @@ play_golf(outlook=&#39;overcast&#39;, windy=False, humidity=&#39;normal&#39;)
 </div>
 <div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
 <span class="ne">NameError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
-<span class="n">Cell</span> <span class="n">In</span> <span class="p">[</span><span class="mi">18</span><span class="p">],</span> <span class="n">line</span> <span class="mi">15</span>
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">18</span><span class="p">],</span> <span class="n">line</span> <span class="mi">15</span>
 <span class="g g-Whitespace">     </span><span class="mi">13</span> <span class="n">g</span><span class="p">()</span>
 <span class="g g-Whitespace">     </span><span class="mi">14</span> <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;4:&quot;</span><span class="p">,</span><span class="n">a</span><span class="p">)</span>
-<span class="ne">---&gt; </span><span class="mi">15</span> <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;5:&quot;</span><span class="p">,</span><span class="n">b</span><span class="p">)</span>
+<span class="ne">---&gt; </span><span class="mi">15</span> <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;5:&quot;</span><span class="p">,</span><span class="n">b</span><span class="p">)</span>      <span class="c1"># raises a name error</span>
 
 <span class="ne">NameError</span>: name &#39;b&#39; is not defined
 </pre></div>
@@ -933,17 +933,23 @@ play_golf(outlook=&#39;overcast&#39;, windy=False, humidity=&#39;normal&#39;)
 <li><p>locals()</p></li>
 </ul>
 <p>Try out each of these in the cell below:</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
+<div class="cell tag_hide-output docutils container">
+<div class="cell_input above-output-prompt docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">dir</span><span class="p">(</span><span class="n">__builtins__</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
+<details class="hide below-input">
+<summary aria-label="Toggle hidden content">
+<span class="collapsed">Show code cell output</span>
+<span class="expanded">Hide code cell output</span>
+</summary>
 <div class="cell_output docutils container">
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[&#39;ArithmeticError&#39;,
  &#39;AssertionError&#39;,
  &#39;AttributeError&#39;,
  &#39;BaseException&#39;,
+ &#39;BaseExceptionGroup&#39;,
  &#39;BlockingIOError&#39;,
  &#39;BrokenPipeError&#39;,
  &#39;BufferError&#39;,
@@ -959,6 +965,7 @@ play_golf(outlook=&#39;overcast&#39;, windy=False, humidity=&#39;normal&#39;)
  &#39;EncodingWarning&#39;,
  &#39;EnvironmentError&#39;,
  &#39;Exception&#39;,
+ &#39;ExceptionGroup&#39;,
  &#39;False&#39;,
  &#39;FileExistsError&#39;,
  &#39;FileNotFoundError&#39;,
@@ -1101,6 +1108,7 @@ play_golf(outlook=&#39;overcast&#39;, windy=False, humidity=&#39;normal&#39;)
 </pre></div>
 </div>
 </div>
+</details>
 </div>
 </section>
 <section id="the-legb-rule">
@@ -1177,13 +1185,13 @@ play_golf(outlook=&#39;overcast&#39;, windy=False, humidity=&#39;normal&#39;)
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Line 2: 4330865168
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Line 2: 4395230688
 Line 5: function called with 10
-Line 6: 4330865168
-Line 8: 4330865232
+Line 6: 4395230688
+Line 8: 4395230752
 Line 9: val is now 12
 Line 12: 10
-Line 13: 4330865168
+Line 13: 4395230688
 </pre></div>
 </div>
 </div>
@@ -1351,41 +1359,7 @@ A pointer is variable that contains an explicit memory address. As discussed in 
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
-<span class="ne">StdinNotImplementedError</span><span class="g g-Whitespace">                  </span>Traceback (most recent call last)
-<span class="n">Cell</span> <span class="n">In</span> <span class="p">[</span><span class="mi">27</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
-<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">main</span><span class="p">()</span>
-
-<span class="nn">Cell In [26], line 3,</span> in <span class="ni">main</span><span class="nt">()</span>
-<span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="k">def</span> <span class="nf">main</span><span class="p">():</span>
-<span class="g g-Whitespace">      </span><span class="mi">2</span>     <span class="n">base_apr</span> <span class="o">=</span> <span class="mf">0.03</span>
-<span class="ne">----&gt; </span><span class="mi">3</span>     <span class="n">agi</span> <span class="o">=</span> <span class="n">input_annual_gross_income</span><span class="p">()</span>
-<span class="g g-Whitespace">      </span><span class="mi">4</span>     <span class="n">credit_score</span> <span class="o">=</span> <span class="n">input_credit_score</span><span class="p">()</span>
-<span class="g g-Whitespace">      </span><span class="mi">5</span>     <span class="n">down_payment</span> <span class="o">=</span> <span class="n">input_down_payment</span><span class="p">()</span>
-
-<span class="nn">Cell In [25], line 2,</span> in <span class="ni">input_annual_gross_income</span><span class="nt">()</span>
-<span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="k">def</span> <span class="nf">input_annual_gross_income</span><span class="p">():</span> 
-<span class="ne">----&gt; </span><span class="mi">2</span>     <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter your annual gross income:&quot;</span><span class="p">))</span>
-
-<span class="nn">File ~/classenv/lib/python3.10/site-packages/ipykernel/kernelbase.py:1174,</span> in <span class="ni">Kernel.raw_input</span><span class="nt">(self, prompt)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1167</span> <span class="sd">&quot;&quot;&quot;Forward raw_input to frontends</span>
-<span class="g g-Whitespace">   </span><span class="mi">1168</span><span class="sd"> </span>
-<span class="g g-Whitespace">   </span><span class="mi">1169</span><span class="sd"> Raises</span>
-<span class="g g-Whitespace">   </span><span class="mi">1170</span><span class="sd"> ------</span>
-<span class="g g-Whitespace">   </span><span class="mi">1171</span><span class="sd"> StdinNotImplementedError if active frontend doesn&#39;t support stdin.</span>
-<span class="g g-Whitespace">   </span><span class="mi">1172</span><span class="sd"> &quot;&quot;&quot;</span>
-<span class="g g-Whitespace">   </span><span class="mi">1173</span> <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_allow_stdin</span><span class="p">:</span>
-<span class="ne">-&gt; </span><span class="mi">1174</span>     <span class="k">raise</span> <span class="n">StdinNotImplementedError</span><span class="p">(</span>
-<span class="g g-Whitespace">   </span><span class="mi">1175</span>         <span class="s2">&quot;raw_input was called, but this frontend does not support input requests.&quot;</span>
-<span class="g g-Whitespace">   </span><span class="mi">1176</span>     <span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1177</span> <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_input_request</span><span class="p">(</span>
-<span class="g g-Whitespace">   </span><span class="mi">1178</span>     <span class="nb">str</span><span class="p">(</span><span class="n">prompt</span><span class="p">),</span>
-<span class="g g-Whitespace">   </span><span class="mi">1179</span>     <span class="bp">self</span><span class="o">.</span><span class="n">_parent_ident</span><span class="p">[</span><span class="s2">&quot;shell&quot;</span><span class="p">],</span>
-<span class="g g-Whitespace">   </span><span class="mi">1180</span>     <span class="bp">self</span><span class="o">.</span><span class="n">get_parent</span><span class="p">(</span><span class="s2">&quot;shell&quot;</span><span class="p">),</span>
-<span class="g g-Whitespace">   </span><span class="mi">1181</span>     <span class="n">password</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1182</span> <span class="p">)</span>
-
-<span class="ne">StdinNotImplementedError</span>: raw_input was called, but this frontend does not support input requests.
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Congratulations, you can afford a house worth $ 165195.03867400353 with a 3.6799999999999997 % loan
 </pre></div>
 </div>
 </div>

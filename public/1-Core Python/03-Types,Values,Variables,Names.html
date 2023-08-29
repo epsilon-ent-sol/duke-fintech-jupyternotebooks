@@ -571,7 +571,7 @@ need to understand several basic building blocks and then how to combine and man
 <div class="cell_output docutils container">
 <div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
 <span class="ne">NameError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
-<span class="n">Cell</span> <span class="n">In</span> <span class="p">[</span><span class="mi">7</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">7</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
 <span class="ne">----&gt; </span><span class="mi">1</span> <span class="nb">print</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
 
 <span class="ne">NameError</span>: name &#39;msg&#39; is not defined
@@ -638,18 +638,16 @@ break               for                 not
 The &quot;for&quot; statement is used to iterate over the elements of a sequence
 (such as a string, tuple or list) or other iterable object:
 
-   for_stmt ::= &quot;for&quot; target_list &quot;in&quot; expression_list &quot;:&quot; suite
+   for_stmt ::= &quot;for&quot; target_list &quot;in&quot; starred_list &quot;:&quot; suite
                 [&quot;else&quot; &quot;:&quot; suite]
 
-The expression list is evaluated once; it should yield an iterable
-object.  An iterator is created for the result of the
-&quot;expression_list&quot;.  The suite is then executed once for each item
-provided by the iterator, in the order returned by the iterator.  Each
-item in turn is assigned to the target list using the standard rules
-for assignments (see Assignment statements), and then the suite is
-executed.  When the items are exhausted (which is immediately when the
-sequence is empty or an iterator raises a &quot;StopIteration&quot; exception),
-the suite in the &quot;else&quot; clause, if present, is executed, and the loop
+The &quot;starred_list&quot; expression is evaluated once; it should yield an
+*iterable* object.  An *iterator* is created for that iterable. The
+first item provided by the iterator is then assigned to the target
+list using the standard rules for assignments (see Assignment
+statements), and the suite is executed.  This repeats for each item
+provided by the iterator.  When the iterator is exhausted, the suite
+in the &quot;else&quot; clause, if present, is executed, and the loop
 terminates.
 
 A &quot;break&quot; statement executed in the first suite terminates the loop
@@ -670,9 +668,12 @@ those made in the suite of the for-loop:
 
 Names in the target list are not deleted when the loop is finished,
 but if the sequence is empty, they will not have been assigned to at
-all by the loop.  Hint: the built-in function &quot;range()&quot; returns an
-iterator of integers suitable to emulate the effect of Pascal’s &quot;for i
-:= a to b do&quot;; e.g., &quot;list(range(3))&quot; returns the list &quot;[0, 1, 2]&quot;.
+all by the loop.  Hint: the built-in type &quot;range()&quot; represents
+immutable arithmetic sequences of integers. For instance, iterating
+&quot;range(3)&quot; successively yields 0, 1, and then 2.
+
+Changed in version 3.11: Starred elements are now allowed in the
+expression list.
 
 Related help topics: break, continue, while
 </pre></div>
@@ -737,6 +738,7 @@ Related help topics: break, continue, while
  &#39;__ge__&#39;,
  &#39;__getattribute__&#39;,
  &#39;__getnewargs__&#39;,
+ &#39;__getstate__&#39;,
  &#39;__gt__&#39;,
  &#39;__hash__&#39;,
  &#39;__index__&#39;,
@@ -1071,18 +1073,19 @@ class int(object)
  |  conjugate(...)
  |      Returns self, the complex conjugate of any int.
  |  
- |  to_bytes(self, /, length, byteorder, *, signed=False)
+ |  to_bytes(self, /, length=1, byteorder=&#39;big&#39;, *, signed=False)
  |      Return an array of bytes representing an integer.
  |      
  |      length
  |        Length of bytes object to use.  An OverflowError is raised if the
- |        integer is not representable with the given number of bytes.
+ |        integer is not representable with the given number of bytes.  Default
+ |        is length 1.
  |      byteorder
  |        The byte order used to represent the integer.  If byteorder is &#39;big&#39;,
  |        the most significant byte is at the beginning of the byte array.  If
  |        byteorder is &#39;little&#39;, the most significant byte is at the end of the
  |        byte array.  To request the native byte order of the host system, use
- |        `sys.byteorder&#39; as the byte order value.
+ |        `sys.byteorder&#39; as the byte order value.  Default is to use &#39;big&#39;.
  |      signed
  |        Determines whether two&#39;s complement is used to represent the integer.
  |        If signed is False and a negative integer is given, an OverflowError
@@ -1091,7 +1094,7 @@ class int(object)
  |  ----------------------------------------------------------------------
  |  Class methods defined here:
  |  
- |  from_bytes(bytes, byteorder, *, signed=False) from builtins.type
+ |  from_bytes(bytes, byteorder=&#39;big&#39;, *, signed=False) from builtins.type
  |      Return the integer represented by the given array of bytes.
  |      
  |      bytes
@@ -1104,7 +1107,7 @@ class int(object)
  |        the most significant byte is at the beginning of the byte array.  If
  |        byteorder is &#39;little&#39;, the most significant byte is at the end of the
  |        byte array.  To request the native byte order of the host system, use
- |        `sys.byteorder&#39; as the byte order value.
+ |        `sys.byteorder&#39; as the byte order value.  Default is to use &#39;big&#39;.
  |      signed
  |        Indicates whether two&#39;s complement is used to represent the integer.
  |  
@@ -1160,7 +1163,7 @@ class int(object)
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span>  <span class="n">Cell</span> <span class="n">In</span> <span class="p">[</span><span class="mi">19</span><span class="p">],</span> <span class="n">line</span> <span class="mi">2</span>
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span>  <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">19</span><span class="p">],</span> <span class="n">line</span> <span class="mi">2</span>
     <span class="n">a</span><span class="o">.</span>
       <span class="o">^</span>
 <span class="ne">SyntaxError</span>: invalid syntax

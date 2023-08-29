@@ -403,7 +403,7 @@ document.write(`
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;red&#39;, &#39;green&#39;, &#39;blue&#39;}
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;blue&#39;, &#39;green&#39;, &#39;red&#39;}
 </pre></div>
 </div>
 </div>
@@ -431,8 +431,8 @@ document.write(`
 <div class="cell_output docutils container">
 <div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
 <span class="ne">TypeError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
-<span class="n">Cell</span> <span class="n">In</span> <span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
-<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">invalid_set</span> <span class="o">=</span> <span class="p">{[</span><span class="s1">&#39;test&#39;</span><span class="p">,</span> <span class="s1">&#39;word&#39;</span><span class="p">]}</span>
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">invalid_set</span> <span class="o">=</span> <span class="p">{[</span><span class="s1">&#39;test&#39;</span><span class="p">,</span> <span class="s1">&#39;word&#39;</span><span class="p">]}</span>    <span class="c1"># raises a TypeError, sets cannot contain mutable members</span>
 
 <span class="ne">TypeError</span>: unhashable type: &#39;list&#39;
 </pre></div>
@@ -515,9 +515,9 @@ document.write(`
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>red
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>blue
 green
-blue
+red
 </pre></div>
 </div>
 </div>
@@ -568,8 +568,8 @@ blue
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;red&#39;, &#39;gold&#39;, &#39;black&#39;, &#39;white&#39;, &#39;blue&#39;}
-{&#39;red&#39;, &#39;green&#39;, &#39;white&#39;}
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;blue&#39;, &#39;black&#39;, &#39;gold&#39;, &#39;red&#39;, &#39;white&#39;}
+{&#39;white&#39;, &#39;green&#39;, &#39;red&#39;}
 </pre></div>
 </div>
 </div>
@@ -583,8 +583,8 @@ blue
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;red&#39;, &#39;green&#39;, &#39;gold&#39;, &#39;black&#39;, &#39;white&#39;, &#39;blue&#39;}
-{&#39;red&#39;, &#39;green&#39;, &#39;gold&#39;, &#39;black&#39;, &#39;white&#39;, &#39;blue&#39;}
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;blue&#39;, &#39;black&#39;, &#39;gold&#39;, &#39;red&#39;, &#39;green&#39;, &#39;white&#39;}
+{&#39;blue&#39;, &#39;black&#39;, &#39;gold&#39;, &#39;red&#39;, &#39;green&#39;, &#39;white&#39;}
 </pre></div>
 </div>
 </div>
@@ -603,7 +603,7 @@ blue
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;red&#39;}
-{&#39;red&#39;, &#39;white&#39;}
+{&#39;white&#39;, &#39;red&#39;}
 </pre></div>
 </div>
 </div>
@@ -637,7 +637,7 @@ blue
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;white&#39;, &#39;blue&#39;}
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;blue&#39;, &#39;white&#39;}
 {&#39;green&#39;}
 {&#39;blue&#39;}
 </pre></div>
@@ -656,7 +656,7 @@ blue
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;gold&#39;, &#39;black&#39;, &#39;white&#39;, &#39;blue&#39;}
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;blue&#39;, &#39;black&#39;, &#39;white&#39;, &#39;gold&#39;}
 {&#39;green&#39;}
 </pre></div>
 </div>
@@ -696,8 +696,8 @@ blue
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>True
-{&#39;orange&#39;, &#39;blue&#39;, &#39;purple&#39;, &#39;yellow&#39;, &#39;grey&#39;, &#39;silver&#39;, &#39;pink&#39;, &#39;brown&#39;}
-{&#39;red&#39;, &#39;green&#39;, &#39;gold&#39;, &#39;black&#39;, &#39;white&#39;}
+{&#39;pink&#39;, &#39;blue&#39;, &#39;purple&#39;, &#39;yellow&#39;, &#39;silver&#39;, &#39;brown&#39;, &#39;orange&#39;, &#39;grey&#39;}
+{&#39;black&#39;, &#39;gold&#39;, &#39;white&#39;, &#39;green&#39;, &#39;red&#39;}
 </pre></div>
 </div>
 </div>
@@ -712,7 +712,7 @@ blue
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>True
-{&#39;green&#39;, &#39;orange&#39;, &#39;brown&#39;, &#39;gold&#39;, &#39;black&#39;, &#39;white&#39;, &#39;purple&#39;, &#39;yellow&#39;, &#39;grey&#39;, &#39;silver&#39;, &#39;pink&#39;, &#39;blue&#39;}
+{&#39;pink&#39;, &#39;blue&#39;, &#39;black&#39;, &#39;purple&#39;, &#39;yellow&#39;, &#39;silver&#39;, &#39;brown&#39;, &#39;white&#39;, &#39;orange&#39;, &#39;grey&#39;, &#39;gold&#39;, &#39;green&#39;}
 {&#39;red&#39;}
 </pre></div>
 </div>
