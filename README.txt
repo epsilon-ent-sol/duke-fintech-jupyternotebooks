@@ -14,6 +14,7 @@ To create the single HTML:
 jupyter-book build --all . --builder singlehtml
 
 To publish on gitlab
+may need to set a variable to hide debugger messages
 jupyter-book build --all . --builder html
 copy to public directory
 
