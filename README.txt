@@ -32,3 +32,8 @@ Can also use "remove", which takes it away from output
 
 Put this on input cells
  raises-exception and remove-output
+
+
+Convert MS Word Documents to markdown:
+pandoc -f docx -t markdown "WSL-Installation.docx" -o "wsl.md" --extract-media .
+

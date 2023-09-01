@@ -1,0 +1,14 @@
+# Use this makefile for general tests that get executed (e.g., most programming exercises)
+
+preview: book
+	open -a "Google Chrome.app" public/index.html
+
+book: clean
+	. venv/bin/activate && export PYDEVD_DISABLE_FILE_VALIDATION=1 && jupyter-book build --all . --builder html
+	mv _build/html/* public/
+	# jupyter-book doesn't handle <img> tags, so we need to manually move files
+	cp -r 0-Preliminaries/windows_media public/0-Preliminaries
+
+clean:
+	rm -rf public/*
+
