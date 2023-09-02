@@ -216,10 +216,18 @@ JupyterLab should open in a browser window
 Double-click on the folder 'O-Preliminaries' and then double-click on '04-JupyterNotebooks.ipynb' for the introduction to JupyterLab.
 
 
-```{attention}
+```{admonition} Browser does not Open
 If Jupyter does not appear in a browser window, you can copy
 and paste the URLs from the WSL terminal window. This URL looks like
-http://127.0.0.1:8888/tree?token=6ed2467a75d4e8ecf5b3db880b46373f84dcc2a58dcb38df
+http://127.0.0.1:8888/lab?token=6ed2467a75d4e8ecf5b3db880b46373f84dcc2a58dcb38df
+```
+
+```{admonition} Jupyter Lab Session State
+Jupyter Lab will re-open the files that were left open from the previous session as well as 
+set the open directory to the one used previously.
+
+To reset the session state to the default, use `/lab?reset` after the port number in the URL.
+<http://127.0.0.1:8888/lab?reset>
 ```
 
 15. Next, create a shell script that we can use to start the JupyterLab server from the home directory in WSL. Later, we will create a shortcut on your Desktop to start JupyterLab.
@@ -243,7 +251,7 @@ If JupyterLab does not start properly and the terminal contains this message at 
 
 ## VSCode
 
-1.  Following the instructions at
+1.  Follow the instructions at
     <https://code.visualstudio.com/docs/setup/windows>
 
     This will download an installer that you will need to execute. You can
@@ -289,10 +297,9 @@ Use these steps as needed to start VS Code.
 
 3.  The last commands opens VSCode in the fintech/guide folder. The window
     should look similar to -
-<p align=center>
-<img src="windows_media/image11.png" width=600 alt="" ></img>
-</p>
-TODO: REPLACE IMAGE
+    <p align=center>
+        <img src="macos_media/vscode-welcome.png" width=600 alt="" ></img>
+    </p>
 
 
 For more details on Python environments within VSCode, visit

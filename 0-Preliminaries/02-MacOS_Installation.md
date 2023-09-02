@@ -1,9 +1,8 @@
 # MacOS Installation
 
 
-## MacOS command line developer tools.
-The MacOS command-line tools provide the C++ compiler and some other
-development tools for use during the class.
+## Command-line Tools
+The MacOS command-line tools provide a number of utilities and compilers for software development.
 
 1.  Open a terminal shell window. Click on the Launchpad and then search
     for "terminal" if you do not already have an icon for this.
@@ -50,20 +49,26 @@ development tools for use during the class.
     new terminal window will appear. You can now close the finder and
     terminal windows. Close the installer window as well.
 
-Installation Complete:
-<p align="center">
-<img src="macos_media/image6.png" width="380" alt="Python install complete dialog"></img>
-</p>
+    Installation Complete:
+    <p align="center">
+        <img src="macos_media/image6.png" width="380" alt="Python install complete dialog"></img>
+    </p>
 
-Finder Window:
-<p align="center">
-<img src="macos_media/image7.png" width="380" alt="Finder dialog"></img>
-</p>
+    Finder Window:
+    <p align="center">
+        <img src="macos_media/image7.png" width="380" alt="Finder dialog"></img>
+    </p>
 
-Output of double-clicking "Install Certificates.command":
-<p align="center">
-<img src="macos_media/image8.png" width="380" alt="Certificates install"></img>
-</p>
+    Output of double-clicking "Install Certificates.command":
+    <p align="center">
+    <img src="macos_media/image8.png" width="380" alt="Certificates install"></img>
+    </p>
+
+6. Install homebrew (<https://brew.sh/>). Homebrew is a package manager that allows us to install Linux utilities onto MacOS. In a terminal window, execute:
+    ```
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+    ```
+
 
 ## Guide and Python Environment
 This section explains cloning the gitlab repository that contains the book and then creating a python environment so users can execute the content locally.
@@ -98,11 +103,17 @@ This section explains cloning the gitlab repository that contains the book and t
    Execute the following commands -
    ```
    cd ~/Documents/fintech/guide
-   python3.11 -m venv guideenv
+   python3.11 -m venv guidevenv
    source guidevenv/bin/activate
    pip install --upgrade pip setuptools wheel
    pip install -r requirements.txt
    ```
+   In this list of commands:
+   - The second line creates the virtual environment for the guide.
+   - The third line activates that environment.
+   - The fourth line updates pip and installs two other python packages. These three packages are used to install additional packages needed in the environment.
+   - The final line installs the dependencies required to execute the notebooks in this guide.
+   
 
 ```{admonition} Using Virtual Environments
 Any time you need to use a virtual environment, you will need to activate the environment. The "activation" step updates the OS environment such that Python executables and libraries point to a specific location defined for your project.  Activate the environment by executing `source guidevenv/bin/activate`.  'guidevenv' is the name of the created environment from the second line in the above command block. 
@@ -110,8 +121,8 @@ Any time you need to use a virtual environment, you will need to activate the en
 
 You can use these commands to view the guide in JupyterLab:
 ```
-cd ~/fintech/guide
-source guideenv/bin/activate
+cd ~/Documents/fintech/guide
+source guidevenv/bin/activate
 jupyter lab
 ```
 JupyterLab should open in a browser window
@@ -121,184 +132,137 @@ JupyterLab should open in a browser window
 Double-click on the folder 'O-Preliminaries' and then double-click on '04-JupyterNotebooks.ipynb' for the introduction to JupyterLab.
 
 
-```{attention}
+```{admonition} Browser does not Open
 If Jupyter does not appear in a browser window, you can copy
-and paste the URLs from the WSL terminal window. This URL looks like
-http://127.0.0.1:8888/tree?token=6ed2467a75d4e8ecf5b3db880b46373f84dcc2a58dcb38df
+and paste the URLs from the terminal window. This URL looks like
+http://127.0.0.1:8888/lab?token=6ed2467a75d4e8ecf5b3db880b46373f84dcc2a58dcb38df
 ```
 
-## Desktop Icons
+```{admonition} Jupyter Lab Session State
+Jupyter Lab will re-open the files that were left open from the previous session as well as 
+set the open directory to the one used previously.
+
+To reset the session state to the default, use `/lab?reset` after the port number in the URL.
+<http://127.0.0.1:8888/lab?reset>
 ```
-> cat \> \~/Desktop/startFintechShell.command \<\<EOF
->
-> #!/bin/sh
->
-> osascript \<\<EOF
->
-> tell app \"Terminal\"
->
-> do script \"cd \~/Documents/fintech510 && source
-> classenv/bin/activate\"
->
-> end tell
->
-> EOF
->
-> chmod 755 \~/Desktop/startFintechShell.command
->
-> cat \> \~/Desktop/startFintechJupyter.command \<\< EOF
->
-> #!/bin/zsh
->
-> cd \~/Documents/fintech510
->
-> source classenv/bin/activate
->
-> jupyter notebook
-> \--notebook-dir=\~/Documents/fintech510/fintech510-studentrepository
->
-> EOF
->
-> chmod 755 \~/Desktop/startFintechJupyter.command
->
-> Several things were performed with those commands:
 
-1.  We created a Python virtual environment for the class. This virtual
-    environment allows us to separately manage any library installs need
-    for the class. If you use Python elsewhere, the virtual environment
-    will help prevent conflicts with any resources that use may have.
 
-2.  The final two commands in the first set of commands install the
-    dependencies used for the class. pip stands for Package Installer
-    for Python and is the most predominantly used installer in the
-    Python community.
+## VSCode
 
-```{=html}
-<!-- -->
+1.  Follow the instructions at <https://code.visualstudio.com/docs/setup/mac>
+    
+    This will download an executable that you will need to move to yourApplications folder.
+
+2. Next, we need to start VSCode, configure MacOS so VSCode can start from the command line, and install several extensions.
+
+   a. Open VSCode from the Applications folder.  You may want to drag the VSCode icon unto the Dock to make it more convenient to start VSCode.
+
+   b. In VSCode, open the Command Pallete from the View menu or press 
+      <span class="keys">
+          <kbd class="key-shift">Command(⌘)</kbd> + 
+          <kbd class="key-shift">shift</kbd> + 
+          <kbd class="key-p">p</kbd>
+      </span>
+
+   c. Type "shell" in the text field and select "Install 'code' command in PATH"
+      <p align="center">
+          <img src="macos_media/image9.png" width="600" alt=""></img>
+      </p>
+
+   d. Next, well need to install several extensions for VSCode. Along the left-hand navigation bar, click the "extensions: icon (looks like 4 boxes, with the top right separated from the rest).
+      <p align="center">
+          <img src="macos_media/image10.png" width="600" alt=""></img>
+      </p>
+
+    e.  Install these extensions: Python, Python Extension Pack, Jupyter, and Remote Development
+
+3.  In a new terminal window, execute
+    ```
+    cd ~/Documents/fintech/guide
+    code .
+    ```
+
+    Now, navigate to one of the Jupyter notebooks for the guide and open that file:
+    <p align="center">
+          <img src="macos_media/functionNotebookOpened.png" width="600" alt=""></img>
+    </p>
+    Click on the block that starts with `def say_hello()` at the bottom of the screen shot.  You'll see that the block now looks like
+    <p align="center">
+          <img src="macos_media/sayHello.png" width="600" alt="x"></img>
+    </p>
+    Click on the run icon to the left of the text box. If the cell does not execute, most likely the kernel needs to be selected for the notebook. At the top of the screen, you should see - 
+    <p align="center">
+          <img src="macos_media/selectKernel.png" width="600" alt=""></img>
+    </p>
+    Click on "Python Environments..." and then select the virtual environment previously created:
+    <p align="center">
+          <img src="macos_media/chooseVenv.png" width="600" alt=""></img>
+    </p>
+    Now, in the notebook, you will see the result of executing that cell:
+    <p align="center">
+          <img src="macos_media/functionResult.png" width="600" alt=""></img>
+    </p>
+
+    Now when you re-launch VS Code it should start in this location or have the location available in the list of "recents".
+
+### Starting VS Code 
+You can start VSCode through both the Desktop environment as well as a terminal window.
+
+When starting from the Desktop, just ensure that you open the correct folder for the project under development.
+
+To start VSCode from a terminal window.
+1. Open a terminal window (session)
+2. Execute these commands in that session:
+    ```
+    cd ~/Documents/fintech/guide
+    code .
+    ```
+    The primary concern when starting VSCode is to ensure both the guide's notebooks (i.e., the code) and the virtual environment are available from directory in which you start VSCode.  
+    
+    ```{note}
+    Rather than using `.` to open the current working directory.  You can open a specific directory directly: `code ~/Documents/fintech/guide`
+    ```
+
+3.  The last commands opens VSCode in the Documents/fintech/guide directory under your home directory(folder). The window
+    should look similar to -
+    <p align=center>
+        <img src="macos_media/vscode-welcome.png" width=600 alt="" ></img>
+    </p>
+
+
+
+For more details on Python environments within VSCode, visit
+<https://code.visualstudio.com/docs/python/environments>
+
+## Desktop Commands
+To start JupyterLab from your desktop, you can create a shell command by executing the following commands in a terminal window:
 ```
-3.  The last two groups of commands create two shortcuts that you can
-    start from your desktop by double-clicking on the icon.
-
-    -   "startFintechShell" opens a new Terminal window in the
-        fintech510 directory and activates the Python virtual
-        environment created in the previous sets of commands. (Note: an
-        issue exists were an extra window opens that had starting the
-        session -- the window will have "\[Process Completed\]" as the
-        last line -- you can close this window without any issues. You
-        can also perform the same actions yourself by running these two
-        commands in a Terminal window:
-
-> cd \~/Documents/fintech510
->
-> source classenv/bin/activate
-
--   The "startFintechJupyter" will start the Jupyter Notebook server and
-    open a browser window to the server running on your laptop. The
-    class content is in the "Notebooks" directory. You can manually
-    execute this steps to start the notebooks instead in a terminal
-    window:
-
-> cd \~/Documents/fintech510
->
-> source classenv/bin/activate
->
-> cd fintech510-studentrepository/notebooks/
->
-> jupyter notebook
-
-## Install VSCode
-
-a.  Follow the instructions at
-    <https://code.visualstudio.com/docs/setup/mac>
-
-> This will download an executable that you will need to move to your
-> Applications folder.
-
-b.  In a new terminal window, execute
-
-> cd \~/Documents/fintech510
->
-> source classenv/bin/activate
->
-> cd fintech510-studentrepository
->
-> code .
->
-> Now when you re-launch VS Code it should start in this location or
-> have the location available in the list of "recents".
->
-> Note: If "code ." does not work in a new terminal session, follow
-> these steps:
-
-1.  Open VS Code from the Applications folder
-
-2.  Open the Command Pallete from the View menu or type cmd-shift-p
-
-3.  Type "shell" in the text field and select "Install 'code' command in
-    PATH"
-
-> ![](./media/image7.png){width="4.166666666666667in"
-> height="0.8333333333333334in"}
-
-4.  Repeat the above steps in "b".
-
-```{=html}
-<!-- -->
+cat > ~/Desktop/PythonGuide << EOF
+#!/bin/zsh
+cd ~/Documents/fintech/guide
+source guidevenv/bin/activate
+jupyter lab --notebook-dir=~/Documents/fintech/guide
+EOF
+chmod 755 ~/Desktop/PythonGuide
 ```
-c.  Next, well need to install several extensions for VSCode. Along the
-    left-hand navigation bar, click the "extensions: icon (looks like 4
-    boxes, with the top right separated from the rest).
 
-> ![Graphical user interface, application Description automatically
-> generated](./media/image8.png){width="4.244680664916886in"
-> height="1.673837489063867in"}
+To start VSCode for a specific folder from your desktop, we can create a minimal MacOS app:
+```
+mkdir -p ~/Desktop/VSCodeGuide.app
+cat > ~/Desktop/VSCodeGuide.app/VSCodeGuide << EOF
+#!/bin/zsh
+/usr/local/bin/code ~/Documents/fintech/guide
+EOF
+chmod 755 ~/Desktop/VSCodeGuide.app/VSCodeGuide
+```
 
-d.  Install these extensions: Python, C/C++, C/C++ Extension Pack,
-    Jupyter, and Remote Development
-
-That completes the installation process. In this next section, we'll
-perform a series of validate your installation by running a simple
-Python program.
-
-## Install Additional C++ Resources
-
-Install homebrew (<https://brew.sh/>). Homebrew is a package manager
-that allows us to install Linux utilities onto MacOS
-
-/bin/bash -c \"\$(curl -fsSL
-<https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh>)\"
-
-brew install catch2
-
-# Starting VS Code 
-
-To start VS Code, use these steps:
-
-1.  Open a Terminal session. If you had a terminal session open prior to
-    the install of VSCode, open a new session.
-
-2.  Execute these commands in that session:
-
-cd \~/Documents/fintech510
-
-source classenv/bin/activate
-
-cd fintech510-studentrepository
-
-code .
-
-These commands make sure that the Python environment has been activated
-and you are in the correct directory. When you restart VS Code (i.e.,
-from the icon on the desktop), VSCode will open up the last location by
-default. VS Code also tracks what you have recently opened.
 
 ## Installation Issues
 
-1.  Unable to install the contents of requirements.txt due to an issue
-    with lxml.
+- Unable to install the contents of requirements.txt due to an issue  with lxml.
+ 
+   You can look at these pages for assistance:
+   - <https://lxml.de/installation.html> and
+   - <https://stackoverflow.com/questions/19548011/cannot-install-lxml-on-mac-os-x-10-9>
 
-> You can look at these pages for assistance:
-> <https://lxml.de/installation.html> and
-> <https://stackoverflow.com/questions/19548011/cannot-install-lxml-on-mac-os-x-10-9>
->
-> This affects the ability to run Jupyter notebooks locally.
+   Being unable to install lxml prevents the ability to run JupyterLab locally. If you are unable to fix this issue, you can use Docker to create a development environment for your computer.
