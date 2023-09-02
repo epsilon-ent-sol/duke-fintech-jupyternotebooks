@@ -64,11 +64,6 @@ Output of double-clicking "Install Certificates.command":
 <p align="center">
 <img src="macos_media/image8.png" width="380" alt="Certificates install"></img>
 </p>
->
-> ![Graphical user interface, text, application Description
-> automatically
-> generated](./media/image6.png){width="4.457446412948381in"
-> height="2.816382327209099in"}
 
 ## Guide and Python Environment
 This section explains cloning the gitlab repository that contains the book and then creating a python environment so users can execute the content locally.

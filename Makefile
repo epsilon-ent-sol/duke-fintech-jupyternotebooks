@@ -8,6 +8,7 @@ book: clean
 	mv _build/html/* public/
 	# jupyter-book doesn't handle <img> tags, so we need to manually move files
 	cp -r 0-Preliminaries/windows_media public/0-Preliminaries
+	cp -r 0-Preliminaries/macos_media public/0-Preliminaries
 
 clean:
 	rm -rf public/*
