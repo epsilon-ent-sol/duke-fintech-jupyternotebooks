@@ -1,10 +1,19 @@
-# Windows Installation
+# Windows 10/11 Installation
+
+This chapter walks you through installing several different components for Python Development:
+- Windows Subsystem for Linux (WSL)
+- Python
+- Standard Linux development tools (git, make, ...)
+- VS Code
+- Python for Financial Technology (this guide)
+
+Note: Unless otherwise stated, enter commands in the WSL terminal.
 
 ## Windows Subsystem for Linux
 
-For windows, the recommended environment for this class is to use the
+For Windows 10/11, the recommended environment for this class is to use the
 [Windows Subsystem for
-Linux](https://docs.microsoft.com/en-us/windows/wsl/) (WSL). This
+Linux](https://docs.microsoft.com/en-us/windows/wsl/). This
 environment allows developers to run and edit programs in a Linux
 environment without requiring a virtual machine or dual-dual-boot
 system. In industry settings, you will find most large systems and data
@@ -25,24 +34,20 @@ To install WSL 2, follow these steps which were taken from
 <p align="center">
 <img src="windows_media/image2.png" width="200" alt="Windows Start Dialog"></img>
 </p>
-
-
-Alternatively, press the windows key or click the windows icon in the
-task bar. Then search for "powershell". Click "Run as Administrator".
+    Alternatively, press the Windows key or click the Windows icon in the
+    taskbar. Then search for "powershell". Click "Run as Administrator".
 <p align="center">
 <img src="windows_media/image3.png" width="400" alt="Windows Start Dialog"></img>
 </p>
 
-2.  On the User Account Control screen, click "Yes" so that this app can
-    make changes to your system:
+2.  On the User Account Control screen, click "Yes" so that this app can make changes to your system:
 <p align="center">
 <img src="windows_media/image4.png" width="400" alt="User Account Control Dialog"></img>
 </p>
 
 
 
-3.  Once the PowerShell window opens, type wsl \--install -d
-    Ubuntu-22.04 and hit the 'enter' key.
+3.  Once the PowerShell window opens, type `wsl --install -d Ubuntu-22.04` and hit the 'enter' key.
 <p align=center>
 <img src="windows_media/image5.png" width=400 alt="entering wsl --install" />
 </p>
@@ -70,18 +75,16 @@ with the new window that appears.
 5.  Once your computer has been rebooted and you log back into your
     Windows account, the WSL system will continue the installation
     process for Ubuntu 22.04 LTS
+<p align=center>
+<img src="windows_media/image8.png" width=400 alt="" ></img>
+</p>
 
-![](./windows_media/image8.png){width="5.594530839895013in"
-height="0.7501049868766404in"}
+```{attention}
+If you receive a WslRegisterDistribution failed with error: 0x80370102
+error, visit [https://www.thewindowsclub.com/error-0x80370102-the-virtual-machine-could-not-be-started](https://www.thewindowsclub.com/error-0x80370102-the-virtual-machine-could-not-be-started)
+to look at the different possible solutions. Once you have applied the appropriate changes (most likely enabling virtualization in the BIOS and enabling the Windows Hypervisor Platform/Hypter-V feature), you'll need to start the process again by starting the Ubuntu 22.04 LTS from the start menu
+```
 
-> If you receive a WslRegisterDistribution failed with error: 0x80370102
-> error, visit
-> <https://www.thewindowsclub.com/error-0x80370102-the-virtual-machine-could-not-be-started>
-> to look at the different possible solutions. Once you have applied the
-> appropriate changes (most likely enabling virtualization in the BIOS
-> and enabling the Windows Hypervisor Platform/Hypter-V feature), you'll
-> need to start the process again by starting the Ubuntu 20.04 LTS from
-> the start menu
 
 6.  Once the installation completes you'll need to configure Ubuntu. For
     the Unix username, enter a name that corresponds to the account ID
@@ -90,43 +93,30 @@ height="0.7501049868766404in"}
     used to verify the user when "root" (administrator) privileges are
     requested. We refer to this password as the "WSL password".
 
-> Installing, this may take a few minutes\...
->
-> Please create a default UNIX user account. The username does not need
-> to match your Windows username.
->
-> For more information visit: https://aka.ms/wslusers
->
-> Enter new UNIX username: jbs108
->
-> New password:
->
-> Retype new password:
->
-> passwd: password updated successfully
->
-> Installation successful!
->
-> To run a command as administrator (user \"root\"), use \"sudo
-> \<command\>\".
->
-> See \"man sudo_root\" for details.
->
-> Welcome to Ubuntu 22.04.2 LTS (GNU/Linux
-> 5.10.16.3-microsoft-standard-WSL2 x86_64)
->
-> \* Documentation: https://help.ubuntu.com
->
-> \* Management: https://landscape.canonical.com
->
-> \* Support: https://ubuntu.com/advantage
->
-> This message is shown once a day. To disable it please create the
->
-> /home/jbs108/.hushlogin file.
->
-> jbs108@DESKTOP:\~\$
+```
+Installing, this may take a few minutes ...
+Please create a default UNIX user account. The username does not need to match your Windows username.
 
+For more information visit: https://aka.ms/wslusers
+Enter new UNIX username: jbs108
+New password:
+Retype new password:
+passwd: password updated successfully
+
+Installation successful!
+
+To run a command as administrator (user "root"), use "sudo <command>".
+See "man sudo_root" for details.
+
+Welcome to Ubuntu 22.04.2 LTS (GNU/Linux 5.10.16.3-microsoft-standard-WSL2 x86_64)
+ * Documentation: https://help.ubuntu.com
+ * Management: https://landscape.canonical.com
+ * Support: https://ubuntu.com/advantage
+
+This message is shown once a day. To disable it please create the
+/home/jbs108/.hushlogin file.
+jbs108@DESKTOP:\~\$
+```
 7.  The final line in the output will differ -- based on the user name
     you entered as well as the name of your laptop/workstation. This
     line is called the "command prompt". The prompt, by default,
@@ -135,11 +125,229 @@ height="0.7501049868766404in"}
     wide variety of commands to perform various actions within the Linux
     environment.
 
-8.  At that command prompt, execute the following command:
+    Once the installation process has completed, the follow icon will be available in the Windows Start Menu.  You can click this icon to start WSL.
+<p align=center>
+<img src="windows_media/image9.png" width=60 alt="" ></img>
+</p>
 
-sudo apt update && sudo apt install -y \--no-install-recommends wslu
+8.  At that command prompt, execute the following commands:
+    ```
+    sudo apt update
+    sudo apt upgrade -y
+    sudo apt install -y --no-install-recommends wslu
+    ```
+    These commands first update the list of available software for Ubuntu. Next, we update the currently installed software to the latest versions.  Finally, we install a utility that we can use to retrieve the username of the user logged into the primary Windows environment. 
 
-This command requires you to enter the WSL password from step 6 and installs a utility that we can use to retrieve the username of the user logged into the primary windows environment.
+    You will need to utilize the WSL password from step 6.
 
-> **Note:** To reach your Windows C: drive from within the WSL
-> environment, use /mnt/c/ to start the directory path.
+```{hint}
+To reach your Windows C: drive from within the WSL environment, use `/mnt/c/` to start the directory path.
+``` 
+
+9. Next, we must install Python 3.11 in your Ubuntu environment. From the console (i.e., the WSL / Ubuntu window), execute the followingcommands: (Instructions are from [https://computingforgeeks.com/how-to-install-python-on-ubuntu-linux-system/](https://computingforgeeks.com/how-to-install-python-on-ubuntu-linux-system/)).
+```
+sudo apt install software-properties-common -y
+sudo add-apt-repository ppa:deadsnakes/ppa -y
+sudo apt install python3.11 python3.11-full -y
+```
+
+> The first line installs new commands that makes it easier to manage different software repositories. The second line installs a [popular repository](https://askubuntu.com/questions/1398568/installing-python-who-is-deadsnakes-and-why-should-i-trust-them) for Python versions packaged for Ubuntu: <https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa>. This repository has the latest versions of Python available unlike those directly available in the standard Ubuntu repositories. The final line actually performs the Python 3.11 install.
+
+10. Validate the installation by executing `python 3.11 --version` from the command line. You should see a response similar to -
+    ```
+    Python 3.11.5
+    ```
+
+11. Install the general development tools for Ubuntu:
+    ```
+    sudo apt install build-essential -y
+    ```
+
+12. Configure your git installation. Change the values appropriately
+    ```
+    git config --global user.name "Enter Your Name"
+    git config --global user.email "your_email_address@duke.edu"
+    git config --global credential.helper store
+    ```
+
+13. Clone this guide locally
+    ```
+    cd
+    mkdir fintech
+    cd fintech
+    git clone https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks.git guide
+    ```
+    These commands created a "fintech" directory in your home directory within WSL. Then underneath the fintech directory, a "guide" directory was created.  This directory contains - 
+    - major sections of the guide are separated into directories starting with a number
+    - several files exist to help build the static version of the book
+    - the static version of the book is in the "public" directory
+    - requirements.txt contains the dependencies to execute the notebooks locally as well as to generate the book.
+
+14.  Next, we need to install the Python environment for the guide. Using a specific environment for each project provides several advantages:
+        - self-contained
+        - reproducible
+        - avoids conflicts with dependencies in other projects
+        - reduces the need for administrative rights in installing code
+
+More information is available in Section 8 under Python Environments.
+
+    ```
+    cd ~/fintech/guide            # you may already be in this directory
+    python3.11 -m venv guidevenv
+    source guidevenv/bin/activate
+    pip install --upgrade pip setuptools wheel
+    pip install -r requirements.txt
+    ```
+
+```{admonition} Using Virtual Environments
+Any time you need to use a virtual environment, you will need to activate the environment. The "activation" step updates the Linux environment such that Python executables and libraries point to a specific location defined for your project.  Activate the environment by executing `source guidevenv/bin/activate`.  'guidevenv' is the name of the created environment from the second line in the above command block. 
+```
+
+You can use these commands to view the guide in JupyterLab:
+```
+cd ~/fintech/guide
+source guideenv/bin/activate
+jupyter lab
+```
+JupyterLab should open in a browser window
+<p align=center>
+<img src="windows_media/GuideInitialStart.png" width=600 alt="" ></img>
+</p>
+Double-click on the folder 'O-Preliminaries' and then double-click on '04-JupyterNotebooks.ipynb' for the introduction to JupyterLab.
+
+
+```{attention}
+If Jupyter does not appear in a browser window, you can copy
+and paste the URLs from the WSL terminal window. This URL looks like
+http://127.0.0.1:8888/tree?token=6ed2467a75d4e8ecf5b3db880b46373f84dcc2a58dcb38df
+```
+
+15. Next, create a shell script that we can use to start the JupyterLab server from the home directory in WSL. Later, we will create a shortcut on your Desktop to start JupyterLab.
+    ```
+    cat > ~/startJuypter.sh << EOF
+    #!/bin/bash
+    source ~/fintech/guide/guidevenv/bin/activate
+    jupyter lab --notebook-dir=~/fintech/guide
+    EOF
+
+    chmod 755 startJuypter.sh
+    ```
+    Now to view the guide within JupyterLab, start WSL. Then in the terminal, type `~/startJupyter.sh` and hit enter.
+
+```{attention}
+If JupyterLab does not start properly and the terminal contains this message at the bottom of the output: `Running as root is not recommended. Use --allow-root to bypass.`, you can fix this condition in three ways:
+1. Add the `--allow-root` flag to the end of the `jupyter lab` line. While this is the simplest solution, it does leave your computer vulnerable to mistakes and attacks executed within JupyerLab.  Since the program executes as the administrative (root) user, the notebook will have full authority to change anything both within the WSL environment as well as within the Windows environment as files can easily be modified through the `/mnt/c` path to access the Windows system.  While attacks are mitigated by JupyterLab only listening to requests that originate from your own computer, it's still inadvisable to execute systems in this manner.
+2. Fix your WSL installation such that `root` is no longer the default user.  Open a PowerShell terminal and execute: `ubuntu2204.exe config --default-user <ID>`. Replace `<ID>` with the ID you created in step 6. Close all WSL terminal windows. Restart WSL. You should be able to start these instructions again at step 12.
+3. After we install VS Code, you can view and execute the guide's notebooks in that tool.
+```
+
+## VSCode
+
+1.  Following the instructions at
+    <https://code.visualstudio.com/docs/setup/windows>
+
+    This will download an installer that you will need to execute. You can
+    accept the defaults. On the "Select Additional Tasks" panel, you may
+    want to select some of the other items such as creating a desktop icon or adding actions to Explorer's context menu.
+
+2.  Launch VSCode.
+
+3.  Next, we need to install several extensions for VSCode. Along the
+    left-hand navigation bar, click the "extensions" icon (looks like 4
+    boxes, with the top right separated from the rest).
+
+<p align=center>
+<img src="windows_media/image10.png" width=400 alt="" ></img>
+</p>
+
+4.  Install these Extensions: Python, Python Extension Pack, Jupyter, and Remote Development.  Close VSCode once this is complete.
+
+5.  Close your Ubuntu/WSL terminal window and start a new one. In the
+    terminal, run these commands:
+    ```
+    cd ~/fintech/guide
+    code .
+    ```
+    This last step can be repeated to start VSCode whenever you need. You can also start VSCode from Windows and you should be able to access the fintech/guide folder. By default, VSCode opens the last folder location. The folder should also be available in the "Recent" section on the Welcome screen.
+
+6.  You will also need to install the following extensions into the WSL
+    environment. Click on the extensions icon. You should see a button
+    under your "Local -- Installed" extensions to install that extension
+    in WSL. Make sure the following are installed in the WSL
+    environment: Python, Python Extension Pack, and Jupyter.
+
+### Starting VS Code 
+Use these steps as needed to start VS Code.
+1.  Open Ubuntu / WSL.
+2.  Execute these commands in that session:
+    ```
+    cd ~/fintech/guide
+    code .
+    ```
+    The primary concern when starting VSCode is to ensure both the guide's notebooks (i.e., the code) and the virtual environment are available from directory in which you start VSCode.
+
+
+3.  The last commands opens VSCode in the fintech/guide folder. The window
+    should look similar to -
+<p align=center>
+<img src="windows_media/image11.png" width=600 alt="" ></img>
+</p>
+TODO: REPLACE IMAGE
+
+
+For more details on Python environments within VSCode, visit
+<https://code.visualstudio.com/docs/python/environments>
+
+
+## Desktop Shortcuts
+
+Optionally, you can create desktop shortcuts to start Jupyter Notebooks
+and VS Code in the correct locations.
+
+### JupyterLab:
+
+1. Right-click on your desktop. Select New -> Shortcut
+<p align=center>
+<img src="windows_media/image12.png" width=400 alt="" ></img>
+</p>
+
+2. For "Type the location of the item:", enter (all as one line)
+   ```
+   C:\Windows\System32\wsl.exe bash -c "cd ~/fintech/guide && source guideenv/bin/activate && jupyter lab"
+   ```
+<p align=center>
+<img src="windows_media/image13.png" width=400 alt="" ></img>
+</p>
+   TODO REPLACE IMAGE
+  
+
+3.  Click "Next". For "Type a name for this shortcut:", you can use a
+    name of your choice.
+<p align=center>
+<img src="windows_media/image14.png" width=400 alt="" ></img>
+</p>
+
+4.  Click "Finish". You should have a new Desktop icon:
+<p align=center>
+<img src="windows_media/image15.png" width=60 alt="" ></img>
+</p>
+
+5.  Double-click on the icon to start Jupyter Notebooks. The first time
+    you may be asked which browser to use. Select either Edge or Chrome.
+    If a browser window does not appear, copy and paste one of the links
+    in the logs within the console window that was opened into your
+    browser:
+
+<p align=center>
+<img src="windows_media/image16.png" width=600 alt="" ></img>
+</p>
+![](./winmedia/media/image9.png){width="6.5in"
+height="1.2895833333333333in"}
+
+### VSCode
+
+Repeat the above steps, but in "Type the location of the item:" use
+```
+C:\Windows\System32\wsl.exe bash -c "cd ~/fintech/guide && code ."
+```
+
