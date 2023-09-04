@@ -10,6 +10,7 @@ book: clean
 	# jupyter-book doesn't handle <img> tags, so we need to manually move files
 	cp -r 0-Preliminaries/windows_media public/0-Preliminaries
 	cp -r 0-Preliminaries/macos_media public/0-Preliminaries
+        cp -r 1-Core\ Python/images public/1-Core\ Python
 
 clean:
 	rm -rf public/*
