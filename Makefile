@@ -1,4 +1,5 @@
 # Use this makefile for general tests that get executed (e.g., most programming exercises)
+.PHONY: clean preview book
 
 preview: book
 	open -a "Google Chrome.app" public/index.html
@@ -13,3 +14,5 @@ book: clean
 clean:
 	rm -rf public/*
 
+show:
+	open -a "Google Chrome.app" public/index.html
