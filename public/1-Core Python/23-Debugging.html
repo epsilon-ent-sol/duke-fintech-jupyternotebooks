@@ -568,7 +568,7 @@ document.write(`
 <h2>1. Study the data<a class="headerlink" href="#study-the-data" title="Permalink to this heading">#</a></h2>
 <p>With “Study the data”, we look at the test input that causes the bug, and examine the incorrect results, failed assertions, and stack traces that result from it.  Also, we track what occurred as we reproduced the issue. As part of this reproduction, we can gather information about the state of the programming by placing print statements or stepping through the code with a debugger.</p>
 <p>One important form of data is the stack trace from an exception. Practice reading the stack traces that you get, because they will give you enormous amounts of information about where and what the bug might be.</p>
-<p>In a typical stack trace, the latest call is on top, and the oldest call is on the bottom. But the calls at the top or bottom of the stack may be library code that you did not write. Your own code - where the bug is most likely to be - is often somewhere in the middle. Do not let that dissuade you. Scan through the stack trace until you see something familiar, and then find it in your code.</p>
+<p>In a Python stack trace (traceback), the oldest call is on top, and the latest call is on the bottom. (Other languages may have a different ordering.) But the calls at the top or bottom of the stack may be library code that you did not write. Your own code - where the bug is most likely to be - is often somewhere in the middle. Do not let that dissuade you. Scan through the stack trace until you see something familiar, and then find it in your code.</p>
 </section>
 <section id="exercise-reading-a-stack-trace">
 <h2>Exercise: Reading a stack trace<a class="headerlink" href="#exercise-reading-a-stack-trace" title="Permalink to this heading">#</a></h2>
@@ -642,49 +642,22 @@ FileNotFoundError: [Errno 2] No such file or directory: &#39;test.txt&#39;
 <p>The <code class="docutils literal notranslate"><span class="pre">mostCommonWord()</span></code> data flow we just looked at is an example of <a class="reference external" href="https://en.wikipedia.org/wiki/Program_slicing">slicing</a>, which means finding the parts of a program that contributed to computing a particular value. When you have a failure - a bad value at a particular point in the program - the slice for that value consists of the lines of the program that helped compute that bad value. The bug that caused the bad value lies somewhere in that slice, so that’s your search space.</p>
 <p>Automated tools for program slicing do exist, though they are not very practical yet. But programmers also do slicing naturally, in their heads, when looking at code to generate a hypothesis about where a bug might or might not be. It’s a useful skill for reasoning about programs, so let’s understand it better.</p>
 <p>Here’s an example. Suppose <code class="docutils literal notranslate"><span class="pre">x</span></code> is a local number variable which is not supposed to exceed 100. At some point a debugging print statement reports that it has gone bad:</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="mi">0</span>            <span class="c1"># must be &lt;= 100</span>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="mi">0</span>            <span class="c1"># must be &lt;= 100</span>
 <span class="o">...</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;x =&quot;</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>  <span class="c1"># prints a value much greater than 100</span>
 </pre></div>
 </div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>x = 0
-</pre></div>
-</div>
-</div>
-</div>
 <p>What is the slice for this bad value? What lines of code helped compute the large value that x has when it reaches that print statement? Let’s dig into the <code class="docutils literal notranslate"><span class="pre">...</span></code> in the code above to find what code might be responsible.</p>
 <p>Lines that directly change the value of x are part of the slice:</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="mi">0</span>             <span class="c1"># must be &lt;= 100</span>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="mi">0</span>             <span class="c1"># must be &lt;= 100</span>
 <span class="o">...</span>
 <span class="n">x</span> <span class="o">+=</span> <span class="n">bonus</span>
 <span class="o">...</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;x =&quot;</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>  <span class="c1"># prints a value much greater than 100</span>
 </pre></div>
 </div>
-</div>
-<div class="cell_output docutils container">
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
-<span class="ne">NameError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
-<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span> <span class="n">line</span> <span class="mi">3</span>
-<span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">0</span>             <span class="c1"># must be &lt;= 100</span>
-<span class="ne">----&gt; </span><span class="mi">3</span> <span class="n">x</span> <span class="o">+=</span> <span class="n">bonus</span>
-<span class="g g-Whitespace">      </span><span class="mi">5</span> <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;x =&quot;</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>  <span class="c1"># prints a value much greater than 100</span>
-
-<span class="ne">NameError</span>: name &#39;bonus&#39; is not defined
-</pre></div>
-</div>
-</div>
-</div>
 <p>The value of <code class="docutils literal notranslate"><span class="pre">bonus</span></code> at that point also contributes to the value of <code class="docutils literal notranslate"><span class="pre">x</span></code>, so that means that its slice does too. So we have to look at the lines that helped compute <code class="docutils literal notranslate"><span class="pre">bonus</span></code> at that point:</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="mi">0</span>               <span class="c1"># must be &lt;= 100</span>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="mi">0</span>               <span class="c1"># must be &lt;= 100</span>
 <span class="n">bonus</span> <span class="o">=</span> <span class="n">getBonus</span><span class="p">()</span>
 <span class="o">...</span>
 <span class="n">x</span> <span class="o">+=</span> <span class="n">bonus</span> 
@@ -692,26 +665,9 @@ FileNotFoundError: [Errno 2] No such file or directory: &#39;test.txt&#39;
 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;x =&quot;</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>     <span class="c1"># prints a value much greater than 100</span>
 </pre></div>
 </div>
-</div>
-<div class="cell_output docutils container">
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
-<span class="ne">NameError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
-<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span> <span class="n">line</span> <span class="mi">2</span>
-<span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">0</span>               <span class="c1"># must be &lt;= 100</span>
-<span class="ne">----&gt; </span><span class="mi">2</span> <span class="n">bonus</span> <span class="o">=</span> <span class="n">getBonus</span><span class="p">()</span>
-<span class="g g-Whitespace">      </span><span class="mi">3</span> <span class="o">...</span>
-<span class="g g-Whitespace">      </span><span class="mi">4</span> <span class="n">x</span> <span class="o">+=</span> <span class="n">bonus</span> 
-
-<span class="ne">NameError</span>: name &#39;getBonus&#39; is not defined
-</pre></div>
-</div>
-</div>
-</div>
 <p>So the function <code class="docutils literal notranslate"><span class="pre">getBonus()</span></code> is now included in the slice, because it was responsible for computing <code class="docutils literal notranslate"><span class="pre">bonus</span></code>. (Technically we only need to include the slice of its return value, but we can simplify and just say that <code class="docutils literal notranslate"><span class="pre">getBonus()</span></code> itself is suspect.)</p>
 <p>The slice also includes control statements that affected the execution of statements already in the slice:</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="mi">0</span>                <span class="c1"># must be &lt;= 100</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="mi">0</span>                <span class="c1"># must be &lt;= 100</span>
 <span class="n">bonus</span> <span class="o">=</span> <span class="n">getBonus</span><span class="p">()</span>  
 <span class="o">...</span>
 <span class="k">if</span> <span class="n">isWorthABonus</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
@@ -720,25 +676,8 @@ FileNotFoundError: [Errno 2] No such file or directory: &#39;test.txt&#39;
 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;x =&quot;</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>      <span class="c1"># prints a value much greater than 100</span>
 </pre></div>
 </div>
-</div>
-<div class="cell_output docutils container">
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
-<span class="ne">NameError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
-<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">6</span><span class="p">],</span> <span class="n">line</span> <span class="mi">2</span>
-<span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">0</span>                <span class="c1"># must be &lt;= 100</span>
-<span class="ne">----&gt; </span><span class="mi">2</span> <span class="n">bonus</span> <span class="o">=</span> <span class="n">getBonus</span><span class="p">()</span>  
-<span class="g g-Whitespace">      </span><span class="mi">3</span> <span class="o">...</span>
-<span class="g g-Whitespace">      </span><span class="mi">4</span> <span class="k">if</span> <span class="n">isWorthABonus</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
-
-<span class="ne">NameError</span>: name &#39;getBonus&#39; is not defined
-</pre></div>
-</div>
-</div>
-</div>
 <p>The <code class="docutils literal notranslate"><span class="pre">if</span></code> statement around <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">+=</span> <span class="pre">bonus</span></code> is part of the slice because it controls whether or not <code class="docutils literal notranslate"><span class="pre">x</span></code> was actually changed at that point. This also pulls in the function <code class="docutils literal notranslate"><span class="pre">isWorthABonus()</span></code>, and the value of <code class="docutils literal notranslate"><span class="pre">s</span></code> and its slice:</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="mi">0</span>                <span class="c1"># must be &lt;= 100</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="mi">0</span>                <span class="c1"># must be &lt;= 100</span>
 <span class="n">bonus</span> <span class="o">=</span> <span class="n">getBonus</span><span class="p">()</span>  
 <span class="o">...</span>
 <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">salesList</span><span class="p">:</span>
@@ -751,26 +690,9 @@ FileNotFoundError: [Errno 2] No such file or directory: &#39;test.txt&#39;
 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;x =&quot;</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>      <span class="c1"># prints a value much greater than 100</span>
 </pre></div>
 </div>
-</div>
-<div class="cell_output docutils container">
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
-<span class="ne">NameError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
-<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">7</span><span class="p">],</span> <span class="n">line</span> <span class="mi">2</span>
-<span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">0</span>                <span class="c1"># must be &lt;= 100</span>
-<span class="ne">----&gt; </span><span class="mi">2</span> <span class="n">bonus</span> <span class="o">=</span> <span class="n">getBonus</span><span class="p">()</span>  
-<span class="g g-Whitespace">      </span><span class="mi">3</span> <span class="o">...</span>
-<span class="g g-Whitespace">      </span><span class="mi">4</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">salesList</span><span class="p">:</span>
-
-<span class="ne">NameError</span>: name &#39;getBonus&#39; is not defined
-</pre></div>
-</div>
-</div>
-</div>
 <p>The enclosing <code class="docutils literal notranslate"><span class="pre">for</span></code> statement is included in the slice for two reasons: because it’s part of the slice of <code class="docutils literal notranslate"><span class="pre">s</span></code>, so it affects the <code class="docutils literal notranslate"><span class="pre">if</span></code> statement which is already in our slice, and because it affects the number of times that statements in our slice are executed (the <code class="docutils literal notranslate"><span class="pre">if</span></code> statement and <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">+=</span> <span class="pre">bonus</span></code>).</p>
 <p>And now, because the <code class="docutils literal notranslate"><span class="pre">for</span></code> uses the variable <code class="docutils literal notranslate"><span class="pre">salesList</span></code>, we have to include its slice as well. It happens to be a function parameter:</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">calculateTotalBonus</span><span class="p">(</span><span class="n">salesList</span><span class="p">):</span> 
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">calculateTotalBonus</span><span class="p">(</span><span class="n">salesList</span><span class="p">):</span> 
   <span class="o">...</span>
   <span class="n">x</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
   <span class="n">bonus</span> <span class="o">=</span> <span class="n">getBonus</span><span class="p">();</span>
@@ -786,16 +708,6 @@ FileNotFoundError: [Errno 2] No such file or directory: &#39;test.txt&#39;
   <span class="k">return</span> <span class="n">x</span>
 <span class="p">}</span>
 </pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span>  <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">8</span><span class="p">],</span> <span class="n">line</span> <span class="mi">15</span>
-    <span class="p">}</span>
-    <span class="o">^</span>
-<span class="ne">SyntaxError</span>: unmatched &#39;}&#39;
-</pre></div>
-</div>
-</div>
 </div>
 <p>We could dig further and see where <code class="docutils literal notranslate"><span class="pre">salesList</span></code> came from in the rest of the program, but let’s stop there for now. We’ve found the lines of code in this method that might be responsible for the bad value of <code class="docutils literal notranslate"><span class="pre">x</span></code> we discovered. Studying these lines can generate some useful hypotheses:</p>
 <ul class="simple">
@@ -833,7 +745,7 @@ FileNotFoundError: [Errno 2] No such file or directory: &#39;test.txt&#39;
 <div class="cell_output docutils container">
 <div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
 <span class="ne">NameError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
-<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">9</span><span class="p">],</span> <span class="n">line</span> <span class="mi">4</span>
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">line</span> <span class="mi">4</span>
 <span class="g g-Whitespace">      </span><span class="mi">2</span> <span class="n">tax</span> <span class="o">=</span> <span class="mf">0.0</span>
 <span class="g g-Whitespace">      </span><span class="mi">3</span> <span class="n">taxRate</span> <span class="o">=</span> <span class="mf">0.06</span>
 <span class="ne">----&gt; </span><span class="mi">4</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">items</span><span class="p">:</span>
@@ -896,9 +808,7 @@ FileNotFoundError: [Errno 2] No such file or directory: &#39;test.txt&#39;
 <section id="priority-exercise">
 <h4>Priority Exercise<a class="headerlink" href="#priority-exercise" title="Permalink to this heading">#</a></h4>
 <p>Suppose you are debugging the quadraticRoots function, which appears to be producing wrong answers sometimes.</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">quadraticRoots</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="n">number</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">number</span><span class="p">,</span> <span class="n">c</span><span class="p">:</span> <span class="n">number</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">quadraticRoots</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="n">number</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">number</span><span class="p">,</span> <span class="n">c</span><span class="p">:</span> <span class="n">number</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Solves quadratic equation ax^2 + bx + c = 0.</span>
 <span class="sd">    </span>
@@ -914,25 +824,6 @@ FileNotFoundError: [Errno 2] No such file or directory: &#39;test.txt&#39;
     <span class="o">...</span>
     <span class="k">return</span> <span class="n">roots</span>
 </pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
-<span class="ne">NameError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
-<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">11</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
-<span class="ne">----&gt; </span><span class="mi">1</span> <span class="k">def</span> <span class="nf">quadraticRoots</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="n">number</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">number</span><span class="p">,</span> <span class="n">c</span><span class="p">:</span> <span class="n">number</span><span class="p">):</span>
-<span class="g g-Whitespace">      </span><span class="mi">2</span><span class="w">     </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="g g-Whitespace">      </span><span class="mi">3</span><span class="sd">     Solves quadratic equation ax^2 + bx + c = 0.</span>
-<span class="g g-Whitespace">      </span><span class="mi">4</span><span class="sd">     </span>
-<span class="sd">   (...)</span>
-<span class="g g-Whitespace">     </span><span class="mi">11</span><span class="sd">     a list of the real roots of the equation</span>
-<span class="g g-Whitespace">     </span><span class="mi">12</span><span class="sd">     &quot;&quot;&quot;</span>
-<span class="g g-Whitespace">     </span><span class="mi">13</span>     <span class="n">roots</span> <span class="o">=</span> <span class="p">[]</span>
-
-<span class="ne">NameError</span>: name &#39;number&#39; is not defined
-</pre></div>
-</div>
-</div>
 </div>
 <p>Put the follow items in the order that you should try them:</p>
 <ul class="simple">
@@ -1251,22 +1142,22 @@ You want to add a test case as a regression test against the risk of this bug ap
 <div class="cell_output docutils container">
 <div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
 <span class="ne">StdinNotImplementedError</span><span class="g g-Whitespace">                  </span>Traceback (most recent call last)
-<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">15</span><span class="p">],</span> <span class="n">line</span> <span class="mi">18</span>
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">8</span><span class="p">],</span> <span class="n">line</span> <span class="mi">18</span>
 <span class="g g-Whitespace">     </span><span class="mi">15</span> <span class="k">def</span> <span class="nf">main</span><span class="p">():</span>
 <span class="g g-Whitespace">     </span><span class="mi">16</span>     <span class="n">process_file</span><span class="p">()</span>
 <span class="ne">---&gt; </span><span class="mi">18</span> <span class="n">main</span><span class="p">()</span>
 
-<span class="nn">Cell In[15], line 16,</span> in <span class="ni">main</span><span class="nt">()</span>
+<span class="nn">Cell In[8], line 16,</span> in <span class="ni">main</span><span class="nt">()</span>
 <span class="g g-Whitespace">     </span><span class="mi">15</span> <span class="k">def</span> <span class="nf">main</span><span class="p">():</span>
 <span class="ne">---&gt; </span><span class="mi">16</span>     <span class="n">process_file</span><span class="p">()</span>
 
-<span class="nn">Cell In[15], line 11,</span> in <span class="ni">process_file</span><span class="nt">()</span>
+<span class="nn">Cell In[8], line 11,</span> in <span class="ni">process_file</span><span class="nt">()</span>
 <span class="g g-Whitespace">     </span><span class="mi">10</span> <span class="k">def</span> <span class="nf">process_file</span><span class="p">():</span>
 <span class="ne">---&gt; </span><span class="mi">11</span>     <span class="n">name</span> <span class="o">=</span> <span class="n">get_filename</span><span class="p">()</span>
 <span class="g g-Whitespace">     </span><span class="mi">12</span>     <span class="n">contents</span> <span class="o">=</span> <span class="n">read_contents</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
 <span class="g g-Whitespace">     </span><span class="mi">13</span>     <span class="nb">print</span><span class="p">(</span><span class="n">contents</span><span class="p">)</span>
 
-<span class="nn">Cell In[15], line 2,</span> in <span class="ni">get_filename</span><span class="nt">()</span>
+<span class="nn">Cell In[8], line 2,</span> in <span class="ni">get_filename</span><span class="nt">()</span>
 <span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="k">def</span> <span class="nf">get_filename</span><span class="p">():</span>
 <span class="ne">----&gt; </span><span class="mi">2</span>     <span class="k">return</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter the data file name:&quot;</span><span class="p">)</span>
 
