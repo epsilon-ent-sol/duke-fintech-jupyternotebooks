@@ -500,9 +500,9 @@ def <i>function_name</i>(<i>parameter</i>):
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span> <span class="p">(</span><span class="kc">False</span> <span class="o">==</span> <span class="kc">None</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span> <span class="p">(</span><span class="kc">False</span> <span class="o">==</span> <span class="kc">None</span><span class="p">)</span>   <span class="c1"># None is not the same thing as False</span>
 <span class="n">x</span> <span class="o">=</span> <span class="kc">None</span>
-<span class="nb">print</span> <span class="p">(</span><span class="n">x</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span>       <span class="c1"># test if x is the type &quot;None&quot;</span>
+<span class="nb">print</span> <span class="p">(</span><span class="n">x</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span>       <span class="c1"># test if x is the object &quot;None&quot;</span>
 <span class="nb">print</span> <span class="p">(</span><span class="n">x</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="kc">None</span><span class="p">))</span>
 </pre></div>
@@ -524,16 +524,20 @@ False
     
 <span class="n">x</span> <span class="o">=</span> <span class="n">print_add_numbers</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">x</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;None evaluates to False in a conditional check.&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>9
 &lt;class &#39;NoneType&#39;&gt;
+None evaluates to False in a conditional check.
 </pre></div>
 </div>
 </div>
 </div>
+<p>In <code class="docutils literal notranslate"><span class="pre">print_add_numbers</span></code>, no <code class="docutils literal notranslate"><span class="pre">return</span></code> statement exists, so <code class="docutils literal notranslate"><span class="pre">None</span></code> is implicitly returned.</p>
 </section>
 <section id="parameters">
 <h2>Parameters<a class="headerlink" href="#parameters" title="Permalink to this heading">#</a></h2>
@@ -846,7 +850,7 @@ play_golf(outlook=&#39;overcast&#39;, windy=False, humidity=&#39;normal&#39;)
 <p><img alt="" src="../_images/namespace.png" /></p>
 <p>The scope of a name is the region of the program in which it is valid.</p>
 <p>Consider the following example:</p>
-<div class="cell docutils container">
+<div class="cell tag_raises-exception docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="mi">10</span> 
 
@@ -1193,13 +1197,13 @@ play_golf(outlook=&#39;overcast&#39;, windy=False, humidity=&#39;normal&#39;)
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Line 2: 4391347680
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Line 2: 4387677664
 Line 5: function called with 10
-Line 6: 4391347680
-Line 8: 4391347744
+Line 6: 4387677664
+Line 8: 4387677728
 Line 9: val is now 12
 Line 12: 10
-Line 13: 4391347680
+Line 13: 4387677664
 </pre></div>
 </div>
 </div>
@@ -1367,7 +1371,7 @@ A pointer is variable that contains an explicit memory address. As discussed in 
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Congratulations, you can afford a house worth $ 321527.3532866827 with a 4.25 % loan
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Congratulations, you can afford a house worth $ 440764.02160050767 with a 3.65 % loan
 </pre></div>
 </div>
 </div>

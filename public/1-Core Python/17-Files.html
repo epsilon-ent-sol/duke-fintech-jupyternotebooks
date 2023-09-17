@@ -382,6 +382,13 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#preferred-encoding">Preferred Encoding</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#standard-streams-stdin-stdout-and-stderr">Standard Streams: <code class="docutils literal notranslate"><span class="pre">stdin</span></code>, <code class="docutils literal notranslate"><span class="pre">stdout</span></code>, and <code class="docutils literal notranslate"><span class="pre">stderr</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#standard-input-stdin">Standard Input: <code class="docutils literal notranslate"><span class="pre">stdin</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#standard-output-stdout">Standard Output: <code class="docutils literal notranslate"><span class="pre">stdout</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#standard-error-stderr">Standard Error: <code class="docutils literal notranslate"><span class="pre">stderr</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#terminal-usage">Terminal Usage</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#file-case-study-djia-returns-and-statistics">File Case Study: DJIA Returns and Statistics</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#read-and-parse-the-file">Read and Parse the File</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#computing-descriptive-statistics">Computing Descriptive Statistics</a></li>
@@ -408,8 +415,13 @@ document.write(`
 <p>As with other programming languages, Python provides comprehensive functionality to interact with files and directories. Interacting with files will also be necessary to allow us to persist data. So far, we have just used variables that hold data in the computer’s memory - such data disappears when the program terminates.  By storing data in files, the information is placed (stored/persisted) on <a class="reference external" href="https://en.wikipedia.org/wiki/Computer_data_storage#Secondary_storage">secondary storage devices</a> such as hard drives and USB sticks.</p>
 <p>We also use files to share data with other individuals and systems. Programmers have defined common formats such as tab-delimited, comma-separated values(CSV), and JavaScript Object Notation(JSON) to store data.</p>
 <p>Pythonʼs view of files and directories derives from the Unix/Linux operating system variants.  <a class="reference external" href="https://web.archive.org/web/20210419161551/https://homepages.uc.edu/~thomam/Intro_Unix_Text/File_System.html">Overview of the Unix File System</a><br>
-(You should know the material on the “Overview of the Unix File System” page.)</p>
-<p>Python’s <a class="reference external" href="https://docs.python.org/3/library/io.html">io</a> module provides support for files.</p>
+(You should know the material on the “Overview of the Unix File System” page.).  In Unix-like operating systems:</p>
+<ul class="simple">
+<li><p>Files are a primary means of data storage and manipulation in Unix-like systems. Files can be of various types, including regular files, directories, symbolic links, and more.</p></li>
+<li><p>A file is a named collection of data stored in a filesystem. It can contain text, binary data, or any other type of information.</p></li>
+<li><p>Even devices (e.g., hard drives, printers) and even some system-related information are treated as files.</p></li>
+</ul>
+<p>Python’s <a class="reference external" href="https://docs.python.org/3/library/io.html"><code class="docutils literal notranslate"><span class="pre">io</span></code></a> module provides support for files.</p>
 <section id="working-with-files">
 <h2>Working with Files<a class="headerlink" href="#working-with-files" title="Permalink to this heading">#</a></h2>
 <p>To read or write files, follow these steps.</p>
@@ -543,7 +555,7 @@ Another message, uses the write method of the file objecttest
 </div>
 </div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">readline()</span></code> will read one line at a time, returning the contents in a string. Any newline characters at the end of the remain in the returned string. When the end of the file arises, <code class="docutils literal notranslate"><span class="pre">readline()</span></code> returns an empty string. If a blank line exists, <code class="docutils literal notranslate"><span class="pre">readline()</span></code> returns a string with a newline character. This behavior allows a string variable to perform as a boolean in a condition check. If the string is non-empty (even just a newline), the string evaluates to <code class="docutils literal notranslate"><span class="pre">True</span></code>. If the string is empty, the string evaluates to <code class="docutils literal notranslate"><span class="pre">False</span></code> in a condition check.</p>
+<p><code class="docutils literal notranslate"><span class="pre">readline()</span></code> will read one line at a time, returning the contents in a string. Any newline characters at the end remain in the returned string. When the end of the file arises, <code class="docutils literal notranslate"><span class="pre">readline()</span></code> returns an empty string. If a blank line exists, <code class="docutils literal notranslate"><span class="pre">readline()</span></code> returns a string with a newline character. This behavior allows a string variable to perform as a boolean in a condition check. If the string is non-empty (even just a newline), the string evaluates to <code class="docutils literal notranslate"><span class="pre">True</span></code>. If the string is empty, the string evaluates to <code class="docutils literal notranslate"><span class="pre">False</span></code> in a condition check.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;test.txt&quot;</span><span class="p">,</span> <span class="s2">&quot;rt&quot;</span><span class="p">)</span>
@@ -611,7 +623,7 @@ Another message, uses the write method of the file objecttest
 <li><p>Forces any remaining writes to be completed and “flushed” to the file. “Flushing” forces any internal buffers the Python Interpreter uses to send any remaining data to the operating system to be stored. For performance reasons, Python and other programming languages will use buffers when reading and writing data; the buffers require fewer calls to the operating system to manipulate files.</p></li>
 <li><p>Clears any resources allocated to managing the open file</p></li>
 </ol>
-<p>Utilizing the <code class="docutils literal notranslate"><span class="pre">with</span></code> statement, Python relies upon context managers to automatically take action when a code block is entered and and then exited by automatically calling special methods <code class="docutils literal notranslate"><span class="pre">__enter__()</span></code> and <code class="docutils literal notranslate"><span class="pre">__exit__()</span></code>.</p>
+<p>Utilizing the <code class="docutils literal notranslate"><span class="pre">with</span></code> statement, Python relies upon context managers to automatically take action when a code block is entered and then exited by automatically calling special methods <code class="docutils literal notranslate"><span class="pre">__enter__()</span></code> and <code class="docutils literal notranslate"><span class="pre">__exit__()</span></code>.</p>
 <p>Using objects defined with a context manager can then take the form:</p>
 <pre>
 with <i>expression</i> as <i>variable</i>:
@@ -673,10 +685,10 @@ Another message, uses the write method of the file objecttest
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>99.86.74.18
-b&#39;cVJ\x12&#39;
-18
-c V J 
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>18.155.173.126
+b&#39;\x12\x9b\xad~&#39;
+126
+  ­ ~
 </pre></div>
 </div>
 </div>
@@ -706,9 +718,9 @@ c V J 
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>b&#39;cVJ\x12&#39;
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>b&#39;\x12\x9b\xad~&#39;
 &lt;class &#39;bytes&#39;&gt;
-99.86.74.18
+18.155.173.126
 </pre></div>
 </div>
 </div>
@@ -1441,6 +1453,124 @@ Agent office &quot;,Government,High,Closed,,Government Official,None,40,50,60,10
 </div>
 </section>
 </section>
+<section id="standard-streams-stdin-stdout-and-stderr">
+<h2>Standard Streams: <code class="docutils literal notranslate"><span class="pre">stdin</span></code>, <code class="docutils literal notranslate"><span class="pre">stdout</span></code>, and <code class="docutils literal notranslate"><span class="pre">stderr</span></code><a class="headerlink" href="#standard-streams-stdin-stdout-and-stderr" title="Permalink to this heading">#</a></h2>
+<p>Streams represent a flow of data in Unix/Linux operating systems. Being implemented in C, Python utilizes the three standard streams defined in that language and ubiquitous in Unix/Linux operating systems to interact with the outside world:</p>
+<section id="standard-input-stdin">
+<h3>Standard Input: <code class="docutils literal notranslate"><span class="pre">stdin</span></code><a class="headerlink" href="#standard-input-stdin" title="Permalink to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">stdin</span></code> is the default input stream where a Python program reads data from.</p></li>
+<li><p>By default, the <code class="docutils literal notranslate"><span class="pre">input()</span></code> function allows developers to read input from <code class="docutils literal notranslate"><span class="pre">stdin</span></code>.</p></li>
+<li><p>When you run a Python script from the command line and type something, it’s reading from stdin</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">name</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter your name: &quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Hello,&quot;</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">StdinNotImplementedError</span><span class="g g-Whitespace">                  </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">17</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">name</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter your name: &quot;</span><span class="p">)</span>
+<span class="g g-Whitespace">      </span><span class="mi">2</span> <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Hello,&quot;</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+
+<span class="nn">File ~/Documents/GitHub/jupyternotebooks/venv/lib/python3.11/site-packages/ipykernel/kernelbase.py:1201,</span> in <span class="ni">Kernel.raw_input</span><span class="nt">(self, prompt)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1199</span> <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_allow_stdin</span><span class="p">:</span>
+<span class="g g-Whitespace">   </span><span class="mi">1200</span>     <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;raw_input was called, but this frontend does not support input requests.&quot;</span>
+<span class="ne">-&gt; </span><span class="mi">1201</span>     <span class="k">raise</span> <span class="n">StdinNotImplementedError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1202</span> <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_input_request</span><span class="p">(</span>
+<span class="g g-Whitespace">   </span><span class="mi">1203</span>     <span class="nb">str</span><span class="p">(</span><span class="n">prompt</span><span class="p">),</span>
+<span class="g g-Whitespace">   </span><span class="mi">1204</span>     <span class="bp">self</span><span class="o">.</span><span class="n">_parent_ident</span><span class="p">[</span><span class="s2">&quot;shell&quot;</span><span class="p">],</span>
+<span class="g g-Whitespace">   </span><span class="mi">1205</span>     <span class="bp">self</span><span class="o">.</span><span class="n">get_parent</span><span class="p">(</span><span class="s2">&quot;shell&quot;</span><span class="p">),</span>
+<span class="g g-Whitespace">   </span><span class="mi">1206</span>     <span class="n">password</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1207</span> <span class="p">)</span>
+
+<span class="ne">StdinNotImplementedError</span>: raw_input was called, but this frontend does not support input requests.
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="standard-output-stdout">
+<h3>Standard Output: <code class="docutils literal notranslate"><span class="pre">stdout</span></code><a class="headerlink" href="#standard-output-stdout" title="Permalink to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">stdout</span></code> is the default output stream where a Python program writes its regular output.</p></li>
+<li><p>Use the <code class="docutils literal notranslate"><span class="pre">print()</span></code> function to write to stdout.</p></li>
+<li><p>By default, running a Python script in a terminal or console, the output is displayed on the screen.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Hello, World!&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Hello, World!
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="standard-error-stderr">
+<h3>Standard Error: <code class="docutils literal notranslate"><span class="pre">stderr</span></code><a class="headerlink" href="#standard-error-stderr" title="Permalink to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">stderr</span></code> is used for error messages and diagnostics.</p></li>
+<li><p>Write error messages to stderr using the <code class="docutils literal notranslate"><span class="pre">print()</span></code> function with the file parameter set to <code class="docutils literal notranslate"><span class="pre">sys.stderr</span></code><br />
+<a class="reference external" href="https://docs.python.org/3/library/sys.html"><code class="docutils literal notranslate"><span class="pre">sys</span></code></a> is a special Python module that allows programs to interact with the environment and interpreter.</p></li>
+<li><p>Using a separate stream for error messages avoids interference with the regular output.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">sys</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Info: now starting transfer&quot;</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Info: now starting transfer
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="terminal-usage">
+<h3>Terminal Usage<a class="headerlink" href="#terminal-usage" title="Permalink to this heading">#</a></h3>
+<p>When running Python scripts from a terminal (shell)  or command prompt, you can use input from the keyboard, and the output and error messages are displayed in the terminal. You can also redirect these streams to/from files or other programs using shell commands.</p>
+<p>To redirect <code class="docutils literal notranslate"><span class="pre">stdin</span></code> from a file:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>script.py<span class="w"> </span>&lt;<span class="w"> </span>input.txt
+</pre></div>
+</div>
+<p>To redirect <code class="docutils literal notranslate"><span class="pre">stdout</span></code> to a file:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>script.py<span class="w"> </span>&gt;<span class="w"> </span>output.txt
+</pre></div>
+</div>
+<p>To redirect <code class="docutils literal notranslate"><span class="pre">stderr</span></code> to a file:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>script.py<span class="w"> </span><span class="m">2</span>&gt;<span class="w"> </span>errors.txt
+</pre></div>
+</div>
+<p>To redirect both <code class="docutils literal notranslate"><span class="pre">stdout</span></code> and <code class="docutils literal notranslate"><span class="pre">stderr</span></code> to the same file:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>script.py<span class="w"> </span>&gt;<span class="w"> </span>output.txt<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
+</pre></div>
+</div>
+<p>To further explain <code class="docutils literal notranslate"><span class="pre">2&gt;&amp;1</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">2</span></code>: This is a file descriptor representing the standard error stream (stderr). In Unix-like systems, file descriptors are numbers associated with input and output streams. By convention, 0 represents standard input (<code class="docutils literal notranslate"><span class="pre">stdin</span></code>), 1 represents standard output (<code class="docutils literal notranslate"><span class="pre">stdout</span></code>), and 2 represents standard error (<code class="docutils literal notranslate"><span class="pre">stderr</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&gt;</span></code>: This symbol is used for output redirection. It tells the shell to take the output from the left side of the &gt; symbol and redirect it to the location specified on the right side.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&amp;</span></code>: This symbol is used to indicate that what follows is a file descriptor number (e.g., 2 for <code class="docutils literal notranslate"><span class="pre">stderr</span></code>) rather than a regular file.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">1</span></code>: This is another file descriptor number, which represents standard output (<code class="docutils literal notranslate"><span class="pre">stdout</span></code>).</p></li>
+</ul>
+<p>So, when you see <code class="docutils literal notranslate"><span class="pre">2&gt;&amp;1</span></code> in a command, it means “redirect <code class="docutils literal notranslate"><span class="pre">stderr</span></code> (file descriptor 2) to the same location as stdout (file descriptor 1).” In other words, it merges the error messages (<code class="docutils literal notranslate"><span class="pre">stderr</span></code>) with the regular output (<code class="docutils literal notranslate"><span class="pre">stdout</span></code>), and both will be sent to the same destination. We often use this to capture both normal output and error messages in the same output stream.</p>
+<p>To append output to an existing file, use <code class="docutils literal notranslate"><span class="pre">&gt;&gt;</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>script.py<span class="w"> </span>&gt;&gt;<span class="w"> </span>output.txt
+</pre></div>
+</div>
+<p>Understanding and manipulating these standard streams is crucial for handling input, displaying output, and managing errors in Python programs, especially when dealing with command-line scripts and text-based user interfaces.</p>
+</section>
+</section>
 <section id="file-case-study-djia-returns-and-statistics">
 <h2>File Case Study: DJIA Returns and Statistics<a class="headerlink" href="#file-case-study-djia-returns-and-statistics" title="Permalink to this heading">#</a></h2>
 <p>The following code reads a file containing the returns for the Dow Jones Industrial Average (DJIA) from 1886 to mid-2022.  This file uses a <a class="reference external" href="https://en.wikipedia.org/wiki/Comma-separated_values">comma-separated values</a> (CSV) format to store the year and return fields. In this format,  a comma separates fields, and a newline separates records. Optionally, a header row may be present with the field names as the first row.</p>
@@ -1654,6 +1784,13 @@ Worst year: 1931
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#newline-characters">Newline Characters</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#encodings">Encodings</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#preferred-encoding">Preferred Encoding</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#standard-streams-stdin-stdout-and-stderr">Standard Streams: <code class="docutils literal notranslate"><span class="pre">stdin</span></code>, <code class="docutils literal notranslate"><span class="pre">stdout</span></code>, and <code class="docutils literal notranslate"><span class="pre">stderr</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#standard-input-stdin">Standard Input: <code class="docutils literal notranslate"><span class="pre">stdin</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#standard-output-stdout">Standard Output: <code class="docutils literal notranslate"><span class="pre">stdout</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#standard-error-stderr">Standard Error: <code class="docutils literal notranslate"><span class="pre">stderr</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#terminal-usage">Terminal Usage</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#file-case-study-djia-returns-and-statistics">File Case Study: DJIA Returns and Statistics</a><ul class="nav section-nav flex-column">

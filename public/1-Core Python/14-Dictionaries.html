@@ -380,7 +380,12 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#assignment">Assignment</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#copying">Copying</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing">Comparing</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sorting">Sorting</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sorting">Sorting</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sort-by-keys">Sort by Keys</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sort-by-values">Sort by Values</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sort-by-multiple-criteria">Sort by Multiple Criteria</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nesting-different-data-structures">Nesting different data structures</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 </ul>
@@ -890,8 +895,8 @@ AAPL: Apple
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>4360966848
-4360966848
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>4429329216
+4429329216
 </pre></div>
 </div>
 </div>
@@ -1000,6 +1005,8 @@ False
 <section id="sorting">
 <h2>Sorting<a class="headerlink" href="#sorting" title="Permalink to this heading">#</a></h2>
 <p>To sort dictionaries, we first need to ask what are we sorting? We also need to ask what do we need to do with that sort?</p>
+<section id="sort-by-keys">
+<h3>Sort by Keys<a class="headerlink" href="#sort-by-keys" title="Permalink to this heading">#</a></h3>
 <p>For example, if we need to sort by the dictionary’s keys and then print out information from the corresponding values, we can use the following pattern:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -1022,6 +1029,9 @@ PG: Stock price: $141.96
 </div>
 </div>
 </div>
+</section>
+<section id="sort-by-values">
+<h3>Sort by Values<a class="headerlink" href="#sort-by-values" title="Permalink to this heading">#</a></h3>
 <p>To get a list of the sorted values, we need to get all of the values and then use the built-in function <code class="docutils literal notranslate"><span class="pre">sorted()</span></code> as we did for lists.</p>
 <p><a class="reference external" href="https://docs.python.org/3/howto/sorting.html">Python’s Guide for Sorting</a></p>
 <div class="cell docutils container">
@@ -1041,7 +1051,7 @@ PG: Stock price: $141.96
 </div>
 </div>
 </div>
-<p>To sort by values but produce a list of the corresponding keys, we need to pass a function as the “key” argument. (Later notebooks will discuss passing functions in more detail)</p>
+<p>To sort by values but produce a list of the corresponding keys, we need to pass a function as the “key” argument. (Later notebooks will discuss passing functions in more detail).  The value returned by this function will be used in the sort comparisons.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">sorted</span><span class="p">(</span><span class="n">stock_prices</span><span class="p">,</span><span class="n">key</span><span class="o">=</span><span class="n">stock_prices</span><span class="o">.</span><span class="n">get</span><span class="p">)</span>
@@ -1162,6 +1172,80 @@ PG: Stock price: $141.96
 </div>
 </div>
 </div>
+</section>
+<section id="sort-by-multiple-criteria">
+<h3>Sort by Multiple Criteria<a class="headerlink" href="#sort-by-multiple-criteria" title="Permalink to this heading">#</a></h3>
+<p>To sort by two or more items, we need to create a lambda function that produces a list or tuples of values. Recall, that when doing comparisons of lists and tuples, the first element is evaluated, then the second, the third, etc.  until all of the entries have been compared.  So we will use that same behavior to sort by multiple critera.  The following code sorts by price descending and then the company name ascending:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">stock_prices</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;AXP&#39;</span><span class="p">:</span> <span class="mf">154.00</span><span class="p">,</span> <span class="s1">&#39;BAC&#39;</span><span class="p">:</span> <span class="mf">154.00</span><span class="p">,</span> <span class="s1">&#39;AAPL&#39;</span><span class="p">:</span> <span class="mf">154.00</span><span class="p">,</span> <span class="s1">&#39;AMZN&#39;</span><span class="p">:</span> <span class="mf">2538.23</span><span class="p">,</span><span class="s1">&#39;CSCO&#39;</span><span class="p">:</span><span class="mf">43.49</span><span class="p">,</span> <span class="s1">&#39;HD&#39;</span><span class="p">:</span><span class="mf">289.24</span><span class="p">,</span> <span class="s1">&#39;PG&#39;</span><span class="p">:</span> <span class="mf">141.96</span><span class="p">}</span>
+<span class="k">for</span> <span class="n">ticker</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">stock_prices</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="p">(</span><span class="o">-</span><span class="n">stock_prices</span><span class="p">[</span><span class="n">x</span><span class="p">],</span> <span class="n">x</span><span class="p">)):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{:&gt;5}</span><span class="s2">: </span><span class="si">{:8.2f}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">ticker</span><span class="p">,</span> <span class="n">stock_prices</span><span class="p">[</span><span class="n">ticker</span><span class="p">]))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> AMZN:  2538.23
+   HD:   289.24
+ AAPL:   154.00
+  AXP:   154.00
+  BAC:   154.00
+   PG:   141.96
+ CSCO:    43.49
+</pre></div>
+</div>
+</div>
+</div>
+<p>Notice that rather using the paramater <code class="docutils literal notranslate"><span class="pre">reverse=True</span></code>, we negated the price <code class="docutils literal notranslate"><span class="pre">-stock_prices[x]</span></code>.  This allows the stock price to be sorted in descending order while the company ticker symbols are sorted in ascending order.  More complex sort criteia would involve writing a custom comparison function (comparator).  The following description has been adapted from <a class="reference external" href="https://stackoverflow.com/questions/5213033/sort-a-list-of-lists-with-a-custom-compare-function#57003713:">https://stackoverflow.com/questions/5213033/sort-a-list-of-lists-with-a-custom-compare-function#57003713:</a></p>
+<p>When providing a custom comparator, it should generally return an integer/float value that follows the following pattern (as with most other programming languages and frameworks):</p>
+<ul class="simple">
+<li><p>return a negative value (<code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">0</span></code>) when the left item should be sorted before the right item</p></li>
+<li><p>return a positive value (<code class="docutils literal notranslate"><span class="pre">&gt;</span> <span class="pre">0</span></code>) when the left item should be sorted after the right item</p></li>
+<li><p>return <code class="docutils literal notranslate"><span class="pre">0</span></code> when both the left and the right item have the same weight and should be ordered “equally” without precedence</p></li>
+</ul>
+<p>To make this call in Python (compare is the sort function):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">functools</span> <span class="kn">import</span> <span class="n">cmp_to_key</span>
+<span class="nb">sorted</span><span class="p">(</span><span class="n">mylist</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">cmp_to_key</span><span class="p">(</span><span class="n">compare</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>As an example, to compare prices ascending, but stock tickers descending we will use a customer comparator.  We will also sort the result of “items()” so that our comparator is passed tuples with the key and value entries.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">functools</span> <span class="kn">import</span> <span class="n">cmp_to_key</span>
+
+<span class="k">def</span> <span class="nf">compare</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">left</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">right</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>   <span class="c1"># stock prices are the same</span>
+        <span class="k">if</span> <span class="n">left</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">right</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+            <span class="k">return</span> <span class="mi">1</span>
+        <span class="k">elif</span> <span class="n">left</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">right</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+            <span class="k">return</span> <span class="o">-</span><span class="mi">1</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">0</span>
+    <span class="k">elif</span> <span class="n">left</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">right</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="o">-</span><span class="mi">1</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">1</span>
+
+<span class="n">stock_prices</span> <span class="o">=</span> <span class="p">{</span> <span class="s1">&#39;AXP&#39;</span><span class="p">:</span> <span class="mf">154.00</span><span class="p">,</span> <span class="s1">&#39;BAC&#39;</span><span class="p">:</span> <span class="mf">154.00</span><span class="p">,</span> <span class="s1">&#39;AAPL&#39;</span><span class="p">:</span> <span class="mf">154.00</span><span class="p">,</span> <span class="s1">&#39;AMZN&#39;</span><span class="p">:</span> <span class="mf">2538.23</span><span class="p">,</span><span class="s1">&#39;CSCO&#39;</span><span class="p">:</span><span class="mf">43.49</span><span class="p">,</span> <span class="s1">&#39;HD&#39;</span><span class="p">:</span><span class="mf">289.24</span><span class="p">,</span> <span class="s1">&#39;PG&#39;</span><span class="p">:</span> <span class="mf">141.96</span><span class="p">}</span>
+<span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">stock_prices</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="n">key</span><span class="o">=</span><span class="n">cmp_to_key</span><span class="p">(</span><span class="n">compare</span><span class="p">)):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{:&gt;5}</span><span class="s2">: </span><span class="si">{:8.2f}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">item</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">item</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+        
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> CSCO:    43.49
+   PG:   141.96
+  BAC:   154.00
+  AXP:   154.00
+ AAPL:   154.00
+   HD:   289.24
+ AMZN:  2538.23
+</pre></div>
+</div>
+</div>
+</div>
+</section>
 </section>
 <section id="nesting-different-data-structures">
 <h2>Nesting different data structures<a class="headerlink" href="#nesting-different-data-structures" title="Permalink to this heading">#</a></h2>
@@ -1307,7 +1391,12 @@ pineapp │*********************************************************************
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#assignment">Assignment</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#copying">Copying</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing">Comparing</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sorting">Sorting</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sorting">Sorting</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sort-by-keys">Sort by Keys</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sort-by-values">Sort by Values</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sort-by-multiple-criteria">Sort by Multiple Criteria</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nesting-different-data-structures">Nesting different data structures</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a></li>
 </ul>

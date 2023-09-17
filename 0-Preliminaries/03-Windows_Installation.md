@@ -325,7 +325,7 @@ and VS Code in the correct locations.
 <p align=center>
 <img src="windows_media/image13.png" width=400 alt="" ></img>
 </p>
-   TODO REPLACE IMAGE
+   TODO REPLACE ABOVE IMAGE (shows wrong path in location)
   
 
 3.  Click "Next". For "Type a name for this shortcut:", you can use a
@@ -348,8 +348,6 @@ and VS Code in the correct locations.
 <p align=center>
 <img src="windows_media/image16.png" width=600 alt="" ></img>
 </p>
-![](./winmedia/media/image9.png){width="6.5in"
-height="1.2895833333333333in"}
 
 ### VSCode
 

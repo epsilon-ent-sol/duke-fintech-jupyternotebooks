@@ -501,9 +501,8 @@ After the while loop
     <span class="k">if</span> <span class="p">(</span><span class="n">i</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">):</span> 
         <span class="n">i</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span><span class="mi">1</span>
         <span class="k">continue</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
-        <span class="n">i</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span><span class="mi">1</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span><span class="mi">1</span>
     
 <span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;After the while loop&quot;</span><span class="p">)</span>
 </pre></div>
@@ -598,7 +597,7 @@ After the while loop
 </div>
 </div>
 <p>Fencepost loops do not necessarily involve print statements - as programs process data, those programs may need to have special logic at the start or the end of a loop.</p>
-<p>For instance, considering finding the maximum value of a list. We coud check that the list contains at least one value and set the maximum found found to that.  We then iterate from the second item onward to see if there’s another value greater than that one.</p>
+<p>For instance, considering finding the maximum value of a list. We could check that the list contains at least one value and set the maximum found found to that.  We then iterate from the second item onward to see if there’s another value greater than that one.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">a_list</span> <span class="o">=</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span><span class="mi">10</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">6</span><span class="p">]</span>
@@ -754,7 +753,7 @@ create server socket to listen for requests
 </section>
 <section id="sentinel-value">
 <h2>Sentinel Value<a class="headerlink" href="#sentinel-value" title="Permalink to this heading">#</a></h2>
-<p>Sentinel values can be used for more reasons than marking the end of an input stream within loops.  We can also use these values as flags signify a certain condition has been met or not.  For example, if we need to compare values as we loop through a list, we can use the sentinel to check whether or not a valid value has been seen.  Within Python, programmers often use the <code class="docutils literal notranslate"><span class="pre">None</span></code> object as a sentinel for such a condition. Sentinel values for input data need to be a value that is is not valid (e.g., a negative value or a string when an int/float is expected).</p>
+<p>Sentinel values can be used for more reasons than marking the end of an input stream within loops.  We can also use these values as flags signify a certain condition has been met or not.  For example, if we need to compare values as we loop through a list, we can use the sentinel to check whether or not a valid value has been seen.  Within Python, programmers often use the <code class="docutils literal notranslate"><span class="pre">None</span></code> object as a sentinel for such a condition. Sentinel values for input data need to be a value that is not valid (e.g., a negative value or a string when an int/float is expected).</p>
 </section>
 <section id="the-for-loop">
 <h2>The for loop<a class="headerlink" href="#the-for-loop" title="Permalink to this heading">#</a></h2>
@@ -955,6 +954,28 @@ Clemson
 </div>
 </div>
 </div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">board</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">12</span><span class="p">)]</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span>  <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">19</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="nn">    for i</span> in <span class="ni">range</span><span class="nt">(5)</span>
+                     <span class="o">^</span>
+<span class="ne">SyntaxError</span>: expected &#39;:&#39;
+</pre></div>
+</div>
+</div>
+</div>
 </section>
 <section id="case-study-revisiting-the-systematic-investment-plan">
 <h2>Case Study: Revisiting the Systematic Investment Plan<a class="headerlink" href="#case-study-revisiting-the-systematic-investment-plan" title="Permalink to this heading">#</a></h2>
@@ -1008,7 +1029,7 @@ algorithm:
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span>  <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">18</span><span class="p">],</span> <span class="n">line</span> <span class="mi">7</span>
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span>  <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">20</span><span class="p">],</span> <span class="n">line</span> <span class="mi">7</span>
     <span class="nb">print</span> <span class="n">result</span>
     <span class="o">^</span>
 <span class="ne">SyntaxError</span>: Missing parentheses in call to &#39;print&#39;. Did you mean print(...)?
@@ -1294,7 +1315,7 @@ Future value: $20,500.00
 <section id="names">
 <h3>Names<a class="headerlink" href="#names" title="Permalink to this heading">#</a></h3>
 <p>When you explicitly name a value in your algorithm, that indicates a need to define a variable.
-While Python does not require us to define explicit types for variables, you should consider the most appropriate tpye to use. In Python, this definition occurs when we make the initial assignment to the variable.</p>
+While Python does not require us to define explicit types for variables, you should consider the most appropriate type to use. In Python, this definition occurs when we make assignments to the variable.</p>
 <p>Give your variables meaningful names.</p>
 </section>
 <section id="input">

@@ -451,8 +451,8 @@ developers must use extreme care to ensure that any string values passed to thes
 As we detect errors, we also need to determine who is responsible for recovering from the error as well as how to react and recover. Are these activities performed within the current routine/function? Or passed back up the caller stack? How is the user informed? How does this differ among programs deployed as command-line tools, local GUIs, and web applications?<p>A phrase long used in computer science has been “garbage in, garbage out”. Input quality directly influences output quality (results). Therefore, use unvalidated data at your own peril.</p>
 <section id="revisiting-user-input">
 <h2>Revisiting User Input<a class="headerlink" href="#revisiting-user-input" title="Permalink to this heading">#</a></h2>
-<p>In this below code snippet from the <a class="reference internal" href="13-Iteration.html"><span class="doc std std-doc">Iteration Notebook</span></a>, the user enters grades until they are complete, which they signify by entering a negative number. We had already added some error checking to see if the user entered at least one grade before calculating the average - this prevented a division by zero. However, what occurs if they enter a value that’s not an integer? Let’s try -</p>
-<div class="cell docutils container">
+<p>In this below code snippet from the <span class="xref myst">Iteration Notebook</span>, the user enters grades until they are complete, which they signify by entering a negative number. We had already added some error checking to see if the user entered at least one grade before calculating the average - this prevented a division by zero. However, what occurs if they enter a value that’s not an integer? Let’s try -</p>
+<div class="cell tag_raises-exception docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
 <span class="n">num_entries</span> <span class="o">=</span> <span class="mi">0</span>
@@ -473,26 +473,15 @@ As we detect errors, we also need to determine who is responsible for recovering
 </div>
 <div class="cell_output docutils container">
 <div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
-<span class="ne">StdinNotImplementedError</span><span class="g g-Whitespace">                  </span>Traceback (most recent call last)
-<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">line</span> <span class="mi">5</span>
-<span class="g g-Whitespace">      </span><span class="mi">2</span> <span class="n">num_entries</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="g g-Whitespace">      </span><span class="mi">4</span> <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
-<span class="ne">----&gt; </span><span class="mi">5</span>     <span class="n">grade</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter a grade: &quot;</span><span class="p">))</span>
-<span class="g g-Whitespace">      </span><span class="mi">6</span>     <span class="k">if</span> <span class="n">grade</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
-<span class="g g-Whitespace">      </span><span class="mi">7</span>         <span class="k">break</span>
+<span class="ne">ValueError</span><span class="g g-Whitespace">                                </span>Traceback (most recent call last)
+<span class="o">/</span><span class="n">Users</span><span class="o">/</span><span class="n">jbslanka</span><span class="o">/</span><span class="n">Documents</span><span class="o">/</span><span class="n">GitHub</span><span class="o">/</span><span class="n">jupyternotebooks</span><span class="o">/</span><span class="mi">1</span><span class="o">-</span><span class="n">Core</span> <span class="n">Python</span><span class="o">/</span><span class="mi">21</span><span class="o">-</span><span class="n">Validation</span><span class="p">,</span><span class="n">ExceptionsAndErrorHandling</span><span class="o">.</span><span class="n">ipynb</span> <span class="n">Cell</span> <span class="mi">8</span> <span class="n">line</span> <span class="mi">5</span>
+      <span class="o">&lt;</span><span class="n">a</span> <span class="n">href</span><span class="o">=</span><span class="s1">&#39;vscode-notebook-cell:/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.ipynb#X10sZmlsZQ%3D%3D?line=1&#39;</span><span class="o">&gt;</span><span class="mi">2</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span> <span class="n">num_entries</span> <span class="o">=</span> <span class="mi">0</span>
+      <span class="o">&lt;</span><span class="n">a</span> <span class="n">href</span><span class="o">=</span><span class="s1">&#39;vscode-notebook-cell:/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.ipynb#X10sZmlsZQ%3D%3D?line=3&#39;</span><span class="o">&gt;</span><span class="mi">4</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span> <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+<span class="o">----&gt;</span> <span class="o">&lt;</span><span class="n">a</span> <span class="n">href</span><span class="o">=</span><span class="s1">&#39;vscode-notebook-cell:/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.ipynb#X10sZmlsZQ%3D%3D?line=4&#39;</span><span class="o">&gt;</span><span class="mi">5</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span>     <span class="n">grade</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter a grade: &quot;</span><span class="p">))</span>
+      <span class="o">&lt;</span><span class="n">a</span> <span class="n">href</span><span class="o">=</span><span class="s1">&#39;vscode-notebook-cell:/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.ipynb#X10sZmlsZQ%3D%3D?line=5&#39;</span><span class="o">&gt;</span><span class="mi">6</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span>     <span class="k">if</span> <span class="n">grade</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+      <span class="o">&lt;</span><span class="n">a</span> <span class="n">href</span><span class="o">=</span><span class="s1">&#39;vscode-notebook-cell:/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.ipynb#X10sZmlsZQ%3D%3D?line=6&#39;</span><span class="o">&gt;</span><span class="mi">7</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span>         <span class="k">break</span>
 
-<span class="nn">File ~/Documents/GitHub/jupyternotebooks/venv/lib/python3.11/site-packages/ipykernel/kernelbase.py:1201,</span> in <span class="ni">Kernel.raw_input</span><span class="nt">(self, prompt)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1199</span> <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_allow_stdin</span><span class="p">:</span>
-<span class="g g-Whitespace">   </span><span class="mi">1200</span>     <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;raw_input was called, but this frontend does not support input requests.&quot;</span>
-<span class="ne">-&gt; </span><span class="mi">1201</span>     <span class="k">raise</span> <span class="n">StdinNotImplementedError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1202</span> <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_input_request</span><span class="p">(</span>
-<span class="g g-Whitespace">   </span><span class="mi">1203</span>     <span class="nb">str</span><span class="p">(</span><span class="n">prompt</span><span class="p">),</span>
-<span class="g g-Whitespace">   </span><span class="mi">1204</span>     <span class="bp">self</span><span class="o">.</span><span class="n">_parent_ident</span><span class="p">[</span><span class="s2">&quot;shell&quot;</span><span class="p">],</span>
-<span class="g g-Whitespace">   </span><span class="mi">1205</span>     <span class="bp">self</span><span class="o">.</span><span class="n">get_parent</span><span class="p">(</span><span class="s2">&quot;shell&quot;</span><span class="p">),</span>
-<span class="g g-Whitespace">   </span><span class="mi">1206</span>     <span class="n">password</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1207</span> <span class="p">)</span>
-
-<span class="ne">StdinNotImplementedError</span>: raw_input was called, but this frontend does not support input requests.
+<span class="ne">ValueError</span>: invalid literal for int() with base 10: &#39;B&#39;
 </pre></div>
 </div>
 </div>
@@ -548,7 +537,7 @@ As we detect errors, we also need to determine who is responsible for recovering
 </div>
 </div>
 </div>
-<div class="cell docutils container">
+<div class="cell tag_raises-exception docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">int</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\u2460</span><span class="s1">&#39;</span><span class="p">)</span>
 </pre></div>
@@ -557,8 +546,8 @@ As we detect errors, we also need to determine who is responsible for recovering
 <div class="cell_output docutils container">
 <div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
 <span class="ne">ValueError</span><span class="g g-Whitespace">                                </span>Traceback (most recent call last)
-<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
-<span class="ne">----&gt; </span><span class="mi">1</span> <span class="nb">int</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\u2460</span><span class="s1">&#39;</span><span class="p">)</span>
+<span class="o">/</span><span class="n">Users</span><span class="o">/</span><span class="n">jbslanka</span><span class="o">/</span><span class="n">Documents</span><span class="o">/</span><span class="n">GitHub</span><span class="o">/</span><span class="n">jupyternotebooks</span><span class="o">/</span><span class="mi">1</span><span class="o">-</span><span class="n">Core</span> <span class="n">Python</span><span class="o">/</span><span class="mi">21</span><span class="o">-</span><span class="n">Validation</span><span class="p">,</span><span class="n">ExceptionsAndErrorHandling</span><span class="o">.</span><span class="n">ipynb</span> <span class="n">Cell</span> <span class="mi">15</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="o">----&gt;</span> <span class="o">&lt;</span><span class="n">a</span> <span class="n">href</span><span class="o">=</span><span class="s1">&#39;vscode-notebook-cell:/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.ipynb#X20sZmlsZQ%3D%3D?line=0&#39;</span><span class="o">&gt;</span><span class="mi">1</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span> <span class="nb">int</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\u2460</span><span class="s1">&#39;</span><span class="p">)</span>
 
 <span class="ne">ValueError</span>: invalid literal for int() with base 10: &#39;①&#39;
 </pre></div>
@@ -629,6 +618,25 @@ As we detect errors, we also need to determine who is responsible for recovering
 <section id="handling-errors">
 <h3>Handling Errors<a class="headerlink" href="#handling-errors" title="Permalink to this heading">#</a></h3>
 <p>Python provides the <code class="docutils literal notranslate"><span class="pre">try</span> <span class="pre">except</span></code> statement to handle errors.  The <code class="docutils literal notranslate"><span class="pre">try</span></code> block contains code in which an error may occur.  The <code class="docutils literal notranslate"><span class="pre">except</span></code> block provides the necessary error handling. However, you may still need more code outside the except block to recover from the error appropriately.</p>
+<div class="cell tag_raises-exception docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">s</span> <span class="o">=</span> <span class="s2">&quot;hello&quot;</span>
+<span class="n">i</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">ValueError</span><span class="g g-Whitespace">                                </span>Traceback (most recent call last)
+<span class="o">/</span><span class="n">Users</span><span class="o">/</span><span class="n">jbslanka</span><span class="o">/</span><span class="n">Documents</span><span class="o">/</span><span class="n">GitHub</span><span class="o">/</span><span class="n">jupyternotebooks</span><span class="o">/</span><span class="mi">1</span><span class="o">-</span><span class="n">Core</span> <span class="n">Python</span><span class="o">/</span><span class="mi">21</span><span class="o">-</span><span class="n">Validation</span><span class="p">,</span><span class="n">ExceptionsAndErrorHandling</span><span class="o">.</span><span class="n">ipynb</span> <span class="n">Cell</span> <span class="mi">23</span> <span class="n">line</span> <span class="mi">2</span>
+      <span class="o">&lt;</span><span class="n">a</span> <span class="n">href</span><span class="o">=</span><span class="s1">&#39;vscode-notebook-cell:/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.ipynb#X31sZmlsZQ%3D%3D?line=0&#39;</span><span class="o">&gt;</span><span class="mi">1</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span> <span class="n">s</span> <span class="o">=</span> <span class="s2">&quot;hello&quot;</span>
+<span class="o">----&gt;</span> <span class="o">&lt;</span><span class="n">a</span> <span class="n">href</span><span class="o">=</span><span class="s1">&#39;vscode-notebook-cell:/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.ipynb#X31sZmlsZQ%3D%3D?line=1&#39;</span><span class="o">&gt;</span><span class="mi">2</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span> <span class="n">i</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+
+<span class="ne">ValueError</span>: invalid literal for int() with base 10: &#39;hello&#39;
+</pre></div>
+</div>
+</div>
+</div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
@@ -698,27 +706,7 @@ As we detect errors, we also need to determine who is responsible for recovering
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
-<span class="ne">StdinNotImplementedError</span><span class="g g-Whitespace">                  </span>Traceback (most recent call last)
-<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">8</span><span class="p">],</span> <span class="n">line</span> <span class="mi">5</span>
-<span class="g g-Whitespace">      </span><span class="mi">2</span> <span class="n">num_entries</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="g g-Whitespace">      </span><span class="mi">4</span> <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
-<span class="ne">----&gt; </span><span class="mi">5</span>     <span class="n">grade</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter a grade(&#39;q&#39; to quit): &quot;</span><span class="p">)</span>
-<span class="g g-Whitespace">      </span><span class="mi">6</span>     <span class="k">if</span> <span class="n">grade</span> <span class="o">==</span> <span class="s1">&#39;q&#39;</span><span class="p">:</span>
-<span class="g g-Whitespace">      </span><span class="mi">7</span>         <span class="k">break</span>
-
-<span class="nn">File ~/Documents/GitHub/jupyternotebooks/venv/lib/python3.11/site-packages/ipykernel/kernelbase.py:1201,</span> in <span class="ni">Kernel.raw_input</span><span class="nt">(self, prompt)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1199</span> <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_allow_stdin</span><span class="p">:</span>
-<span class="g g-Whitespace">   </span><span class="mi">1200</span>     <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;raw_input was called, but this frontend does not support input requests.&quot;</span>
-<span class="ne">-&gt; </span><span class="mi">1201</span>     <span class="k">raise</span> <span class="n">StdinNotImplementedError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1202</span> <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_input_request</span><span class="p">(</span>
-<span class="g g-Whitespace">   </span><span class="mi">1203</span>     <span class="nb">str</span><span class="p">(</span><span class="n">prompt</span><span class="p">),</span>
-<span class="g g-Whitespace">   </span><span class="mi">1204</span>     <span class="bp">self</span><span class="o">.</span><span class="n">_parent_ident</span><span class="p">[</span><span class="s2">&quot;shell&quot;</span><span class="p">],</span>
-<span class="g g-Whitespace">   </span><span class="mi">1205</span>     <span class="bp">self</span><span class="o">.</span><span class="n">get_parent</span><span class="p">(</span><span class="s2">&quot;shell&quot;</span><span class="p">),</span>
-<span class="g g-Whitespace">   </span><span class="mi">1206</span>     <span class="n">password</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1207</span> <span class="p">)</span>
-
-<span class="ne">StdinNotImplementedError</span>: raw_input was called, but this frontend does not support input requests.
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>no grades entered
 </pre></div>
 </div>
 </div>
@@ -748,7 +736,7 @@ with open("test.txt") as f:
 <p>As you can see below, Python allows for multiple <code class="docutils literal notranslate"><span class="pre">except</span></code> blocks for each <code class="docutils literal notranslate"><span class="pre">try</span></code> statement. Once an <code class="docutils literal notranslate"><span class="pre">except</span></code> block executes for a <code class="docutils literal notranslate"><span class="pre">try</span></code> statement, the interpreter skips checking the remaining <code class="docutils literal notranslate"><span class="pre">except</span></code> blocks. Because of this logic, it is also necessary to list <code class="docutils literal notranslate"><span class="pre">except</span></code> blocks in order of most specific to the most general.</p>
 <p>Python allows us to specify a variable name after the exception. By referencing the exception object, we can query the exception’s state (it is just an object) to access additional details.</p>
 <p>The following code block contains several errors.  While the comments provide the corrections, you should run the code first.  Then fix the associated error. Repeat until the average is printed.   Finally, remove the inner most try/except handling to see how the code reacts.  What occurred?</p>
-<div class="cell docutils container">
+<div class="cell tag_raises-exception docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">filename</span> <span class="o">=</span> <span class="s2">&quot;data/grade.txt&quot;</span>       <span class="c1"># Correct filename is data/grades.txt</span>
 <span class="k">try</span><span class="p">:</span>
@@ -798,7 +786,7 @@ except Exception as err:
 <section id="finally-clause">
 <h3><code class="docutils literal notranslate"><span class="pre">finally</span></code> clause<a class="headerlink" href="#finally-clause" title="Permalink to this heading">#</a></h3>
 <p>Additionally, the <code class="docutils literal notranslate"><span class="pre">try</span></code>/<code class="docutils literal notranslate"><span class="pre">except</span></code> statement can have an optional <code class="docutils literal notranslate"><span class="pre">finally</span></code> clause which
-excecutes after the try block and the except block(s). I.e., the
+executes after the try block and the except block(s). I.e., the
 <code class="docutils literal notranslate"><span class="pre">finally</span></code> clause executes as the last item of a <code class="docutils literal notranslate"><span class="pre">try</span></code>/<code class="docutils literal notranslate"><span class="pre">except</span></code> statement.  The purpose is to
 perform any necessary cleanup operations.  Code in the <code class="docutils literal notranslate"><span class="pre">finally</span></code> clause always executes.</p>
 <pre>
@@ -818,7 +806,7 @@ finally:
 <section id="raising-exceptions">
 <h3>Raising Exceptions<a class="headerlink" href="#raising-exceptions" title="Permalink to this heading">#</a></h3>
 <p>With Python, we can force a specified exception to occur through the <code class="docutils literal notranslate"><span class="pre">raise</span></code> statement:</p>
-<div class="cell docutils container">
+<div class="cell tag_raises-exception docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">raise</span> <span class="ne">NameError</span><span class="p">(</span><span class="s2">&quot;code initiated exception&quot;</span><span class="p">)</span>
 </pre></div>
@@ -827,8 +815,8 @@ finally:
 <div class="cell_output docutils container">
 <div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
 <span class="ne">NameError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
-<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">10</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
-<span class="ne">----&gt; </span><span class="mi">1</span> <span class="k">raise</span> <span class="ne">NameError</span><span class="p">(</span><span class="s2">&quot;code initiated exception&quot;</span><span class="p">)</span>
+<span class="o">/</span><span class="n">Users</span><span class="o">/</span><span class="n">jbslanka</span><span class="o">/</span><span class="n">Documents</span><span class="o">/</span><span class="n">GitHub</span><span class="o">/</span><span class="n">jupyternotebooks</span><span class="o">/</span><span class="mi">1</span><span class="o">-</span><span class="n">Core</span> <span class="n">Python</span><span class="o">/</span><span class="mi">21</span><span class="o">-</span><span class="n">Validation</span><span class="p">,</span><span class="n">ExceptionsAndErrorHandling</span><span class="o">.</span><span class="n">ipynb</span> <span class="n">Cell</span> <span class="mi">33</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="o">----&gt;</span> <span class="o">&lt;</span><span class="n">a</span> <span class="n">href</span><span class="o">=</span><span class="s1">&#39;vscode-notebook-cell:/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.ipynb#X44sZmlsZQ%3D%3D?line=0&#39;</span><span class="o">&gt;</span><span class="mi">1</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span> <span class="k">raise</span> <span class="ne">NameError</span><span class="p">(</span><span class="s2">&quot;code initiated exception&quot;</span><span class="p">)</span>
 
 <span class="ne">NameError</span>: code initiated exception
 </pre></div>
@@ -836,7 +824,7 @@ finally:
 </div>
 </div>
 <p>We can catch these exception ourselves as well as re-raise them (any type of an exception can be re-raised). By re-raising an exception, we can perform some initial error handling and then delegate the rest of the error handling to the caller.</p>
-<div class="cell docutils container">
+<div class="cell tag_raises-exception docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
     <span class="k">raise</span> <span class="ne">NameError</span><span class="p">(</span><span class="s2">&quot;code initiated exception&quot;</span><span class="p">)</span>
@@ -852,16 +840,16 @@ finally:
 </div>
 <div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
 <span class="ne">NameError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
-<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">11</span><span class="p">],</span> <span class="n">line</span> <span class="mi">5</span>
-<span class="g g-Whitespace">      </span><span class="mi">3</span> <span class="k">except</span> <span class="ne">NameError</span> <span class="k">as</span> <span class="n">ne</span><span class="p">:</span>
-<span class="g g-Whitespace">      </span><span class="mi">4</span>     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Our raised exception:&quot;</span><span class="p">,</span><span class="n">ne</span><span class="p">)</span>
-<span class="ne">----&gt; </span><span class="mi">5</span>     <span class="k">raise</span> <span class="n">ne</span>
+<span class="o">/</span><span class="n">Users</span><span class="o">/</span><span class="n">jbslanka</span><span class="o">/</span><span class="n">Documents</span><span class="o">/</span><span class="n">GitHub</span><span class="o">/</span><span class="n">jupyternotebooks</span><span class="o">/</span><span class="mi">1</span><span class="o">-</span><span class="n">Core</span> <span class="n">Python</span><span class="o">/</span><span class="mi">21</span><span class="o">-</span><span class="n">Validation</span><span class="p">,</span><span class="n">ExceptionsAndErrorHandling</span><span class="o">.</span><span class="n">ipynb</span> <span class="n">Cell</span> <span class="mi">35</span> <span class="n">line</span> <span class="mi">5</span>
+      <span class="o">&lt;</span><span class="n">a</span> <span class="n">href</span><span class="o">=</span><span class="s1">&#39;vscode-notebook-cell:/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.ipynb#X46sZmlsZQ%3D%3D?line=2&#39;</span><span class="o">&gt;</span><span class="mi">3</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span> <span class="k">except</span> <span class="ne">NameError</span> <span class="k">as</span> <span class="n">ne</span><span class="p">:</span>
+      <span class="o">&lt;</span><span class="n">a</span> <span class="n">href</span><span class="o">=</span><span class="s1">&#39;vscode-notebook-cell:/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.ipynb#X46sZmlsZQ%3D%3D?line=3&#39;</span><span class="o">&gt;</span><span class="mi">4</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span>     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Our raised exception:&quot;</span><span class="p">,</span><span class="n">ne</span><span class="p">)</span>
+<span class="o">----&gt;</span> <span class="o">&lt;</span><span class="n">a</span> <span class="n">href</span><span class="o">=</span><span class="s1">&#39;vscode-notebook-cell:/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.ipynb#X46sZmlsZQ%3D%3D?line=4&#39;</span><span class="o">&gt;</span><span class="mi">5</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span>     <span class="k">raise</span> <span class="n">ne</span>
 
-<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">11</span><span class="p">],</span> <span class="n">line</span> <span class="mi">2</span>
-<span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="k">try</span><span class="p">:</span>
-<span class="ne">----&gt; </span><span class="mi">2</span>     <span class="k">raise</span> <span class="ne">NameError</span><span class="p">(</span><span class="s2">&quot;code initiated exception&quot;</span><span class="p">)</span>
-<span class="g g-Whitespace">      </span><span class="mi">3</span> <span class="k">except</span> <span class="ne">NameError</span> <span class="k">as</span> <span class="n">ne</span><span class="p">:</span>
-<span class="g g-Whitespace">      </span><span class="mi">4</span>     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Our raised exception:&quot;</span><span class="p">,</span><span class="n">ne</span><span class="p">)</span>
+<span class="o">/</span><span class="n">Users</span><span class="o">/</span><span class="n">jbslanka</span><span class="o">/</span><span class="n">Documents</span><span class="o">/</span><span class="n">GitHub</span><span class="o">/</span><span class="n">jupyternotebooks</span><span class="o">/</span><span class="mi">1</span><span class="o">-</span><span class="n">Core</span> <span class="n">Python</span><span class="o">/</span><span class="mi">21</span><span class="o">-</span><span class="n">Validation</span><span class="p">,</span><span class="n">ExceptionsAndErrorHandling</span><span class="o">.</span><span class="n">ipynb</span> <span class="n">Cell</span> <span class="mi">35</span> <span class="n">line</span> <span class="mi">2</span>
+      <span class="o">&lt;</span><span class="n">a</span> <span class="n">href</span><span class="o">=</span><span class="s1">&#39;vscode-notebook-cell:/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.ipynb#X46sZmlsZQ%3D%3D?line=0&#39;</span><span class="o">&gt;</span><span class="mi">1</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span> <span class="k">try</span><span class="p">:</span>
+<span class="o">----&gt;</span> <span class="o">&lt;</span><span class="n">a</span> <span class="n">href</span><span class="o">=</span><span class="s1">&#39;vscode-notebook-cell:/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.ipynb#X46sZmlsZQ%3D%3D?line=1&#39;</span><span class="o">&gt;</span><span class="mi">2</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span>     <span class="k">raise</span> <span class="ne">NameError</span><span class="p">(</span><span class="s2">&quot;code initiated exception&quot;</span><span class="p">)</span>
+      <span class="o">&lt;</span><span class="n">a</span> <span class="n">href</span><span class="o">=</span><span class="s1">&#39;vscode-notebook-cell:/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.ipynb#X46sZmlsZQ%3D%3D?line=2&#39;</span><span class="o">&gt;</span><span class="mi">3</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span> <span class="k">except</span> <span class="ne">NameError</span> <span class="k">as</span> <span class="n">ne</span><span class="p">:</span>
+      <span class="o">&lt;</span><span class="n">a</span> <span class="n">href</span><span class="o">=</span><span class="s1">&#39;vscode-notebook-cell:/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.ipynb#X46sZmlsZQ%3D%3D?line=3&#39;</span><span class="o">&gt;</span><span class="mi">4</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span>     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Our raised exception:&quot;</span><span class="p">,</span><span class="n">ne</span><span class="p">)</span>
 
 <span class="ne">NameError</span>: code initiated exception
 </pre></div>
@@ -904,44 +892,45 @@ finally:
 <h3>Stack Traces<a class="headerlink" href="#stack-traces" title="Permalink to this heading">#</a></h3>
 <p>When a program does not catch an exception, the Python interpreter produces the stack trace (Traceback) of the function/method calls that led to the issue. It is also possible to programmatically process stack traces in code. For example, when the following code executes:</p>
 <p>When the following code executes:</p>
-<pre>
-def a():
-    print ("called")
-    raise Exception("Showing something that happened")
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">a</span><span class="p">():</span>
+    <span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;called&quot;</span><span class="p">)</span>
+    <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s2">&quot;Showing something that happened&quot;</span><span class="p">)</span>
     
-def b():
-    # some processing
-    a()
-    # more processing
+<span class="k">def</span> <span class="nf">b</span><span class="p">():</span>
+    <span class="c1"># some processing</span>
+    <span class="n">a</span><span class="p">()</span>
+    <span class="c1"># more processing</span>
     
-print("starting")
-b()
-print("complete")
-</pre>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;starting&quot;</span><span class="p">)</span>
+<span class="n">b</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;complete&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
 <p>It produces the following result:</p>
-<pre>
-starting
-called
----------------------------------------------------------------------------
-Exception                                 Traceback (most recent call last)
-Input In [14], in &lt;cell line: 11&gt;()
-      8     # more processing
-     10 print("starting")
----> 11 b()
-     12 print("complete")
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">starting</span>
+<span class="n">called</span>
+<span class="o">---------------------------------------------------------------------------</span>
+<span class="ne">Exception</span>                                 <span class="n">Traceback</span> <span class="p">(</span><span class="n">most</span> <span class="n">recent</span> <span class="n">call</span> <span class="n">last</span><span class="p">)</span>
+<span class="n">Input</span> <span class="n">In</span> <span class="p">[</span><span class="mi">14</span><span class="p">],</span> <span class="ow">in</span> <span class="o">&amp;</span><span class="n">lt</span><span class="p">;</span><span class="n">cell</span> <span class="n">line</span><span class="p">:</span> <span class="mi">11</span><span class="o">&amp;</span><span class="n">gt</span><span class="p">;()</span>
+      <span class="mi">8</span>     <span class="c1"># more processing</span>
+     <span class="mi">10</span> <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;starting&quot;</span><span class="p">)</span>
+<span class="o">---&gt;</span> <span class="mi">11</span> <span class="n">b</span><span class="p">()</span>
+     <span class="mi">12</span> <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;complete&quot;</span><span class="p">)</span>
 
-Input In [14], in b()
-      5 def b():
-      6     # some processing
-----> 7     a()
+<span class="n">Input</span> <span class="n">In</span> <span class="p">[</span><span class="mi">14</span><span class="p">],</span> <span class="ow">in</span> <span class="n">b</span><span class="p">()</span>
+      <span class="mi">5</span> <span class="k">def</span> <span class="nf">b</span><span class="p">():</span>
+      <span class="mi">6</span>     <span class="c1"># some processing</span>
+<span class="o">----&gt;</span> <span class="mi">7</span>     <span class="n">a</span><span class="p">()</span>
 
-Input In [14], in a()
-      1 def a():
-      2     print ("called")
-----> 3     raise Exception("Showing something that happened")
+<span class="n">Input</span> <span class="n">In</span> <span class="p">[</span><span class="mi">14</span><span class="p">],</span> <span class="ow">in</span> <span class="n">a</span><span class="p">()</span>
+      <span class="mi">1</span> <span class="k">def</span> <span class="nf">a</span><span class="p">():</span>
+      <span class="mi">2</span>     <span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;called&quot;</span><span class="p">)</span>
+<span class="o">----&gt;</span> <span class="mi">3</span>     <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span><span class="s2">&quot;Showing something that happened&quot;</span><span class="p">)</span>
 
-Exception: Showing something that happened
-</pre><p>The very bottom of the code shows the line where an exception occurs.  We can see the function name <code class="docutils literal notranslate"><span class="pre">a</span></code> and the lines immediately before the exception.  We can then move upwards in the output to see the function that called <code class="docutils literal notranslate"><span class="pre">a</span></code> and so forth to the top.  Similarly, we can start at the top.  On line 11, our initial code routine called the function <code class="docutils literal notranslate"><span class="pre">b</span></code>.  Then on line 7, <code class="docutils literal notranslate"><span class="pre">b</span></code> called function <code class="docutils literal notranslate"><span class="pre">a</span></code>. Then, on line 3 within <code class="docutils literal notranslate"><span class="pre">a</span></code>, an exception occurred.</p>
+<span class="ne">Exception</span><span class="p">:</span> <span class="n">Showing</span> <span class="n">something</span> <span class="n">that</span> <span class="n">happened</span>
+</pre></div>
+</div>
+<p>The very bottom of the code shows the line where an exception occurs.  We can see the function name <code class="docutils literal notranslate"><span class="pre">a</span></code> and the lines immediately before the exception.  We can then move upwards in the output to see the function that called <code class="docutils literal notranslate"><span class="pre">a</span></code> and so forth to the top.  Similarly, we can start at the top.  On line 11, our initial code routine called the function <code class="docutils literal notranslate"><span class="pre">b</span></code>.  Then on line 7, <code class="docutils literal notranslate"><span class="pre">b</span></code> called function <code class="docutils literal notranslate"><span class="pre">a</span></code>. Then, on line 3 within <code class="docutils literal notranslate"><span class="pre">a</span></code>, an exception occurred.</p>
 <p>Following the code through these stack traces (tracebacks) is essential to understanding why exceptions occurred and then developing code to prevent these issues.</p>
 </section>
 <section id="exception-best-practices">
@@ -1026,7 +1015,7 @@ Not helpful to say the least.
 <section id="shut-down">
 <h3>Shut down<a class="headerlink" href="#shut-down" title="Permalink to this heading">#</a></h3>
 <p>Depending upon the situation, the best approach may be to generate an error log message and shut down the system immediately. For example, if you have software that controls radiation doses to patients as part of chemotherapy treatment, what should occur if an error situation arises? Using one of the techniques listed here for imputing data is not safe. The only safe alternative is to shut down until someone can appropriately investigate and resolve the situation.</p>
-<p><a class="reference external" href="https://en.wikipedia.org/wiki/Therac-25">Therac-25</a> is an often used example of this situation. Unfortunately, this radiation therapy machine killed several patients due to software issues. Nancy Leveson has written an <a class="reference download internal" download="" href="../_downloads/d4492678615809504becd5baf836649a/therac25.pdf"><span class="xref download myst">extensive paper</span></a> on this situation.</p>
+<p><a class="reference external" href="https://en.wikipedia.org/wiki/Therac-25">Therac-25</a> is an often used example of this situation. Unfortunately, this radiation therapy machine killed several patients due to software issues. Nancy Leveson wrote an <a class="reference download internal" download="" href="../_downloads/d4492678615809504becd5baf836649a/therac25.pdf"><span class="xref download myst">extensive paper</span></a> on this situation.</p>
 </section>
 </section>
 <section id="checking-parameter-values">
@@ -1048,7 +1037,7 @@ Not helpful to say the least.
 </div>
 </div>
 <p>What happens if the data is not numeric?  What happens if we pass an empty list?</p>
-<div class="cell docutils container">
+<div class="cell tag_raises-exception docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">compute_average</span><span class="p">([</span><span class="mi">100</span><span class="p">,</span><span class="mi">90</span><span class="p">,</span><span class="mi">80</span><span class="p">,</span><span class="s2">&quot;c&quot;</span><span class="p">])</span>     <span class="c1"># raises type error, can not use &#39;+&#39; on numbers and strings</span>
 </pre></div>
@@ -1057,19 +1046,19 @@ Not helpful to say the least.
 <div class="cell_output docutils container">
 <div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
 <span class="ne">TypeError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
-<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">15</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
-<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">compute_average</span><span class="p">([</span><span class="mi">100</span><span class="p">,</span><span class="mi">90</span><span class="p">,</span><span class="mi">80</span><span class="p">,</span><span class="s2">&quot;c&quot;</span><span class="p">])</span>     <span class="c1"># raises type error, can not use &#39;+&#39; on numbers and strings</span>
+<span class="o">/</span><span class="n">Users</span><span class="o">/</span><span class="n">jbslanka</span><span class="o">/</span><span class="n">Documents</span><span class="o">/</span><span class="n">GitHub</span><span class="o">/</span><span class="n">jupyternotebooks</span><span class="o">/</span><span class="mi">1</span><span class="o">-</span><span class="n">Core</span> <span class="n">Python</span><span class="o">/</span><span class="mi">21</span><span class="o">-</span><span class="n">Validation</span><span class="p">,</span><span class="n">ExceptionsAndErrorHandling</span><span class="o">.</span><span class="n">ipynb</span> <span class="n">Cell</span> <span class="mi">58</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="o">----&gt;</span> <span class="o">&lt;</span><span class="n">a</span> <span class="n">href</span><span class="o">=</span><span class="s1">&#39;vscode-notebook-cell:/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.ipynb#Y111sZmlsZQ%3D%3D?line=0&#39;</span><span class="o">&gt;</span><span class="mi">1</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span> <span class="n">compute_average</span><span class="p">([</span><span class="mi">100</span><span class="p">,</span><span class="mi">90</span><span class="p">,</span><span class="mi">80</span><span class="p">,</span><span class="s2">&quot;c&quot;</span><span class="p">])</span>     <span class="c1"># raises type error, can not use &#39;+&#39; on numbers and strings</span>
 
-<span class="nn">Cell In[14], line 2,</span> in <span class="ni">compute_average</span><span class="nt">(l)</span>
-<span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="k">def</span> <span class="nf">compute_average</span><span class="p">(</span><span class="n">l</span><span class="p">):</span>
-<span class="ne">----&gt; </span><span class="mi">2</span>     <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">l</span><span class="p">)</span>
+<span class="o">/</span><span class="n">Users</span><span class="o">/</span><span class="n">jbslanka</span><span class="o">/</span><span class="n">Documents</span><span class="o">/</span><span class="n">GitHub</span><span class="o">/</span><span class="n">jupyternotebooks</span><span class="o">/</span><span class="mi">1</span><span class="o">-</span><span class="n">Core</span> <span class="n">Python</span><span class="o">/</span><span class="mi">21</span><span class="o">-</span><span class="n">Validation</span><span class="p">,</span><span class="n">ExceptionsAndErrorHandling</span><span class="o">.</span><span class="n">ipynb</span> <span class="n">Cell</span> <span class="mi">58</span> <span class="n">line</span> <span class="mi">2</span>
+      <span class="o">&lt;</span><span class="n">a</span> <span class="n">href</span><span class="o">=</span><span class="s1">&#39;vscode-notebook-cell:/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.ipynb#Y111sZmlsZQ%3D%3D?line=0&#39;</span><span class="o">&gt;</span><span class="mi">1</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span> <span class="k">def</span> <span class="nf">compute_average</span><span class="p">(</span><span class="n">l</span><span class="p">):</span>
+<span class="o">----&gt;</span> <span class="o">&lt;</span><span class="n">a</span> <span class="n">href</span><span class="o">=</span><span class="s1">&#39;vscode-notebook-cell:/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.ipynb#Y111sZmlsZQ%3D%3D?line=1&#39;</span><span class="o">&gt;</span><span class="mi">2</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span>     <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">l</span><span class="p">)</span>
 
 <span class="ne">TypeError</span>: unsupported operand type(s) for +: &#39;int&#39; and &#39;str&#39;
 </pre></div>
 </div>
 </div>
 </div>
-<div class="cell docutils container">
+<div class="cell tag_raises-exception docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">compute_average</span><span class="p">([])</span>          <span class="c1"># raises division by zero error</span>
 </pre></div>
@@ -1078,12 +1067,12 @@ Not helpful to say the least.
 <div class="cell_output docutils container">
 <div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
 <span class="ne">ZeroDivisionError</span><span class="g g-Whitespace">                         </span>Traceback (most recent call last)
-<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">16</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
-<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">compute_average</span><span class="p">([])</span>          <span class="c1"># raises division by zero error</span>
+<span class="o">/</span><span class="n">Users</span><span class="o">/</span><span class="n">jbslanka</span><span class="o">/</span><span class="n">Documents</span><span class="o">/</span><span class="n">GitHub</span><span class="o">/</span><span class="n">jupyternotebooks</span><span class="o">/</span><span class="mi">1</span><span class="o">-</span><span class="n">Core</span> <span class="n">Python</span><span class="o">/</span><span class="mi">21</span><span class="o">-</span><span class="n">Validation</span><span class="p">,</span><span class="n">ExceptionsAndErrorHandling</span><span class="o">.</span><span class="n">ipynb</span> <span class="n">Cell</span> <span class="mi">59</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="o">----&gt;</span> <span class="o">&lt;</span><span class="n">a</span> <span class="n">href</span><span class="o">=</span><span class="s1">&#39;vscode-notebook-cell:/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.ipynb#Y112sZmlsZQ%3D%3D?line=0&#39;</span><span class="o">&gt;</span><span class="mi">1</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span> <span class="n">compute_average</span><span class="p">([])</span>          <span class="c1"># raises division by zero error</span>
 
-<span class="nn">Cell In[14], line 2,</span> in <span class="ni">compute_average</span><span class="nt">(l)</span>
-<span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="k">def</span> <span class="nf">compute_average</span><span class="p">(</span><span class="n">l</span><span class="p">):</span>
-<span class="ne">----&gt; </span><span class="mi">2</span>     <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">l</span><span class="p">)</span>
+<span class="o">/</span><span class="n">Users</span><span class="o">/</span><span class="n">jbslanka</span><span class="o">/</span><span class="n">Documents</span><span class="o">/</span><span class="n">GitHub</span><span class="o">/</span><span class="n">jupyternotebooks</span><span class="o">/</span><span class="mi">1</span><span class="o">-</span><span class="n">Core</span> <span class="n">Python</span><span class="o">/</span><span class="mi">21</span><span class="o">-</span><span class="n">Validation</span><span class="p">,</span><span class="n">ExceptionsAndErrorHandling</span><span class="o">.</span><span class="n">ipynb</span> <span class="n">Cell</span> <span class="mi">59</span> <span class="n">line</span> <span class="mi">2</span>
+      <span class="o">&lt;</span><span class="n">a</span> <span class="n">href</span><span class="o">=</span><span class="s1">&#39;vscode-notebook-cell:/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.ipynb#Y112sZmlsZQ%3D%3D?line=0&#39;</span><span class="o">&gt;</span><span class="mi">1</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span> <span class="k">def</span> <span class="nf">compute_average</span><span class="p">(</span><span class="n">l</span><span class="p">):</span>
+<span class="o">----&gt;</span> <span class="o">&lt;</span><span class="n">a</span> <span class="n">href</span><span class="o">=</span><span class="s1">&#39;vscode-notebook-cell:/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.ipynb#Y112sZmlsZQ%3D%3D?line=1&#39;</span><span class="o">&gt;</span><span class="mi">2</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span>     <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">l</span><span class="p">)</span>
 
 <span class="ne">ZeroDivisionError</span>: division by zero
 </pre></div>
@@ -1136,7 +1125,7 @@ def compute_charge(num_shares, price_per_share, commission_charge, bonus_offer):
 </div>
 </div>
 </div>
-<div class="cell docutils container">
+<div class="cell tag_raises-exception docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">compute_charge</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mf">10.00</span><span class="p">,</span> <span class="mf">7.95</span><span class="p">,</span> <span class="o">-</span><span class="mf">200.00</span><span class="p">)</span>  <span class="c1"># Will raise an AssertionError as the bonus offer is negative</span>
 </pre></div>
@@ -1145,21 +1134,21 @@ def compute_charge(num_shares, price_per_share, commission_charge, bonus_offer):
 <div class="cell_output docutils container">
 <div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
 <span class="ne">AssertionError</span><span class="g g-Whitespace">                            </span>Traceback (most recent call last)
-<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">19</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
-<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">compute_charge</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mf">10.00</span><span class="p">,</span> <span class="mf">7.95</span><span class="p">,</span> <span class="o">-</span><span class="mf">200.00</span><span class="p">)</span>  <span class="c1"># Will raise an AssertionError as the bonus offer is negative</span>
+<span class="o">/</span><span class="n">Users</span><span class="o">/</span><span class="n">jbslanka</span><span class="o">/</span><span class="n">Documents</span><span class="o">/</span><span class="n">GitHub</span><span class="o">/</span><span class="n">jupyternotebooks</span><span class="o">/</span><span class="mi">1</span><span class="o">-</span><span class="n">Core</span> <span class="n">Python</span><span class="o">/</span><span class="mi">21</span><span class="o">-</span><span class="n">Validation</span><span class="p">,</span><span class="n">ExceptionsAndErrorHandling</span><span class="o">.</span><span class="n">ipynb</span> <span class="n">Cell</span> <span class="mi">64</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="o">----&gt;</span> <span class="o">&lt;</span><span class="n">a</span> <span class="n">href</span><span class="o">=</span><span class="s1">&#39;vscode-notebook-cell:/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.ipynb#Y120sZmlsZQ%3D%3D?line=0&#39;</span><span class="o">&gt;</span><span class="mi">1</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span> <span class="n">compute_charge</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mf">10.00</span><span class="p">,</span> <span class="mf">7.95</span><span class="p">,</span> <span class="o">-</span><span class="mf">200.00</span><span class="p">)</span>  <span class="c1"># Will raise an AssertionError as the bonus offer is negative</span>
 
-<span class="nn">Cell In[17], line 3,</span> in <span class="ni">compute_charge</span><span class="nt">(num_shares, price_per_share, commission_charge, bonus_offer)</span>
-<span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="k">def</span> <span class="nf">compute_charge</span><span class="p">(</span><span class="n">num_shares</span><span class="p">,</span> <span class="n">price_per_share</span><span class="p">,</span> <span class="n">commission_charge</span><span class="p">,</span> <span class="n">bonus_offer</span><span class="p">):</span>
-<span class="g g-Whitespace">      </span><span class="mi">2</span>     <span class="n">amount</span> <span class="o">=</span> <span class="n">num_shares</span> <span class="o">*</span> <span class="n">price_per_share</span> <span class="o">+</span> <span class="n">commission_charge</span> <span class="o">-</span> <span class="n">bonus_offer</span>
-<span class="ne">----&gt; </span><span class="mi">3</span>     <span class="k">assert</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">amount</span> <span class="o">&lt;=</span> <span class="n">num_shares</span> <span class="o">*</span> <span class="n">price_per_share</span> <span class="o">+</span> <span class="n">commission_charge</span>
-<span class="g g-Whitespace">      </span><span class="mi">4</span>     <span class="k">return</span> <span class="n">amount</span>
+<span class="o">/</span><span class="n">Users</span><span class="o">/</span><span class="n">jbslanka</span><span class="o">/</span><span class="n">Documents</span><span class="o">/</span><span class="n">GitHub</span><span class="o">/</span><span class="n">jupyternotebooks</span><span class="o">/</span><span class="mi">1</span><span class="o">-</span><span class="n">Core</span> <span class="n">Python</span><span class="o">/</span><span class="mi">21</span><span class="o">-</span><span class="n">Validation</span><span class="p">,</span><span class="n">ExceptionsAndErrorHandling</span><span class="o">.</span><span class="n">ipynb</span> <span class="n">Cell</span> <span class="mi">64</span> <span class="n">line</span> <span class="mi">3</span>
+      <span class="o">&lt;</span><span class="n">a</span> <span class="n">href</span><span class="o">=</span><span class="s1">&#39;vscode-notebook-cell:/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.ipynb#Y120sZmlsZQ%3D%3D?line=0&#39;</span><span class="o">&gt;</span><span class="mi">1</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span> <span class="k">def</span> <span class="nf">compute_charge</span><span class="p">(</span><span class="n">num_shares</span><span class="p">,</span> <span class="n">price_per_share</span><span class="p">,</span> <span class="n">commission_charge</span><span class="p">,</span> <span class="n">bonus_offer</span><span class="p">):</span>
+      <span class="o">&lt;</span><span class="n">a</span> <span class="n">href</span><span class="o">=</span><span class="s1">&#39;vscode-notebook-cell:/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.ipynb#Y120sZmlsZQ%3D%3D?line=1&#39;</span><span class="o">&gt;</span><span class="mi">2</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span>     <span class="n">amount</span> <span class="o">=</span> <span class="n">num_shares</span> <span class="o">*</span> <span class="n">price_per_share</span> <span class="o">+</span> <span class="n">commission_charge</span> <span class="o">-</span> <span class="n">bonus_offer</span>
+<span class="o">----&gt;</span> <span class="o">&lt;</span><span class="n">a</span> <span class="n">href</span><span class="o">=</span><span class="s1">&#39;vscode-notebook-cell:/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.ipynb#Y120sZmlsZQ%3D%3D?line=2&#39;</span><span class="o">&gt;</span><span class="mi">3</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span>     <span class="k">assert</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">amount</span> <span class="o">&lt;=</span> <span class="n">num_shares</span> <span class="o">*</span> <span class="n">price_per_share</span> <span class="o">+</span> <span class="n">commission_charge</span>
+      <span class="o">&lt;</span><span class="n">a</span> <span class="n">href</span><span class="o">=</span><span class="s1">&#39;vscode-notebook-cell:/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.ipynb#Y120sZmlsZQ%3D%3D?line=3&#39;</span><span class="o">&gt;</span><span class="mi">4</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span>     <span class="k">return</span> <span class="n">amount</span>
 
 <span class="ne">AssertionError</span>: 
 </pre></div>
 </div>
 </div>
 </div>
-<div class="cell docutils container">
+<div class="cell tag_raises-exception docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">compute_charge</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mf">10.00</span><span class="p">,</span> <span class="mf">7.95</span><span class="p">,</span> <span class="mf">1500.00</span><span class="p">)</span>  <span class="c1"># raises an assertion error as amount &lt; 0</span>
 </pre></div>
@@ -1168,14 +1157,14 @@ def compute_charge(num_shares, price_per_share, commission_charge, bonus_offer):
 <div class="cell_output docutils container">
 <div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
 <span class="ne">AssertionError</span><span class="g g-Whitespace">                            </span>Traceback (most recent call last)
-<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">20</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
-<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">compute_charge</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mf">10.00</span><span class="p">,</span> <span class="mf">7.95</span><span class="p">,</span> <span class="mf">1500.00</span><span class="p">)</span>  <span class="c1"># raises an assertion error as amount &lt; 0</span>
+<span class="o">/</span><span class="n">Users</span><span class="o">/</span><span class="n">jbslanka</span><span class="o">/</span><span class="n">Documents</span><span class="o">/</span><span class="n">GitHub</span><span class="o">/</span><span class="n">jupyternotebooks</span><span class="o">/</span><span class="mi">1</span><span class="o">-</span><span class="n">Core</span> <span class="n">Python</span><span class="o">/</span><span class="mi">21</span><span class="o">-</span><span class="n">Validation</span><span class="p">,</span><span class="n">ExceptionsAndErrorHandling</span><span class="o">.</span><span class="n">ipynb</span> <span class="n">Cell</span> <span class="mi">65</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="o">----&gt;</span> <span class="o">&lt;</span><span class="n">a</span> <span class="n">href</span><span class="o">=</span><span class="s1">&#39;vscode-notebook-cell:/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.ipynb#Y121sZmlsZQ%3D%3D?line=0&#39;</span><span class="o">&gt;</span><span class="mi">1</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span> <span class="n">compute_charge</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mf">10.00</span><span class="p">,</span> <span class="mf">7.95</span><span class="p">,</span> <span class="mf">1500.00</span><span class="p">)</span>  <span class="c1"># raises an assertion error as amount &lt; 0</span>
 
-<span class="nn">Cell In[17], line 3,</span> in <span class="ni">compute_charge</span><span class="nt">(num_shares, price_per_share, commission_charge, bonus_offer)</span>
-<span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="k">def</span> <span class="nf">compute_charge</span><span class="p">(</span><span class="n">num_shares</span><span class="p">,</span> <span class="n">price_per_share</span><span class="p">,</span> <span class="n">commission_charge</span><span class="p">,</span> <span class="n">bonus_offer</span><span class="p">):</span>
-<span class="g g-Whitespace">      </span><span class="mi">2</span>     <span class="n">amount</span> <span class="o">=</span> <span class="n">num_shares</span> <span class="o">*</span> <span class="n">price_per_share</span> <span class="o">+</span> <span class="n">commission_charge</span> <span class="o">-</span> <span class="n">bonus_offer</span>
-<span class="ne">----&gt; </span><span class="mi">3</span>     <span class="k">assert</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">amount</span> <span class="o">&lt;=</span> <span class="n">num_shares</span> <span class="o">*</span> <span class="n">price_per_share</span> <span class="o">+</span> <span class="n">commission_charge</span>
-<span class="g g-Whitespace">      </span><span class="mi">4</span>     <span class="k">return</span> <span class="n">amount</span>
+<span class="o">/</span><span class="n">Users</span><span class="o">/</span><span class="n">jbslanka</span><span class="o">/</span><span class="n">Documents</span><span class="o">/</span><span class="n">GitHub</span><span class="o">/</span><span class="n">jupyternotebooks</span><span class="o">/</span><span class="mi">1</span><span class="o">-</span><span class="n">Core</span> <span class="n">Python</span><span class="o">/</span><span class="mi">21</span><span class="o">-</span><span class="n">Validation</span><span class="p">,</span><span class="n">ExceptionsAndErrorHandling</span><span class="o">.</span><span class="n">ipynb</span> <span class="n">Cell</span> <span class="mi">65</span> <span class="n">line</span> <span class="mi">3</span>
+      <span class="o">&lt;</span><span class="n">a</span> <span class="n">href</span><span class="o">=</span><span class="s1">&#39;vscode-notebook-cell:/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.ipynb#Y121sZmlsZQ%3D%3D?line=0&#39;</span><span class="o">&gt;</span><span class="mi">1</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span> <span class="k">def</span> <span class="nf">compute_charge</span><span class="p">(</span><span class="n">num_shares</span><span class="p">,</span> <span class="n">price_per_share</span><span class="p">,</span> <span class="n">commission_charge</span><span class="p">,</span> <span class="n">bonus_offer</span><span class="p">):</span>
+      <span class="o">&lt;</span><span class="n">a</span> <span class="n">href</span><span class="o">=</span><span class="s1">&#39;vscode-notebook-cell:/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.ipynb#Y121sZmlsZQ%3D%3D?line=1&#39;</span><span class="o">&gt;</span><span class="mi">2</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span>     <span class="n">amount</span> <span class="o">=</span> <span class="n">num_shares</span> <span class="o">*</span> <span class="n">price_per_share</span> <span class="o">+</span> <span class="n">commission_charge</span> <span class="o">-</span> <span class="n">bonus_offer</span>
+<span class="o">----&gt;</span> <span class="o">&lt;</span><span class="n">a</span> <span class="n">href</span><span class="o">=</span><span class="s1">&#39;vscode-notebook-cell:/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.ipynb#Y121sZmlsZQ%3D%3D?line=2&#39;</span><span class="o">&gt;</span><span class="mi">3</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span>     <span class="k">assert</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">amount</span> <span class="o">&lt;=</span> <span class="n">num_shares</span> <span class="o">*</span> <span class="n">price_per_share</span> <span class="o">+</span> <span class="n">commission_charge</span>
+      <span class="o">&lt;</span><span class="n">a</span> <span class="n">href</span><span class="o">=</span><span class="s1">&#39;vscode-notebook-cell:/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.ipynb#Y121sZmlsZQ%3D%3D?line=3&#39;</span><span class="o">&gt;</span><span class="mi">4</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span>     <span class="k">return</span> <span class="n">amount</span>
 
 <span class="ne">AssertionError</span>: 
 </pre></div>
