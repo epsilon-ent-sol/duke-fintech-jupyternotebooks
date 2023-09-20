@@ -479,8 +479,8 @@ involves unit testing of the code we write. Generally speaking, unit tests check
 </div>
 </div>
 <p>The result looks correct, but is it really? Ideally, we want to ensure that the output matches the expected. However, if we plug those numbers into a bond yield calculator, we see that the result should be 0.0515.</p>
-<p>To help find issues like this, we need to write unit tests. We can write these tests firsts and then build the function. We know our functions then work when they pass the test cases.</p>
-<p>To use the <code class="docutils literal notranslate"><span class="pre">unittest</span></code> module, we will first need to import that module and then write test cases. As with exceptions, we will need to extend a pre-existing class and then add methods to that class.  The approach will follow this outline:</p>
+<p>To help find issues like this, we need to write unit tests. We write these tests first and then implement the function. We know our functions then work when they pass the test cases. Writing the test cases first also prevents confirmation bias - our minds still have the implementation in mind and may overlook flaws in that implementation if we write test cases afterward.</p>
+<p>To use the <code class="docutils literal notranslate"><span class="pre">unittest</span></code> module, we will first need to import that module and then write test cases. As with exceptions, we extend a pre-existing class and then add methods to that class.  The approach will follow this outline:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span>    
 <span class="kn">import</span> <span class="nn">unittest</span>
 
@@ -575,7 +575,7 @@ FAIL: test_bond_yield_5_percent (__main__.TestBondYield.test_bond_yield_5_percen
 Validate that the computed bond yield approximates 0.0515
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File &quot;/var/folders/mz/3zcqqt_1163422jbkc1lg8x80000gp/T/ipykernel_31244/3752365302.py&quot;, line 11, in test_bond_yield_5_percent
+  File &quot;/var/folders/mz/3zcqqt_1163422jbkc1lg8x80000gp/T/ipykernel_17821/3752365302.py&quot;, line 11, in test_bond_yield_5_percent
     self.assertAlmostEqual(bond_yield, 0.0515, places=4)
 AssertionError: 0.05 != 0.0515 within 4 places (0.0014999999999999944 difference)
 </pre></div>
@@ -586,7 +586,7 @@ Ran 2 tests in 0.002s
 FAILED (failures=1)
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x107d80790&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x1076ad850&gt;
 </pre></div>
 </div>
 </div>
@@ -633,7 +633,7 @@ Ran 2 tests in 0.001s
 OK
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x107d82850&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x108b2a910&gt;
 </pre></div>
 </div>
 </div>
@@ -690,6 +690,24 @@ where</p>
 </div>
 </div>
 </div>
+</section>
+<section id="assertions-and-unittest">
+<h2>Assertions and <code class="docutils literal notranslate"><span class="pre">unittest</span></code><a class="headerlink" href="#assertions-and-unittest" title="Permalink to this heading">#</a></h2>
+<p>As mentioned, <code class="docutils literal notranslate"><span class="pre">unittest</span></code> relies upon assertions - statements of facts - when creating test cases.  Python uses the following syntax for assertions:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>    <span class="k">assert</span> <span class="n">expression</span><span class="p">[,</span> <span class="n">assertion</span> <span class="n">message</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>Rather than using this syntax, the <code class="docutils literal notranslate"><span class="pre">unittest</span></code> module has defined a series of <code class="docutils literal notranslate"><span class="pre">assert</span></code> methods that should be called to validate the program’s state.  The <code class="docutils literal notranslate"><span class="pre">unittest</span></code> module documentation <a class="reference external" href="https://docs.python.org/3/library/unittest.html">lists the available methods</a>.</p>
+<p>Above, we provided examples for <code class="docutils literal notranslate"><span class="pre">self.assertEqual()</span></code> and <code class="docutils literal notranslate"><span class="pre">self.assertAlmostEqual()</span></code>.  Due the imprecision of floating point numbers, <code class="docutils literal notranslate"><span class="pre">self.assertAlmostEqual()</span></code> should be used when comparing floating point numbers for equality.</p>
+<p>For testing if exceptions are rasied, we can use <code class="docutils literal notranslate"><span class="pre">assertRaises()</span></code>. We should also validate the type (and possibly message) generated in the exception.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">test_bad_list</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Tests a string in the middle of the list&quot;&quot;&quot;</span>
+    <span class="kn">from</span> <span class="nn">max_seq</span> <span class="kn">import</span> <span class="n">max_seq</span>
+    <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">Exception</span><span class="p">)</span> <span class="k">as</span> <span class="n">context</span><span class="p">:</span>
+        <span class="n">max_seq</span><span class="p">([</span> <span class="mi">1</span><span class="p">,</span><span class="mf">2.2</span><span class="p">,</span> <span class="s2">&quot;stringValue&quot;</span><span class="p">,</span><span class="mi">3</span><span class="p">])</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="p">)</span> <span class="o">==</span> <span class="ne">TypeError</span><span class="p">,</span><span class="s2">&quot;Wrong exception type raised&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">unittest</span><span class="o">.</span><span class="n">main</span><span class="p">(</span><span class="n">argv</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;unittest&#39;</span><span class="p">,</span><span class="s1">&#39;TestBondYTM&#39;</span><span class="p">],</span> <span class="n">verbosity</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">exit</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
@@ -713,28 +731,10 @@ Ran 1 test in 0.000s
 OK
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x107d8e010&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x108b3ae10&gt;
 </pre></div>
 </div>
 </div>
-</div>
-</section>
-<section id="assertions-and-unittest">
-<h2>Assertions and <code class="docutils literal notranslate"><span class="pre">unittest</span></code><a class="headerlink" href="#assertions-and-unittest" title="Permalink to this heading">#</a></h2>
-<p>As mentioned, <code class="docutils literal notranslate"><span class="pre">unittest</span></code> relies upon assertions - statements of facts - when creating test cases.  The syntax for assertions differs from just plain asserts used in Python:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>    <span class="k">assert</span> <span class="n">expression</span><span class="p">[,</span> <span class="n">assertion</span> <span class="n">message</span><span class="p">]</span>
-</pre></div>
-</div>
-<p>Instead the <code class="docutils literal notranslate"><span class="pre">unittest</span></code> module has defined a series of <code class="docutils literal notranslate"><span class="pre">assert</span></code> methods that should be called to validate the program’s state.  The <code class="docutils literal notranslate"><span class="pre">unittest</span></code> module documentation <a class="reference external" href="https://docs.python.org/3/library/unittest.html">lists the available methods</a>.</p>
-<p>Above, we provided examples for <code class="docutils literal notranslate"><span class="pre">self.assertEqual()</span></code> and <code class="docutils literal notranslate"><span class="pre">self.assertAlmostEqual()</span></code>.  Due the imprecision of floating point numbers, <code class="docutils literal notranslate"><span class="pre">self.assertAlmostEqual()</span></code> should be used when comparing floating point numbers for equality.</p>
-<p>For testing if exceptions are rasied, we can use <code class="docutils literal notranslate"><span class="pre">assertRaises()</span></code>. We should also validate the type (and possibly message) generated in the exception.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">test_bad_list</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Tests a string in the middle of the list&quot;&quot;&quot;</span>
-    <span class="kn">from</span> <span class="nn">max_seq</span> <span class="kn">import</span> <span class="n">max_seq</span>
-    <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">Exception</span><span class="p">)</span> <span class="k">as</span> <span class="n">context</span><span class="p">:</span>
-        <span class="n">max_seq</span><span class="p">([</span> <span class="mi">1</span><span class="p">,</span><span class="mf">2.2</span><span class="p">,</span> <span class="s2">&quot;stringValue&quot;</span><span class="p">,</span><span class="mi">3</span><span class="p">])</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="p">)</span> <span class="o">==</span> <span class="ne">TypeError</span><span class="p">,</span><span class="s2">&quot;Wrong exception type raised&quot;</span><span class="p">)</span>
-</pre></div>
 </div>
 </section>
 <section id="documenting-test-cases">
@@ -915,11 +915,14 @@ For paths, we have six possibilities.</p>
 <h2>Testing Strategies<a class="headerlink" href="#testing-strategies" title="Permalink to this heading">#</a></h2>
 <p>Many different strategies exist for developing test cases. Paul Gries, Jennifer Campbell, and Jason Montojo presented these strategies:</p>
 <ol class="arabic simple">
-<li><p>Think about size. When a test involves a collection such as a list, string, dictionary, or file, you need to do the following:</p></li>
+<li><p>Think about size. When a test involves a collection such as a list, string, dictionary, or file, you need to do the following:</p>
+<ol class="arabic simple">
 <li><p>Test the empty collection.</p></li>
 <li><p>Test a collection with one item in it.</p></li>
 <li><p>Test a general case with several items.</p></li>
 <li><p>Test the smallest interesting case, such as sorting a list containing two values.</p></li>
+</ol>
+</li>
 <li><p>Think about dichotomies. A dichotomy is a contrast between two things. Examples of dichotomies are empty/full, even/odd, positive/negative, and alphabetic/nonalphabetic. If a function deals with two or more different categories or situations, make sure you test all of them.</p></li>
 <li><p>Think about boundaries. If a function behaves differently around a particular boundary or threshold, test exactly that boundary case.</p></li>
 <li><p>Think about order. If a function behaves differently when values appear in different orders, identify those orders and test each one of them. For the sorting example mentioned earlier, you’ll want one test case where the items are in order and one where they are not.</p></li>
@@ -1314,7 +1317,7 @@ Ran 12 tests in 0.003s
 OK
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x107da9e10&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x108b3c490&gt;
 </pre></div>
 </div>
 </div>
