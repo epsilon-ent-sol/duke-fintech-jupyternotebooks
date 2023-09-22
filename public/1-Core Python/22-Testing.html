@@ -368,10 +368,10 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#case-study-bond-valuation">Case Study: Bond Valuation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#assertions-and-unittest">Assertions and <code class="docutils literal notranslate"><span class="pre">unittest</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#documenting-test-cases">Documenting Test Cases</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#black-box-and-white-box-testing">Black Box and White Box Testing</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#black-box-testing-equivalence-classes">Black Box Testing: Equivalence Classes</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#black-box-testing-boundary-value-analysis">Black Box Testing: Boundary Value Analysis</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#white-box-testing-coverage">White Box Testing: Coverage</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#closed-box-and-clear-box-testing">Closed Box and Clear Box Testing</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#closed-box-testing-equivalence-classes">Closed Box Testing: Equivalence Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#closed-box-testing-boundary-value-analysis">Closed Box Testing: Boundary Value Analysis</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#clear-box-testing-coverage">Clear Box Testing: Coverage</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#testing-strategies">Testing Strategies</a></li>
@@ -575,7 +575,7 @@ FAIL: test_bond_yield_5_percent (__main__.TestBondYield.test_bond_yield_5_percen
 Validate that the computed bond yield approximates 0.0515
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File &quot;/var/folders/mz/3zcqqt_1163422jbkc1lg8x80000gp/T/ipykernel_17821/3752365302.py&quot;, line 11, in test_bond_yield_5_percent
+  File &quot;/var/folders/mz/3zcqqt_1163422jbkc1lg8x80000gp/T/ipykernel_35756/3752365302.py&quot;, line 11, in test_bond_yield_5_percent
     self.assertAlmostEqual(bond_yield, 0.0515, places=4)
 AssertionError: 0.05 != 0.0515 within 4 places (0.0014999999999999944 difference)
 </pre></div>
@@ -586,7 +586,7 @@ Ran 2 tests in 0.002s
 FAILED (failures=1)
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x1076ad850&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x103a1b690&gt;
 </pre></div>
 </div>
 </div>
@@ -633,7 +633,7 @@ Ran 2 tests in 0.001s
 OK
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x108b2a910&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x103a8f150&gt;
 </pre></div>
 </div>
 </div>
@@ -731,7 +731,7 @@ Ran 1 test in 0.000s
 OK
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x108b3ae10&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x103a99210&gt;
 </pre></div>
 </div>
 </div>
@@ -749,9 +749,9 @@ OK
 <p>As you look at the source code, you can see that the <code class="docutils literal notranslate"><span class="pre">unittest</span></code> classes have this information in them already. You should include an identifier in the docstring - this will help you locate test cases in larger projects and possibly provide a hierarchical organization if desired.</p>
 <p>If you do manually test code instead, you should keep track of your tests in a text file. That way, you at least have some reference to how you previously tested the code. However, the <em>right</em> way to do this is to create automated unit tests. The investment will be worth it.</p>
 </section>
-<section id="black-box-and-white-box-testing">
-<h2>Black Box and White Box Testing<a class="headerlink" href="#black-box-and-white-box-testing" title="Permalink to this heading">#</a></h2>
-<p>As we approach functional testing, we can develop test cases based on two approaches: black box and white box. In the black box approach, we do not have any access to the underlying source code - we need to consider the test cases solely based upon the inputs and the corresponding outputs. In contrast, the white box approach assumes that the test developers can see the code and then develop code specific to test paths, conditions, and branches that the code can follow. For unit testing, developers will combine these approaches to build test cases. For user acceptance testing, test cases follow a black-box approach as the users/testers do not have insight into the underlying pinnings as to how a system works.</p>
+<section id="closed-box-and-clear-box-testing">
+<h2>Closed Box and Clear Box Testing<a class="headerlink" href="#closed-box-and-clear-box-testing" title="Permalink to this heading">#</a></h2>
+<p>As we approach functional testing, we can develop test cases based on two approaches: closed box and clear box. In the closed box approach, we do not have any access to the underlying source code - we need to consider the test cases solely based on the inputs and the corresponding outputs. In contrast, the clear box approach assumes that the test developers can see the code and then develop code specific to test paths, conditions, and branches that the code can follow. For unit testing, developers will combine these approaches to build test cases. For user acceptance testing, test cases follow a closed box approach as the users/testers do not have insight into the underlying pinnings of how a system works.</p>
 <p>Revisiting the definition of software testing from the <a class="reference external" href="http://www.swebok.org">Software Engineering Body of Knowledge</a>:</p>
 <blockquote>
 <div><p>Software testing consists of the dynamic verification that a program provides expected behaviors on a finite set of test cases, suitably selected from the usually infinite execution domain.</p>
@@ -761,10 +761,10 @@ OK
 <li><p>The input set quite often can be infinite.  Even for the simple examples above, we have endless input values - use different values in the decimal places for the parameters to the functions.</p></li>
 <li><p>We need to choose (create) test cases that are “suitably selected”.  In other words, what test cases are most likely to find potential issues, represent the range of input values, and execute all of the code.</p></li>
 </ol>
-<section id="black-box-testing-equivalence-classes">
-<h3>Black Box Testing: Equivalence Classes<a class="headerlink" href="#black-box-testing-equivalence-classes" title="Permalink to this heading">#</a></h3>
-<p>One strategy for black box testing is to divide the input values into different equivalence classes (partitions).  With this approach, we divide the input space into different regions and then select a representative value from each region.</p>
-<p>For example, U.S. zip codes are five digits long and must contain only numbers.. So we can divide this into the following classes:</p>
+<section id="closed-box-testing-equivalence-classes">
+<h3>Closed Box Testing: Equivalence Classes<a class="headerlink" href="#closed-box-testing-equivalence-classes" title="Permalink to this heading">#</a></h3>
+<p>One strategy for closed box testing is to divide the input values into different equivalence classes (partitions).  This approach divides the input space into different regions and then selects a representative value from each region.</p>
+<p>For example, U.S. zip codes are five digits long and must contain only numbers. So we can divide this into the following classes:</p>
 <ul class="simple">
 <li><p>a string less than five characters in length (invalid)</p></li>
 <li><p>a string more than five characters in length (invalid)</p></li>
@@ -772,7 +772,7 @@ OK
 <li><p>a string that is five characters long with only digits 0-9 present. (valid)</p></li>
 </ul>
 <p>Using these four classes, we assume inputs within each class are equivalent to each other. E.g., testing “” and “123” will be the same.  Similarly, no value exists for testing the 10,000 valid possibilities beyond just one example.</p>
-<p>With equivalence classes, the goal is not necessarily to create bad input values, but rather to identify values that can be used to limit the number of test cases created. For the zip code example, the non-numeric characters present class was created as the problem statement explicitly mentioned numeric characters only.</p>
+<p>With equivalence classes, the goal is not necessarily to create bad input values but rather to identify values that can be used to limit the number of test cases created. For the zip code example, the non-numeric characters present class was created as the problem statement explicitly mentioned numeric characters only.</p>
 <p>As we use equivalence classes to create test cases, we</p>
 <ol class="arabic simple">
 <li><p>Determine if there are any specified limits and conditions for input values.</p></li>
@@ -825,9 +825,9 @@ OK
 </li>
 </ul>
 </section>
-<section id="black-box-testing-boundary-value-analysis">
-<h3>Black Box Testing: Boundary Value Analysis<a class="headerlink" href="#black-box-testing-boundary-value-analysis" title="Permalink to this heading">#</a></h3>
-<p>Boundary value analysis (boundary testing) is another black box testing strategy that complements equivalence classes. Programmers often make mistakes at the boundaries of input ranges. For example, they may use just a less than <code class="docutils literal notranslate"><span class="pre">&lt;</span></code> comparison operator rather than a less than equals <code class="docutils literal notranslate"><span class="pre">&lt;=</span></code> comparison operator. As such, we create test cases that are just below the boundary, on the boundary, and just above the boundary.</p>
+<section id="closed-box-testing-boundary-value-analysis">
+<h3>Closed Box Testing: Boundary Value Analysis<a class="headerlink" href="#closed-box-testing-boundary-value-analysis" title="Permalink to this heading">#</a></h3>
+<p>Boundary value analysis (boundary testing) is another closed box testing strategy that complements equivalence classes. Programmers often make mistakes at the boundaries of input ranges. For example, they may use a less than <code class="docutils literal notranslate"><span class="pre">&lt;</span></code> comparison operator rather than a less than equals <code class="docutils literal notranslate"><span class="pre">&lt;=</span></code> comparison operator. As such, we create test cases that are just below the boundary, on the boundary, and just above the boundary.</p>
 <p>For testing the US Federal tax brackets, we would use:
 <span class="math notranslate nohighlight">\(\$\)</span>10,274, <span class="math notranslate nohighlight">\(\$\)</span>10,275, <span class="math notranslate nohighlight">\(\$\)</span>10,276, <span class="math notranslate nohighlight">\(\$\)</span>41,774, <span class="math notranslate nohighlight">\(\$\)</span>41,775, <span class="math notranslate nohighlight">\(\$\)</span>41,776, <span class="math notranslate nohighlight">\(\$\)</span>89,074, <span class="math notranslate nohighlight">\(\$\)</span>89,075, <span class="math notranslate nohighlight">\(\$\)</span>89,076,
 <span class="math notranslate nohighlight">\(\$\)</span>170,049, <span class="math notranslate nohighlight">\(\$\)</span>170,050, <span class="math notranslate nohighlight">\(\$\)</span>170,051, <span class="math notranslate nohighlight">\(\$\)</span>215,949, <span class="math notranslate nohighlight">\(\$\)</span>215,950, <span class="math notranslate nohighlight">\(\$\)</span>215,951, <span class="math notranslate nohighlight">\(\$\)</span>539,899, <span class="math notranslate nohighlight">\(\$\)</span>539,900, and
@@ -838,9 +838,9 @@ OK
 <p>For collections, we would look at if the collection was empty or a single member.</p>
 <p>For lists, look at the starting and ending indexes.</p>
 </section>
-<section id="white-box-testing-coverage">
-<h3>White Box Testing: Coverage<a class="headerlink" href="#white-box-testing-coverage" title="Permalink to this heading">#</a></h3>
-<p>With white box testing, developers examine the source to create test cases. The immediate advantage is the ability to look at the different conditionals within the code and write specific test cases against those conditionals. More importantly, the primary consideration with white box testing is test coverage - having a set of test cases that execute all possible code. To determine how much of the code does execute, we look at several different levels of test coverage:</p>
+<section id="clear-box-testing-coverage">
+<h3>Clear Box Testing: Coverage<a class="headerlink" href="#clear-box-testing-coverage" title="Permalink to this heading">#</a></h3>
+<p>With clear box testing, developers examine the source to create test cases. The immediate advantage is the ability to look at the different conditionals within the code and write specific test cases against those conditionals. More importantly, the primary consideration with clear box testing is test coverage - having a set of test cases that execute all possible code. To determine how much of the code executes, we look at several different levels of test coverage:</p>
 <ul class="simple">
 <li><p>statement</p></li>
 <li><p>decision (branch)</p></li>
@@ -908,7 +908,7 @@ For paths, we have six possibilities.</p>
 </pre></div>
 </div>
 <p>Our three test cases would then have 100% statement and 100% decision coverage. Assuming we add another three test cases to get to 100% path coverage, it may still be possible to have issues with the code.  What happens when the <code class="docutils literal notranslate"><span class="pre">discount</span></code> is greater than or equal to 100?  Are we giving away products as well as handing out money?</p>
-<p>Additionally, coverage tools only evaluate whether or not code executes - they do not evaluate whether a test case is beneficial. As a result, you can have test cases that execute quite a bit of code but do not perform worthwhile tests or have meaningful assertions. Combining both black box test strategies and white box strategies helps to overcome such gaps in test cases.</p>
+<p>Additionally, coverage tools only evaluate whether or not code executes - they do not evaluate whether a test case is beneficial. As a result, you can have test cases that execute quite a bit of code but do not perform worthwhile tests or have meaningful assertions. Combining both closed box test strategies and clear box strategies helps to overcome such gaps in test cases.</p>
 </section>
 </section>
 <section id="testing-strategies">
@@ -1312,12 +1312,12 @@ individual could make.  By law, this value is limited to $27,000 for individuals
 </pre></div>
 </div>
 <div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>----------------------------------------------------------------------
-Ran 12 tests in 0.003s
+Ran 12 tests in 0.004s
 
 OK
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x108b3c490&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x103a8f590&gt;
 </pre></div>
 </div>
 </div>
@@ -1328,9 +1328,9 @@ OK
 <ol class="arabic simple">
 <li><p>For the following problem, determine the equivalence classes and provide a representative value:  For orders below <span class="math notranslate nohighlight">\(\$\)</span>100,000 no discount is available.  For orders up to <span class="math notranslate nohighlight">\(\$\)</span>200,000, a discount of 10%.  For orders up to <span class="math notranslate nohighlight">\(\$\)</span>350,000, a discount of 15% is available.  For orders over <span class="math notranslate nohighlight">\(\$\)</span>350,000, a 20% is offered.</p></li>
 <li><p>For the values in the previous problem, what order values are needed to test the boundary conditions?</p></li>
-<li><p>What are the boundary values to test for the individual’s ‘s age must be between 18 and 65?</p></li>
+<li><p>What are the boundary values to test for the individual’s age must be between the ages of 18 and 65?</p></li>
 <li><p>Write the function <code class="docutils literal notranslate"><span class="pre">compute_price(order_total)</span></code> and create a <code class="docutils literal notranslate"><span class="pre">unittest</span></code> class for both the boundary conditions and equivalence classes.</p></li>
-<li><p>Write a function <code class="docutils literal notranslate"><span class="pre">strip_digits(str)</span></code> that removes any digits from the string parameter and then returns the result. Write a <code class="docutils literal notranslate"><span class="pre">unittest</span></code> class for the function.  You should test the following conditions:</p>
+<li><p>Write a function <code class="docutils literal notranslate"><span class="pre">strip_digits(str)</span></code> that removes any digits from the string parameter and returns the result. Write a <code class="docutils literal notranslate"><span class="pre">unittest</span></code> class for the function.  You should test the following conditions:</p>
 <ul class="simple">
 <li><p>empty string</p></li>
 <li><p>string with no digits present</p></li>
@@ -1438,10 +1438,10 @@ OK
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#case-study-bond-valuation">Case Study: Bond Valuation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#assertions-and-unittest">Assertions and <code class="docutils literal notranslate"><span class="pre">unittest</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#documenting-test-cases">Documenting Test Cases</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#black-box-and-white-box-testing">Black Box and White Box Testing</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#black-box-testing-equivalence-classes">Black Box Testing: Equivalence Classes</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#black-box-testing-boundary-value-analysis">Black Box Testing: Boundary Value Analysis</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#white-box-testing-coverage">White Box Testing: Coverage</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#closed-box-and-clear-box-testing">Closed Box and Clear Box Testing</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#closed-box-testing-equivalence-classes">Closed Box Testing: Equivalence Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#closed-box-testing-boundary-value-analysis">Closed Box Testing: Boundary Value Analysis</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#clear-box-testing-coverage">Clear Box Testing: Coverage</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#testing-strategies">Testing Strategies</a></li>
