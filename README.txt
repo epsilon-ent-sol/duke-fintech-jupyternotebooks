@@ -37,3 +37,9 @@ Put this on input cells
 Convert MS Word Documents to markdown:
 pandoc -f docx -t markdown "WSL-Installation.docx" -o "wsl.md" --extract-media .
 
+------------------
+Programmatically open a terminal window.
+
+from IPython.display import HTML
+HTML('<a href="", data-commandlinker-command="terminal:create-new">Test command</a>')
+
