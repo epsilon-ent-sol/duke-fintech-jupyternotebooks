@@ -378,6 +378,7 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#magic-methods">Magic Methods</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#str">__str__</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#repr">__repr__</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#eq">__eq__</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#method-overloading">Method Overloading</a></li>
@@ -978,10 +979,10 @@ z: 3
 <p>In this notebook, we have used one such method <code class="docutils literal notranslate"><span class="pre">__init__</span></code> to initialize newly created objects. Behind the scenes, the Python interpreter automatically calls this method. We have also indirectly used these magic methods by calling built-in functions and comparison operators. Behind the scenes, the Python interpreter calls the appropriate magic method, such as <code class="docutils literal notranslate"><span class="pre">__eq__</span></code> for the equality operator. As another example, the <code class="docutils literal notranslate"><span class="pre">with</span></code> statement automatically calls <code class="docutils literal notranslate"><span class="pre">__enter__</span></code> and <code class="docutils literal notranslate"><span class="pre">__exit__</span></code>.</p>
 <p>As necessary, implement these methods in your code.</p>
 <p>The Python documentation has a page for <a class="reference external" href="https://docs.python.org/3/reference/datamodel.html#special-method-names">special method names</a>. Rafe Kettler has also written an in-depth guide on <a class="reference external" href="https://web.archive.org/web/20220609164500/https://rszalski.github.io/magicmethods/">magic methods</a></p>
-<p>Two specific magic methods to implement:</p>
+<p>Three specific magic methods to implement:</p>
 <section id="str">
 <h4>__str__<a class="headerlink" href="#str" title="Permalink to this heading">#</a></h4>
-<p><code class="docutils literal notranslate"><span class="pre">__str__</span></code> is a magic method that defines the behavior when the str() method is called with your object to convert it to a human-readable string representation</p>
+<p><code class="docutils literal notranslate"><span class="pre">__str__</span></code> is a magic method that defines the behavior when the str() method is called with your object to convert it to a human-readable string representation.</p>
 </section>
 <section id="repr">
 <h4>__repr__<a class="headerlink" href="#repr" title="Permalink to this heading">#</a></h4>
@@ -990,7 +991,11 @@ z: 3
 <div><p>Called by the repr() built-in function to compute the “official” string representation of an object. If at all possible, this should look like a valid Python expression that could be used to recreate an object with the same value (given an appropriate environment). If this is not possible, a string of the form &lt;…some useful description…&gt; should be returned. The return value must be a string object. If a class defines __repr__() but not __str__(), then __repr__() is also used when an “informal” string representation of instances of that class is required.</p>
 <p>This is typically used for debugging, so it is important that the representation is information-rich and unambiguous.</p>
 </div></blockquote>
-<p>The BankAccount class with these two methods defined: (We removed <code class="docutils literal notranslate"><span class="pre">show_information</span></code> as <code class="docutils literal notranslate"><span class="pre">__str__</span></code> provides the same functionality.)</p>
+</section>
+<section id="eq">
+<h4>__eq__<a class="headerlink" href="#eq" title="Permalink to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">__eq__</span></code> is a magic method that defines the behavior when the <code class="docutils literal notranslate"><span class="pre">==</span></code> operator is used just after your object. This method will take two parameters: <code class="docutils literal notranslate"><span class="pre">self</span></code> and <code class="docutils literal notranslate"><span class="pre">other</span></code> - the object on the right side of the operator. Within this method, you should first check that the objects are of the same type, then validate that the relevant state is equivalent. If the objects are not of equivalent type, you should return <code class="docutils literal notranslate"><span class="pre">NotImplemented</span></code> in Python (discussed below).</p>
+<p>The BankAccount class with these three methods defined: (We removed <code class="docutils literal notranslate"><span class="pre">show_information</span></code> as <code class="docutils literal notranslate"><span class="pre">__str__</span></code> provides the same functionality.)</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">BankAccount</span><span class="p">:</span>
@@ -1008,7 +1013,14 @@ z: 3
     
     <span class="k">def</span> <span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">)</span>
-    
+
+    <span class="k">def</span> <span class="fm">__eq__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span><span class="n">BankAccount</span><span class="p">):</span>
+            <span class="k">return</span> <span class="bp">NotImplemented</span>    <span class="c1"># Notice this return value, discussed below</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__account_number</span> <span class="o">==</span> <span class="n">other</span><span class="o">.</span><span class="n">__account_number</span> <span class="ow">and</span> \
+               <span class="bp">self</span><span class="o">.</span><span class="n">__customer_id</span> <span class="o">==</span> <span class="n">other</span><span class="o">.</span><span class="n">__customer_id</span>
+
     <span class="nd">@property</span>
     <span class="k">def</span> <span class="nf">balance</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__balance</span>
@@ -1030,19 +1042,27 @@ z: 3
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">account</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">(</span><span class="mi">99874</span><span class="p">,</span><span class="mi">223</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">account</span><span class="p">)</span>      <span class="c1"># __str__ is implicitly called </span>
 <span class="n">account</span>             <span class="c1"># the jupyter environment returns the __repr__ value here</span>
+
+<span class="n">account2</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">(</span><span class="mi">123455</span><span class="p">,</span> <span class="mi">223</span><span class="p">)</span>
+<span class="n">account3</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">(</span><span class="mi">99874</span><span class="p">,</span><span class="mi">223</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Equality between account and acount2:&quot;</span><span class="p">,</span> <span class="n">account</span> <span class="o">==</span> <span class="n">account2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Equality between account and acount3:&quot;</span><span class="p">,</span> <span class="n">account</span> <span class="o">==</span> <span class="n">account3</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Bank Account #99874, Customer: 223, $0.00
+Equality between account and acount2: False
+Equality between account and acount3: True
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;_BankAccount__account_number&#39;: 99874, &#39;_BankAccount__customer_id&#39;: 223}
-</pre></div>
 </div>
 </div>
-</div>
-</section>
+<div style="border: 3px solid black;padding: 10px; border-radius: 10px;">
+<b>NotImplemented</b>
+<p>In Python, <code class="docutils literal notranslate"><span class="pre">NotImplemented</span></code> is a special singleton value (not the same as an exception like NotImplementedError) that can be returned from certain special methods, like the rich comparison methods (<code class="docutils literal notranslate"><span class="pre">__eq__</span></code>, <code class="docutils literal notranslate"><span class="pre">__lt__</span></code>, <code class="docutils literal notranslate"><span class="pre">__le__</span></code>, etc.) or arithmetic methods (<code class="docutils literal notranslate"><span class="pre">__add__</span></code>, <code class="docutils literal notranslate"><span class="pre">__mul__</span></code>, etc.). Returning NotImplemented indicates that the operation is not implemented for the provided operands.</p>
+<p>The primary purpose of returning <code class="docutils literal notranslate"><span class="pre">NotImplemented</span></code> instead of raising an error or returning <code class="docutils literal notranslate"><span class="pre">False</span></code> is to allow Python to try alternative operations or reflect the operation to the other operand. This provides a way to support operations between instances of different classes in a cooperative and extensible way. <a class="reference external" href="https://docs.python.org/3/library/constants.html">Further details</a></p>
+</div></section>
 </section>
 <section id="method-overloading">
 <h3>Method Overloading<a class="headerlink" href="#method-overloading" title="Permalink to this heading">#</a></h3>
@@ -1389,11 +1409,11 @@ z: 3
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Bank Account #45223, Customer: 124232, $10,000.00
-Transaction #100 - 2023-09-22T15:09:28 - Best Buy, $-245.34
+Transaction #100 - 2023-09-25T16:09:08 - Best Buy, $-245.34
 Bank Account #45223, Customer: 124232, $10,813.20
-Transaction #100 - 2023-09-22T15:09:28 - Best Buy, $-245.34
-Transaction #101 - 2023-09-22T15:09:28 - Food World, $-145.96
-Transaction #102 - 2023-09-22T15:09:28 - University Paycheck, $1,204.50
+Transaction #100 - 2023-09-25T16:09:08 - Best Buy, $-245.34
+Transaction #101 - 2023-09-25T16:09:08 - Food World, $-145.96
+Transaction #102 - 2023-09-25T16:09:08 - University Paycheck, $1,204.50
 </pre></div>
 </div>
 </div>
@@ -1555,6 +1575,7 @@ print("account", account.signup_bonus)
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#magic-methods">Magic Methods</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#str">__str__</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#repr">__repr__</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#eq">__eq__</a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#method-overloading">Method Overloading</a></li>
