@@ -1221,7 +1221,7 @@ Equality between account and acount3: True
 </div>
 </div>
 <p>The coworker had not fully considered the potential side issues the change may have. While this is relatively simple, similar problems occur in much more complex situations. Using the <code class="docutils literal notranslate"><span class="pre">assert</span></code>, we at least have a sanity check. Our testing may or may not have found this particular situation.</p>
-<p>In looking at the <code class="docutils literal notranslate"><span class="pre">Circle</span></code> class, we applied name mangling to highlight that developers should not directly change the values. However, we can create a more robust situation by validating the radius whenever it is changed. In this solution, we establish a getter and setter property for radius. The radius setter always validates that its value is nonnegative.</p>
+<p>In looking at the <code class="docutils literal notranslate"><span class="pre">Circle</span></code> class, we applied name mangling to highlight that developers should not directly change the values. However, we can create a more robust situation by validating the radius whenever it is changed. In this solution, we establish a getter and setter property for radius. The radius setter always validates that its value is nonnegative. Notice that in the following code, <code class="docutils literal notranslate"><span class="pre">__init__</span></code> calls the radius setter to perform validation.  If <code class="docutils literal notranslate"><span class="pre">__init__</span></code> simply tried to assign directly to <code class="docutils literal notranslate"><span class="pre">self.__radius</span></code>, the validation would be skipped. Notice, that the input validation occurs before assigning the value to an object’s state - we do not want to put an object into an invalid state.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">Circle</span><span class="p">:</span>
@@ -1414,11 +1414,11 @@ Equality between account and acount3: True
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Bank Account #45223, Customer: 124232, $10,000.00
-Transaction #100 - 2023-09-26T03:24:35 - Best Buy, $-245.34
+Transaction #100 - 2023-09-27T02:38:31 - Best Buy, $-245.34
 Bank Account #45223, Customer: 124232, $10,813.20
-Transaction #100 - 2023-09-26T03:24:35 - Best Buy, $-245.34
-Transaction #101 - 2023-09-26T03:24:35 - Food World, $-145.96
-Transaction #102 - 2023-09-26T03:24:35 - University Paycheck, $1,204.50
+Transaction #100 - 2023-09-27T02:38:31 - Best Buy, $-245.34
+Transaction #101 - 2023-09-27T02:38:31 - Food World, $-145.96
+Transaction #102 - 2023-09-27T02:38:31 - University Paycheck, $1,204.50
 </pre></div>
 </div>
 </div>
