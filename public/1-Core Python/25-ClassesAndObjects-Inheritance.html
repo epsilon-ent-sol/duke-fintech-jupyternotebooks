@@ -527,7 +527,7 @@ Ran 3 tests in 0.002s
 OK
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x1081d23d0&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x10642a790&gt;
 </pre></div>
 </div>
 </div>
@@ -714,7 +714,7 @@ Ran 5 tests in 0.002s
 OK
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x108208e90&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x106940d10&gt;
 </pre></div>
 </div>
 </div>
@@ -828,10 +828,61 @@ Presenter: beer
 </section>
 <section id="polymorphism-and-duck-typing">
 <h2>Polymorphism and Duck Typing<a class="headerlink" href="#polymorphism-and-duck-typing" title="Permalink to this heading">#</a></h2>
-<p>Polymorphism is the ability to call a specific method (send a message) to an object without knowing the receiving object’s actual type. If the receiving object implements that method then it can respond appropriately. If the receiving object does not implement that method, then a runtime exception is generated.</p>
+<p>Polymorphism is the ability to call a specific method (send a message) to an object without knowing the receiving object’s actual type. If the receiving object implements that method, then it can respond appropriately. A runtime exception is generated if the receiving object does not implement that method.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">Employee</span></code> class demonstrates polymorphism within the <code class="docutils literal notranslate"><span class="pre">__str__</span></code> method. That method calls the <code class="docutils literal notranslate"><span class="pre">employee_type()</span></code> method without knowing the exact underlying type of self. The multiple inheritance example demonstrates polymorphism as well.</p>
-<p>With Polymorphism, Python programmers can apply the same operation(method call) to different types - just as long as the method’s name and the number of arguments exist with the receiving type’s definition. This behavior is sometimes called <a class="reference external" href="https://en.wikipedia.org/wiki/Duck_typing">duck typing</a>.</p>
+<p>With Polymorphism, Python programmers can apply the same operation(method call) to different types as long as the method’s name and the number of arguments exist with the receiving type’s definition.</p>
 <p>Polymorphism allows methods of the same name to have predictable behavior but allows the underlying class to define the specific behavior independently.</p>
+<p><a class="reference external" href="https://en.wikipedia.org/wiki/Duck_typing">Duck typing</a> is a programming concept used primarily in dynamically typed languages, where the type or class of an object is determined by its behavior (methods) and properties rather than its inheritance or class definition. Duck typing allows for more flexible and extensible code by focusing on what an object can do.</p>
+<p>The following code demonstrates polymorphism and duck typing. <code class="docutils literal notranslate"><span class="pre">speak()</span></code> is called on the animal parameter in the function <code class="docutils literal notranslate"><span class="pre">animal_sound()</span></code>. We do not know from looking at the code what the <code class="docutils literal notranslate"><span class="pre">Dog.speak()</span></code> or <code class="docutils literal notranslate"><span class="pre">Duck.speak()</span></code> is called - that determination is made at runtime based upon the actual type of <code class="docutils literal notranslate"><span class="pre">animal</span></code> (polymorphism). With duck typing, if an object behaves like a certain type (meaning it has the necessary methods or attributes), it’s treated as an instance of that type, regardless of its actual class or type definition. In this example, the presence of the method <code class="docutils literal notranslate"><span class="pre">speak()</span></code> effectively becomes a type.</p>
+<div class="cell tag_raises-exception docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">Dog</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">speak</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">&quot;Woof!&quot;</span>
+
+<span class="k">class</span> <span class="nc">Duck</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">speak</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">&quot;Quack!&quot;</span>
+
+<span class="k">class</span> <span class="nc">Fox</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">&quot;Running!&quot;</span>
+
+<span class="k">def</span> <span class="nf">animal_sound</span><span class="p">(</span><span class="n">animal</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">animal</span><span class="o">.</span><span class="n">speak</span><span class="p">()</span>
+
+<span class="n">d</span> <span class="o">=</span> <span class="n">Dog</span><span class="p">()</span>
+<span class="n">duck</span> <span class="o">=</span> <span class="n">Duck</span><span class="p">()</span>
+<span class="n">f</span> <span class="o">=</span> <span class="n">Fox</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">animal_sound</span><span class="p">(</span><span class="n">d</span><span class="p">))</span>    <span class="c1"># Output: Woof!</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">animal_sound</span><span class="p">(</span><span class="n">duck</span><span class="p">))</span> <span class="c1"># Output: Quack!</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">animal_sound</span><span class="p">(</span><span class="n">f</span><span class="p">))</span>    <span class="c1"># AttributeError </span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Woof!
+Quack!
+</pre></div>
+</div>
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">AttributeError</span><span class="g g-Whitespace">                            </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">11</span><span class="p">],</span> <span class="n">line</span> <span class="mi">22</span>
+<span class="g g-Whitespace">     </span><span class="mi">20</span> <span class="nb">print</span><span class="p">(</span><span class="n">animal_sound</span><span class="p">(</span><span class="n">d</span><span class="p">))</span>    <span class="c1"># Output: Woof!</span>
+<span class="g g-Whitespace">     </span><span class="mi">21</span> <span class="nb">print</span><span class="p">(</span><span class="n">animal_sound</span><span class="p">(</span><span class="n">duck</span><span class="p">))</span> <span class="c1"># Output: Quack!</span>
+<span class="ne">---&gt; </span><span class="mi">22</span> <span class="nb">print</span><span class="p">(</span><span class="n">animal_sound</span><span class="p">(</span><span class="n">f</span><span class="p">))</span>    <span class="c1"># AttributeError </span>
+
+<span class="nn">Cell In[11], line 14,</span> in <span class="ni">animal_sound</span><span class="nt">(animal)</span>
+<span class="g g-Whitespace">     </span><span class="mi">13</span> <span class="k">def</span> <span class="nf">animal_sound</span><span class="p">(</span><span class="n">animal</span><span class="p">):</span>
+<span class="ne">---&gt; </span><span class="mi">14</span>     <span class="k">return</span> <span class="n">animal</span><span class="o">.</span><span class="n">speak</span><span class="p">()</span>
+
+<span class="ne">AttributeError</span>: &#39;Fox&#39; object has no attribute &#39;speak&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<p>For a fun diversion, <a class="reference external" href="https://en.wikipedia.org/w/index.php?title=The_Fox_(What_Does_the_Fox_Say%3F)">What Does the Fox Say?</a> - <a class="reference external" href="https://www.youtube.com/watch?v=jofNR_WkoCE">YouTube</a></p>
 </section>
 <section id="mixins">
 <h2>Mixins<a class="headerlink" href="#mixins" title="Permalink to this heading">#</a></h2>
