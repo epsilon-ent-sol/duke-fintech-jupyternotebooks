@@ -393,7 +393,7 @@ document.write(`
 <p>The below diagram is a Unified Modeling Language(UML) class diagram. These diagrams document classes, their relationships to each other, and each class’s members (attribute and methods). Each box represents a class. The top line contains that class name. The second area in the box contains the attributes, and the third area contains the methods.</p>
 <p><img alt="" src="../_images/EmployeeClassHierarchy.png" /></p>
 <p>Objects of the <code class="docutils literal notranslate"><span class="pre">Employee</span></code> class have three attributes - an ID, a name, and a job title - and no methods are defined. The <code class="docutils literal notranslate"><span class="pre">HourlyEmployee</span></code> class extends the <code class="docutils literal notranslate"><span class="pre">Employee</span></code> class by adding attributes for the employee’s hourly rate and the hours that the employee worked during the current pay period. The <code class="docutils literal notranslate"><span class="pre">HourlyEmployee</span></code> also adds behavior - a method to compute their pay. The <code class="docutils literal notranslate"><span class="pre">SalariedEmployee</span></code> class extends the <code class="docutils literal notranslate"><span class="pre">Employee</span></code> class by adding an attribute for the employee’s periodic salary amount. For example, if an employee earns <span class="math notranslate nohighlight">\(\$\)</span>120,000 annually and is paid twice a month, the periodic pay would be <span class="math notranslate nohighlight">\(\$\)</span>5,000. The <code class="docutils literal notranslate"><span class="pre">SalariedEmployee</span></code> class also defines a method to compute pay, but this differs from the HourlyEmployee’s behavior. <code class="docutils literal notranslate"><span class="pre">CommissionedEmployee</span></code> inherits the behavior and attributes of <code class="docutils literal notranslate"><span class="pre">SalariedEmployee</span></code> but adds an attribute to track their sales over the past pay period. Their pay calculation will “override” the <code class="docutils literal notranslate"><span class="pre">SalariedEmployee</span></code> class’s pay calculation as they receive a salary plus a percentage of their gross sales.</p>
-<p>The following code cell defines the <code class="docutils literal notranslate"><span class="pre">Employee</span></code> class which will be the superclass for the three other employee classes.  This code should be familiar based on the previous notebook. This code does create a <code class="docutils literal notranslate"><span class="pre">calculate_pay()</span></code> method, but any call to that will raise an exception. By defining a method here, we establish that any subclass must implement a <code class="docutils literal notranslate"><span class="pre">calculate_pay()</span></code> method.</p>
+<p>The following code cell defines the <code class="docutils literal notranslate"><span class="pre">Employee</span></code> class, the superclass for the three other classes.  This code should be familiar based on the previous notebook. This code does create a <code class="docutils literal notranslate"><span class="pre">calculate_pay()</span></code> method, but any call to that will raise an exception. By defining a method here, we establish that any subclass must implement a <code class="docutils literal notranslate"><span class="pre">calculate_pay()</span></code> method. Similarly, the <code class="docutils literal notranslate"><span class="pre">employee_type</span></code> property produces “unknown” as we should not have any objects created as Employee.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">Employee</span><span class="p">:</span>
@@ -527,7 +527,7 @@ Ran 3 tests in 0.002s
 OK
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x10642a790&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x10573fdd0&gt;
 </pre></div>
 </div>
 </div>
@@ -714,11 +714,12 @@ Ran 5 tests in 0.002s
 OK
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x106940d10&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x1057418d0&gt;
 </pre></div>
 </div>
 </div>
 </div>
+<p>Many programming languages support the concept of an abstract class. Such a class cannot be instantiated on its own and is meant to serve as a base class for other classes.  Within the base class, we can declare common behavior and properties for all its subclasses.  We can also define behavior that should be implemented by the subclasses such as with <code class="docutils literal notranslate"><span class="pre">calculate_pay()</span></code>. To formally define an abstract base class in Python, use the <a class="reference external" href="https://docs.python.org/3/library/abc.html"><code class="docutils literal notranslate"><span class="pre">abc</span></code> module</a>.</p>
 <section id="multiple-inheritance">
 <h2>Multiple Inheritance<a class="headerlink" href="#multiple-inheritance" title="Permalink to this heading">#</a></h2>
 <p>Multiple inheritance is the ability of a class to inherit from two or more superclasses.</p>
