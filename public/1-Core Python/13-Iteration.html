@@ -983,7 +983,13 @@ Clemson
 <p>Problem: Write a function called future_value_sytematic_investment that computes the future value of a SIP for a given payment, annual interest rate, number of payments, and the number of periods per year.</p>
 <p>We will repeat the Seven Steps design process:[1]
 <img alt="" src="../_images/sevensteps.png" /></p>
-<p>Manually perform do this for 3 periods, assuming 10% interest rate per period, and $100 per payment.</p>
+<p>Manually perform this for three periods, assuming a 10% interest rate per period, and $100 per payment. (Steps 1/2)</p>
+<pre>
+$100 (just the payment)
+$100(payment) + $100(previous) + $100(previous) * 0.1 = $210
+$100(payment) + $210(previous) + $210(previous) * 0.1 = $331    
+</pre>
+<p>Now, let’s try to make this generic. (Step 3)</p>
 <pre>
 iteration 1: total = payment 
 iteration 2: total = payment + previous total + previous total * interest
