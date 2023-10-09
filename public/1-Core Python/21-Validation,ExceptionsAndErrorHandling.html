@@ -375,6 +375,7 @@ document.write(`
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#error-handling-techniques">Error Handling Techniques</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#request-new-inputs">Request new inputs</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#return-or-use-a-neutral-default-value">Return or use a neutral /default value</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#substitute-the-next-piece-of-data">Substitute the next piece of data</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#substitute-the-previous-data-value">Substitute the previous data value</a></li>
@@ -948,6 +949,11 @@ finally:
 <h2>Error Handling Techniques<a class="headerlink" href="#error-handling-techniques" title="Permalink to this heading">#</a></h2>
 <p>This section summarizes many different techniques to handle errors. The right approach differs based on the current situation.  It may be appropriate to use several of these techniques in combination. [1]</p>
 <p>Whatever mechanism(s) you utilize, document the error handling approach within function, module, or class by placing the information into docstrings.</p>
+<section id="request-new-inputs">
+<h3>Request new inputs<a class="headerlink" href="#request-new-inputs" title="Permalink to this heading">#</a></h3>
+<p>Often, users generate errors through bad input values.  This can range from a simple typo by a hurried administrator
+to a deliberate attack string from a malicious attacker.  We can detect some of these input values through input validation logic, while others will require handling exceptions. We need to allow the users to recover from these mistakes by allowing them to correct their data entry mistakes and try again.</p>
+</section>
 <section id="return-or-use-a-neutral-default-value">
 <h3>Return or use a neutral /default value<a class="headerlink" href="#return-or-use-a-neutral-default-value" title="Permalink to this heading">#</a></h3>
 <p>One possibility is to return a value known to be harmless or devoid of meaning. For numbers, a numeric result might be zero. For strings, an empty string. For collections, return an empty collection.</p>
@@ -1307,6 +1313,7 @@ def compute_charge(num_shares, price_per_share, commission_charge, bonus_offer):
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#error-handling-techniques">Error Handling Techniques</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#request-new-inputs">Request new inputs</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#return-or-use-a-neutral-default-value">Return or use a neutral /default value</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#substitute-the-next-piece-of-data">Substitute the next piece of data</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#substitute-the-previous-data-value">Substitute the previous data value</a></li>
