@@ -1,4 +1,4 @@
-# Building Tools with the Unix Shell {#bash-tools}
+# Building Tools with the Unix Shell
 
 > Wisdom comes from experience. Experience is often a result of lack of wisdom.
 >
@@ -12,7 +12,7 @@ and how to repeat commands to process as many files as we want automatically.
 
 We'll be continuing to work in the `zipf` project,
 which should contain the following files after the previous chapter:
-
+(`zipf` is located inthe `projects` folder of directory in which this chapter resides.)
 ```text
 zipf/
 └── data
@@ -26,14 +26,14 @@ zipf/
     └── time_machine.txt
 ```
 
-## Combining Commands {#bash-tools-pipe}
+## Combining Commands 
 
 To see how the shell lets us combine commands,
 let's go into the `zipf/data` directory
 and count the number of lines in each file once again:
 
 ```bash
-$ cd ~/zipf/data
+$ cd projects/zipf/data
 $ wc -l *.txt
 ```
 
