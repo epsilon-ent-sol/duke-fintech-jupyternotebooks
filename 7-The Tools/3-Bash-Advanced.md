@@ -1,15 +1,14 @@
-# Going Further with the Unix Shell {#bash-advanced}
-
+# Going Further with the Unix Shell
 > There isn't a way things should be. There's just what happens, and what we do.
 >
-> --- Terry Pratchett\index{Pratchett, Terry}
+> --- Terry Pratchett
 
 The previous chapters explained how we can use the command line
 to do all of the things we can do with a GUI,
 and how to combine commands in new ways using pipes and redirection.
 This chapter extends those ideas to show
 how we can create new tools by saving commands in files
-and how to use a more powerful version of \gref{wildcards}{wildcard}\index{regular expression!relation to wildcard}
+and how to use a more powerful version of wildcards - *regular expressions*
 to extract data from files.
 
 We'll be continuing to work in the `zipf` project,
@@ -33,20 +32,23 @@ zipf/
 > You may have additional files
 > if you worked through all of the exercises in the previous chapter.
 > Feel free to delete them or move them to a separate directory.
-> If you have accidentally deleted files you need,
-> you can download them again by following the instructions in Section \@ref(getting-started-download-data).
+> If you have accidentally deleted files you need and you cloned this repository, 
+> you can revert changes under a given subdirectory using - 
+> ```bash
+> git checkout -- .
+> ```
 
-## Creating New Commands {#bash-advanced-script}
+## Creating New Commands
 
 Loops let us run the same commands many times,
 but we can go further and save commands in files
 so that we can repeat complex operations with a few keystrokes.
 For historical reasons,
-a file full of shell commands is usually called a \gref{shell script}{shell_script},\index{shell script}
+a file full of shell commands is usually called a *shell script*, 
 but it is really just another kind of program.
 
 Let's start by creating a new directory for our runnable programs called `bin/`,
-consistent with the project structure described in Section \@ref(getting-started-organize).
+consistent with the project structure shown above.
 
 ```bash
 $ cd ~/zipf
@@ -80,7 +82,7 @@ but in this case we are putting the command in a file rather than running it imm
 > and sometimes isn't shown by coding tools,
 > it does make it easier to view and modify scripts.
 > When you are copying code from this book,
-> remember to add an empty line at the end!\index{whitespace}
+> remember to add an empty line at the end!
 
 Once we have added this line,
 we can save the file with <kbd>Ctrl</kbd>+<kbd>O</kbd>
@@ -128,8 +130,8 @@ $ bash book_summary.sh | wc -l
 ```
 
 What if we want our script to print the name of the book's author?
-The command `grep`\index{grep}\index{Unix commands!grep} finds and prints lines that match a pattern.
-We'll learn more about `grep` in Section \@ref(bash-advanced-grep),
+The command `grep` ([man page](https://www.linux.org/docs/man1/grep.html)) finds and prints lines that match a pattern.
+We'll learn more about `grep` in Section [Finding Things in Files](3-Bash-Advanced#finding-things-in-files),
 but for now we can edit the script:
 
 ```bash
@@ -169,13 +171,13 @@ $ bash book_summary.sh | wc -w
       3
 ```
 
-## Making Scripts More Versatile {#bash-advanced-params}
+## Making Scripts More Versatile
 
 Getting the name of the author for only one of the books isn't particularly useful.
 What we really want is a way to get the name of the author from any of our files.
 Let's edit `book_summary.sh` again
 and replace `../data/moby_dick.txt` with
-a special variable `$1`.\index{shell script!arguments}\index{\$1, \$2, etc. (in shell script)}\index{arguments (of shell script)}
+a special variable `$1`.
 Once our change is made,
 `book_summary.sh` should contain:
 
@@ -207,7 +209,7 @@ Author: Mary Wollstonecraft (Godwin) Shelley
 
 Our small script is now doing something useful,
 but it may take the next person who reads it a moment to figure out exactly what.
-We can improve our script by adding \gref{comments}{comment} at the top:\index{comments!in shell script}
+We can improve our script by adding *comments* at the top:
 
 ```text
 # Get author information from a Project Gutenberg eBook.
@@ -251,7 +253,7 @@ $ bash book_summary.sh ../data/frankenstein.txt Release
 Release Date: June 17, 2008 [EBook #84]
 ```
 
-## Turning Interactive Work into a Script {#bash-advanced-capture}
+## Turning Interactive Work into a Script
 
 Suppose we have just run a series of commands that did something useful,
 such as summarizing all books in a given directory:
@@ -307,13 +309,13 @@ This is how we usually develop shell scripts:
 run commands interactively a few times to make sure they are doing the right thing,
 then save our recent history to a file and turn that into a reusable script.
 
-## Finding Things in Files {#bash-advanced-grep}
+## Finding Things in Files
 
 We can use `head` and `tail` to select lines from a file by position,
 but we also often want to select lines that contain certain values.
-This is called \gref{filtering}{filter},\index{filter (in Unix shell)}
-and we usually do it in the shell with the command `grep`\index{grep}\index{Unix commands!grep}
-that we briefly met in Section \@ref(bash-advanced-script).
+This is called *filtering*
+and we usually do it in the shell with the command `grep` ([man page](https://www.linux.org/docs/man1/grep.html))
+that we briefly met in Section [Creating New Commands](#creating-new-commands)
 Its name is an acronym of "global regular expression print,"
 which was a common sequence of operations in early Unix text editors.
 
@@ -396,8 +398,6 @@ that I had a country walk on Thursday and came home in a dreadful
 "It is simplicity itself," said he; "my eyes tell me that on the
 on the right side of his top-hat to show where he has secreted
 ```
-
-\newpage
 
 What if we want to search for a phrase rather than a single word?
 
@@ -509,7 +509,7 @@ $ grep -i -n -v the data/sherlock_holmes.txt | head -n 5
 8:
 ```
 
-As we learned in Section \@ref(bash-basics-navigate),
+As we learned in [Bash Basics](1-Bash-Basics),
 we can write this command as `grep -inv`,
 but probably shouldn't for the sake of readability.
 
@@ -572,10 +572,10 @@ A detailed guide of regular expressions is outside the scope of this book,
 but a wide range of tutorials are available online,
 and @Goyv2012 is a useful companion if you need to go further.
 
-## Finding Files {#bash-advanced-find}
+## Finding Files
 
 While `grep` finds things in files,
-the `find` command finds files themselves.\index{find}\index{Unix commands!find}
+the `find` ([man page](https://www.linux.org/docs/man1/find.html)) command finds files themselves.
 It also has a lot of options,
 but unlike most Unix commands they are written as full words
 rather than single-letter abbreviations.
@@ -730,8 +730,8 @@ $ wc -l $(find . -name "*.txt")
 ```
 
 When the shell executes our command,
-it runs whatever is inside `$(...)`\index{Unix shell!command expansion}\index{command expansion (in Unix shell)}\index{\$(...) in Unix shell}
-and then replaces `$(...)` with that command's output.
+it runs whatever is inside `$(...)`
+and then replaces `$(...)` with that command's output; this is termed *command expansion*.
 Since the output of `find` is the paths to our text files,
 the shell constructs the command:
 
@@ -773,7 +773,7 @@ Shelley
 ./data/jane_eyre.txt:Author: Charlotte Bronte
 ```
 
-We can also use `$(...)` expansion to create a list of filenames to use in a loop:\index{loop (in Unix shell)!using command expansion}
+We can also use `$(...)` expansion to create a list of filenames to use in a loop:
 
 ```bash
 $ for file in $(find . -name "*.txt")
@@ -795,16 +795,15 @@ $ find . -name "*.bak"
 ./data/sherlock_holmes.txt.bak
 ```
 
-## Configuring the Shell {#bash-advanced-vars}
-
-As Section \@ref(bash-tools-loops) explained,
+## Configuring the Shell
+As the the "Bash Tools" chapter explained,
 the shell is a program,
 and it has variables like any other program.
 Some of those variables control the shell's operations;
 by changing their values
 we can change how the shell and other programs behave.
 
-Let's run the command `set`\index{set (in Unix shell)}\index{Unix commands!set}
+Let's run the command `set` ([man page](https://ss64.com/bash/set.html))
 and look at some of the variables the shell defines:
 
 ```bash
@@ -836,7 +835,7 @@ but if we don't give it any arguments,
 the command might as well show us things we *could* set.
 
 By convention,
-\gref{shell variables}{shell_variable}\index{variable (in Unix shell)}\index{shell variable} that are always present have upper-case names.
+*shell variables* that are always present have upper-case names.
 All shell variables' values are strings,
 even those (such as `UID`) that look like numbers.
 It's up to programs to convert these strings to other types when necessary.
@@ -844,13 +843,13 @@ For example,
 if a program wanted to find out how many processors the computer had,
 it would convert the value of `NUMBER_OF_PROCESSORS` from a string to an integer.
 
-Similarly, some variables (like `PATH`) store lists of values.\index{PATH variable (in Unix shell)}\index{Unix shell!PATH variable}
+Similarly, some variables (like `PATH`) store lists of values.
 In this case, the convention is to use a colon ':' as a separator.
 If a program wants the individual elements of such a list,
 it must split the variable's value into pieces.
 
 Let's have a closer look at `PATH`.
-Its value defines the shell's \gref{search path}{search_path},
+Its value defines the shell's *search path*,
 which is the list of directories that the shell looks in for programs
 when we type in a command name without specifying exactly where it is.
 For example,
@@ -912,9 +911,7 @@ $ echo $HOME
 /Users/amira
 ```
 
-\newpage
-
-As with loop variables (Section \@ref(bash-tools-loops)),
+As with loop variables,
 the dollar sign before the variable names tells the shell
 that we want the variable's value.
 This works just like wildcard expansion---the shell replaces
@@ -923,7 +920,7 @@ Thus,
 `echo $HOME` becomes `echo /Users/amira`,
 which displays the right thing.
 
-Creating a variable is easy:\index{shell variable!creating}
+Creating a variable is easy: 
 we assign a value to a name using "=",
 putting quotes around the value if it contains spaces or special characters:
 
@@ -948,7 +945,8 @@ Information Science
 ```
 
 If we want to set some variables automatically every time we run a shell,
-we can put commands to do this in a file called `.bashrc` in our home directory.\index{.bashrc file (in Unix shell)}\index{Unix shell!.bashrc file}
+we can put commands to do this in a file called `.bashrc` in our home directory.
+
 For example,
 here are two lines in `/Users/amira/.bashrc`:
 
@@ -961,7 +959,7 @@ export BACKUP_DIR=$TEMP_DIR/backup
 These three lines create the variables `DEPARTMENT`,
 `TEMP_DIR`,
 and `BACKUP_DIR`,
-and \gref{export}{export_variable}\index{shell variable!exporting} them so that any programs the shell runs can see them as well.
+and *export* them so that any programs the shell runs can see them as well.
 Notice that `BACKUP_DIR`'s definition relies on the value of `TEMP_DIR`,
 so that if we change where we put temporary files,
 our backups will be relocated automatically.
@@ -1012,8 +1010,8 @@ by searching online for "sample bashrc".
 While searching for additional aliases,
 you're likely to encounter references to other common shell features to customize,
 such as the color of your shell's background and text.
-As mentioned in Chapter \@ref(bash-basics),
-another important feature to consider customizing is your shell prompt.\index{prompt (in Unix shell)}\index{Unix shell!prompt}
+As mentioned in the Bash Basics Chapter,
+another important feature to consider customizing is your shell prompt.
 In addition to a standard symbol (like `$`),
 your computer may include other information as well,
 such as the working directory, username, and/or date/time.
@@ -1031,7 +1029,7 @@ This changes the prompt to include your username and current working directory:
 amira ~/Desktop $
 ```
 
-## Summary {#bash-advanced-summary}
+## Summary
 
 As powerful as the Unix shell is,
 it does have its shortcomings:
@@ -1049,13 +1047,13 @@ If you would like to go further,
 @Ray2014 is an excellent general introduction,
 while @Jans2014 looks specifically at how to process data on the command line.
 
-## Exercises {#bash-advanced-exercises}
+## Exercises
 
 As with the previous chapter,
 extra files and directories created during these exercises
 may need to be removed when you are done.
 
-### Cleaning up {#bash-advanced-ex-cleaning-up}
+### Cleaning up
 
 As we have gone through this chapter,
 we have created several files that we won't need again.
@@ -1072,8 +1070,7 @@ $ rm bin/summarize_all_books.sh
 $ rm -r results
 ```
 
-### Variables in shell scripts {#bash-advanced-ex-script-variables}
-
+### Variables in shell scripts
 Imagine you have a shell script called `script.sh` that contains:
 
 ```bash
@@ -1095,8 +1092,7 @@ Which of the following outputs would you expect to see?
 3. The first and the last line of each file in the `data` directory
 4. An error because of the quotes around `*.txt`
 
-### Find the longest file with a given extension {#bash-advanced-ex-longest-with-extension}
-
+### Find the longest file with a given extension
 Write a shell script called `longest.sh` that takes the name of a
 directory and a filename extension as its arguments, and prints
 out the name of the file with the most lines in that directory
@@ -1109,8 +1105,7 @@ $ bash longest.sh data/ txt
 would print the name of the `.txt` file in `data` that has
 the most lines.
 
-### Script reading comprehension {#bash-advanced-ex-reading-scripts}
-
+### Script reading comprehension 
 For this question, consider your `data` directory once again.
 Explain what each of the following three scripts would do when run as
 `bash script1.sh *.txt`, `bash script2.sh *.txt`, and `bash script3.sh *.txt` respectively.
@@ -1135,7 +1130,7 @@ echo $@.txt
 
 (You may need to search online to find the meaning of `$@`.)
 
-### Using `grep` {#bash-advanced-ex-using-grep}
+### Using `grep`
 
 Assume the following text from *The Adventures of Sherlock Holmes*
 is contained in a file called `excerpt.txt`:
@@ -1158,16 +1153,15 @@ and predominates the whole of her sex. It was not that he felt
 3. `grep -w "he" excerpt.txt`
 4. `grep -i "he" excerpt.txt`
 
-### Tracking publication years {#bash-advanced-ex-year-script}
-
-In Exercise \@ref(bash-tools-ex-pipe-construction)
+### Tracking publication years
+In the exercise from the previous chapter on pipe construction,
 you examined code that extracted the publication year from a list of book titles.
 Write a shell script called `year.sh` that takes any number of
 filenames as command-line arguments,
 and uses a variation of the code you used earlier to print a list
 of the unique publication years appearing in each of those files separately.
 
-### Counting names {#bash-advanced-ex-sense-sensibility}
+### Counting names
 
 You and your friend have just finished reading *Sense and Sensibility*
 and are now having an argument.
@@ -1187,7 +1181,7 @@ people choose solutions based on readability,
 speed,
 and what commands they are most familiar with.
 
-### Matching and subtracting {#bash-advanced-ex-match-subtract}
+### Matching and subtracting
 
 Assume you are in the root directory of the `zipf` project.
 Which of the following commands will find all files in `data` whose names end in `e.txt`,
@@ -1198,16 +1192,14 @@ but do *not* contain the word `machine`?
 3.  `grep -v "machine" $(find data -name '*e.txt')`
 4.  None of the above.
 
-### `find` pipeline reading comprehension {#bash-advanced-ex-reading-find}
-
+### `find` pipeline reading comprehension 
 Write a short explanatory comment for the following shell script:
 
 ```bash
 wc -l $(find . -name '*.dat') | sort -n
 ```
 
-### Finding files with different properties {#bash-advanced-ex-find-tests}
-
+### Finding files with different properties 
 The `find` command can be given criteria called "tests"
 to locate files with specific attributes,
 such as creation time, size, or ownership.
@@ -1217,7 +1209,7 @@ to find all files in or below your Desktop directory
 that are owned by you and were modified in the last 24 hours.
 Explain why the value for `-mtime` needs to be negative.
 
-## Key Points {#bash-advanced-keypoints}
+## Key Points
 
 -   Save commands in files (usually called *shell scripts* for re-use.
 -   `bash filename` runs the commands saved in a file.

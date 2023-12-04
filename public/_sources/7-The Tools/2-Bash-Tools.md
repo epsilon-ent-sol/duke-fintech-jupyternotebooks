@@ -54,20 +54,19 @@ We can check by eye when there are only seven files,
 but what if there were eight thousand?
 
 Our first step toward a solution is to run this command:
-
 ```bash
 $ wc -l *.txt > lengths.txt
 ```
 
 The greater-than symbol `>` tells the shell
-to \gref{redirect}{redirection} the command's output to a file instead of printing it.\index{redirection (in Unix shell)}\index{Unix shell!redirection}
+to *redirect* the command's output to a file instead of printing it.
 Nothing appears on the screen;
 instead,
 everything that would have appeared has gone into the file `lengths.txt`.
 The shell creates this file if it doesn't exist,
 or overwrites it if it already exists.
 
-We can print the contents of `lengths.txt` using `cat`,\index{Unix commands!cat}
+We can print the contents of `lengths.txt` using `cat` ([man page](https://www.linux.org/docs/man1/cat.html)),
 which is short for con**cat**enate
 (because if we give it the names of several files
 it will print them all in order):
@@ -87,9 +86,7 @@ $ cat lengths.txt
   96855 total
 ```
 
-We can now use `sort` to sort the lines in this file:
-
-\newpage
+We can now use `sort` ([man page](https://www.linux.org/docs/man1/sort.html)) to sort the lines in this file:
 
 ```bash
 $ sort -n lengths.txt
@@ -146,7 +143,7 @@ rm lengths.txt sorted-lengths.txt
 ```
 
 We can produce the same result more safely and with less typing
-using a \gref{pipe}{pipe_shell}:\index{pipe (in Unix shell)}\index{Unix shell!pipe}
+using a *pipe*:
 
 ```bash
 $ wc -l *.txt | sort -n
@@ -168,22 +165,19 @@ tells the shell that we want to use the output of the command on the left
 as the input to the command on the right.
 
 Running a command with a file as input has a clear flow of information:
-the command performs a task on that file and prints the output to the screen
-(Figure \@ref(fig:bash-tools-pipe)a).
+the command performs a task on that file and prints the output to the screen (see part part b below).
 When using pipes, however,
 the information flows differently after the first (upstream) command.
 The downstream command doesn't read from a file.
 Instead,
-it reads the output of the upstream command
-(Figure \@ref(fig:bash-tools-pipe)b).
+it reads the output of the upstream command (See part b).
 
-```{r bash-tools-pipe, echo=FALSE, fig.cap="Piping commands.", out.width="80%"}
-knitr::include_graphics("figures/bash-tools/pipe.png")
-```
+![](images/bash-tools/pipe.png)
+
 
 We can use `|` to build pipes of any length.
 For example,
-we can use the command `head` to get just the first three lines of sorted data,\index{Unix commands!head}
+we can use the command `head` ([man page](https://www.linux.org/docs/man1/head.html)) to get just the first three lines of sorted data,
 which shows us the three shortest books:
 
 ```bash
@@ -216,7 +210,7 @@ just as we have:
 by starting with a single command and adding others one by one,
 checking the output after each change.
 The shell makes this easy
-by letting us move up and down in our \gref{command history}{command_history}
+by letting us move up and down in our *command history*
 with the <kbd>↑</kbd> and <kbd>↓</kbd> keys.
 We can also edit old commands to create new ones,
 so a very common sequence is:
@@ -228,14 +222,14 @@ so a very common sequence is:
 -   Use <kbd>↑</kbd> to bring it up again.
 -   And so on.
 
-## How Pipes Work {#bash-tools-stdio}
+## How Pipes Work
 
 In order to use pipes and redirection effectively,
 we need to know a little about how they work.
-When a computer runs a program---any program---it creates a \gref{process}{process} in memory\index{process}
+When a computer runs a program---any program---it creates a *process* in memory
 to hold the program's instructions and data.
-Every process in Unix has an input channel called \gref{standard input}{stdin}\index{standard input}\index{stdin}
-and an output channel called \gref{standard output}{stdout}.\index{standard output}\index{stdout}
+Every process in Unix has an input channel called *standard input* (stdin)
+and an output channel called *standard output* (stdout).
 (By now you may be surprised that their names are so memorable,
 but don't worry:
 most Unix programmers call them "stdin" and "stdout",
@@ -247,15 +241,13 @@ it runs inside a process.
 Under normal circumstances its standard input is connected to our keyboard
 and its standard output to our screen,
 so it reads what we type
-and displays its output for us to see (Figure \@ref(fig:bash-tools-stdio)a).
+and displays its output for us to see (a).
 When we tell the shell to run a program,
 it creates a new process
 and temporarily reconnects the keyboard and stream
-to that process's standard input and output (Figure \@ref(fig:bash-tools-stdio)b).
+to that process's standard input and output (b).
 
-```{r bash-tools-stdio, echo=FALSE, fig.cap="Standard I/O.", out.width="80%"}
-knitr::include_graphics("figures/bash-tools/standard-io.png")
-```
+![](images/bash-tools/standard-io.png)
 
 If we provide one or more files for the command to read,
 as with `sort lengths.txt`,
@@ -285,12 +277,12 @@ two
 ```
 
 Redirection with `>` tells the shell to connect the program's standard output to a file
-instead of the screen (Figure \@ref(fig:bash-tools-stdio)c).
+instead of the screen (see c in the above figure).
 
 When we create a pipe like `wc *.txt | sort`,
 the shell creates one process for each command so that `wc` and `sort` will run simultaneously,
 and then connects the standard output of `wc` directly to the standard input of `sort`
-(Figure \@ref(fig:bash-tools-stdio)d).
+(see d in the above figure).
 
 `wc` doesn't know whether its output is going to the screen,
 another program,
@@ -332,10 +324,8 @@ it just knows that it has to read, sort, and print.
 > We can also use this to interrupt programs that are taking a long time to run
 > or are trying to connect to a website that isn't responding.
 
-\newpage
-
 Just as we can redirect standard output with `>`,
-we can connect standard input to a file using `<`.\index{redirection (in Unix shell)}
+we can connect standard input to a file using `<`.
 In the case of a single file,
 this has the same effect as providing the file's name to the `wc` command:
 
@@ -379,16 +369,15 @@ cat: all.txt: No such file or directory
 ```
 
 Instead,
-every process has a second output channel called \gref{standard error}{stderr}
-(or \gref{stderr}{stderr}).\index{standard error}\index{stderr}
+every process has a second output channel called *standard error* (stderr).
 Programs use it for error messages
 so that their attempts to tell us something has gone wrong don't vanish silently into an output file.
 There are ways to redirect standard error,
 but doing so is almost always a bad idea.
 
-## Repeating Commands on Many Files {#bash-tools-loops}
+## Repeating Commands on Many Files
 
-A loop is a way to repeat a set of commands for each item in a list.\index{loop (in Unix shell)}
+A loop is a way to repeat a set of commands for each item in a list.
 We can use them to build complex workflows out of simple pieces,
 and (like wildcards)
 they reduce the typing we have to do and the number of mistakes we might make.
@@ -485,7 +474,6 @@ Latest Update:
 Language: English
 ```
 
-\newpage
 
 Let's try this instead:
 
@@ -523,7 +511,7 @@ so we will break it down into pieces:
 1.  The keywords `for`, `in`, `do`, and `done` create the loop,
     and must always appear in that order.
 
-2.  `filename` is a variable just like a variable in Python.\index{variable (in Unix shell)}\index{shell variable}
+2.  `filename` is a *variable* just like a variable in Python.
     At any moment it contains a value,
     but that value can change over time.
 
@@ -534,7 +522,7 @@ so we will break it down into pieces:
     the first time around the loop
     and `sherlock_holmes.txt` the second time.
 
-4.  The commands that the loop executes are called the \gref{body}{loop_body} of the loop\index{loop (in Unix shell)!loop body}
+4.  The commands that the loop executes are called the *body* of the loop
     and appear between the keywords `do` and `done`.
     Those commands use the current value of the variable `filename`,
     but to get it,
@@ -544,8 +532,8 @@ so we will break it down into pieces:
     that is actually called `filename`.
 
 5.  The shell prompt changes from `$`
-    to a \gref{continuation prompt}{continuation_prompt} `>`
-    as we type in our loop\index{continuation prompt}\index{prompt (in Unix shell)!continuation}
+    to a *continuation prompt* `>`
+    as we type in our loop
     to remind us that we haven't finished typing a complete command yet.
     We don't type the `>`,
     just as we don't type the `$`.
@@ -554,7 +542,7 @@ so we will break it down into pieces:
 
 > **Continuation Prompts May Differ Too**
 >
-> As mentioned in Chapter \@ref(bash-basics),
+> As mentioned in Chapter [The Basics of the Unix Shell](1-Bash-Basics),
 > there is variation in how different shells look and operate.
 > If you noticed the second, third, and fourth code lines
 > in your for loop were prefaced with `for`,
@@ -593,7 +581,7 @@ Latest Update:
 Language: English
 ```
 
-## Variable Names {#bash-tools-meaningless}
+## Variable Names
 
 We should always choose meaningful names for variables,
 but we should remember that those names don't mean anything to the computer.
@@ -623,13 +611,13 @@ Programs are only useful if people can understand them,
 so meaningless names like `x` and misleading names like `username`
 increase the odds of misunderstanding.
 
-## Redoing Things {#bash-tools-history}
+## Redoing Things
 
 Loops are useful if we know in advance what we want to repeat,
 but we can also repeat commands that we have run recently.
 One way is to use <kbd>↑</kbd> and <kbd>↓</kbd>
 to go up and down in our command history as described earlier.
-Another is to use `history`\index{history (in Unix shell)}\index{Unix commands!history}
+Another is to use `history` ([man page](https://ss64.com/bash/history.html))
 to get a list of the last few hundred commands we have run:
 
 ```bash
@@ -692,7 +680,7 @@ done
 This is fairly readable,
 though it becomes more challenging if our for loop includes multiple commands.
 For example,
-we may choose to include the `echo` command,
+we may choose to include the `echo` ([man page](https://www.linux.org/docs/man1/echo.html)) command,
 which prints its arguments to the screen,
 so we can keep track of progress or for debugging.
 Compare this:
@@ -726,7 +714,7 @@ both the original command prompt (`$`) and the continuation prompt (`>`)
 indicate the code is on separate lines;
 the absence of either in shell commands indicates it is a single line of code.
 
-## Creating New Filenames Automatically {#bash-tools-autoname}
+## Creating New Filenames Automatically
 
 Suppose we want to create a backup copy of each book whose name ends in "e".
 If we don't want to change the files' names,
@@ -806,29 +794,29 @@ $ ls ../backup
 jane_eyre.txt.bak  time_machine.txt.bak
 ```
 
-## Summary {#bash-tools-summary}
+## Summary
 
 The shell's greatest strength is the way it combines a few powerful ideas with pipes and loops.
 The next chapter will show how we can make our work more reproducible
 by saving commands in files that we can run over and over again.
 
-## Exercises {#bash-tools-exercises}
+## Exercises
 
 The exercises below involve creating and moving new files,
 as well as considering hypothetical files.
 Please note that if you create or move any files or directories in your Zipf's Law project,
 you may want to reorganize your files following the outline at the beginning of the next chapter.
-If you accidentally delete necessary files,
-you can start with a fresh copy of the data files
-by following the instructions in Section \@ref(getting-started-download-data).
+If you accidentally delete necessary files and have cloned the book from the git repository, you can revert changes under a given subdirectory using - 
+```bash
+git checkout -- .
+```
+The `.` specifies the current directory of the shell session.
 
-### What does `>>` mean? {#bash-tools-ex-redirect-append}
+### What does `>>` mean?
 
 We have seen the use of `>`, but there is a similar operator `>>` which works slightly differently.
 We'll learn about the differences between these two operators by printing some strings.
 We can use the `echo` command to print strings as shown below:
-
-\newpage
 
 ```bash
 $ echo The echo command prints text
@@ -852,7 +840,7 @@ $ echo hello >> testfile02.txt
 
 Hint: Try executing each command twice in a row and then examining the output files.
 
-### Appending data {#bash-tools-ex-append-data}
+### Appending data
 
 Given the following commands,
 what will be included in the file `extracted.txt`:
@@ -867,7 +855,7 @@ $ tail -n 2 dracula.txt >> extracted.txt
 3. The first three lines and the last two lines of `dracula.txt`
 4. The second and third lines of `dracula.txt`
 
-### Piping commands {#bash-tools-ex-piping}
+### Piping commands
 
 In our current directory, we want to find the 3 files which have the least number of
 lines. Which command listed below would work?
@@ -877,9 +865,9 @@ lines. Which command listed below would work?
 3. `wc -l * | head -n 3 | sort -n`
 4. `wc -l * | sort -n | head -n 3`
 
-### Why does `uniq` only remove adjacent duplicates? {#bash-tools-ex-uniq-adjacent}
+### Why does `uniq` only remove adjacent duplicates?
 
-The command `uniq` removes adjacent duplicated lines from its input.
+The command `uniq` ([man page](https://www.linux.org/docs/man1/uniq.html)) removes adjacent duplicated lines from its input.
 Consider a hypothetical file `genres.txt` containing the following data:
 
 ```text
@@ -905,7 +893,7 @@ Why do you think `uniq` only removes *adjacent* duplicated lines?
 (Hint: think about very large datasets.) What other command could
 you combine with it in a pipe to remove all duplicated lines?
 
-### Pipe reading comprehension {#bash-tools-ex-reading-pipes}
+### Pipe reading comprehension
 
 A file called `titles.txt` contains a list of book titles and publication years:
 
@@ -929,7 +917,7 @@ $ cat titles.txt | head -n 5 | tail -n 3 | sort -r > final.txt
 
 Hint: build the pipeline up one command at a time to test your understanding
 
-### Pipe construction {#bash-tools-ex-pipe-construction}
+### Pipe construction
 
 For the file `titles.txt` from the previous exercise, consider the following command:
 
@@ -937,9 +925,9 @@ For the file `titles.txt` from the previous exercise, consider the following com
 $ cut -d , -f 2 titles.txt
 ```
 
-What does the `cut` command (and its options) accomplish?
+What does the `cut` ([man page](https://www.linux.org/docs/man1/cut.html)) command (and its options) accomplish?
 
-### Which pipe? {#bash-tools-ex-which-pipe}
+### Which pipe?
 
 Consider the same `titles.txt` from the previous exercises.
 
@@ -955,7 +943,7 @@ a table that shows the total count of each publication year in the file?
 4.  `cut -d, -f 2 titles.txt | sort | uniq -c`
 5.  `cut -d, -f 2 titles.txt | sort | uniq -c | wc -l`
 
-### Doing a dry run {#bash-tools-ex-loop-dry-run}
+### Doing a dry run
 
 A loop is a way to do many things at once---or to make many mistakes at
 once if it does the wrong thing. One way to check what a loop *would* do
@@ -991,7 +979,7 @@ $ for file in *.txt
 > done
 ```
 
-### Variables in loops {#bash-tools-ex-loop-variables}
+### Variables in loops
 
 Given the files in `data/`,
 what is the output of the following code?
@@ -1014,7 +1002,7 @@ $ for datafile in *.txt
 
 Why do these two loops give different outputs?
 
-### Limiting sets of files {#bash-tools-ex-limiting-file-sets}
+### Limiting sets of files
 
 What would be the output of running the following loop in your `data/` directory?
 
@@ -1034,7 +1022,7 @@ $ for filename in *d*
 > done
 ```
 
-### Saving to a file in a loop {#bash-tools-ex-loop-save}
+### Saving to a file in a loop
 
 Consider running the following loop in the  `data/` directory:
 
@@ -1055,9 +1043,7 @@ for book in *.txt
 > done
 ```
 
-\newpage
-
-### Why does `history` record commands before running them? {#bash-tools-ex-history-order}
+### Why does `history` record commands before running them?
 
 If you run the command:
 
@@ -1070,7 +1056,24 @@ the shell has added `history` to the command log before actually
 running it. In fact, the shell *always* adds commands to the log
 before running them. Why do you think it does this?
 
-## Key Points {#bash-tools-keypoints}
+## Key Points 
+-   `cat` displays the contents of its inputs.
+-   `head` displays the first few lines of its input.
+-   `tail` displays the last few lines of its input.
+-   `sort` sorts its inputs.
+-   Use the up-arrow key to scroll up through previous commands to edit and repeat them.
+-   Use `history` to display recent commands and `!number` to repeat a command by number.
+-   Every process in Unix has an input channel called \gref{standard input}{stdin}
+    and an output channel called \gref{standard output}{stdin}.
+-   `>` redirects a command's output to a file, overwriting any existing content.
+-   `>>` appends a command's output to a file.
+-   `<` operator redirects input to a command.
+-   A \gref{pipe}{pipe_shell} `|` sends the output of the command on the left to the input of the command on the right.
+-   A `for` loop repeats commands once for every thing in a list.
+-   Every `for` loop  must have a variable to refer to the thing it is currently operating on
+    and a \gref{body}{loop_body} containing commands to execute.
+-   Use `$name` or `${name}` to get the value of a variable.
 
-```{r, child="keypoints/bash-tools.md"}
-```
+## Acknowledgments and License
+This section has largely been taken from
+[Research Software Engineering with Python: Building Software that Makes Research Possible](https://merely-useful.tech/py-rse/) [github](https://github.com/merely-useful/py-rse) by  Damien Irving, Kate Hertweck, Luke Johnston, Joel Ostblom, Charlotte Wickham, and Greg Wilson under at a [Creative Commons Attribution 4.0 International License (CC-BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
