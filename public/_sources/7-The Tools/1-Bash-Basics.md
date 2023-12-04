@@ -2,7 +2,7 @@
 
 > Ninety percent of most magic merely consists of knowing one extra fact.
 >
-> --- Terry Pratchett\index{Pratchett, Terry}
+> --- Terry Pratchett
 
 Computers do four basic things:
 store data,
@@ -61,9 +61,19 @@ or how they do what they do.
 > the most recent versions of MacOS use a shell called the [Z Shell](https://en.wikipedia.org/wiki/Z_shell) or `zsh`;
 > we will point out a few differences as we go along.
 
-TODO: Add note / link to 
-- install WSL for Windows / access the terminal on MacOS
-- Also explain how to access the terminal in Jupyter lab
+The following pages document how to install and configure your local environment so you can follow along with this book.
+- [Install MacOS Envrionment](../0-Preliminaries/02-MacOS_Installation)
+- [Install Windows Subsystem for Linux](../0-Preliminaries/03-Windows_Installation) 
+
+If you are readying this from with JupyterLab, you can launFrom JupyterLab, you can 
+open a launcher tab (click on the `+` sign on the right side of the tabs). Then
+click on the `Terminal` icon under the "Other" section.
+
+<img src="images/bash-basics/jupyter-lab-launcher.png" width="500"/>
+
+This will open a new tab that will look like - 
+
+![](images/bash-basics/jjupyter-lab-terminal.png)
 
 ## Exploring Files and Directories
 

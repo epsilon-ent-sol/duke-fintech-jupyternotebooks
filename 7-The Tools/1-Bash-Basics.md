@@ -2,7 +2,7 @@
 
 > Ninety percent of most magic merely consists of knowing one extra fact.
 >
-> --- Terry Pratchett\index{Pratchett, Terry}
+> --- Terry Pratchett
 
 Computers do four basic things:
 store data,
@@ -61,9 +61,19 @@ or how they do what they do.
 > the most recent versions of MacOS use a shell called the [Z Shell](https://en.wikipedia.org/wiki/Z_shell) or `zsh`;
 > we will point out a few differences as we go along.
 
-TODO: Add note / link to 
-- install WSL for Windows / access the terminal on MacOS
-- Also explain how to access the terminal in Jupyter lab
+The following pages document how to install and configure your local environment so you can follow along with this book.
+- [Install MacOS Envrionment](../0-Preliminaries/02-MacOS_Installation)
+- [Install Windows Subsystem for Linux](../0-Preliminaries/03-Windows_Installation) 
+
+If you are readying this from with JupyterLab, you can launFrom JupyterLab, you can 
+open a launcher tab (click on the `+` sign on the right side of the tabs). Then
+click on the `Terminal` icon under the "Other" section.
+
+<img src="images/bash-basics/jupyter-lab-launcher.png" width="500"/>
+
+This will open a new tab that will look like - 
+
+![](images/bash-basics/jjupyter-lab-terminal.png)
 
 ## Exploring Files and Directories
 
@@ -83,8 +93,7 @@ different shells may use a different symbol:
 in particular,
 the `zsh` shell, which is the default on newer versions of MacOS, uses `%`.
 
-TODO: Add link to this section
-As we'll see in Section \@ref(bash-advanced-vars),
+As we'll see in [the section "Configuring the Shell](3-Bash-Advanced#configuring-the-shell-bash-advanced-vars),
 we can customize the prompt to give us more information.
 
 > **Don't Type the Dollar Sign**
@@ -1026,6 +1035,43 @@ $ wc data/*.csv
 wc: data/*.csv: open: No such file or directory
 ```
 
+## Accessing Remote Computers
+To access remote computers (servers) from your current machine, most likely you will use `ssh` ([man page](https://tldr.inbrowser.app/pages/common/ssh)).
+
+```bash
+$ ssh username@remote_host
+```
+
+SSH has the ability to use a number of different authentication methods. While in many cases you can use a password, many other environments require the use of SSH keys pairs.  Under this authentication method, you'll generate an SSH key pair, and provide the "public" portion of the key that will be placed on the server.  As you authentication onto the server, the server issues a challenge to your computer.  Using your local private key, you'll then create a response.  The serve then validates that response came from you by using the public key to validate the response.
+
+To generate an a ssh-key, ues the `ssh-keygen` utility:
+
+```bash
+~$ ssh-keygen
+Generating public/private rsa key pair.
+Enter file in which to save the key (/home/jbs108/.ssh/id_rsa): 
+Created directory '/home/jbs108/.ssh'.
+Enter passphrase (empty for no passphrase): 
+Enter same passphrase again: 
+Your identification has been saved in /home/jbs108/.ssh/id_rsa
+Your public key has been saved in /home/jbs108/.ssh/id_rsa.pub
+The key fingerprint is:
+SHA256:WzuNkQJiT7/nhztRa9dVEjSem+K6Nywt8GZlrE8xdZc jbs108@vcm-27655.vm.duke.edu
+The key's randomart image is:
++---[RSA 3072]----+
+|             .+. |
+|             ..oo|
+|    o o       +E+|
+|   . + o   ... +o|
+|      . S +o+.o..|
+|        .=.**+. .|
+|        oo=X+.   |
+|         oX+*    |
+|         o=X..   |
++----[SHA256]-----+
+```
+Note - you should use a passphrase to protect your private key.  You will usually need to place or send the public key somewhere such that it can be placed on the remote server.
+
 ## Reading the Manual
 
 `wc` displays lines, words, and characters by default,
@@ -1096,12 +1142,24 @@ account):
 wc -m {{file}}
 ```
 
-TODO: INSTALL TLDR LOCALLY
+### Install tldr
+You can also install a local version of tldr.
 
-As the last line suggests,
-all of its examples are in a public GitHub repository
-so that users like you can add the examples you wish it had.
-For more information,
+#### MacOS
+Use brew to install tldr:
+```bash
+brew install tldr
+```
+
+#### Windows Subsystem for Linux
+The following commandes will install the tdlr command and then download the 
+documentation library for the current user.
+```bash
+sudo apt instal tldr
+tldr -u
+```
+
+
 we can search on [Stack Overflow](https://stackoverflow.com/)
 or browse the [GNU manuals](https://www.gnu.org/manual/manual.en.html)
 (particularly those for the [core GNU utilities](https://www.gnu.org/software/coreutils/manual/),
@@ -1127,9 +1185,8 @@ as well as considering hypothetical files.
 Please note that if you create or move any files or directories in your Zipf's Law project,
 you may want to reorganize your files following the outline at the beginning of the next chapter.
 
-TODO: write documentiation explaining 
-how to get to the data files in the data directory
-and then downloading into a directory.
+Note: The `zipf` directory should be available in the `projects` subdirectory that contains this
+notebook if you cloned the git repository for this book.
 
 
 ### Exploring more `ls` flags

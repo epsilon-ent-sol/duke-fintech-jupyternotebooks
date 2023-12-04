@@ -212,6 +212,8 @@ const thebe_selector_output = ".output, .cell_output"
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">The Tools</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../7-The%20Tools/1-Bash-Basics.html">The Basics of the Unix Shell</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../7-The%20Tools/2-Bash-Tools.html">Building Tools with the Unix Shell</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../7-The%20Tools/3-Bash-Advanced.html">Going Further with the Unix Shell {#bash-advanced}</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendix</span></p>
 <ul class="nav bd-sidenav">
@@ -489,7 +491,7 @@ document.write(`
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2023-11-26
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2023-12-03
 2005-10-05
 2022-06-29
 2021-12-02
@@ -512,7 +514,7 @@ Maximum date: 9999-12-31
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;class &#39;datetime.timedelta&#39;&gt;
-510 days, 0:00:00
+517 days, 0:00:00
 </pre></div>
 </div>
 </div>
@@ -553,15 +555,15 @@ Maximum date: 9999-12-31
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;class &#39;datetime.time&#39;&gt;
-Current time: 20:33:14.181380
+Current time: 13:44:05.705517
 23:04:30
 11:05:24.123456
 Minimum time: 00:00:00
 Maximum time: 23:59:59.999999
-hour: 20
-minute: 33
-second: 14
-microsecond: 181380
+hour: 13
+minute: 44
+second: 5
+microsecond: 705517
 </pre></div>
 </div>
 </div>
@@ -604,13 +606,13 @@ hour = 17
 minute = 10
 timestamp = 1417212630.34238
 
-2023-11-26T20:33:14.184508
-2023-11-27T01:33:14.184535
+2023-12-03T13:44:05.708671
+2023-12-03T18:44:05.708701
 
 2022-06-30T20:19:56+05:00
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/f0/69wncpqd02s3j1r_z5sfddd00000gq/T/ipykernel_34200/2957373874.py:12: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/f0/69wncpqd02s3j1r_z5sfddd00000gq/T/ipykernel_39789/2957373874.py:12: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   utcnow = dt.datetime.utcnow()
 </pre></div>
 </div>
@@ -642,7 +644,7 @@ Type: &lt;class &#39;datetime.timezone&#39;&gt;
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2023-11-27 01:33:14.189609+00:00
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2023-12-03 18:44:05.713580+00:00
 </pre></div>
 </div>
 </div>
@@ -666,10 +668,10 @@ Type: &lt;class &#39;datetime.timezone&#39;&gt;
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2023-11-26 20:33:14.194586-05:00
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2023-12-03 13:44:05.718434-05:00
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/f0/69wncpqd02s3j1r_z5sfddd00000gq/T/ipykernel_34200/1863282035.py:2: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/f0/69wncpqd02s3j1r_z5sfddd00000gq/T/ipykernel_39789/1863282035.py:2: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   print(utc_to_timezone(dt.datetime.utcnow()))
 </pre></div>
 </div>
@@ -691,10 +693,10 @@ Type: &lt;class &#39;datetime.timezone&#39;&gt;
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2023-11-27 09:33:14.201600+08:00
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2023-12-04 02:44:05.725659+08:00
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/f0/69wncpqd02s3j1r_z5sfddd00000gq/T/ipykernel_34200/353357187.py:8: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/f0/69wncpqd02s3j1r_z5sfddd00000gq/T/ipykernel_39789/353357187.py:8: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   print(utc_to_timezone(dt.datetime.utcnow(),hk_tz))
 </pre></div>
 </div>
@@ -719,8 +721,8 @@ Type: &lt;class &#39;datetime.timezone&#39;&gt;
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>difference = 32 days, 1:14:20
-Tomorrow:  2023-11-28 01:33:14.204990+00:00
-Tomorrow:  2023-11-28 01:33:14.205011+00:00
+Tomorrow:  2023-12-04 18:44:05.729087+00:00
+Tomorrow:  2023-12-04 18:44:05.729110+00:00
 </pre></div>
 </div>
 </div>
@@ -738,10 +740,10 @@ Tomorrow:  2023-11-28 01:33:14.205011+00:00
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>11/27/2023, 01:33:14 UTC
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>12/03/2023, 18:44:05 UTC
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/f0/69wncpqd02s3j1r_z5sfddd00000gq/T/ipykernel_34200/1183752382.py:1: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/f0/69wncpqd02s3j1r_z5sfddd00000gq/T/ipykernel_39789/1183752382.py:1: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   utcnow = dt.datetime.utcnow().replace(tzinfo=dt.timezone.utc)
 </pre></div>
 </div>
@@ -898,9 +900,9 @@ Source: <a href='https://docs.python.org/3/library/datetime.html#strftime-and-st
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2023-11-26 20:33:14.223522-05:00
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2023-12-03 13:44:05.747298-05:00
 America/New_York
-2023-11-27 01:33:14.223620+00:00
+2023-12-03 18:44:05.747387+00:00
 </pre></div>
 </div>
 </div>
@@ -953,19 +955,19 @@ America/New_York
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2023-11-26T20:33:14.223522-05:00
-2023-11-28 20:33:14.223522-05:00
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2023-12-03T13:44:05.747298-05:00
+2023-12-05 13:44:05.747298-05:00
 1 week 3 days 5 hours
 dur.weeks: 1
 dur.days: 10
 dur.hours: 5
 245
 1周 3天 5小时
-2023-11-16 15:33:14.223522-05:00
-&lt;Period [2023-11-23 20:33:14.223522-05:00 -&gt; 2023-11-26 20:33:14.223522-05:00]&gt;
+2023-11-23 08:44:05.747298-05:00
+&lt;Period [2023-11-30 13:44:05.747298-05:00 -&gt; 2023-12-03 13:44:05.747298-05:00]&gt;
 259200
 3
-2023-11-20 20:33:14.223522-05:00
+2023-11-27 13:44:05.747298-05:00
 </pre></div>
 </div>
 </div>
@@ -981,10 +983,10 @@ dur.hours: 5
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2023-11-26 20:33:14.232169-05:00
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2023-12-03 13:44:05.756059-05:00
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&#39;2023-11-26 20:33:14-05:00&#39;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&#39;2023-12-03 13:44:05-05:00&#39;
 </pre></div>
 </div>
 </div>
