@@ -1770,3 +1770,7 @@ Describe what is in each of the four repositories involved after each of the ste
 
 ```{r, child="keypoints/git-advanced.md"}
 ```
+
+## Acknowledgments and License
+This section has largely been taken from
+[Research Software Engineering with Python: Building Software that Makes Research Possible](https://merely-useful.tech/py-rse/) [github](https://github.com/merely-useful/py-rse) by  Damien Irving, Kate Hertweck, Luke Johnston, Joel Ostblom, Charlotte Wickham, and Greg Wilson under at a [Creative Commons Attribution 4.0 International License (CC-BY 4.0)](https://creativecommons.org/licenses/by/4.0/).

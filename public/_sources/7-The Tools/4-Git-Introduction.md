@@ -1,17 +1,14 @@
-# Using Git at the Command Line {#git-cmdline}
+# Using Git at the Command Line
 
-> +++ Divide By Cucumber Error. Please Reinstall Universe And Reboot +++
+> Divide By Cucumber Error. Please Reinstall Universe And Reboot
 >
-> --- Terry Pratchett\index{Pratchett, Terry}
+> --- Terry Pratchett
 
-A \gref{version control system}{version_control_system} tracks changes to files\index{version control}
+A *version control system* tracks changes to files
 and helps people share those changes with each other.
 These things can be done by emailing files to colleagues
 or by using Microsoft Word and Google Docs,
 but version control does both more accurately and efficiently.
-Originally developed to support software development,
-over the past fifteen years it has become the cornerstone
-of \gref{reproducible research}{reproducible_research}.\index{reproducible research!version control}
 
 Version control works by storing a master copy of your code in a repository,
 which you can't edit directly.
@@ -20,26 +17,22 @@ edit that code, then commit changes back to the repository.
 In this way, version control records a complete revision history (i.e., of every commit),
 so that you can retrieve and compare previous versions at any time.
 This is useful from an individual viewpoint,
-because you don't need to store multiple (but slightly different) copies of the same script
-(Figure \@ref(fig:git-cmdline-phdcomics)).
+because you don't need to store multiple (but slightly different) copies of the same script.
 It's also useful from a collaboration viewpoint,
 because the system keeps a record of who made what changes and when.
 
-```{r git-cmdline-phdcomics, echo=FALSE, fig.cap="Managing different versions of a file without version control."}
-knitr::include_graphics("figures/git-cmdline/phd-comics.png")
-```
+![](images/git-introduction/phd-comics.png)
 
 There are many different version control systems,
 such as CVS, Subversion, and Mercurial,
-but the most widely used version control system today is \gref{Git}{git}.
-Many people first encounter it through a GUI like [GitKraken][gitkraken]
-or [the RStudio IDE][rstudio-ide].
+but the most widely used version control system today is [Git](https://git-scm.com/).
+Many people first encounter it through a GUI like [GitKraken](https://www.gitkraken.com/)
+or [VS Code](https://code.visualstudio.com/).
 However,
 these tools are actually wrappers around Git's original command-line interface,
 which gives us access to all of Git's features.
-This lesson describes how to perform fundamental operations using that interface;
-Chapter \@ref(git-advanced) then introduces more advanced operations
-that can be used to implement a smoother research workflow.
+This lesson describes how to perform fundamental operations using that interface; the next chapter then introduces more advanced operations
+that can be used to implement a smoother development (or research) workflow.
 
 To show how Git works,
 we will apply it to the Zipf's Law project.
@@ -1604,3 +1597,7 @@ What does each line of the output show?
 
 ```{r, child="keypoints/git-cmdline.md"}
 ```
+
+## Acknowledgments and License
+This section has largely been taken from
+[Research Software Engineering with Python: Building Software that Makes Research Possible](https://merely-useful.tech/py-rse/) [github](https://github.com/merely-useful/py-rse) by  Damien Irving, Kate Hertweck, Luke Johnston, Joel Ostblom, Charlotte Wickham, and Greg Wilson under at a [Creative Commons Attribution 4.0 International License (CC-BY 4.0)](https://creativecommons.org/licenses/by/4.0/).

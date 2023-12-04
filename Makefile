@@ -11,6 +11,7 @@ book: clean
 	cp -r 0-Preliminaries/windows_media public/0-Preliminaries
 	cp -r 0-Preliminaries/macos_media public/0-Preliminaries
 	cp -r 1-Core\ Python/images public/1-Core\ Python
+	cp -r 7-The\ Tools/images public/7-The\ Tools
 
 clean:
 	rm -rf public/*
