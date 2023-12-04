@@ -73,7 +73,7 @@ click on the `Terminal` icon under the "Other" section.
 
 This will open a new tab that will look like - 
 
-![](images/bash-basics/jjupyter-lab-terminal.png)
+![](images/bash-basics/jupyter-lab-terminal.png)
 
 ## Exploring Files and Directories
 
