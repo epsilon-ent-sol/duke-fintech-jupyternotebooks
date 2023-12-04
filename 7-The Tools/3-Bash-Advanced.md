@@ -1219,5 +1219,17 @@ Explain why the value for `-mtime` needs to be negative.
 
 ## Key Points {#bash-advanced-keypoints}
 
-```{r, child="keypoints/bash-advanced.md"}
-```
+-   Save commands in files (usually called *shell scripts* for re-use.
+-   `bash filename` runs the commands saved in a file.
+-   `$@` refers to all of a shell script's command-line arguments.
+-   `$1`, `$2`, etc., refer to the first command-line argument, the second command-line argument, etc.
+-   Place variables in quotes if the values might have spaces or other special characters in them.
+-   `find` prints a list of files with specific properties or whose names match patterns.
+-   `$(command)` inserts a command's output in place.
+-   `grep` selects lines in files that match patterns.
+-   Use the `.bashrc` file in your home directory to set shell variables each time the shell runs.
+-   Use `alias` to create shortcuts for things you type frequently.
+
+## Acknowledgments and License
+This section has largely been taken from
+[Research Software Engineering with Python: Building Software that Makes Research Possible](https://merely-useful.tech/py-rse/) [github](https://github.com/merely-useful/py-rse) by  Damien Irving, Kate Hertweck, Luke Johnston, Joel Ostblom, Charlotte Wickham, and Greg Wilson under at a [Creative Commons Attribution 4.0 International License (CC-BY 4.0)](https://creativecommons.org/licenses/by/4.0/).

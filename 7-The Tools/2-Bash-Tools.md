@@ -680,7 +680,7 @@ done
 This is fairly readable,
 though it becomes more challenging if our for loop includes multiple commands.
 For example,
-we may choose to include the `echo` command,
+we may choose to include the `echo` ([man page](https://www.linux.org/docs/man1/echo.html)) command,
 which prints its arguments to the screen,
 so we can keep track of progress or for debugging.
 Compare this:
@@ -806,17 +806,17 @@ The exercises below involve creating and moving new files,
 as well as considering hypothetical files.
 Please note that if you create or move any files or directories in your Zipf's Law project,
 you may want to reorganize your files following the outline at the beginning of the next chapter.
-If you accidentally delete necessary files,
-you can start with a fresh copy of the data files
-by following the instructions in Section \@ref(getting-started-download-data).
+If you accidentally delete necessary files and have cloned the book from the git repository, you can revert changes under a given subdirectory using - 
+```bash
+git checkout -- .
+```
+The `.` specifies the current directory of the shell session.
 
-### What does `>>` mean? {#bash-tools-ex-redirect-append}
+### What does `>>` mean?
 
 We have seen the use of `>`, but there is a similar operator `>>` which works slightly differently.
 We'll learn about the differences between these two operators by printing some strings.
 We can use the `echo` command to print strings as shown below:
-
-\newpage
 
 ```bash
 $ echo The echo command prints text
@@ -840,7 +840,7 @@ $ echo hello >> testfile02.txt
 
 Hint: Try executing each command twice in a row and then examining the output files.
 
-### Appending data {#bash-tools-ex-append-data}
+### Appending data
 
 Given the following commands,
 what will be included in the file `extracted.txt`:
@@ -855,7 +855,7 @@ $ tail -n 2 dracula.txt >> extracted.txt
 3. The first three lines and the last two lines of `dracula.txt`
 4. The second and third lines of `dracula.txt`
 
-### Piping commands {#bash-tools-ex-piping}
+### Piping commands
 
 In our current directory, we want to find the 3 files which have the least number of
 lines. Which command listed below would work?
@@ -865,9 +865,9 @@ lines. Which command listed below would work?
 3. `wc -l * | head -n 3 | sort -n`
 4. `wc -l * | sort -n | head -n 3`
 
-### Why does `uniq` only remove adjacent duplicates? {#bash-tools-ex-uniq-adjacent}
+### Why does `uniq` only remove adjacent duplicates?
 
-The command `uniq` removes adjacent duplicated lines from its input.
+The command `uniq` ([man page](https://www.linux.org/docs/man1/uniq.html)) removes adjacent duplicated lines from its input.
 Consider a hypothetical file `genres.txt` containing the following data:
 
 ```text
@@ -893,7 +893,7 @@ Why do you think `uniq` only removes *adjacent* duplicated lines?
 (Hint: think about very large datasets.) What other command could
 you combine with it in a pipe to remove all duplicated lines?
 
-### Pipe reading comprehension {#bash-tools-ex-reading-pipes}
+### Pipe reading comprehension
 
 A file called `titles.txt` contains a list of book titles and publication years:
 
@@ -917,7 +917,7 @@ $ cat titles.txt | head -n 5 | tail -n 3 | sort -r > final.txt
 
 Hint: build the pipeline up one command at a time to test your understanding
 
-### Pipe construction {#bash-tools-ex-pipe-construction}
+### Pipe construction
 
 For the file `titles.txt` from the previous exercise, consider the following command:
 
@@ -925,9 +925,9 @@ For the file `titles.txt` from the previous exercise, consider the following com
 $ cut -d , -f 2 titles.txt
 ```
 
-What does the `cut` command (and its options) accomplish?
+What does the `cut` ([man page](https://www.linux.org/docs/man1/cut.html)) command (and its options) accomplish?
 
-### Which pipe? {#bash-tools-ex-which-pipe}
+### Which pipe?
 
 Consider the same `titles.txt` from the previous exercises.
 
@@ -943,7 +943,7 @@ a table that shows the total count of each publication year in the file?
 4.  `cut -d, -f 2 titles.txt | sort | uniq -c`
 5.  `cut -d, -f 2 titles.txt | sort | uniq -c | wc -l`
 
-### Doing a dry run {#bash-tools-ex-loop-dry-run}
+### Doing a dry run
 
 A loop is a way to do many things at once---or to make many mistakes at
 once if it does the wrong thing. One way to check what a loop *would* do
@@ -979,7 +979,7 @@ $ for file in *.txt
 > done
 ```
 
-### Variables in loops {#bash-tools-ex-loop-variables}
+### Variables in loops
 
 Given the files in `data/`,
 what is the output of the following code?
@@ -1002,7 +1002,7 @@ $ for datafile in *.txt
 
 Why do these two loops give different outputs?
 
-### Limiting sets of files {#bash-tools-ex-limiting-file-sets}
+### Limiting sets of files
 
 What would be the output of running the following loop in your `data/` directory?
 
@@ -1022,7 +1022,7 @@ $ for filename in *d*
 > done
 ```
 
-### Saving to a file in a loop {#bash-tools-ex-loop-save}
+### Saving to a file in a loop
 
 Consider running the following loop in the  `data/` directory:
 
@@ -1043,9 +1043,7 @@ for book in *.txt
 > done
 ```
 
-\newpage
-
-### Why does `history` record commands before running them? {#bash-tools-ex-history-order}
+### Why does `history` record commands before running them?
 
 If you run the command:
 
@@ -1058,7 +1056,24 @@ the shell has added `history` to the command log before actually
 running it. In fact, the shell *always* adds commands to the log
 before running them. Why do you think it does this?
 
-## Key Points {#bash-tools-keypoints}
+## Key Points 
+-   `cat` displays the contents of its inputs.
+-   `head` displays the first few lines of its input.
+-   `tail` displays the last few lines of its input.
+-   `sort` sorts its inputs.
+-   Use the up-arrow key to scroll up through previous commands to edit and repeat them.
+-   Use `history` to display recent commands and `!number` to repeat a command by number.
+-   Every process in Unix has an input channel called \gref{standard input}{stdin}
+    and an output channel called \gref{standard output}{stdin}.
+-   `>` redirects a command's output to a file, overwriting any existing content.
+-   `>>` appends a command's output to a file.
+-   `<` operator redirects input to a command.
+-   A \gref{pipe}{pipe_shell} `|` sends the output of the command on the left to the input of the command on the right.
+-   A `for` loop repeats commands once for every thing in a list.
+-   Every `for` loop  must have a variable to refer to the thing it is currently operating on
+    and a \gref{body}{loop_body} containing commands to execute.
+-   Use `$name` or `${name}` to get the value of a variable.
 
-```{r, child="keypoints/bash-tools.md"}
-```
+## Acknowledgments and License
+This section has largely been taken from
+[Research Software Engineering with Python: Building Software that Makes Research Possible](https://merely-useful.tech/py-rse/) [github](https://github.com/merely-useful/py-rse) by  Damien Irving, Kate Hertweck, Luke Johnston, Joel Ostblom, Charlotte Wickham, and Greg Wilson under at a [Creative Commons Attribution 4.0 International License (CC-BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
