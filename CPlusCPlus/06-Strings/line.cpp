@@ -2,7 +2,7 @@
 #include <string>
 using namespace std; 
 
-int main(S) {
+int main() {
     string name;
     
     cout << "What is your name?" << endl;

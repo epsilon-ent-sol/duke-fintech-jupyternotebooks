@@ -1,8 +1,8 @@
-# Going Further with Git {#git-advanced}
+# Going Further with Git
 
 > It's got three keyboards and a hundred extra knobs, including twelve with '?' on them.
 >
-> --- Terry Pratchett\index{Pratchett, Terry}
+> --- Terry Pratchett
 
 Two of Git's advanced features let us to do much more than just track our work.
 \gref{Branches}{git_branch} let us work on multiple things simultaneously in a single repository;

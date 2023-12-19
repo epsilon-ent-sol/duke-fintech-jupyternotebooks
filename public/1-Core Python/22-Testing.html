@@ -217,7 +217,7 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l1"><a class="reference internal" href="../7-The%20Tools/2-Bash-Tools.html">Building Tools with the Unix Shell</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../7-The%20Tools/3-Bash-Advanced.html">Going Further with the Unix Shell</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../7-The%20Tools/4-Git-Introduction.html">Using Git at the Command Line</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../7-The%20Tools/5-Git-Advanced.html">Going Further with Git {#git-advanced}</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../7-The%20Tools/5-Git-Advanced.html">Going Further with Git</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendix</span></p>
 <ul class="nav bd-sidenav">
@@ -387,10 +387,10 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#case-study-bond-valuation">Case Study: Bond Valuation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#assertions-and-unittest">Assertions and <code class="docutils literal notranslate"><span class="pre">unittest</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#documenting-test-cases">Documenting Test Cases</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#closed-box-and-clear-box-testing">Closed Box and Clear Box Testing</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#closed-box-and-open-box-testing">Closed Box and Open Box Testing</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#closed-box-testing-equivalence-classes">Closed Box Testing: Equivalence Classes</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#closed-box-testing-boundary-value-analysis">Closed Box Testing: Boundary Value Analysis</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#clear-box-testing-coverage">Clear Box Testing: Coverage</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#open-box-testing-coverage">Open Box Testing: Coverage</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#testing-strategies">Testing Strategies</a></li>
@@ -594,7 +594,7 @@ FAIL: test_bond_yield_5_percent (__main__.TestBondYield.test_bond_yield_5_percen
 Validate that the computed bond yield approximates 0.0515
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File &quot;/var/folders/f0/69wncpqd02s3j1r_z5sfddd00000gq/T/ipykernel_51539/3752365302.py&quot;, line 11, in test_bond_yield_5_percent
+  File &quot;/var/folders/f0/69wncpqd02s3j1r_z5sfddd00000gq/T/ipykernel_52478/3752365302.py&quot;, line 11, in test_bond_yield_5_percent
     self.assertAlmostEqual(bond_yield, 0.0515, places=4)
 AssertionError: 0.05 != 0.0515 within 4 places (0.0014999999999999944 difference)
 </pre></div>
@@ -605,7 +605,7 @@ Ran 2 tests in 0.001s
 FAILED (failures=1)
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x104559d90&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x1082aa480&gt;
 </pre></div>
 </div>
 </div>
@@ -652,7 +652,7 @@ Ran 2 tests in 0.001s
 OK
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x10452b920&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x10833e6c0&gt;
 </pre></div>
 </div>
 </div>
@@ -750,7 +750,7 @@ Ran 1 test in 0.000s
 OK
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x1045b6d80&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x10833ff50&gt;
 </pre></div>
 </div>
 </div>
@@ -768,9 +768,9 @@ OK
 <p>As you look at the source code, you can see that the <code class="docutils literal notranslate"><span class="pre">unittest</span></code> classes have this information in them already. You should include an identifier in the docstring - this will help you locate test cases in larger projects and possibly provide a hierarchical organization if desired.</p>
 <p>If you do manually test code instead, you should keep track of your tests in a text file. That way, you at least have some reference to how you previously tested the code. However, the <em>right</em> way to do this is to create automated unit tests. The investment will be worth it.</p>
 </section>
-<section id="closed-box-and-clear-box-testing">
-<h2>Closed Box and Clear Box Testing<a class="headerlink" href="#closed-box-and-clear-box-testing" title="Permalink to this heading">#</a></h2>
-<p>As we approach functional testing, we can develop test cases based on two approaches: closed box and clear box. In the closed box approach, we do not have any access to the underlying source code - we need to consider the test cases solely based on the inputs and the corresponding outputs. In contrast, the clear box approach assumes that the test developers can see the code and then develop code specific to test paths, conditions, and branches that the code can follow. For unit testing, developers will combine these approaches to build test cases. For user acceptance testing, test cases follow a closed box approach as the users/testers do not have insight into the underlying pinnings of how a system works.</p>
+<section id="closed-box-and-open-box-testing">
+<h2>Closed Box and Open Box Testing<a class="headerlink" href="#closed-box-and-open-box-testing" title="Permalink to this heading">#</a></h2>
+<p>As we approach functional testing, we can develop test cases based on two approaches: closed box and open box. In the closed box approach, we do not have any access to the underlying source code - we need to consider the test cases solely based on the inputs and the corresponding outputs. In contrast, the open box approach assumes that the test developers can see the code and then develop code specific to test paths, conditions, and branches that the code can follow. For unit testing, developers will combine these approaches to build test cases. For user acceptance testing, test cases follow a closed box approach as the users/testers do not have insight into the underlying pinnings of how a system works.</p>
 <p>Revisiting the definition of software testing from the <a class="reference external" href="http://www.swebok.org">Software Engineering Body of Knowledge</a>:</p>
 <blockquote>
 <div><p>Software testing consists of the dynamic verification that a program provides expected behaviors on a finite set of test cases, suitably selected from the usually infinite execution domain.</p>
@@ -857,9 +857,9 @@ $539,901.</p>
 <p>For collections, we would look at if the collection was empty or a single member.</p>
 <p>For lists, look at the starting and ending indexes.</p>
 </section>
-<section id="clear-box-testing-coverage">
-<h3>Clear Box Testing: Coverage<a class="headerlink" href="#clear-box-testing-coverage" title="Permalink to this heading">#</a></h3>
-<p>With clear box testing, developers examine the source to create test cases. The immediate advantage is the ability to look at the different conditionals within the code and write specific test cases against those conditionals. More importantly, the primary consideration with clear box testing is test coverage - having a set of test cases that execute all possible code. To determine how much of the code executes, we look at several different levels of test coverage:</p>
+<section id="open-box-testing-coverage">
+<h3>Open Box Testing: Coverage<a class="headerlink" href="#open-box-testing-coverage" title="Permalink to this heading">#</a></h3>
+<p>With open box testing, developers examine the source to create test cases. The immediate advantage is the ability to look at the different conditionals within the code and write specific test cases against those conditionals. More importantly, the primary consideration with open box testing is test coverage - having a set of test cases that execute all possible code. To determine how much of the code executes, we look at several different levels of test coverage:</p>
 <ul class="simple">
 <li><p>statement</p></li>
 <li><p>decision (branch)</p></li>
@@ -927,7 +927,7 @@ For paths, we have six possibilities.</p>
 </pre></div>
 </div>
 <p>Our three test cases would then have 100% statement and 100% decision coverage. Assuming we add another three test cases to get to 100% path coverage, it may still be possible to have issues with the code.  What happens when the <code class="docutils literal notranslate"><span class="pre">discount</span></code> is greater than or equal to 100?  Are we giving away products as well as handing out money?</p>
-<p>Additionally, coverage tools only evaluate whether or not code executes - they do not evaluate whether a test case is beneficial. As a result, you can have test cases that execute quite a bit of code but do not perform worthwhile tests or have meaningful assertions. Combining closed-box and clear-box test strategies helps overcome such gaps in test cases.</p>
+<p>Additionally, coverage tools only evaluate whether or not code executes - they do not evaluate whether a test case is beneficial. As a result, you can have test cases that execute quite a bit of code but do not perform worthwhile tests or have meaningful assertions. Combining closed-box and open-box test strategies helps overcome such gaps in test cases.</p>
 </section>
 </section>
 <section id="testing-strategies">
@@ -1336,7 +1336,7 @@ Ran 12 tests in 0.003s
 OK
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x10420c2c0&gt;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;unittest.main.TestProgram at 0x10833ed20&gt;
 </pre></div>
 </div>
 </div>
@@ -1453,10 +1453,10 @@ OK
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#case-study-bond-valuation">Case Study: Bond Valuation</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#assertions-and-unittest">Assertions and <code class="docutils literal notranslate"><span class="pre">unittest</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#documenting-test-cases">Documenting Test Cases</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#closed-box-and-clear-box-testing">Closed Box and Clear Box Testing</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#closed-box-and-open-box-testing">Closed Box and Open Box Testing</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#closed-box-testing-equivalence-classes">Closed Box Testing: Equivalence Classes</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#closed-box-testing-boundary-value-analysis">Closed Box Testing: Boundary Value Analysis</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#clear-box-testing-coverage">Clear Box Testing: Coverage</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#open-box-testing-coverage">Open Box Testing: Coverage</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#testing-strategies">Testing Strategies</a></li>
