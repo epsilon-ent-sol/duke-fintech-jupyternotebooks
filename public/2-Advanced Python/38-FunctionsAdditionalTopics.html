@@ -395,15 +395,12 @@ document.write(`
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pass-by-reference">Pass by Reference</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions-are-first-class-citizens">Functions are First-class Citizens</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#assign-functions-to-variables">Assign Functions to Variables</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pass-functions-as-arguments">Pass Functions as Arguments</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#return-a-function-from-a-function">Return a Function from a Function</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#store-functions-in-data-structures">Store Functions in Data Structures</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions-are-first-class-citizens">Functions are First-class Citizens</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inner-functions">Inner functions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#closures">Closures</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#function-factory">Function Factory</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inner-functions">Inner functions</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#closures-and-scope">Closures and Scope</a></li>
 </ul>
             </nav>
         </div>
@@ -515,27 +512,140 @@ Hello Edward Sorin!
 </section>
 <section id="functions-are-first-class-citizens">
 <h2>Functions are First-class Citizens<a class="headerlink" href="#functions-are-first-class-citizens" title="Permalink to this heading">#</a></h2>
-<p>Since everything in Python is an object, functions are also objects.  This means we can -</p>
-<section id="assign-functions-to-variables">
-<h3>Assign Functions to Variables<a class="headerlink" href="#assign-functions-to-variables" title="Permalink to this heading">#</a></h3>
-</section>
-<section id="pass-functions-as-arguments">
-<h3>Pass Functions as Arguments<a class="headerlink" href="#pass-functions-as-arguments" title="Permalink to this heading">#</a></h3>
-</section>
-<section id="return-a-function-from-a-function">
-<h3>Return a Function from a Function<a class="headerlink" href="#return-a-function-from-a-function" title="Permalink to this heading">#</a></h3>
-</section>
-<section id="store-functions-in-data-structures">
-<h3>Store Functions in Data Structures<a class="headerlink" href="#store-functions-in-data-structures" title="Permalink to this heading">#</a></h3>
-</section>
+<p>Since everything in Python is an object, functions are also objects. Primarily, this means we can assign functions to varables.  In turn, this allows us to store them in functions, pass them as arguments, and return them from functions.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span> <span class="k">def</span> <span class="nf">greet</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+    <span class="k">return</span> <span class="s2">&quot;Hello, </span><span class="si">{}</span><span class="s2">!&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+
+<span class="n">greet_function</span> <span class="o">=</span> <span class="n">greet</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">greet_function</span><span class="p">(</span><span class="s2">&quot;Alice&quot;</span><span class="p">))</span> 
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Hello, Alice!
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">shout</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">text</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+
+<span class="k">def</span> <span class="nf">whisper</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">text</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+
+<span class="k">def</span> <span class="nf">greet</span><span class="p">(</span><span class="n">style</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">style</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">greet</span><span class="p">(</span><span class="n">shout</span><span class="p">,</span> <span class="s2">&quot;Hello&quot;</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">greet</span><span class="p">(</span><span class="n">whisper</span><span class="p">,</span> <span class="s2">&quot;Hello&quot;</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>HELLO
+hello
+</pre></div>
+</div>
+</div>
+</div>
 </section>
 <section id="inner-functions">
 <h2>Inner functions<a class="headerlink" href="#inner-functions" title="Permalink to this heading">#</a></h2>
-<p>– inner functions</p>
+<p>As we saw in the Recursion notebook with wrapper functions, we can define a function within another function. These functions are often used for organization, encapsulation, or to create closures.  In a future notebook, We’ll also see how they are used to create decorators.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">outer_function</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+    <span class="c1"># This is the outer enclosing function</span>
+
+    <span class="k">def</span> <span class="nf">inner_function</span><span class="p">():</span>
+        <span class="c1"># This is the nested inner function</span>
+        <span class="k">return</span> <span class="n">text</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+
+    <span class="c1"># The outer function returns the result of the inner function</span>
+    <span class="k">return</span> <span class="n">inner_function</span><span class="p">()</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="n">outer_function</span><span class="p">(</span><span class="s2">&quot;hello&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span> 
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>HELLO
+</pre></div>
+</div>
+</div>
+</div>
 </section>
-<section id="closures-and-scope">
-<h2>Closures and Scope<a class="headerlink" href="#closures-and-scope" title="Permalink to this heading">#</a></h2>
-<p>– closures</p>
+<section id="closures">
+<h2>Closures<a class="headerlink" href="#closures" title="Permalink to this heading">#</a></h2>
+<p>Inner functions can also create <em>closures</em> in Python. A closure in Python is a function object that remembers values in enclosing scopes. It’s a record that stores a function together with an environment: a mapping associating each free variable of the function with the value or reference to which the name was bound when the closure was created. A closure occurs when:</p>
+<ol class="arabic simple">
+<li><p>A nested function references a value in its enclosing scope.</p></li>
+<li><p>The enclosing function returns the nested function.</p></li>
+</ol>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">outer_function</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+    
+    <span class="k">def</span> <span class="nf">inner_function</span><span class="p">():</span>
+        <span class="k">return</span> <span class="n">text</span>
+
+    <span class="k">return</span> <span class="n">inner_function</span>
+
+<span class="c1"># Create a closure</span>
+<span class="n">my_closure</span> <span class="o">=</span> <span class="n">outer_function</span><span class="p">(</span><span class="s2">&quot;Hello, world!&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">my_closure</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Hello, world!
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Key Points of a Closure</strong></p>
+<ol class="arabic simple">
+<li><p><em>Enclosure</em>: The inner function inner_function is enclosed within the scope of outer_function.</p></li>
+<li><p><em>Environment</em>: inner_function remembers the environment in which it was created. In this case, it remembers the value of the variable text.</p></li>
+<li><p><em>Persistence</em>: Even after outer_function has finished executing, my_closure retains the information about the variable text.</p></li>
+</ol>
+<p><strong>Advantages of Closures</strong></p>
+<ol class="arabic simple">
+<li><p><em>Data Hiding</em>: Closures can prevent data from being modified unintentionally.</p></li>
+<li><p><em>Function Factories</em>: Closures can generate functions tailored to specific needs.</p></li>
+<li><p><em>Maintaining State</em>: Closures can persist state across function calls without using global variables.</p></li>
+</ol>
+<section id="function-factory">
+<h3>Function Factory<a class="headerlink" href="#function-factory" title="Permalink to this heading">#</a></h3>
+<p>Suppose we want to create a function that multiplies a number by a specific factor. We can use a closure to create a factory for such functions:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">multiplier_factory</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">multiplier</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">x</span> <span class="o">*</span> <span class="n">n</span>
+    <span class="k">return</span> <span class="n">multiplier</span>
+
+<span class="n">double</span> <span class="o">=</span> <span class="n">multiplier_factory</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">triple</span> <span class="o">=</span> <span class="n">multiplier_factory</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">double</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span> 
+<span class="nb">print</span><span class="p">(</span><span class="n">triple</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span> 
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>10
+15
+</pre></div>
+</div>
+</div>
+</div>
+</section>
 </section>
 </section>
 
@@ -609,15 +719,12 @@ Hello Edward Sorin!
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pass-by-reference">Pass by Reference</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions-are-first-class-citizens">Functions are First-class Citizens</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#assign-functions-to-variables">Assign Functions to Variables</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pass-functions-as-arguments">Pass Functions as Arguments</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#return-a-function-from-a-function">Return a Function from a Function</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#store-functions-in-data-structures">Store Functions in Data Structures</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions-are-first-class-citizens">Functions are First-class Citizens</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inner-functions">Inner functions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#closures">Closures</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#function-factory">Function Factory</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inner-functions">Inner functions</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#closures-and-scope">Closures and Scope</a></li>
 </ul>
   </nav></div>
 
