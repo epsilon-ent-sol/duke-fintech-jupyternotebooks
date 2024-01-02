@@ -1334,9 +1334,9 @@ Equality between account and acount3: True
 </section>
 <section id="bank-account-and-transactions">
 <h2>Bank Account and Transactions<a class="headerlink" href="#bank-account-and-transactions" title="Permalink to this heading">#</a></h2>
-<p>In this section, we present another version of the BankAccount class, but this time we track the transactions that occur against the transaction.</p>
+<p>In this section, we present another version of the BankAccount class, but this time we track the transactions that occur against the account.</p>
 <p>We first define a <code class="docutils literal notranslate"><span class="pre">Transaction</span></code> class that can track debits/credits against an account. Specifically, objects of this class contain an ID, a description, an amount, and a timestamp when we registered the transaction.</p>
-<p>We then provide a new class for <code class="docutils literal notranslate"><span class="pre">BankAccount</span></code>.  We provide an initial balance as an attribute, but no longer allow setting of that attribute directly.  The <code class="docutils literal notranslate"><span class="pre">BankAccount</span></code> can now process transactions.  In this method, we check that the type is actually of <code class="docutils literal notranslate"><span class="pre">Transaction</span></code>.  Then we alter the balance based upon the transaction amount.  We also add the transaction to a list of transactions we maintain for the accounts.  Finally, we allow users of the <code class="docutils literal notranslate"><span class="pre">BankAccount</span></code> class to get a read-only view of that list by return a tuple of the processed transactions.</p>
+<p>We then provide a new class for <code class="docutils literal notranslate"><span class="pre">BankAccount</span></code>.  We provide an initial balance as an attribute, but no longer allow the setting of that attribute directly.  The <code class="docutils literal notranslate"><span class="pre">BankAccount</span></code> can now process transactions.  In this method, we check that the type is actually of <code class="docutils literal notranslate"><span class="pre">Transaction</span></code>.  Then, we alter the balance based on the transaction amount.  We also add the transaction to a list of transactions we maintain for the accounts.  Finally, we allow users of the <code class="docutils literal notranslate"><span class="pre">BankAccount</span></code> class to get a read-only view of that list by returning a tuple of the processed transactions.</p>
 <p>In this example, we demonstrate an object-oriented principle called <em>aggregation</em> in which one object contains (possesses) one or more instances of another type of object.  In <em>aggregation</em>, the different types of objects can exist independently. While it may not be true in a system, in this example, we allow a <code class="docutils literal notranslate"><span class="pre">Transaction</span></code> to exist independent of a <code class="docutils literal notranslate"><span class="pre">BankAccount</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -1439,11 +1439,11 @@ Equality between account and acount3: True
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Bank Account #45223, Customer: 124232, $10,000.00
-Transaction #100 - 2023-12-20T23:59:53 - Best Buy, $-245.34
+Transaction #100 - 2024-01-02T16:27:27 - Best Buy, $-245.34
 Bank Account #45223, Customer: 124232, $10,813.20
-Transaction #100 - 2023-12-20T23:59:53 - Best Buy, $-245.34
-Transaction #101 - 2023-12-20T23:59:53 - Food World, $-145.96
-Transaction #102 - 2023-12-20T23:59:53 - University Paycheck, $1,204.50
+Transaction #100 - 2024-01-02T16:27:27 - Best Buy, $-245.34
+Transaction #101 - 2024-01-02T16:27:27 - Food World, $-145.96
+Transaction #102 - 2024-01-02T16:27:27 - University Paycheck, $1,204.50
 </pre></div>
 </div>
 </div>
