@@ -106,10 +106,10 @@ if __name__ == '__main__':
 ## Setting Up {#git-cmdline-setup}
 
 We write Git commands as `git verb options`,
-where the \gref{subcommand}{subcommand} `verb` tells Git what we want to do
+where the subcommand `verb` tells Git what we want to do
 and `options` provide whatever additional information that subcommand needs.
 Using this syntax,
-the first thing we need to do is configure Git.\index{Git!configuration}\index{configuration!Git}\index{Git commands!config}
+the first thing we need to do is configure Git.
 
 ```bash
 $ git config --global user.name "Amira Khan"
@@ -117,8 +117,7 @@ $ git config --global user.email "amira@zipf.org"
 ```
 
 (Please use your own name and email address instead of the one shown.)
-Here,
-`config` is the verb
+Here, `config` is the verb
 and the rest of the command are options.
 We put the name in quotation marks because it contains a space;
 we don't actually need to quote the email address,
@@ -169,14 +168,14 @@ as long as your username and email are accurate.
 > $ git config --help
 > ```
 
-## Creating a New Repository {#git-cmdline-repos}
+## Creating a New Repository
 
 Once Git is configured,
 we can use it to track work on our Zipf's Law project.
 Let's make sure we are in the top-level directory of our project:
 
 ```bash
-$ cd ~/zipf
+$ cd pathTo/zipf
 $ ls
 ```
 
@@ -184,9 +183,8 @@ $ ls
  bin       data      results
 ```
 
-We want to make this directory a \gref{repository}{repository},\index{repository (version control)}\index{Git commands!init}
-i.e.,
-a place where Git can store versions of our files.
+We want to make this directory a repository, i.e.,a place where 
+Git can store versions of our files.
 We do this using the `init` command with `.` to mean "the current directory":
 
 ```bash
@@ -194,7 +192,7 @@ $ git init .
 ```
 
 ```text
-Initialized empty Git repository in /Users/amira/zipf/.git/
+Initialized empty Git repository in /pathTo/zipf/.git/
 ```
 
 `ls` seems to show that nothing has changed:
@@ -208,7 +206,7 @@ bin     data    results
 ```
 
 but if we add the `-a` flag to show everything,
-we can see that Git has created a hidden directory within `zipf` called `.git`:\index{Git!.git directory}
+we can see that Git has created a hidden directory within `zipf` called `.git`:
 
 ```bash
 $ ls -a
@@ -251,12 +249,12 @@ while "Untracked files" means Git has noticed that
 there are things in `bin/`, `data/` and `results/`
 that it is not yet keeping track of.
 
-## Adding Existing Work {#git-cmdline-add-existing}
+## Adding Existing Work
 
 Now that our project is a repository,
 we can tell Git to start recording its history.
 To do this,
-we add things to the list of things Git is tracking using `git add`.\index{Git commands!add}
+we add things to the list of things Git is tracking using `git add`.
 We can do this for single files:
 
 ```bash
@@ -312,14 +310,14 @@ Changes to be committed:
 Adding all of our existing files this way is easy,
 but we can accidentally add things that should never be in version control,
 such as files containing passwords or other sensitive information.
-The output of `git status` tells us that\index{Git commands!status}
+The output of `git status` tells us that
 we can remove such files from the list of things to be saved
-using `git rm --cached`;\index{Git commands!rm}
-we will practice this in Exercise \@ref(git-cmdline-ex-unsave).
+using `git rm --cached`;
+we will practice this in an exercise at the end of this page.
 
 > **What to Save**
 >
-> We always want to save programs, manuscripts,
+> We always want to save programs, manuscripts, requirements, designs,
 > and everything else we have created by hand
 > in version control.
 > In this project,
@@ -332,11 +330,9 @@ we will practice this in Exercise \@ref(git-cmdline-ex-unsave).
 > we may decide to save them elsewhere,
 > while if they are easy to re-create,
 > we may not save them at all.
-> We will explore this issue further in Chapter \@ref(provenance).
 
 We no longer have any untracked files,
-but the tracked files haven't been \gref{committed}{commit}\index{Git commands!commit}\index{commit!to version control}
-(i.e., saved permanently in our project's history).
+but the tracked files haven't been committed (i.e., saved permanently in our project's history).
 We can do this using `git commit`:
 
 ```bash
@@ -369,10 +365,10 @@ $ git commit -m "Add scripts, novels, word counts, and plots"
 
 `git commit` takes everything we have told Git to save using `git add`
 and stores a copy permanently inside the repository's `.git` directory.
-This permanent copy is called a \gref{commit}{commit} or a \gref{revision}{revision}.\index{commit!set of files}
+This permanent copy is called a commit or a revision.
 Git gives is a unique identifier,
 and the first line of output from `git commit` displays
-its \gref{short identifier}{short_identifier_git} `2dc78f0`,\index{Git!short identifier}\index{short identifier (in Git)}
+its short_identifier_git `2dc78f0`,
 which is the first few characters of that unique label.
 
 We use the `-m` option (short for **m**essage)
@@ -400,24 +396,21 @@ This implies that we should make our project a Git repository
 as soon as we create it
 rather than after we have done some work.
 
-## Describing Commits {#git-cmdline-commit-message}
+## Describing Commits
 
 If we run `git commit` *without* the `-m` option,
 Git opens a text editor
-so that we can write a longer \gref{commit message}{commit_message}.\index{Git!commit message}\index{commit!message}
-In this message,
-the first line is referred to as the "subject"
-and the rest as the "body",
-just as in an email.
+so that we can write a longer commit message.
+In this message, the first line is referred to as the "subject"
+and the rest as the "body", just as in an email.
 
-When we use `-m`,
-we are only writing the subject line;
+When we use `-m`, we are only writing the subject line;
 this makes things easier in the short run,
 but if our project's history fills up with one-liners like
 "Fixed problem" or "Updated",
 our future self will wish that we had taken a few extra seconds
 to explain things in a little more detail.
-Following [these guidelines][desc-cmt-msgs] will help:
+Following [these guidelines](https://cbea.ms/git-commit/) will help:
 
 1.  Separate the subject from the body with a blank line
     so that it is easy to spot.
@@ -440,14 +433,14 @@ Following [these guidelines][desc-cmt-msgs] will help:
 > is one of the most frequently read questions on Stack Overflow.)
 >
 > To configure Git to use the `nano` editor
-> introduced in Chapter \@ref(bash-basics) instead,
+> introduced in Chapter "Basics of the Unix Shell" instead,
 > execute the following command:
 >
 > ```bash
 > $ git config --global core.editor "nano -w"
 > ```
 
-## Saving and Tracking Changes {#git-cmdline-changes}
+## Saving and Tracking Changes
 
 Our initial commit gave us a starting point.
 The process to build on top of it is similar:
@@ -459,7 +452,7 @@ $ pwd
 ```
 
 ```text
-/Users/amira/zipf
+/pathTo/zipf
 ```
 
 Let's use `plotcounts.py` to plot the word counts in `results/dracula.csv`:
@@ -524,7 +517,7 @@ Date:   Sat Dec 19 09:30:23 2020 -0800
 
 `git log` lists all commits made to a repository in reverse chronological order.
 The listing for each commit includes
-the commit's \gref{full identifier}{full_identifier_git}\index{Git!full identifier}\index{full identifier (in Git)}
+the commit's full identifier
 (which starts with the same characters as the short identifier printed by `git commit`),
 the commit's author,
 when it was created,
@@ -537,18 +530,17 @@ and the commit message that we wrote.
 > When you begin working with longer logs
 > (like later in this chapter),
 > you'll notice that the commits are shown in a pager program, 
-> as you saw in Section \@ref(bash-basics-help) with manual pages.
+> as you saw in the Chapter, the Basics of the Unix Shell, with manual pages.
 > You can apply the same keystrokes to scroll through the log
-> and exit the paging program.\index{Unix shell!paging program}\index{paging program (in Unix shell)}
+> and exit the paging program.
 
-The plot we have made is shown in Figure \@ref(fig:git-cmdline-initial-plot).
+The plot we is shown below.
 It could be better:
 most of the visual space is devoted to a few very common words,
 which makes it hard to see what is happening with the other ten thousand or so words.
 
-```{r git-cmdline-initial-plot, echo=FALSE, fig.cap="Inverse rank versus word frequency for *Dracula*."}
-knitr::include_graphics("figures/git-cmdline/plot-initial.png")
-```
+![Inverse rank versus word frequency for *Dracula*.](images/git-introduction/plot-initial.png "Inverse rank versus word frequency for *Dracula*.")
+Figure: Inverse rank versus word frequency for *Dracula*.
 
 An alternative way to visually evaluate Zipf's Law is
 to plot the word frequency against rank on log-log axes.
@@ -599,7 +591,7 @@ a file Git already knows about has been modified.
 > After executing Git commands,
 > you may see output that differs slightly from what is shown here.
 > For example, 
-> you may see a suggestion for `git checkout`\index{Git commands!checkout}
+> you may see a suggestion for `git checkout`
 > in place of `git restore` after executing the code above,
 > which means you're running a different version of Git.
 > As with most tasks in coding,
@@ -616,7 +608,7 @@ To save those changes in the repository's history,
 we must `git add` and then `git commit`.
 Before we do,
 though,
-let's review the changes using `git diff`.\index{Git commands!diff}\index{diff (in Git)}
+let's review the changes using `git diff`.
 This command shows us the differences between the current state of our repository
 and the most recently saved version:
 
@@ -718,14 +710,12 @@ $ git commit -m "Plot frequency against rank on log-log axes"
 > We might want to commit those additions
 > but not commit the changes to `conclusion.tex` (which we haven't finished writing yet).
 > To allow for this,
-> Git has a special \gref{staging area}{git_stage}\index{staging area (in Git)}\index{Git!staging area}
+> Git has a special staging area
 > where it keeps track of things
-> that have been added to the current changeset but not yet committed
-> (Figure \@ref(fig:git-cmdline-staging-area)).
+> that have been added to the current changeset but not yet committed.
 
-```{r git-cmdline-staging-area, echo=FALSE, fig.cap="The staging area in Git."}
-knitr::include_graphics("figures/git-cmdline/staging-area.png")
-```
+![Staging Area](images/git-introduction/staging-area.png)
+
 
 Let's take a look at our new plot (Figure \@ref(fig:git-cmdline-loglog-plot)):
 
@@ -733,10 +723,8 @@ Let's take a look at our new plot (Figure \@ref(fig:git-cmdline-loglog-plot)):
 $ python bin/plotcounts.py results/dracula.csv --outfile
   results/dracula.png
 ```
-
-```{r git-cmdline-loglog-plot, echo=FALSE, fig.cap="Rank versus word frequency on log-log axes for 'Dracula'."}
-knitr::include_graphics("figures/git-cmdline/plot-loglog.png")
-```
+![Rank versus word frequency on log-log axes for 'Dracula'](images/git-introduction/plot-loglog.png "Rank versus word frequency on log-log axes for 'Dracula'")
+Figure: Rank versus word frequency on log-log axes for 'Dracula'
 
 > **Interpreting Our Plot**
 >
@@ -798,14 +786,13 @@ $ git commit -a -m "Update dracula plot"
 ```
 
 The Git commands we've covered so far (`git add`, `git commit`, `git diff`)
-represent the tasks you perform in a basic Git workflow in a local repository 
-(Figure \@ref(fig:git-cmdline-remote)a).
+represent the tasks you perform in a basic Git workflow in a local repository.
+![Commands included in basic Git workflows](images/git-introduction/git-remote.png "Commands included in basic Git workflows")
 
-```{r git-cmdline-remote, echo=FALSE, fig.cap="Commands included in basic Git workflows."}
-knitr::include_graphics("figures/git-cmdline/git-remote.png")
-```
+Figure: Commands included in basic Git workflows
 
-## Synchronizing with Other Repositories {#git-cmdline-remotes}
+
+## Synchronizing with Other Repositories
 
 Sooner or later our computer will experience a hardware failure,
 be stolen,
@@ -814,7 +801,10 @@ we shouldn't spend the entire vacation working on our thesis.
 Even before that happens
 we will probably want to collaborate with others,
 which we can do by linking our local repository
-to one stored on a hosting service such as [GitHub][github].
+to one stored on a hosting service such as [GitHub](https://github.com/).
+
+**Note:** Duke runs an alternative service, [GitLab](https://gitlab.com/) at 
+[https://gitlab.oit.duke.edu/](https://gitlab.oit.duke.edu/). 
 
 > **Where's My Repository?**
 >

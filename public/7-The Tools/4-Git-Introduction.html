@@ -174,6 +174,7 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l1"><a class="reference internal" href="../0-Preliminaries/02-MacOS_Installation.html">MacOS Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../0-Preliminaries/03-Windows_Installation.html">Windows 10/11 Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../0-Preliminaries/04-JupyterNotebooks.html">Preliminaries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../0-Preliminaries/05-LLMs.html">Generative AI and Large Language Models</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Python Basics</span></p>
 <ul class="nav bd-sidenav">
@@ -389,11 +390,11 @@ document.write(`
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-up-git-cmdline-setup">Setting Up {#git-cmdline-setup}</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-a-new-repository-git-cmdline-repos">Creating a New Repository {#git-cmdline-repos}</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-existing-work-git-cmdline-add-existing">Adding Existing Work {#git-cmdline-add-existing}</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#describing-commits-git-cmdline-commit-message">Describing Commits {#git-cmdline-commit-message}</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#saving-and-tracking-changes-git-cmdline-changes">Saving and Tracking Changes {#git-cmdline-changes}</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#synchronizing-with-other-repositories-git-cmdline-remotes">Synchronizing with Other Repositories {#git-cmdline-remotes}</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-a-new-repository">Creating a New Repository</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-existing-work">Adding Existing Work</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#describing-commits">Describing Commits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#saving-and-tracking-changes">Saving and Tracking Changes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#synchronizing-with-other-repositories">Synchronizing with Other Repositories</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exploring-history-git-cmdline-history">Exploring History {#git-cmdline-history}</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#restoring-old-versions-of-files-git-cmdline-restore">Restoring Old Versions of Files {#git-cmdline-restore}</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ignoring-files-git-cmdline-ignore">Ignoring Files {#git-cmdline-ignore}</a></li>
@@ -531,17 +532,16 @@ it looks like this:</p>
 <section id="setting-up-git-cmdline-setup">
 <h2>Setting Up {#git-cmdline-setup}<a class="headerlink" href="#setting-up-git-cmdline-setup" title="Permalink to this heading">#</a></h2>
 <p>We write Git commands as <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">verb</span> <span class="pre">options</span></code>,
-where the \gref{subcommand}{subcommand} <code class="docutils literal notranslate"><span class="pre">verb</span></code> tells Git what we want to do
+where the subcommand <code class="docutils literal notranslate"><span class="pre">verb</span></code> tells Git what we want to do
 and <code class="docutils literal notranslate"><span class="pre">options</span></code> provide whatever additional information that subcommand needs.
 Using this syntax,
-the first thing we need to do is configure Git.\index{Git!configuration}\index{configuration!Git}\index{Git commands!config}</p>
+the first thing we need to do is configure Git.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.name<span class="w"> </span><span class="s2">&quot;Amira Khan&quot;</span>
 $<span class="w"> </span>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.email<span class="w"> </span><span class="s2">&quot;amira@zipf.org&quot;</span>
 </pre></div>
 </div>
 <p>(Please use your own name and email address instead of the one shown.)
-Here,
-<code class="docutils literal notranslate"><span class="pre">config</span></code> is the verb
+Here, <code class="docutils literal notranslate"><span class="pre">config</span></code> is the verb
 and the rest of the command are options.
 We put the name in quotation marks because it contains a space;
 we don’t actually need to quote the email address,
@@ -585,26 +585,25 @@ we can list which ones are available using <code class="docutils literal notrans
 </div>
 </div></blockquote>
 </section>
-<section id="creating-a-new-repository-git-cmdline-repos">
-<h2>Creating a New Repository {#git-cmdline-repos}<a class="headerlink" href="#creating-a-new-repository-git-cmdline-repos" title="Permalink to this heading">#</a></h2>
+<section id="creating-a-new-repository">
+<h2>Creating a New Repository<a class="headerlink" href="#creating-a-new-repository" title="Permalink to this heading">#</a></h2>
 <p>Once Git is configured,
 we can use it to track work on our Zipf’s Law project.
 Let’s make sure we are in the top-level directory of our project:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>~/zipf
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>pathTo/zipf
 $<span class="w"> </span>ls
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span> bin       data      results
 </pre></div>
 </div>
-<p>We want to make this directory a \gref{repository}{repository},\index{repository (version control)}\index{Git commands!init}
-i.e.,
-a place where Git can store versions of our files.
+<p>We want to make this directory a repository, i.e.,a place where
+Git can store versions of our files.
 We do this using the <code class="docutils literal notranslate"><span class="pre">init</span></code> command with <code class="docutils literal notranslate"><span class="pre">.</span></code> to mean “the current directory”:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>init<span class="w"> </span>.
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Initialized empty Git repository in /Users/amira/zipf/.git/
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Initialized empty Git repository in /pathTo/zipf/.git/
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">ls</span></code> seems to show that nothing has changed:</p>
@@ -615,7 +614,7 @@ We do this using the <code class="docutils literal notranslate"><span class="pre
 </pre></div>
 </div>
 <p>but if we add the <code class="docutils literal notranslate"><span class="pre">-a</span></code> flag to show everything,
-we can see that Git has created a hidden directory within <code class="docutils literal notranslate"><span class="pre">zipf</span></code> called <code class="docutils literal notranslate"><span class="pre">.git</span></code>:\index{Git!.git directory}</p>
+we can see that Git has created a hidden directory within <code class="docutils literal notranslate"><span class="pre">zipf</span></code> called <code class="docutils literal notranslate"><span class="pre">.git</span></code>:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>ls<span class="w"> </span>-a
 </pre></div>
 </div>
@@ -651,12 +650,12 @@ while “Untracked files” means Git has noticed that
 there are things in <code class="docutils literal notranslate"><span class="pre">bin/</span></code>, <code class="docutils literal notranslate"><span class="pre">data/</span></code> and <code class="docutils literal notranslate"><span class="pre">results/</span></code>
 that it is not yet keeping track of.</p>
 </section>
-<section id="adding-existing-work-git-cmdline-add-existing">
-<h2>Adding Existing Work {#git-cmdline-add-existing}<a class="headerlink" href="#adding-existing-work-git-cmdline-add-existing" title="Permalink to this heading">#</a></h2>
+<section id="adding-existing-work">
+<h2>Adding Existing Work<a class="headerlink" href="#adding-existing-work" title="Permalink to this heading">#</a></h2>
 <p>Now that our project is a repository,
 we can tell Git to start recording its history.
 To do this,
-we add things to the list of things Git is tracking using <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code>.\index{Git commands!add}
+we add things to the list of things Git is tracking using <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code>.
 We can do this for single files:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>add<span class="w"> </span>bin/countwords.py
 </pre></div>
@@ -703,13 +702,13 @@ Changes to be committed:
 <p>Adding all of our existing files this way is easy,
 but we can accidentally add things that should never be in version control,
 such as files containing passwords or other sensitive information.
-The output of <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code> tells us that\index{Git commands!status}
+The output of <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code> tells us that
 we can remove such files from the list of things to be saved
-using <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rm</span> <span class="pre">--cached</span></code>;\index{Git commands!rm}
-we will practice this in Exercise &#64;ref(git-cmdline-ex-unsave).</p>
+using <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rm</span> <span class="pre">--cached</span></code>;
+we will practice this in an exercise at the end of this page.</p>
 <blockquote>
 <div><p><strong>What to Save</strong></p>
-<p>We always want to save programs, manuscripts,
+<p>We always want to save programs, manuscripts, requirements, designs,
 and everything else we have created by hand
 in version control.
 In this project,
@@ -721,12 +720,10 @@ if these files are very large,
 for example,
 we may decide to save them elsewhere,
 while if they are easy to re-create,
-we may not save them at all.
-We will explore this issue further in Chapter &#64;ref(provenance).</p>
+we may not save them at all.</p>
 </div></blockquote>
 <p>We no longer have any untracked files,
-but the tracked files haven’t been \gref{committed}{commit}\index{Git commands!commit}\index{commit!to version control}
-(i.e., saved permanently in our project’s history).
+but the tracked files haven’t been committed (i.e., saved permanently in our project’s history).
 We can do this using <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span></code>:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;Add scripts, novels, word counts, and plots&quot;</span>
 </pre></div>
@@ -756,10 +753,10 @@ We can do this using <code class="docutils literal notranslate"><span class="pre
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span></code> takes everything we have told Git to save using <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code>
 and stores a copy permanently inside the repository’s <code class="docutils literal notranslate"><span class="pre">.git</span></code> directory.
-This permanent copy is called a \gref{commit}{commit} or a \gref{revision}{revision}.\index{commit!set of files}
+This permanent copy is called a commit or a revision.
 Git gives is a unique identifier,
 and the first line of output from <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span></code> displays
-its \gref{short identifier}{short_identifier_git} <code class="docutils literal notranslate"><span class="pre">2dc78f0</span></code>,\index{Git!short identifier}\index{short identifier (in Git)}
+its short_identifier_git <code class="docutils literal notranslate"><span class="pre">2dc78f0</span></code>,
 which is the first few characters of that unique label.</p>
 <p>We use the <code class="docutils literal notranslate"><span class="pre">-m</span></code> option (short for <strong>m</strong>essage)
 to record a short comment with the commit
@@ -782,23 +779,20 @@ This implies that we should make our project a Git repository
 as soon as we create it
 rather than after we have done some work.</p>
 </section>
-<section id="describing-commits-git-cmdline-commit-message">
-<h2>Describing Commits {#git-cmdline-commit-message}<a class="headerlink" href="#describing-commits-git-cmdline-commit-message" title="Permalink to this heading">#</a></h2>
+<section id="describing-commits">
+<h2>Describing Commits<a class="headerlink" href="#describing-commits" title="Permalink to this heading">#</a></h2>
 <p>If we run <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span></code> <em>without</em> the <code class="docutils literal notranslate"><span class="pre">-m</span></code> option,
 Git opens a text editor
-so that we can write a longer \gref{commit message}{commit_message}.\index{Git!commit message}\index{commit!message}
-In this message,
-the first line is referred to as the “subject”
-and the rest as the “body”,
-just as in an email.</p>
-<p>When we use <code class="docutils literal notranslate"><span class="pre">-m</span></code>,
-we are only writing the subject line;
+so that we can write a longer commit message.
+In this message, the first line is referred to as the “subject”
+and the rest as the “body”, just as in an email.</p>
+<p>When we use <code class="docutils literal notranslate"><span class="pre">-m</span></code>, we are only writing the subject line;
 this makes things easier in the short run,
 but if our project’s history fills up with one-liners like
 “Fixed problem” or “Updated”,
 our future self will wish that we had taken a few extra seconds
 to explain things in a little more detail.
-Following [these guidelines][desc-cmt-msgs] will help:</p>
+Following <a class="reference external" href="https://cbea.ms/git-commit/">these guidelines</a> will help:</p>
 <ol class="arabic simple">
 <li><p>Separate the subject from the body with a blank line
 so that it is easy to spot.</p></li>
@@ -820,15 +814,15 @@ but no one has ever claimed that its interface is intuitive.
 (“How do I exit the Vim editor?”
 is one of the most frequently read questions on Stack Overflow.)</p>
 <p>To configure Git to use the <code class="docutils literal notranslate"><span class="pre">nano</span></code> editor
-introduced in Chapter &#64;ref(bash-basics) instead,
+introduced in Chapter “Basics of the Unix Shell” instead,
 execute the following command:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>core.editor<span class="w"> </span><span class="s2">&quot;nano -w&quot;</span>
 </pre></div>
 </div>
 </div></blockquote>
 </section>
-<section id="saving-and-tracking-changes-git-cmdline-changes">
-<h2>Saving and Tracking Changes {#git-cmdline-changes}<a class="headerlink" href="#saving-and-tracking-changes-git-cmdline-changes" title="Permalink to this heading">#</a></h2>
+<section id="saving-and-tracking-changes">
+<h2>Saving and Tracking Changes<a class="headerlink" href="#saving-and-tracking-changes" title="Permalink to this heading">#</a></h2>
 <p>Our initial commit gave us a starting point.
 The process to build on top of it is similar:
 first add the file, then commit changes.
@@ -836,7 +830,7 @@ Let’s check that we’re in the right directory:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">pwd</span>
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/Users/amira/zipf
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/pathTo/zipf
 </pre></div>
 </div>
 <p>Let’s use <code class="docutils literal notranslate"><span class="pre">plotcounts.py</span></code> to plot the word counts in <code class="docutils literal notranslate"><span class="pre">results/dracula.csv</span></code>:</p>
@@ -890,7 +884,7 @@ Date:   Sat Dec 19 09:30:23 2020 -0800
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span></code> lists all commits made to a repository in reverse chronological order.
 The listing for each commit includes
-the commit’s \gref{full identifier}{full_identifier_git}\index{Git!full identifier}\index{full identifier (in Git)}
+the commit’s full identifier
 (which starts with the same characters as the short identifier printed by <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span></code>),
 the commit’s author,
 when it was created,
@@ -902,17 +896,16 @@ so you were likely able to see it printed to your screen without needing to scro
 When you begin working with longer logs
 (like later in this chapter),
 you’ll notice that the commits are shown in a pager program,
-as you saw in Section &#64;ref(bash-basics-help) with manual pages.
+as you saw in the Chapter, the Basics of the Unix Shell, with manual pages.
 You can apply the same keystrokes to scroll through the log
-and exit the paging program.\index{Unix shell!paging program}\index{paging program (in Unix shell)}</p>
+and exit the paging program.</p>
 </div></blockquote>
-<p>The plot we have made is shown in Figure &#64;ref(fig:git-cmdline-initial-plot).
+<p>The plot we is shown below.
 It could be better:
 most of the visual space is devoted to a few very common words,
 which makes it hard to see what is happening with the other ten thousand or so words.</p>
-<div class="highlight-{r notranslate"><div class="highlight"><pre><span></span>knitr::include_graphics(&quot;figures/git-cmdline/plot-initial.png&quot;)
-</pre></div>
-</div>
+<p><img alt="Inverse rank versus word frequency for Dracula." src="../_images/plot-initial.png" />
+Figure: Inverse rank versus word frequency for <em>Dracula</em>.</p>
 <p>An alternative way to visually evaluate Zipf’s Law is
 to plot the word frequency against rank on log-log axes.
 Let’s change the section:</p>
@@ -954,7 +947,7 @@ a file Git already knows about has been modified.</p>
 <p>After executing Git commands,
 you may see output that differs slightly from what is shown here.
 For example,
-you may see a suggestion for <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout</span></code>\index{Git commands!checkout}
+you may see a suggestion for <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout</span></code>
 in place of <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">restore</span></code> after executing the code above,
 which means you’re running a different version of Git.
 As with most tasks in coding,
@@ -971,7 +964,7 @@ if you get stuck.</p>
 we must <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code> and then <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span></code>.
 Before we do,
 though,
-let’s review the changes using <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code>.\index{Git commands!diff}\index{diff (in Git)}
+let’s review the changes using <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code>.
 This command shows us the differences between the current state of our repository
 and the most recently saved version:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>diff
@@ -1061,22 +1054,18 @@ which is in the file <code class="docutils literal notranslate"><span class="pre
 We might want to commit those additions
 but not commit the changes to <code class="docutils literal notranslate"><span class="pre">conclusion.tex</span></code> (which we haven’t finished writing yet).
 To allow for this,
-Git has a special \gref{staging area}{git_stage}\index{staging area (in Git)}\index{Git!staging area}
+Git has a special staging area
 where it keeps track of things
-that have been added to the current changeset but not yet committed
-(Figure &#64;ref(fig:git-cmdline-staging-area)).</p>
+that have been added to the current changeset but not yet committed.</p>
 </div></blockquote>
-<div class="highlight-{r notranslate"><div class="highlight"><pre><span></span>knitr::include_graphics(&quot;figures/git-cmdline/staging-area.png&quot;)
-</pre></div>
-</div>
+<p><img alt="Staging Area" src="../_images/staging-area.png" /></p>
 <p>Let’s take a look at our new plot (Figure &#64;ref(fig:git-cmdline-loglog-plot)):</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>python<span class="w"> </span>bin/plotcounts.py<span class="w"> </span>results/dracula.csv<span class="w"> </span>--outfile
 <span class="w">  </span>results/dracula.png
 </pre></div>
 </div>
-<div class="highlight-{r notranslate"><div class="highlight"><pre><span></span>knitr::include_graphics(&quot;figures/git-cmdline/plot-loglog.png&quot;)
-</pre></div>
-</div>
+<p><img alt="Rank versus word frequency on log-log axes for 'Dracula'" src="../_images/plot-loglog.png" />
+Figure: Rank versus word frequency on log-log axes for ‘Dracula’</p>
 <blockquote>
 <div><p><strong>Interpreting Our Plot</strong></p>
 <p>If Zipf’s Law holds,
@@ -1129,14 +1118,12 @@ by giving <code class="docutils literal notranslate"><span class="pre">git</span
 </pre></div>
 </div>
 <p>The Git commands we’ve covered so far (<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span></code>, <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span></code>, <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code>)
-represent the tasks you perform in a basic Git workflow in a local repository
-(Figure &#64;ref(fig:git-cmdline-remote)a).</p>
-<div class="highlight-{r notranslate"><div class="highlight"><pre><span></span>knitr::include_graphics(&quot;figures/git-cmdline/git-remote.png&quot;)
-</pre></div>
-</div>
+represent the tasks you perform in a basic Git workflow in a local repository.
+<img alt="Commands included in basic Git workflows" src="../_images/git-remote.png" /></p>
+<p>Figure: Commands included in basic Git workflows</p>
 </section>
-<section id="synchronizing-with-other-repositories-git-cmdline-remotes">
-<h2>Synchronizing with Other Repositories {#git-cmdline-remotes}<a class="headerlink" href="#synchronizing-with-other-repositories-git-cmdline-remotes" title="Permalink to this heading">#</a></h2>
+<section id="synchronizing-with-other-repositories">
+<h2>Synchronizing with Other Repositories<a class="headerlink" href="#synchronizing-with-other-repositories" title="Permalink to this heading">#</a></h2>
 <p>Sooner or later our computer will experience a hardware failure,
 be stolen,
 or be thrown in the lake by someone who thinks that
@@ -1144,7 +1131,9 @@ we shouldn’t spend the entire vacation working on our thesis.
 Even before that happens
 we will probably want to collaborate with others,
 which we can do by linking our local repository
-to one stored on a hosting service such as [GitHub][github].</p>
+to one stored on a hosting service such as <a class="reference external" href="https://github.com/">GitHub</a>.</p>
+<p><strong>Note:</strong> Duke runs an alternative service, <a class="reference external" href="https://gitlab.com/">GitLab</a> at
+<a class="reference external" href="https://gitlab.oit.duke.edu/">https://gitlab.oit.duke.edu/</a>.</p>
 <blockquote>
 <div><p><strong>Where’s My Repository?</strong></p>
 <p>So far we’ve worked with repositories located on your own computer,
@@ -1919,11 +1908,11 @@ What does each line of the output show?</p>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-up-git-cmdline-setup">Setting Up {#git-cmdline-setup}</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-a-new-repository-git-cmdline-repos">Creating a New Repository {#git-cmdline-repos}</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-existing-work-git-cmdline-add-existing">Adding Existing Work {#git-cmdline-add-existing}</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#describing-commits-git-cmdline-commit-message">Describing Commits {#git-cmdline-commit-message}</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#saving-and-tracking-changes-git-cmdline-changes">Saving and Tracking Changes {#git-cmdline-changes}</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#synchronizing-with-other-repositories-git-cmdline-remotes">Synchronizing with Other Repositories {#git-cmdline-remotes}</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-a-new-repository">Creating a New Repository</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-existing-work">Adding Existing Work</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#describing-commits">Describing Commits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#saving-and-tracking-changes">Saving and Tracking Changes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#synchronizing-with-other-repositories">Synchronizing with Other Repositories</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exploring-history-git-cmdline-history">Exploring History {#git-cmdline-history}</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#restoring-old-versions-of-files-git-cmdline-restore">Restoring Old Versions of Files {#git-cmdline-restore}</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ignoring-files-git-cmdline-ignore">Ignoring Files {#git-cmdline-ignore}</a></li>
