@@ -16,10 +16,6 @@ Command-line tools often provide more advanced functionalities and options compa
 used to interacting with the command-line, we encourage you to work through [Section 7, The Tools](../7-The%20Tools/1-Bash-Basics.md). MacOS provides a suitable environment although you will need to install the Command-line Tools package. For Windows, the situation is a little more complex. Over time, Microsoft has steadily moved the provided command-line system from [MS-DOS](https://en.wikipedia.org/wiki/MS-DOS) to [Powershell](https://en.wikipedia.org/wiki/PowerShell). As such, commands and provided programs have become more similar in nature to the Linux/Unix counterparts - however, there is still a substantial difference. As such we will utilize [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/en-us/windows/wsl/about) for the command-line
 environment.
 
-## Programming Languages
-
-## Guide
-
 ## VS Code 
 Since its initial release in 2015, [Visual Studio Code (VSCode)](https://code.visualstudio.com/) has become an extremely popular development environment for many reasons:
 
