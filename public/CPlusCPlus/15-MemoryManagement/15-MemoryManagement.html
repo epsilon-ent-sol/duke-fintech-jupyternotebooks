@@ -1,0 +1,971 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+    <title>15. Memory Management &#8212; Python for Financial Technology</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=365ca57ee442770a23c6" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=365ca57ee442770a23c6" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=365ca57ee442770a23c6" rel="stylesheet" />
+
+  
+  <link href="../../_static/vendor/fontawesome/6.1.2/css/all.min.css?digest=365ca57ee442770a23c6" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.1.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.1.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.1.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
+    <link rel="stylesheet" href="../../_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=365ca57ee442770a23c6" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=365ca57ee442770a23c6" />
+  <script src="../../_static/vendor/fontawesome/6.1.2/js/all.min.js?digest=365ca57ee442770a23c6"></script>
+
+    <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+    <script src="../../_static/jquery.js"></script>
+    <script src="../../_static/underscore.js"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="../../_static/doctools.js"></script>
+    <script src="../../_static/clipboard.min.js"></script>
+    <script src="../../_static/copybutton.js"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/design-tabs.js"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
+const thebe_selector = ".thebe,.cell"
+const thebe_selector_input = "pre"
+const thebe_selector_output = ".output, .cell_output"
+</script>
+    <script async="async" src="../../_static/sphinx-thebe.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'CPlusCPlus/15-MemoryManagement/15-MemoryManagement';</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="16. Generic Programming and Templates" href="../16-GenericProgrammingAndTemplates/16-GenericProgrammingAndTemplates.html" />
+    <link rel="prev" title="14. Arrays" href="../14-Built-InArrays/14-Built-InArrays.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>
+    Back to top
+  </button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__primary"
+          id="__primary"/>
+  <label class="overlay overlay-primary" for="__primary"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__secondary"
+          id="__secondary"/>
+  <label class="overlay overlay-secondary" for="__secondary"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+  
+    <nav class="bd-header navbar navbar-expand-lg bd-navbar">
+    </nav>
+  
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/fintech_logo.png" class="logo__image only-light" alt="Python for Financial Technology - Home"/>
+    <script>document.write(`<img src="../../_static/fintech_logo.png" class="logo__image only-dark" alt="Python for Financial Technology - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Programming for Financial Technology
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Preliminaries</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../0-Preliminaries/01-Environment.html">Establishing Your Environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../0-Preliminaries/02-MacOS_Installation.html">MacOS Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../0-Preliminaries/03-Windows_Installation.html">Windows 10/11 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../0-Preliminaries/04-JupyterNotebooks.html">Preliminaries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../0-Preliminaries/05-LLMs.html">Generative AI and Large Language Models</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Python Basics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/01-Introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/02-ProblemSolvingByProgramming.html">Problem Solving by Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/03-Types%2CValues%2CVariables%2CNames.html">Data: Types, Values, Variables, and Names</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/04-Boolean%2CNumbers%2COperations.html">Booleans, Numbers, and Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/05-BasicInputAndOutput.html">Basic Input and Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/06-Control.html">Control Statements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/07-Functions.html">Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/08-Strings.html">Strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/08.a-Strings-OtherFunctions.html">Strings - Other Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/09-FormattingStrings.html">Formatting Strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/09.a-FormattingStrings-OldStyle.html">Formatting Strings - Old Style</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/09.b-FormattingStrings-fStrings.html">Formatting Strings -  f-strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/10-Lists.html">Lists</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/11-Tuples.html">Tuples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/12-RandomNumbers.html">Random Numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/13-Iteration.html">Iteration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/14-Dictionaries.html">Dictionaries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/15-Sets.html">Sets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/16-Miscellaneous.html">Miscellaneous Topics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/17-Files.html">Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/18-FileOperations.html">File Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/19-Recursion.html">Recursion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/20-Modules.html">Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.html">Validation, Exceptions, and Error Handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/22-Testing.html">Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/23-Debugging.html">Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/24-ClassesAndObjects.html">Classes and Objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/25-ClassesAndObjects-Inheritance.html">Classes: Inheritance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/26-Comprehensions.html">Comprehensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/27-DateTime.html">Dates and Times</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/28-RegularExpressions.html">Finite Automata and Regular Expressions</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Advance Python</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../2-Advanced%20Python/38-FunctionsAdditionalTopics.html">Functions - Additional Topics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../2-Advanced%20Python/39-Lambdas.html">Lambdas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../2-Advanced%20Python/40-Decorators.html">Decorators</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">C++</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../01-Introduction/01-Introduction.html">1. Introduction to C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../02-VariablesAndTypes/02-VariablesAndTypes.html">2. Variables and Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../03-ExpressionsAndOperators/03-ExpressionsAndOperators.html">3. Expressions and Operators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../04-ControlStructures/04-ControlStructures.html">4. Control Structures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../05-Functions/05-Functions.html">5. Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../06-Strings/06-Strings.html">6. Strings in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../07-Vectors/07-Vectors.html">7. Vectors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../08-Exceptions/08-Exceptions.html">8. Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../09-Namespaces/09-Namespace.html">9. Namespaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../10-CommandLineArguments/10-CommandLineArguments.html">10. Command Line Arguments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../11-StreamsIO/11-StreamsIO.html">11. Streams Input and Output in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../12-Classes/12-Classes.html">12. Object-Oriented Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../13-Pointers/13-Pointers.html">13. Pointers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../14-Built-InArrays/14-Built-InArrays.html">14. Arrays</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">15. Memory Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../16-GenericProgrammingAndTemplates/16-GenericProgrammingAndTemplates.html">16. Generic Programming and Templates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../17-StandardTemplateLibary/17-StandardTemplateLibrary.html">17. C++ Standard Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../18-Inheritance/18-Inheritance.html">18. Inheritance in C++</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">The Tools</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../7-The%20Tools/1-Bash-Basics.html">The Basics of the Unix Shell</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../7-The%20Tools/2-Bash-Tools.html">Building Tools with the Unix Shell</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../7-The%20Tools/3-Bash-Advanced.html">Going Further with the Unix Shell</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../7-The%20Tools/4-Git-Introduction.html">Using Git at the Command Line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../7-The%20Tools/5-Git-Advanced.html">Going Further with Git</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendix</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../8-Appendix/References.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../8-Appendix/Acknowledgments.html">Acknowledgments</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-gitlab"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/CPlusCPlus/15-MemoryManagement/15-MemoryManagement.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="theme-switch nav-link" data-mode="light"><i class="fa-solid fa-sun fa-lg"></i></span>
+    <span class="theme-switch nav-link" data-mode="dark"><i class="fa-solid fa-moon fa-lg"></i></span>
+    <span class="theme-switch nav-link" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg"></i></span>
+  </button>
+`);
+</script>
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Memory Management</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#value-variables">15.1. Value Variables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reference-variables">15.2. Reference Variables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pointer-variables">15.3. Pointer Variables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparison-between-nullptr-null-and-0">15.4. Comparison between nullptr, NULL, and 0:</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dynamic-memory-management">15.5. Dynamic Memory Management</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dynamic-memory-management-for-arrays">15.6. Dynamic Memory Management for Arrays</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dynamically-allocate-matrix">15.7. Dynamically Allocate Matrix</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#memory-reallocation">15.8. Memory Reallocation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-notes">15.9. Additional Notes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#memory-states">15.10. Memory States</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">15.11. Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article" role="main">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="memory-management">
+<h1><span class="section-number">15. </span>Memory Management<a class="headerlink" href="#memory-management" title="Permalink to this heading">#</a></h1>
+<p>Programmers must develop code to appropriately manage a variety of different resources: memory, files, database queries, etc.</p>
+<p>In Python, the interpreter handles much of the memory management for developers automatically. As everything is an object, variables are references to the underlying values and storage locations allocated on the heap. The Python Interpreter can detect when objects can no longer be referenced and release the memory used by those objects.</p>
+<p>However, with C++, Programmers must be aware of the different ways variables may be placed into memory based on how and where the variables are declared.</p>
+<p>The C++ standard defines these <a href="http://en.cppreference.com/w/cpp/language/storage_duration">storage durations</a>:</p>
+<ul class="simple">
+<li><p><strong>static</strong>:  The storage for the object (aka, variable) is allocated when the program begins and deallocated when the program ends. Only one instance of the object exists. All objects declared at namespace scope (including global namespace) have this storage duration.  Corresponds to the two data regions below.</p></li>
+<li><p><strong>automatic:</strong> The storage for the object is allocated at the beginning of the enclosing code block and deallocated at the end. All local objects have this storage duration except if a keyword such as static or extern specifies otherwise.</p></li>
+<li><p><strong>dynamic:</strong> The storage for the object is allocated and deallocated upon request by using dynamic memory allocation (e.g., <code class="docutils literal notranslate"><span class="pre">new</span></code>, <code class="docutils literal notranslate"><span class="pre">delete</span></code>).</p></li>
+<li><p><strong>thread local:</strong> Allocated when the thread begins and deallocated when the thread ends</p></li>
+</ul>
+<p>In specific implementation environments, C++ divides a program’s memory into 5 regions:</p>
+<ol class="arabic simple">
+<li><p><strong>Text:</strong>  The text(code) segment contains the executable instructions of a program.  Typically, this is placed below the heap and stack memory errors to prevent overflow issues from overwriting the information contained within it.  However, the segment may also be set as read-only memory to prevent any type of modification.</p></li>
+<li><p><strong>Initialized Data:</strong> The initialized data segment contains the global and static variables that have been explicitly initialized with the code.  Note: some consider this segment and the following to be the same.</p></li>
+<li><p><strong>Uninitialized Data:</strong> This segment contains declared variables from the program source code, but have not been initialized.  The operating system (program loader) will initialize data in this segment to zero before the program starts executing.  <a href="https://en.wikipedia.org/wiki/.bss">BSS Details</a></p></li>
+<li><p><strong>Stack:</strong> The stack segment contains the program stack.  This structure grows downward in memory as function calls are made.  With each function call, the compiler determines how much space is required to hold the variables defined within the function (i.e., those variables with _automatic _storage duration).  The stack then grows by that space.  If additional space is needed by internal blocks or arrays whose sizes are unknown until execution time (the size of arrays can be determined by variables), the stack frame can be further extended.  Once a function exits, the local memory used by that function is no longer needed and is released - the stack shrinks in space.  This is why we cannot return a locally declared array - the memory reference that pointed to that array is no longer valid.  The command-line arguments are automatically placed into the stack as the <code class="docutils literal notranslate"><span class="pre">main()</span></code>function is called.</p></li>
+<li><p><strong>Heap:</strong> The heap is where memory is dynamically allocated.  With C, programmers can directly manipulate this memory space with functions such as <code class="docutils literal notranslate"><span class="pre">malloc()</span></code>, <code class="docutils literal notranslate"><span class="pre">realloc()</span></code>, and <code class="docutils literal notranslate"><span class="pre">free()</span></code>.  In C++, we can create objects in this space with the <code class="docutils literal notranslate"><span class="pre">new</span></code> keyword. The compiler then handles allocating the space appropriately based upon the type of the object.</p></li>
+</ol>
+<p><img alt="" src="../../_images/MPVnmHI.png" /></p>
+<p>As mentioned, every variable in Python is reference and the underlying objects are allocated on the heap.</p>
+<p>In C++ we different types of variables (value, reference, and pointer) as well as different locations where those variables may be placed.</p>
+<section id="value-variables">
+<h2><span class="section-number">15.1. </span>Value Variables<a class="headerlink" href="#value-variables" title="Permalink to this heading">#</a></h2>
+<p>Value variables are probably the most commonly used variable type in C++.  The following code demonstrate creating value variables for both normal types (int, float, char, etc) as well as for objects.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<span class="kt">char</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">&#39;a&#39;</span><span class="p">;</span>
+<span class="n">Point</span><span class="w"> </span><span class="n">p</span><span class="p">;</span>
+<span class="n">Point</span><span class="w"> </span><span class="nf">p2</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="mi">6</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>As the C++ compiler knows the exact size of these variables, the compiler can allocate space in the appropriate location.  Within Python, the interpreter cannot determine the memory needed for an object due to the dynamic nature (e.g., adding additional properties to an object at runtime) of the language and, hence, must place objects on the heap.  Additionally, the Python interpreter must utilize additional data structures to keep track of what’s exactly in an object.</p>
+<p>For these variables declared within a function or code block, C++ will allocate memory on the stack.  For global variables, the compiler allocates space on the data segment.</p>
+<p>As C++ passes variables by value, a copy of the object is made when function calls are made using the class’s copy constructor.  By default, C++ provides a copy constructor that makes a shallow copy of the object as any reference or pointers only have their value copied (and not the underlying object(s)/data. The pass by value also means that for larger objects as substantial amount of work must be done to copy those objects.</p>
+<p>In Python, the assignment statement just copies the reference value to another variable.</p>
+<p>In C++, the assignment operator actually uses the <em>copy constructor</em> to perform the work.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">Point</span><span class="w"> </span><span class="nf">a</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">);</span>
+<span class="n">Point</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="reference-variables">
+<h2><span class="section-number">15.2. </span>Reference Variables<a class="headerlink" href="#reference-variables" title="Permalink to this heading">#</a></h2>
+<p>Reference variables are declared with an <code class="docutils literal notranslate"><span class="pre">&amp;</span></code> after the type name. The variable provides a new name, but not a new object. The reference variable is an alias to existing object. Once the variable has been assigned, the “alias”/value is fixed.  We cannot re-associate with another variable.  Minus the inability to reassign, the variable type is most similar to Python’s model. Since the reference is fixed, we cannot assign <code class="docutils literal notranslate"><span class="pre">nullptr</span></code> or <code class="docutils literal notranslate"><span class="pre">NULL</span></code> to a reference variable. Additionally, we cannot have references to references, nor can we manipulate references as we can with pointers - “reference arithmetic” does not exist.</p>
+<p>In the following code, we create the simple Point class and then demonstrate creating two reference variables <code class="docutils literal notranslate"><span class="pre">c</span></code> and <code class="docutils literal notranslate"><span class="pre">d</span></code> to <code class="docutils literal notranslate"><span class="pre">p</span></code>. Unlike pointers, the references are automatically dereferenced (i.e., we do not to need to explicitly use the <code class="docutils literal notranslate"><span class="pre">*</span></code> dereferencing operator).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">pointer_reference</span><span class="o">.</span><span class="n">cpp</span>
+<span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">pointer_reference</span> <span class="n">pointer_reference</span><span class="o">.</span><span class="n">cpp</span>
+<span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">pointer_reference</span>
+<span class="c1">#include &lt;iostream&gt;</span>
+<span class="n">using</span> <span class="n">namespace</span> <span class="n">std</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">Point</span> <span class="p">{</span>
+<span class="n">private</span><span class="p">:</span>
+    <span class="n">double</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">;</span>
+<span class="n">public</span><span class="p">:</span>
+    <span class="n">Point</span><span class="p">(</span><span class="n">double</span> <span class="n">initialX</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">double</span> <span class="n">initialY</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">)</span> <span class="p">:</span> <span class="n">x</span><span class="p">{</span><span class="n">initialX</span><span class="p">},</span> <span class="n">y</span><span class="p">{</span><span class="n">initialY</span><span class="p">}</span> <span class="p">{}</span>
+    <span class="n">double</span> <span class="n">getX</span><span class="p">()</span> <span class="n">const</span> <span class="p">{</span> <span class="k">return</span> <span class="n">x</span><span class="p">;</span> <span class="p">}</span>
+    <span class="n">double</span> <span class="n">getY</span><span class="p">()</span> <span class="n">const</span> <span class="p">{</span> <span class="k">return</span> <span class="n">y</span><span class="p">;</span> <span class="p">}</span>
+    <span class="n">void</span> <span class="n">setX</span><span class="p">(</span><span class="n">double</span> <span class="n">val</span><span class="p">)</span> <span class="p">{</span> <span class="n">x</span> <span class="o">=</span> <span class="n">val</span><span class="p">;</span> <span class="p">}</span>
+    <span class="n">void</span> <span class="n">setY</span><span class="p">(</span><span class="n">double</span> <span class="n">val</span><span class="p">)</span> <span class="p">{</span> <span class="n">y</span> <span class="o">=</span> <span class="n">val</span><span class="p">;</span> <span class="p">}</span>
+<span class="p">};</span>
+
+<span class="nb">int</span> <span class="n">main</span><span class="p">(</span><span class="nb">int</span> <span class="n">argc</span><span class="p">,</span> <span class="n">char</span> <span class="o">*</span><span class="n">argv</span><span class="p">[])</span> <span class="p">{</span>
+    <span class="n">Point</span> <span class="n">p</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">);</span>
+    <span class="n">Point</span><span class="o">&amp;</span> <span class="n">c</span> <span class="o">=</span> <span class="n">p</span><span class="p">;</span>
+    <span class="n">Point</span><span class="o">&amp;</span> <span class="n">d</span><span class="p">(</span><span class="n">p</span><span class="p">);</span>
+    <span class="n">c</span><span class="o">.</span><span class="n">setX</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;p: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">p</span><span class="o">.</span><span class="n">getX</span><span class="p">()</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;,&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">p</span><span class="o">.</span><span class="n">getY</span><span class="p">()</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;c aka p: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">c</span><span class="o">.</span><span class="n">getX</span><span class="p">()</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;,&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">c</span><span class="o">.</span><span class="n">getY</span><span class="p">()</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;d aka p: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">d</span><span class="o">.</span><span class="n">getX</span><span class="p">()</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;,&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">d</span><span class="o">.</span><span class="n">getY</span><span class="p">()</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+    
+    <span class="o">//</span> <span class="n">Demonstrates</span> <span class="n">that</span> <span class="n">c</span> <span class="ow">and</span> <span class="n">d</span> <span class="n">are</span> <span class="n">references</span> <span class="o">/</span> <span class="n">aliases</span> <span class="n">to</span> <span class="n">the</span> <span class="n">original</span> <span class="nb">object</span>
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Memory address - p:&quot;</span> <span class="o">&lt;&lt;</span> <span class="o">&amp;</span><span class="n">p</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Memory address - c:&quot;</span> <span class="o">&lt;&lt;</span> <span class="o">&amp;</span><span class="n">c</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Memory address - d:&quot;</span> <span class="o">&lt;&lt;</span> <span class="o">&amp;</span><span class="n">d</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span>  <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+    <span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">pointer_reference</span><span class="o">.</span><span class="n">cpp</span>
+    <span class="o">^</span>
+<span class="ne">SyntaxError</span>: invalid syntax
+</pre></div>
+</div>
+</div>
+</div>
+<p>Reference variables do not necessarily make sense for local variables as in the previous example.  Confusing to have multiple names for the same object in the same context/scope.</p>
+<p>Reference variables are important, though, for functions as the provide <a class="reference external" href="https://en.wikipedia.org/wiki/Evaluation_strategy#Call_by_reference">pass by reference</a> semantics</p>
+<p>The following example demonstrates uses reference variables for function parameters in the swap functions as well as in overriding the <code class="docutils literal notranslate"><span class="pre">+</span></code> operator when both operands are <code class="docutils literal notranslate"><span class="pre">Point</span></code> objects. Notice that we can use these reference parameters for both classes as well as the standard built-in data types.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">pointer_ref_func</span><span class="o">.</span><span class="n">cpp</span>
+<span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">pointer_ref_func</span> <span class="n">pointer_ref_func</span><span class="o">.</span><span class="n">cpp</span>
+<span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">pointer_ref_func</span>
+<span class="c1">#include &lt;iostream&gt;</span>
+<span class="n">using</span> <span class="n">namespace</span> <span class="n">std</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">Point</span> <span class="p">{</span>
+<span class="n">private</span><span class="p">:</span>
+    <span class="n">double</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">;</span>
+<span class="n">public</span><span class="p">:</span>
+    <span class="n">Point</span><span class="p">(</span><span class="n">double</span> <span class="n">initialX</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">double</span> <span class="n">initialY</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">)</span> <span class="p">:</span> <span class="n">x</span><span class="p">{</span><span class="n">initialX</span><span class="p">},</span> <span class="n">y</span><span class="p">{</span><span class="n">initialY</span><span class="p">}</span> <span class="p">{}</span>
+    <span class="n">double</span> <span class="n">getX</span><span class="p">()</span> <span class="n">const</span> <span class="p">{</span> <span class="k">return</span> <span class="n">x</span><span class="p">;</span> <span class="p">}</span>
+    <span class="n">double</span> <span class="n">getY</span><span class="p">()</span> <span class="n">const</span> <span class="p">{</span> <span class="k">return</span> <span class="n">y</span><span class="p">;</span> <span class="p">}</span>
+    <span class="n">void</span> <span class="n">setX</span><span class="p">(</span><span class="n">double</span> <span class="n">val</span><span class="p">)</span> <span class="p">{</span> <span class="n">x</span> <span class="o">=</span> <span class="n">val</span><span class="p">;</span> <span class="p">}</span>
+    <span class="n">void</span> <span class="n">setY</span><span class="p">(</span><span class="n">double</span> <span class="n">val</span><span class="p">)</span> <span class="p">{</span> <span class="n">y</span> <span class="o">=</span> <span class="n">val</span><span class="p">;</span> <span class="p">}</span>
+
+    <span class="n">Point</span> <span class="n">operator</span><span class="o">+</span><span class="p">(</span><span class="n">const</span> <span class="n">Point</span><span class="o">&amp;</span> <span class="n">other</span><span class="p">)</span> <span class="n">const</span> <span class="p">{</span> 
+        <span class="k">return</span> <span class="n">Point</span><span class="p">(</span> <span class="n">x</span> <span class="o">+</span> <span class="n">other</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="n">other</span><span class="o">.</span><span class="n">y</span><span class="p">);</span>
+    <span class="p">}</span>
+    <span class="n">Point</span><span class="o">&amp;</span> <span class="n">operator</span><span class="o">+=</span><span class="p">(</span><span class="n">const</span> <span class="n">Point</span><span class="o">&amp;</span> <span class="n">other</span><span class="p">){</span> 
+        <span class="n">this</span><span class="o">-&gt;</span><span class="n">x</span> <span class="o">+=</span> <span class="n">other</span><span class="o">.</span><span class="n">getX</span><span class="p">();</span>
+        <span class="n">this</span><span class="o">-&gt;</span><span class="n">y</span> <span class="o">+=</span> <span class="n">other</span><span class="o">.</span><span class="n">getY</span><span class="p">();</span>
+        <span class="k">return</span> <span class="o">*</span><span class="n">this</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">};</span>
+
+<span class="n">void</span> <span class="n">swap</span><span class="p">(</span><span class="nb">int</span><span class="o">&amp;</span> <span class="n">a</span><span class="p">,</span> <span class="nb">int</span><span class="o">&amp;</span> <span class="n">b</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nb">int</span> <span class="n">temp</span> <span class="o">=</span> <span class="n">a</span><span class="p">;</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">b</span><span class="p">;</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">temp</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="n">void</span> <span class="n">swap</span><span class="p">(</span><span class="n">Point</span><span class="o">&amp;</span> <span class="n">a</span><span class="p">,</span> <span class="n">Point</span><span class="o">&amp;</span>  <span class="n">b</span><span class="p">)</span> <span class="p">{</span>
+    <span class="n">Point</span> <span class="n">temp</span> <span class="o">=</span> <span class="n">a</span><span class="p">;</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">b</span><span class="p">;</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">temp</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="nb">int</span> <span class="n">main</span><span class="p">(</span><span class="nb">int</span> <span class="n">argc</span><span class="p">,</span> <span class="n">char</span> <span class="o">*</span><span class="n">argv</span><span class="p">[])</span> <span class="p">{</span>
+    <span class="n">Point</span> <span class="n">a</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">);</span>
+    <span class="n">Point</span> <span class="n">b</span><span class="p">(</span><span class="o">-</span><span class="mi">12</span><span class="p">,</span> <span class="mi">7</span><span class="p">);</span>
+
+    <span class="n">a</span> <span class="o">=</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">;</span>  <span class="o">//</span> <span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="mi">7</span><span class="p">,</span><span class="mi">9</span> <span class="n">now</span>
+
+    <span class="n">swap</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">);</span>
+
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;a: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">a</span><span class="o">.</span><span class="n">getX</span><span class="p">()</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;,&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">a</span><span class="o">.</span><span class="n">getY</span><span class="p">()</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;b: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">b</span><span class="o">.</span><span class="n">getX</span><span class="p">()</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;,&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">b</span><span class="o">.</span><span class="n">getY</span><span class="p">()</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+
+    <span class="nb">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">42</span><span class="p">;</span>
+    <span class="nb">int</span> <span class="n">j</span> <span class="o">=</span> <span class="mi">92</span><span class="p">;</span>
+    <span class="n">swap</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">);</span>
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;i: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">i</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;j: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">j</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span>  <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+    <span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">pointer_ref_func</span><span class="o">.</span><span class="n">cpp</span>
+    <span class="o">^</span>
+<span class="ne">SyntaxError</span>: invalid syntax
+</pre></div>
+</div>
+</div>
+</div>
+<p>Reference variables as parameters provides two advantages: 1) passing large objects and 2) provide capability to mutate existing objects. We can add the <code class="docutils literal notranslate"><span class="pre">const</span></code> modify to avoid mutation of the passed object. The <code class="docutils literal notranslate"><span class="pre">+</span></code> method demonstrates this both in making the “other” point constant as well as the entire function.  The <code class="docutils literal notranslate"><span class="pre">const</span></code> at the end of the method header informs other programmers that we are not mutating the original object, but rather creating a new object as the result. Anywhere you see <code class="docutils literal notranslate"><span class="pre">const</span></code> at the end of a function, you should read that method as being designated as an accessor in which the object it belongs to will remain unchanged when the method is invoked/called.</p>
+<p>In the <code class="docutils literal notranslate"><span class="pre">+=</span></code> method, we can’t make method <code class="docutils literal notranslate"><span class="pre">const</span></code> as the object itself needs to be mutated and returned.</p>
+<p>_Note: _In a later docable page, we will see how to use templates to avoid writing multiple versions of the same function (e.g., swap) that just differ by their type.</p>
+</section>
+<section id="pointer-variables">
+<h2><span class="section-number">15.3. </span>Pointer Variables<a class="headerlink" href="#pointer-variables" title="Permalink to this heading">#</a></h2>
+<p>Pointer variables function the same as they do in C.  With pointers, the address can be manipulated (pointer arithmetic) and assigned the <code class="docutils literal notranslate"><span class="pre">nullptr</span></code> value. <code class="docutils literal notranslate"><span class="pre">nullptr</span></code> is a keyword introduced in C++11 that represents a pointer that does not point to any memory location. Prior to C++, programmers would use the value <code class="docutils literal notranslate"><span class="pre">NULL</span></code> or 0.</p>
+</section>
+<section id="comparison-between-nullptr-null-and-0">
+<h2><span class="section-number">15.4. </span>Comparison between nullptr, NULL, and 0:<a class="headerlink" href="#comparison-between-nullptr-null-and-0" title="Permalink to this heading">#</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">nullptr</span></code>:Type std::nullptr_t<code class="docutils literal notranslate"> <span class="pre">with</span> <span class="pre">implicit</span> <span class="pre">conversions</span> <span class="pre">to</span> <span class="pre">any</span> <span class="pre">pointer</span> <span class="pre">type.Cannot</span> <span class="pre">be</span> <span class="pre">converted</span> <span class="pre">to</span> <span class="pre">integral</span> <span class="pre">types,</span> <span class="pre">except</span> <span class="pre">for</span> <span class="pre">bool</span></code>.Type-safe and preferred for representing a null pointer in modern C++.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NULL</span></code>:Macro that typically represents the integer zero.May cause issues in function overloading and template specialization due to being an integer type, not a pointer type.</p></li>
+<li><p>0 (Zero):Integer that can be implicitly converted to any pointer type, representing a null pointer.Like NULL, possible ambiguity in function overloading and template specialization.</p></li>
+</ul>
+</section>
+<section id="dynamic-memory-management">
+<h2><span class="section-number">15.5. </span>Dynamic Memory Management<a class="headerlink" href="#dynamic-memory-management" title="Permalink to this heading">#</a></h2>
+<p>With value variables, the C++ compiler manages memory automatically.  With the variable declaration within functions, the compiler automatically allocated space within that function’s stack frame. This allocation is possible due to static typing of C++. When the variable goes out of scope (e.g., the function returns), that stack frame is destroyed and hence any allocated space within that stack is implicitly released. This automatic management eases the burden both upon the programmer and the system itself (less work to manage memory).</p>
+<p>However, this use of memory is pre-determined at compile when the programmer originally develops the code.  Circumstances might exist when we need to more actively control the allocation of objects and when they are destroyed. For instance, when creating an object as the result of function that is then returned to be used elsewhere in the program or  when we do not know the size or number of elements a particular data structure may contain.</p>
+<p>In C, programmers directly allocated the needed space with <code class="docutils literal notranslate"><span class="pre">malloc</span></code> and a computed size. In C++, the dynamic allocation is performed using the keyword <code class="docutils literal notranslate"><span class="pre">new</span></code> along with the type to be created. As with C, we will use a pointer variable to store the address of the allocated memory.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">Point</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="p">;</span>
+<span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Point</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>In the above code block, the first line allocates space to store the pointer <code class="docutils literal notranslate"><span class="pre">p</span></code>. Unless <code class="docutils literal notranslate"><span class="pre">p</span></code> is a global variable, this allocation occurs within the function’s stack frame. In the second line, the compiler creates code to allocate space for a <code class="docutils literal notranslate"><span class="pre">Point</span></code> object in the heap and then assigns that address to <code class="docutils literal notranslate"><span class="pre">p</span></code>.</p>
+<p>As with any allocated resource (memory, files, network sockets, etc.), we need to use that resource, and, then, once we are finished with that resource, release that resource back to the system (free, close, etc.).</p>
+<p>For dynamically allocated objects in C++, programmers use the <code class="docutils literal notranslate"><span class="pre">delete</span></code> keyword.  Only dynamically created objects can be destroyed in this manner.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">delete</span><span class="w"> </span><span class="n">p</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="dynamic-memory-management-for-arrays">
+<h2><span class="section-number">15.6. </span>Dynamic Memory Management for Arrays<a class="headerlink" href="#dynamic-memory-management-for-arrays" title="Permalink to this heading">#</a></h2>
+<p>For better or worse, C++ treats built-in arrays about the same as C treats arrays.  As with C, if we know the size of the array, we can declare array with that size.</p>
+<p>However, if we need to dynamically allocate the array (e.g., so that it can be used as a result of a function, we can use the following pattern:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">type</span><span class="w"> </span><span class="o">*</span><span class="n">variableName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">type</span><span class="p">[</span><span class="n">numberOfElements</span><span class="p">];</span>
+</pre></div>
+</div>
+<p>Notice that it was not necessary the compute the memory size - the C++ takes care of this.</p>
+<p>When this allocation occurs, the default constructor for the object is utilized.</p>
+<p>To free the allocated memory, use</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">delete</span><span class="p">[]</span><span class="w"> </span><span class="n">variableName</span><span class="p">;</span>
+<span class="n">variableName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span>
+</pre></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">point_dmm</span><span class="o">.</span><span class="n">cpp</span>
+<span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">point_dmm</span> <span class="n">point_dmm</span><span class="o">.</span><span class="n">cpp</span>
+<span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">point_dmm</span>
+<span class="c1">#include &lt;iostream&gt;</span>
+<span class="n">using</span> <span class="n">namespace</span> <span class="n">std</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">Point</span> <span class="p">{</span>
+<span class="n">private</span><span class="p">:</span>
+    <span class="n">double</span> <span class="n">x</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+<span class="n">public</span><span class="p">:</span>
+    <span class="n">Point</span><span class="p">(</span><span class="n">double</span> <span class="n">initialX</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">double</span> <span class="n">initialY</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">)</span> <span class="p">:</span> <span class="n">x</span><span class="p">{</span><span class="n">initialX</span><span class="p">},</span> <span class="n">y</span><span class="p">{</span><span class="n">initialY</span><span class="p">}</span> <span class="p">{}</span>
+    <span class="n">double</span> <span class="n">getX</span><span class="p">()</span> <span class="n">const</span> <span class="p">{</span> <span class="k">return</span> <span class="n">x</span><span class="p">;</span> <span class="p">}</span>
+    <span class="n">double</span> <span class="n">getY</span><span class="p">()</span> <span class="n">const</span> <span class="p">{</span> <span class="k">return</span> <span class="n">y</span><span class="p">;</span> <span class="p">}</span>
+    <span class="n">void</span> <span class="n">setX</span><span class="p">(</span><span class="n">double</span> <span class="n">val</span><span class="p">)</span> <span class="p">{</span> <span class="n">x</span> <span class="o">=</span> <span class="n">val</span><span class="p">;</span> <span class="p">}</span>
+    <span class="n">void</span> <span class="n">setY</span><span class="p">(</span><span class="n">double</span> <span class="n">val</span><span class="p">)</span> <span class="p">{</span> <span class="n">y</span> <span class="o">=</span> <span class="n">val</span><span class="p">;</span> <span class="p">}</span>
+<span class="p">};</span>
+
+<span class="nb">int</span> <span class="n">main</span><span class="p">(</span><span class="nb">int</span> <span class="n">argc</span><span class="p">,</span> <span class="n">char</span> <span class="o">*</span><span class="n">argv</span><span class="p">[])</span> <span class="p">{</span>
+    <span class="n">size_t</span> <span class="n">numPoints</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span>
+    <span class="n">Point</span> <span class="o">*</span><span class="n">points</span> <span class="o">=</span> <span class="n">new</span> <span class="n">Point</span><span class="p">[</span><span class="n">numPoints</span><span class="p">];</span>
+    
+    <span class="k">for</span> <span class="p">(</span><span class="n">size_t</span> <span class="n">i</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">numPoints</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">i</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">points</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">getX</span><span class="p">()</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;,&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">points</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">getY</span><span class="p">()</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="n">delete</span><span class="p">[]</span> <span class="n">points</span><span class="p">;</span>
+    <span class="n">points</span> <span class="o">=</span> <span class="n">nullptr</span><span class="p">;</span>   <span class="o">//</span> <span class="n">indicates</span> <span class="n">that</span> <span class="n">we</span> <span class="n">can</span> <span class="n">no</span> <span class="n">longer</span> <span class="n">access</span> <span class="n">the</span> <span class="n">array</span>
+
+    <span class="k">return</span> <span class="n">EXIT_SUCCESS</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span>  <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+    <span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">point_dmm</span><span class="o">.</span><span class="n">cpp</span>
+    <span class="o">^</span>
+<span class="ne">SyntaxError</span>: invalid syntax
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="dynamically-allocate-matrix">
+<h2><span class="section-number">15.7. </span>Dynamically Allocate Matrix<a class="headerlink" href="#dynamically-allocate-matrix" title="Permalink to this heading">#</a></h2>
+<p>Using matrices (two-dimensional arrays) is another common programming task.  Matrices often represent spreadsheet-like information.  They can also be used to represent positions on a game board such as chess or <a href="https://en.wikipedia.org/wiki/Battleship_(game)">Battleship</a>.   For creating a two-dimensional array, we need to create an array of of pointers to a pointer.  We first create the array of pointers for the rows, then for each row allocate another array to represent the columns within that row.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">matrix</span><span class="o">.</span><span class="n">cpp</span>
+<span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">matrix</span> <span class="n">matrix</span><span class="o">.</span><span class="n">cpp</span>
+<span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">matrix</span>
+<span class="c1">#include &lt;iostream&gt;</span>
+<span class="c1">#include &lt;iomanip&gt;</span>
+<span class="n">using</span> <span class="n">namespace</span> <span class="n">std</span><span class="p">;</span>
+
+<span class="k">class</span> <span class="nc">Point</span> <span class="p">{</span>
+<span class="n">private</span><span class="p">:</span>
+    <span class="n">double</span> <span class="n">x</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">;</span>
+<span class="n">public</span><span class="p">:</span>
+    <span class="n">Point</span><span class="p">(</span><span class="n">double</span> <span class="n">initialX</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">double</span> <span class="n">initialY</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">)</span> <span class="p">:</span> <span class="n">x</span><span class="p">{</span><span class="n">initialX</span><span class="p">},</span> <span class="n">y</span><span class="p">{</span><span class="n">initialY</span><span class="p">}</span> <span class="p">{}</span>
+    <span class="n">double</span> <span class="n">getX</span><span class="p">()</span> <span class="n">const</span> <span class="p">{</span> <span class="k">return</span> <span class="n">x</span><span class="p">;</span> <span class="p">}</span>
+    <span class="n">double</span> <span class="n">getY</span><span class="p">()</span> <span class="n">const</span> <span class="p">{</span> <span class="k">return</span> <span class="n">y</span><span class="p">;</span> <span class="p">}</span>
+    <span class="n">void</span> <span class="n">setX</span><span class="p">(</span><span class="n">double</span> <span class="n">val</span><span class="p">)</span> <span class="p">{</span> <span class="n">x</span> <span class="o">=</span> <span class="n">val</span><span class="p">;</span> <span class="p">}</span>
+    <span class="n">void</span> <span class="n">setY</span><span class="p">(</span><span class="n">double</span> <span class="n">val</span><span class="p">)</span> <span class="p">{</span> <span class="n">y</span> <span class="o">=</span> <span class="n">val</span><span class="p">;</span> <span class="p">}</span>
+<span class="p">};</span>
+
+<span class="nb">int</span> <span class="n">main</span><span class="p">(</span><span class="nb">int</span> <span class="n">argc</span><span class="p">,</span> <span class="n">char</span> <span class="o">*</span><span class="n">argv</span><span class="p">[])</span> <span class="p">{</span>
+    <span class="nb">int</span> <span class="n">rows</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span> <span class="n">columns</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> 
+    
+    <span class="n">Point</span> <span class="o">**</span><span class="n">matrix</span> <span class="o">=</span> <span class="n">new</span> <span class="n">Point</span><span class="o">*</span><span class="p">[</span><span class="n">rows</span><span class="p">];</span>  <span class="o">//</span> <span class="n">allocate</span> <span class="n">space</span> <span class="k">for</span> <span class="n">the</span> <span class="n">row</span> <span class="n">pointers</span>
+ 
+    <span class="k">for</span> <span class="p">(</span><span class="nb">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">rows</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>       <span class="o">//</span> <span class="n">allocate</span> <span class="n">space</span> <span class="k">for</span> <span class="n">the</span> <span class="n">columns</span> <span class="ow">in</span> <span class="n">each</span> <span class="n">row</span>
+        <span class="n">matrix</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">new</span> <span class="n">Point</span><span class="p">[</span><span class="n">columns</span><span class="p">];</span>
+    <span class="p">}</span>
+ 
+    <span class="o">//</span><span class="n">Saves</span> <span class="n">the</span> <span class="n">current</span> <span class="n">state</span> <span class="n">of</span> <span class="n">cout</span> <span class="n">flags</span> <span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="p">,</span> <span class="n">precision</span><span class="p">)</span>
+    <span class="n">std</span><span class="p">::</span><span class="n">ios</span> <span class="n">cout_state</span><span class="p">(</span><span class="n">nullptr</span><span class="p">);</span>
+    <span class="n">cout_state</span><span class="o">.</span><span class="n">copyfmt</span><span class="p">(</span><span class="n">std</span><span class="p">::</span><span class="n">cout</span><span class="p">);</span>
+
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">setprecision</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>  <span class="o">//</span> <span class="n">precision</span> <span class="n">remains</span> <span class="nb">set</span> <span class="n">until</span> <span class="n">changed</span>
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">fixed</span><span class="p">;</span>
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;[&quot;</span><span class="p">;</span>
+    <span class="k">for</span> <span class="p">(</span><span class="nb">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">rows</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">i</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span> <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot; &quot;</span><span class="p">;</span> <span class="p">}</span>
+        <span class="k">for</span> <span class="p">(</span><span class="nb">int</span> <span class="n">j</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">j</span> <span class="o">&lt;</span> <span class="n">columns</span><span class="p">;</span> <span class="n">j</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+            <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;(&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">setw</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="n">matrix</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">getX</span><span class="p">()</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;,&quot;</span>  
+                        <span class="o">&lt;&lt;</span> <span class="n">setw</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="n">matrix</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">getY</span><span class="p">()</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;)&quot;</span><span class="p">;</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;]&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">endl</span><span class="p">;</span>
+    
+    <span class="o">//</span> <span class="n">restore</span> <span class="n">the</span> <span class="n">state</span> <span class="n">of</span> <span class="n">cout</span>
+    <span class="n">std</span><span class="p">::</span><span class="n">cout</span><span class="o">.</span><span class="n">copyfmt</span><span class="p">(</span><span class="n">cout_state</span><span class="p">);</span>
+    
+    <span class="o">//</span> <span class="n">free</span> <span class="n">the</span> <span class="n">allocated</span> <span class="n">memory</span> <span class="o">-</span> <span class="n">just</span> <span class="n">reverse</span> <span class="n">the</span> <span class="n">stesp</span>
+    <span class="k">for</span> <span class="p">(</span><span class="nb">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">rows</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span> <span class="o">//</span> <span class="n">delete</span> <span class="n">inner</span> <span class="n">arrays</span> <span class="p">(</span><span class="n">data</span> <span class="k">for</span> <span class="n">each</span> <span class="n">row</span><span class="p">)</span>
+        <span class="n">delete</span><span class="p">[]</span> <span class="n">matrix</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+    <span class="p">}</span>
+    <span class="n">delete</span><span class="p">[]</span> <span class="n">matrix</span><span class="p">;</span>
+    <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span>  <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+    <span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">matrix</span><span class="o">.</span><span class="n">cpp</span>
+    <span class="o">^</span>
+<span class="ne">SyntaxError</span>: invalid syntax
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="memory-reallocation">
+<h2><span class="section-number">15.8. </span>Memory Reallocation<a class="headerlink" href="#memory-reallocation" title="Permalink to this heading">#</a></h2>
+<p>Unlike C, C++ does not have a function to reallocate memory.  We’ll need to manually allocate new space, copy over the existing data, and then delete the previously allocated space.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>//filename: realloc.cpp
+//complile: g++ -std=c++17 -o realloc realloc.cpp
+//execute: ./realloc
+#include &lt;iostream&gt;
+
+int* realloc_int_array(int* oldArray, std::size_t oldSize, std::size_t newSize) {
+    if (newSize == 0) {
+        delete[] oldArray;
+        return nullptr;
+    }
+    int* newArray = new int[newSize];
+    if(oldArray != nullptr) {
+        std::size_t copySize = (oldSize &lt; newSize) ? oldSize : newSize;
+        std::copy(oldArray, oldArray + copySize, newArray);
+        delete[] oldArray;
+    }
+    return newArray;
+}
+
+int main() {
+    int* arr = new int[5];
+    for (int i = 0; i &lt; 5; ++i) {
+        arr[i] = i;
+    }
+
+    arr = realloc_int_array(arr, 5, 10);  // change the size to 10.
+
+    // DANGER!!! Accessing the newly allocate memory before assignment 
+    std::cout &lt;&lt; arr[9] &lt;&lt; &quot; - do not do this!&quot; &lt;&lt; std::endl;
+    
+    delete[] arr;
+
+    return 0;
+}
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span>  <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+    <span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">realloc</span><span class="o">.</span><span class="n">cpp</span>
+    <span class="o">^</span>
+<span class="ne">SyntaxError</span>: invalid syntax
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="additional-notes">
+<h2><span class="section-number">15.9. </span>Additional Notes<a class="headerlink" href="#additional-notes" title="Permalink to this heading">#</a></h2>
+<p>Be cognizant that C++ can create temporary objects through seeming innocuous appearing code.  For instance:  <code class="docutils literal notranslate"><span class="pre">cout</span> <span class="pre">&lt;&lt;</span> <span class="pre">string1</span> <span class="pre">+</span> <span class="pre">string2</span> <span class="pre">&lt;&lt;</span> <span class="pre">endl;</span></code> creates a temporary object from the concatenation of the objects <code class="docutils literal notranslate"><span class="pre">string1</span></code> and <code class="docutils literal notranslate"><span class="pre">string2</span></code>. Scott Meyers has the following in his book <em>More Effective C++</em> in the section “Understand the Origin of Temporary Objects”:</p>
+<blockquote>
+True temporary objects in C++ are invisible - they don't appear in your source code. They arise whenever a non-heap object is created but not named. Such unnamed objects usually arise in one of two situations: when implicit type conversions are applied to make function calls succeed and when functions return objects.
+<p>
+Consider first the case in which temporary objects are created to make function calls succeed. This happens when the type of object passed to a function is not the same as the type of the parameter to which it is being bound.
+<p>
+These conversions occur only when passing objects by value or when passing to a reference-to-const parameter. They do not occur when passing an object to a reference-to-non-const parameter.
+<p>
+The second set of circumstances under which temporary objects are created is when a function returns an object.
+<p>
+Anytime you see a reference-to-const parameter, the possibility exists that a temporary will be created to bind to that parameter. Anytime you see a function returning an object, a temporary will be created (and later destroyed).
+</blockquote>
+<p>C++ will make implicit conversions. With any constructor that takes just one argument, the compiler will look for a way to convert from the argument type to that of the constructor’s parameter. To avoid this, place the keyword <code class="docutils literal notranslate"><span class="pre">explicit</span> </code>in front of the constructor.  Generally speaking, any single argument constructors (except the copy constructor) should use <code class="docutils literal notranslate"><span class="pre">explicit</span></code>.</p>
+</section>
+<section id="memory-states">
+<h2><span class="section-number">15.10. </span>Memory States<a class="headerlink" href="#memory-states" title="Permalink to this heading">#</a></h2>
+<p>The following diagram shows the different states that dynamically-allocated memory can have.  Initially, as the memory is unallocated, all that can be done with that space is allocated via new.  The memory that is allocated is now available to be written and/or freed.  However, it’s invalid to read from the location the contents of the allocated memory could be anything.  Once, we then write to the memory location, we can then read those contents.</p>
+<p><img alt="" src="../../_images/memoryStates-1697427706933.png" /></p>
+</section>
+<section id="summary">
+<h2><span class="section-number">15.11. </span>Summary<a class="headerlink" href="#summary" title="Permalink to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Programmers are responsible for memory.</p></li>
+<li><p>You must allocate the right amount of memory required.</p></li>
+<li><p>You must free any memory that you allocate.</p></li>
+<li><p>Resource leaks occur when you don’t release unneeded resources - eventually programs will stop functioning correctly.</p></li>
+</ul>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./CPlusCPlus/15-MemoryManagement"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer">
+                  <!-- Previous / next buttons -->
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../14-Built-InArrays/14-Built-InArrays.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">14. </span>Arrays</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../16-GenericProgrammingAndTemplates/16-GenericProgrammingAndTemplates.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">16. </span>Generic Programming and Templates</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#value-variables">15.1. Value Variables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reference-variables">15.2. Reference Variables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pointer-variables">15.3. Pointer Variables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparison-between-nullptr-null-and-0">15.4. Comparison between nullptr, NULL, and 0:</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dynamic-memory-management">15.5. Dynamic Memory Management</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dynamic-memory-management-for-arrays">15.6. Dynamic Memory Management for Arrays</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dynamically-allocate-matrix">15.7. Dynamically Allocate Matrix</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#memory-reallocation">15.8. Memory Reallocation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-notes">15.9. Additional Notes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#memory-states">15.10. Memory States</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">15.11. Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By FinTech Course Staff
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>
+License: <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/'>CC BY-NC-SA 4.0</a>
+</p>
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=365ca57ee442770a23c6"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=365ca57ee442770a23c6"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

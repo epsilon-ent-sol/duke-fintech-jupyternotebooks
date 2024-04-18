@@ -103,7 +103,7 @@ if __name__ == '__main__':
     main(args)
 ```
 
-## Setting Up {#git-cmdline-setup}
+## Setting Up
 
 We write Git commands as `git verb options`,
 where the subcommand `verb` tells Git what we want to do
@@ -495,7 +495,7 @@ $ git commit -m "Add plot of word counts for 'Dracula'"
 ```
 
 If we want to know what we've done recently,
-we can display the project's history using `git log`:\index{Git commands!log}
+we can display the project's history using `git log`:
 
 ```bash
 $ git log
@@ -830,8 +830,7 @@ we'll discuss these additions in other chapters.
 
 Next,
 we need to connect our desktop repository with the one on GitHub.
-We do this by making the GitHub repository a \gref{remote}{remote_repository}\index{Git!remote}\index{remote (in Git)}
-of the local repository.
+We do this by making the GitHub repository a remote of the local repository.
 The home page of our new repository on GitHub includes the string we need to identify it
 (Figure \@ref(fig:git-cmdline-repo-link)).
 
