@@ -434,7 +434,7 @@ document.write(`
 <p>The program below demonstrates using the <code class="docutils literal notranslate"><span class="pre">vector</span></code> class. In line 11, we declare (and initialize) an empty vector <code class="docutils literal notranslate"><span class="pre">items</span></code> that holds values of type <code class="docutils literal notranslate"><span class="pre">string</span></code>. The <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">&gt;</span></code> syntax identifies a template in C++. We can use different types to create vectors that hold different types such as <code class="docutils literal notranslate"><span class="pre">double</span></code> and <code class="docutils literal notranslate"><span class="pre">int</span></code>. While we learn how to create template types later, just realize that you can use any type there.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">vector</span><span class="o">.</span><span class="n">cpp</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">vector</span><span class="o">.</span><span class="n">cpp</span>
 <span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">vector</span> <span class="n">vector</span><span class="o">.</span><span class="n">cpp</span>
 <span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">vector</span>
 <span class="c1">#include &lt;iostream&gt;</span>
@@ -468,21 +468,13 @@ document.write(`
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span>  <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
-    <span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">vector</span><span class="o">.</span><span class="n">cpp</span>
-    <span class="o">^</span>
-<span class="ne">SyntaxError</span>: invalid syntax
-</pre></div>
-</div>
-</div>
 </div>
 <section id="declare-and-initialize">
 <h2><span class="section-number">7.1. </span>Declare and Initialize<a class="headerlink" href="#declare-and-initialize" title="Permalink to this heading">#</a></h2>
 <p>C++ provides several different ways to declare and initialize vectors:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">declare</span><span class="o">.</span><span class="n">cpp</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">declare</span><span class="o">.</span><span class="n">cpp</span>
 <span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">declare</span> <span class="n">declare</span><span class="o">.</span><span class="n">cpp</span>
 <span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">declare</span>
 <span class="c1">#include &lt;vector&gt; </span>
@@ -502,19 +494,11 @@ document.write(`
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span>  <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
-    <span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">declare</span><span class="o">.</span><span class="n">cpp</span>
-    <span class="o">^</span>
-<span class="ne">SyntaxError</span>: invalid syntax
-</pre></div>
-</div>
-</div>
 </div>
 <p>While it may be tempting to immediately create a vector of a specific size if you know that size, you need to be wary that behind the scenes, C++ constructs objects and places them into the vector. Instead, you should declare the vector, and then call <code class="docutils literal notranslate"><span class="pre">reserve</span></code> with the appropriate size. The vector library, though, is very efficient at growing. The following code demonstrates creating a vector filled with random numbers and shows how the capacity doubles as additional memory space is needed.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">random</span><span class="o">.</span><span class="n">cpp</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">random</span><span class="o">.</span><span class="n">cpp</span>
 <span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">random</span> <span class="n">random</span><span class="o">.</span><span class="n">cpp</span>
 <span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">random</span>
 <span class="c1">#include &lt;random&gt;</span>
@@ -551,14 +535,6 @@ document.write(`
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span>  <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
-    <span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">random</span><span class="o">.</span><span class="n">cpp</span>
-    <span class="o">^</span>
-<span class="ne">SyntaxError</span>: invalid syntax
-</pre></div>
-</div>
-</div>
 </div>
 </section>
 <section id="accessing-elements">
@@ -568,7 +544,7 @@ document.write(`
 <p>C++ also provides special methods <code class="docutils literal notranslate"><span class="pre">front()</span></code> and <code class="docutils literal notranslate"><span class="pre">back()</span></code> to access the ends of the vector. We could also explicitly use 0 and <code class="docutils literal notranslate"><span class="pre">size()-1</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">access</span><span class="o">.</span><span class="n">cpp</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">access</span><span class="o">.</span><span class="n">cpp</span>
 <span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">access</span> <span class="n">access</span><span class="o">.</span><span class="n">cpp</span>
 <span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">access</span>
 <span class="c1">#include &lt;vector&gt; </span>
@@ -599,14 +575,6 @@ document.write(`
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span>  <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
-    <span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">access</span><span class="o">.</span><span class="n">cpp</span>
-    <span class="o">^</span>
-<span class="ne">SyntaxError</span>: invalid syntax
-</pre></div>
-</div>
-</div>
 </div>
 </section>
 <section id="adding-and-removing-elements">
@@ -614,61 +582,53 @@ document.write(`
 <p>C++ provides several methods to add and remove elements. We’ve already demonstrated <code class="docutils literal notranslate"><span class="pre">push_back()</span></code> which adds an element to the end of the list. <code class="docutils literal notranslate"><span class="pre">pop_back()</span></code> removes an element from the end of a list, but does not return a value. __<code class="docutils literal notranslate"><span class="pre">insert(_pos_,</span> <span class="pre">_element_)</span></code>__inserts an element at the specified position. Rather than requiring an integral value, we’ll need to use an iterator value - which we can access with either <code class="docutils literal notranslate"><span class="pre">begin()</span></code> or <code class="docutils literal notranslate"><span class="pre">end()</span></code>. Then we can use arithmetic to get to the correct position. <code class="docutils literal notranslate"><span class="pre">erase(_pos_)</span></code> removes an element at the specified position. You can also specify a range of elements to remove. We’ll need to provide two iterators to <code class="docutils literal notranslate"><span class="pre">erase()</span></code> function: the iterator pointing to the first element to be removed and the iterator pointing to one past the last element to be removed - that is, a range of elements <code class="docutils literal notranslate"><span class="pre">[first,</span> <span class="pre">last)</span></code>. <code class="docutils literal notranslate"><span class="pre">clear()</span></code> removes all elements from the vector.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">insert</span><span class="o">.</span><span class="n">cpp</span>
-<span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">insert</span> <span class="n">insert</span><span class="o">.</span><span class="n">cpp</span>
-<span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">insert</span>
-<span class="c1">#include &lt;vector&gt; </span>
-<span class="c1">#include &lt;iostream&gt;</span>
-<span class="n">using</span> <span class="n">std</span><span class="p">::</span><span class="n">vector</span><span class="p">;</span> 
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>//filename: insert.cpp
+//complile: g++ -std=c++17 -o insert insert.cpp
+//execute: ./insert
+#include &lt;vector&gt; 
+#include &lt;iostream&gt;
+using std::vector; 
 
-<span class="o">//</span> <span class="n">Defining</span> <span class="n">a</span> <span class="n">templated</span> <span class="n">function</span> <span class="n">so</span> <span class="n">that</span> <span class="n">we</span> <span class="n">can</span> <span class="nb">print</span> <span class="n">vectors</span> <span class="n">of</span> <span class="nb">any</span> <span class="nb">type</span>
-<span class="n">template</span><span class="o">&lt;</span><span class="n">typename</span> <span class="n">T</span><span class="o">&gt;</span>
-<span class="n">void</span> <span class="n">printVector</span><span class="p">(</span><span class="n">const</span> <span class="n">std</span><span class="p">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;&amp;</span> <span class="n">vec</span><span class="p">)</span> <span class="p">{</span>
-    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;{ &quot;</span><span class="p">;</span>
-    <span class="nb">bool</span> <span class="n">first</span> <span class="o">=</span> <span class="n">true</span><span class="p">;</span>
-    <span class="k">for</span> <span class="p">(</span><span class="n">const</span> <span class="n">auto</span><span class="o">&amp;</span> <span class="n">elem</span> <span class="p">:</span> <span class="n">vec</span><span class="p">)</span> <span class="p">{</span>   <span class="o">//</span> <span class="n">This</span> <span class="ow">is</span> <span class="n">a</span> <span class="n">fencepost</span> <span class="n">loop</span><span class="o">.</span>  <span class="n">Special</span> <span class="n">case</span> <span class="n">the</span> <span class="n">first</span>
-        <span class="k">if</span> <span class="p">(</span><span class="n">first</span><span class="p">)</span> <span class="p">{</span>
-            <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">elem</span><span class="p">;</span>
-            <span class="n">first</span> <span class="o">=</span> <span class="n">false</span><span class="p">;</span>
-        <span class="p">}</span>
-        <span class="k">else</span> <span class="p">{</span>
-            <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;, &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">elem</span><span class="p">;</span>
-        <span class="p">}</span>
-    <span class="p">}</span>
-    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot; }&quot;</span> <span class="o">&lt;&lt;</span>  <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
-<span class="p">}</span>
+// Defining a templated function so that we can print vectors of any type
+template&lt;typename T&gt;
+void printVector(const std::vector&lt;T&gt;&amp; vec) {
+    std::cout &lt;&lt; &quot;{ &quot;;
+    bool first = true;
+    for (const auto&amp; elem : vec) {   // This is a fencepost loop.  Special case the first
+        if (first) {
+            std::cout &lt;&lt; elem;
+            first = false;
+        }
+        else {
+            std::cout &lt;&lt; &quot;, &quot; &lt;&lt; elem;
+        }
+    }
+    std::cout &lt;&lt; &quot; }&quot; &lt;&lt;  &quot;\n&quot;;
+}
 
-<span class="nb">int</span> <span class="n">main</span><span class="p">(</span><span class="nb">int</span> <span class="n">argc</span><span class="p">,</span> <span class="n">char</span> <span class="o">*</span><span class="n">argv</span><span class="p">[])</span> <span class="p">{</span>
-    <span class="n">vector</span><span class="o">&lt;</span><span class="nb">int</span><span class="o">&gt;</span> <span class="n">vec</span><span class="p">{</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span>  <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">};</span> 
+int main(int argc, char *argv[]) {
+    vector&lt;int&gt; vec{1, 2,  4, 5}; 
 
-    <span class="n">vec</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">vec</span><span class="o">.</span><span class="n">begin</span><span class="p">()</span> <span class="o">+</span><span class="mi">2</span> <span class="p">,</span><span class="mi">3</span><span class="p">);</span>
-    <span class="n">vec</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">vec</span><span class="o">.</span><span class="n">end</span><span class="p">(),</span><span class="mi">8</span><span class="p">);</span>
-    <span class="n">vec</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">vec</span><span class="o">.</span><span class="n">end</span><span class="p">()</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">7</span><span class="p">);</span>   <span class="o">//</span> <span class="n">what</span> <span class="n">happens</span> <span class="k">if</span> <span class="n">you</span> <span class="k">try</span> <span class="n">vec</span><span class="o">.</span><span class="n">end</span><span class="p">()</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">?</span>
-    <span class="n">printVector</span><span class="p">(</span><span class="n">vec</span><span class="p">);</span>
+    vec.insert(vec.begin() +2 ,3);
+    vec.insert(vec.end(),8);
+    vec.insert(vec.end()-1,7);   // what happens if you try vec.end() + 1 ?
+    printVector(vec);
 
-    <span class="o">//</span> <span class="n">Insert</span> <span class="n">multiple</span> <span class="n">copies</span> <span class="n">of</span> <span class="n">an</span> <span class="n">element</span>
-    <span class="n">vec</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">vec</span><span class="o">.</span><span class="n">begin</span><span class="p">(),</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span> <span class="o">//</span> <span class="n">Insert</span> <span class="n">two</span> <span class="s1">&#39;0&#39;</span><span class="n">s</span> <span class="n">at</span> <span class="n">the</span> <span class="n">start</span>
-    <span class="n">printVector</span><span class="p">(</span><span class="n">vec</span><span class="p">);</span>
+    // Insert multiple copies of an element
+    vec.insert(vec.begin(), 2, 0); // Insert two &#39;0&#39;s at the start
+    printVector(vec);
 
-    <span class="o">//</span> <span class="n">remove</span> <span class="n">the</span> <span class="n">first</span> <span class="n">element</span>
-    <span class="n">vec</span><span class="o">.</span><span class="n">erase</span><span class="p">(</span><span class="n">vec</span><span class="o">.</span><span class="n">begin</span><span class="p">());</span>
-    <span class="n">printVector</span><span class="p">(</span><span class="n">vec</span><span class="p">);</span>
+    // remove the first element
+    vec.erase(vec.begin());
+    printVector(vec);
 
-    <span class="o">//</span> <span class="n">remove</span> <span class="n">the</span> <span class="n">last</span> <span class="n">two</span> <span class="n">elements</span>
-    <span class="n">vec</span><span class="o">.</span><span class="n">erase</span><span class="p">(</span><span class="n">vec</span><span class="o">.</span><span class="n">end</span><span class="p">()</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span><span class="n">vec</span><span class="o">.</span><span class="n">end</span><span class="p">());</span>
-    <span class="n">printVector</span><span class="p">(</span><span class="n">vec</span><span class="p">);</span>
+    // remove the last two elements
+    vec.erase(vec.end()-2,vec.end());
+    printVector(vec);
 
-    <span class="n">vec</span><span class="o">.</span><span class="n">clear</span><span class="p">();</span>
-    <span class="n">printVector</span><span class="p">(</span><span class="n">vec</span><span class="p">);</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span>  <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
-    <span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">insert</span><span class="o">.</span><span class="n">cpp</span>
-    <span class="o">^</span>
-<span class="ne">SyntaxError</span>: invalid syntax
+    vec.clear();
+    printVector(vec);
+}
 </pre></div>
 </div>
 </div>
@@ -679,7 +639,7 @@ document.write(`
 <p>Unlike using native arrays directly, we can obtain the current size (number of elements currently in the vector) and the capacity (the number of elements the vector can store without having to allocate more memory).</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">capacity</span><span class="o">.</span><span class="n">cpp</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">capacity</span><span class="o">.</span><span class="n">cpp</span>
 <span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">capacity</span> <span class="n">capacity</span><span class="o">.</span><span class="n">cpp</span>
 <span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">capacity</span>
 <span class="c1">#include &lt;vector&gt; </span>
@@ -700,14 +660,6 @@ document.write(`
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span>  <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">6</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
-    <span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">capacity</span><span class="o">.</span><span class="n">cpp</span>
-    <span class="o">^</span>
-<span class="ne">SyntaxError</span>: invalid syntax
-</pre></div>
-</div>
-</div>
 </div>
 <p>While not shown in the above code, both <code class="docutils literal notranslate"><span class="pre">size()</span></code> and <code class="docutils literal notranslate"><span class="pre">capacity()</span></code> generally return an unsigned long as the result type. (Technically, the exact type is <code class="docutils literal notranslate"><span class="pre">vector&lt;int&gt;::size_type</span></code>.) While in many cases you can use an <code class="docutils literal notranslate"><span class="pre">int</span></code>, depending upon compiler options, this may cause a warning and/or error. Generally, you should use <code class="docutils literal notranslate"><span class="pre">size_t</span></code> or <code class="docutils literal notranslate"><span class="pre">vector&lt;elementType&gt;::size_type</span></code> as the type. This page demonstrates this in the first loop under “Accessing Elements”. <a class="reference external" href="https://en.cppreference.com/w/cpp/types/size_t">https://en.cppreference.com/w/cpp/types/size_t</a></p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="w">    </span><span class="c1">// note the use of size_t as the type for i</span>
@@ -723,7 +675,7 @@ document.write(`
 Note the use of the <code class="docutils literal notranslate"><span class="pre">auto</span></code> keyword to define the iterator type. Except in extremely rare circumstances, knowing the exact type is unnecessary.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">iterate</span><span class="o">.</span><span class="n">cpp</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">iterate</span><span class="o">.</span><span class="n">cpp</span>
 <span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">iterate</span> <span class="n">iterate</span><span class="o">.</span><span class="n">cpp</span>
 <span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">iterate</span>
 <span class="c1">#include &lt;vector&gt; </span>
@@ -746,14 +698,6 @@ Note the use of the <code class="docutils literal notranslate"><span class="pre"
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span>  <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">7</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
-    <span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">iterate</span><span class="o">.</span><span class="n">cpp</span>
-    <span class="o">^</span>
-<span class="ne">SyntaxError</span>: invalid syntax
-</pre></div>
-</div>
-</div>
 </div>
 </section>
 <section id="memory-management">
@@ -766,7 +710,7 @@ Note the use of the <code class="docutils literal notranslate"><span class="pre"
 </ul>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">memory</span><span class="o">.</span><span class="n">cpp</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">memory</span><span class="o">.</span><span class="n">cpp</span>
 <span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">memory</span> <span class="n">memory</span><span class="o">.</span><span class="n">cpp</span>
 <span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">memory</span>
 <span class="c1">#include &lt;vector&gt; </span>
@@ -793,14 +737,6 @@ Note the use of the <code class="docutils literal notranslate"><span class="pre"
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span>  <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">8</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
-    <span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">memory</span><span class="o">.</span><span class="n">cpp</span>
-    <span class="o">^</span>
-<span class="ne">SyntaxError</span>: invalid syntax
-</pre></div>
-</div>
-</div>
 </div>
 </section>
 <section id="combining-functions-strings-and-vectors">
@@ -809,7 +745,7 @@ Note the use of the <code class="docutils literal notranslate"><span class="pre"
 Below, we take the split code from the string docable and then encapsulate it into a function. Within <code class="docutils literal notranslate"><span class="pre">main</span></code>, we’ve written a small series of test cases to validate our function. You should comment lines 23 and 25 (so the last string is always added to the result) to see how things change.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">parseLine</span><span class="o">.</span><span class="n">cpp</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">parseLine</span><span class="o">.</span><span class="n">cpp</span>
 <span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">parseLine</span> <span class="n">parseLine</span><span class="o">.</span><span class="n">cpp</span>
 <span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">parseLine</span>
 <span class="c1">#include &lt;iostream&gt;</span>
@@ -863,14 +799,6 @@ Below, we take the split code from the string docable and then encapsulate it in
     <span class="p">}</span>
     
 <span class="p">}</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span>  <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">9</span><span class="p">],</span> <span class="n">line</span> <span class="mi">18</span>
-    <span class="n">auto</span> <span class="n">start</span> <span class="o">=</span> <span class="mi">0</span><span class="n">U</span><span class="p">;</span>
-                 <span class="o">^</span>
-<span class="ne">SyntaxError</span>: invalid decimal literal
 </pre></div>
 </div>
 </div>

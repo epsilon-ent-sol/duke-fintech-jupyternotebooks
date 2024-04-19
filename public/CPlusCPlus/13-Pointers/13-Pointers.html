@@ -456,7 +456,7 @@ document.write(`
 <p><img alt="" src="../../_images/rvm4WIV.png" /></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">pointer_1</span><span class="o">.</span><span class="n">cpp</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">pointer_1</span><span class="o">.</span><span class="n">cpp</span>
 <span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">pointer_1</span> <span class="n">pointer_1</span><span class="o">.</span><span class="n">cpp</span>
 <span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">pointer_1</span>
 <span class="c1">#include &lt;iostream&gt;</span>
@@ -484,14 +484,6 @@ document.write(`
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span>  <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
-    <span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">pointer_1</span><span class="o">.</span><span class="n">cpp</span>
-    <span class="o">^</span>
-<span class="ne">SyntaxError</span>: invalid syntax
-</pre></div>
-</div>
-</div>
 </div>
 <p>Another way to think about pointers is that a variable name (or a reference variable) directly refers to a value while a point indirectly refers to a value.  The term <code class="docutils literal notranslate"><span class="pre">indirection</span></code> means referencing a value through a pointer.  <code class="docutils literal notranslate"><span class="pre">&amp;</span></code> creates a pointer value(address). <code class="docutils literal notranslate"><span class="pre">*</span></code> “dereferences” a pointer value(address) to access the underlying value.</p>
 <p>Remember that every variable is stored somewhere in memory, so we should then be able to store that address in another variable.</p>
@@ -510,7 +502,7 @@ document.write(`
 <p>The Functions notebook contained a bad implementation for a function <code class="docutils literal notranslate"><span class="pre">swap</span></code>. By default, C++ passes parameters by value. As such, any changes made to the parameters will only be reflected within the function itself.  Once the function exits, those parameters (variables) fall out of scope and their storage is released. In a prior Docable, we demonstrated using references with swap, which is preferred.  However, due the legacy with C, we can use pointer argument(s) to implement pass-by-reference.  This scenario is technically pass-by-value, but we  pass the addresses of variables into functions and then dereference those pointers to access and manipulate those contents.  Here is an implementation through using pointers for the two parameters:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">swap_pointer</span><span class="o">.</span><span class="n">cpp</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">swap_pointer</span><span class="o">.</span><span class="n">cpp</span>
 <span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">swap_pointer</span> <span class="n">swap_pointer</span><span class="o">.</span><span class="n">cpp</span>
 <span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">swap_pointer</span>
 <span class="c1">#include &lt;iostream&gt;</span>
@@ -537,14 +529,6 @@ document.write(`
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span>  <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
-    <span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">swap_pointer</span><span class="o">.</span><span class="n">cpp</span>
-    <span class="o">^</span>
-<span class="ne">SyntaxError</span>: invalid syntax
-</pre></div>
-</div>
-</div>
 </div>
 <p><a href="https://pythontutor.com/render.html#code=%23include%20%3Ciostream%3E%0Ausing%20std%3A%3Acout%3B%0A%0Avoid%20swap%28int%20*a,%20int%20*b%29%20%7B%0A%20%20%20%20int%20temp%20%3D%20*a%3B%0A%20%20%20%20*a%20%3D%20*b%3B%0A%20%20%20%20*b%20%3D%20temp%3B%0A%20%20%20%20cout%20%3C%3C%20%22in%20swap%3A%20a's%20value%20%22%20%3C%3C%20a%20%3C%3C%20%22%5Cn%22%3B%0A%20%20%20%20cout%20%3C%3C%20%22in%20swap,%20a%20points%20to%20%22%20%3C%3C%20*a%20%3C%3C%20%22%5Cn%22%3B%0A%7D%0A%0Aint%20main%28int%20argc,%20char%20*argv%5B%5D%29%20%7B%0A%20%20%20%20int%20a%20%3D%2010%3B%0A%20%20%20%20int%20b%20%3D%2015%3B%0A%20%20%20%20cout%20%3C%3C%20%22before%20swap%3A%20a%20address%20%22%20%3C%3C%20%26a%20%3C%3C%20%22%5Cn%22%3B%0A%20%20%20%20swap%28%26a,%26b%29%3B%0A%20%20%20%20cout%20%3C%3C%20%22after%20swap%3A%20a%20address%20%22%20%3C%3C%20%26a%20%3C%3C%20%22%5Cn%22%3B%0A%20%20%20%20cout%20%3C%3C%20%22%28a,b%29%20%3D%20%28%22%20%3C%3C%20a%20%3C%3C%20%22,%22%20%3C%3C%20b%20%3C%3C%20%22%29%5Cn%22%3B%0A%0A%20%20%20%20return%200%3B%0A%7D&amp;cumulative=false&amp;curInstr=0&amp;heapPrimitives=nevernest&amp;mode=display&amp;origin=opt-frontend.js&amp;py=cpp_g%2B%2B9.3.0&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false">View the execution</a></p>
 <p>As another way to relate this back to Python, imagine that we are passing mutable objects into the function.  However, instead of accessing those variables normally, we must access them through pointers.</p>
@@ -561,7 +545,7 @@ document.write(`
 <p>Note that we use the address-of operator <code class="docutils literal notranslate"><span class="pre">&amp;</span></code> to get the address of a variable and the dereferencing operator <code class="docutils literal notranslate"><span class="pre">*</span></code> to access the value at that address.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">review</span><span class="o">.</span><span class="n">cpp</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">review</span><span class="o">.</span><span class="n">cpp</span>
 <span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">review</span> <span class="n">review</span><span class="o">.</span><span class="n">cpp</span>
 <span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">review</span>
 <span class="c1">#include &lt;iostream&gt;</span>
@@ -585,14 +569,6 @@ document.write(`
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span>  <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">line</span> <span class="mi">21</span>
-    <span class="p">}</span>
-    <span class="o">^</span>
-<span class="ne">SyntaxError</span>: closing parenthesis &#39;}&#39; does not match opening parenthesis &#39;(&#39; on line 17
-</pre></div>
-</div>
-</div>
 </div>
 <p>ip is said to “point to” var.</p>
 </section>
@@ -608,7 +584,7 @@ document.write(`
 </ol>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">null</span><span class="o">.</span><span class="n">cpp</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">null</span><span class="o">.</span><span class="n">cpp</span>
 <span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">null</span> <span class="n">null</span><span class="o">.</span><span class="n">cpp</span>
 <span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">null</span>
 <span class="c1">#include &lt;iostream&gt;</span>
@@ -624,14 +600,6 @@ document.write(`
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span>  <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
-    <span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">null</span><span class="o">.</span><span class="n">cpp</span>
-    <span class="o">^</span>
-<span class="ne">SyntaxError</span>: invalid syntax
-</pre></div>
-</div>
-</div>
 </div>
 <p>Just because it prints <code class="docutils literal notranslate"><span class="pre">0</span></code>, don’t interchange <code class="docutils literal notranslate"><span class="pre">nullptr</span> </code>with <code class="docutils literal notranslate"><span class="pre">NULL</span> </code>or <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p>
 </section>
@@ -640,7 +608,7 @@ document.write(`
 <p>We can also have pointers to class and structs. However, when referencing these pointers, we need to either use parenthesis around the pointer dereferencing or use the operator <code class="docutils literal notranslate"><span class="pre">-&gt;</span></code>.   If <code class="docutils literal notranslate"><span class="pre">p</span></code> is a pointer to a a class/structure, then <code class="docutils literal notranslate"><span class="pre">p-&gt;_member-of-class/structure_</span></code> refers to the particular member.  The reason for this is that the class/structure member operator <code class="docutils literal notranslate"><span class="pre">.</span> </code>has a higher precedence than <code class="docutils literal notranslate"><span class="pre">*</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">structure</span><span class="o">.</span><span class="n">cpp</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">structure</span><span class="o">.</span><span class="n">cpp</span>
 <span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">structure</span> <span class="n">structure</span><span class="o">.</span><span class="n">cpp</span>
 <span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">structure</span>
 <span class="c1">#include &lt;iostream&gt;</span>
@@ -667,14 +635,6 @@ document.write(`
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span>  <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
-    <span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">structure</span><span class="o">.</span><span class="n">cpp</span>
-    <span class="o">^</span>
-<span class="ne">SyntaxError</span>: invalid syntax
-</pre></div>
-</div>
-</div>
 </div>
 </section>
 <section id="common-mistakes">
@@ -688,7 +648,7 @@ document.write(`
 <a class="reference external" href="https://xkcd.com/371/">https://xkcd.com/371/</a></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">mistakes</span><span class="o">.</span><span class="n">c</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">mistakes</span><span class="o">.</span><span class="n">c</span>
 <span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">gcc</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">gnu</span><span class="o">-</span><span class="mi">99</span> <span class="o">-</span><span class="n">o</span> <span class="n">mistakes</span> <span class="n">mistakes</span><span class="o">.</span><span class="n">c</span>
 <span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">mistakes</span>
 <span class="nb">int</span> <span class="n">main</span><span class="p">(</span><span class="nb">int</span> <span class="n">argc</span><span class="p">,</span> <span class="n">char</span> <span class="o">*</span><span class="n">argv</span><span class="p">[])</span> <span class="p">{</span>
@@ -700,14 +660,6 @@ document.write(`
 
     <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
 <span class="p">}</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span>  <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">6</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
-    <span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">mistakes</span><span class="o">.</span><span class="n">c</span>
-    <span class="o">^</span>
-<span class="ne">SyntaxError</span>: invalid syntax
 </pre></div>
 </div>
 </div>
