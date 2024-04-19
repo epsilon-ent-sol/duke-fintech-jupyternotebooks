@@ -1,8 +1,15 @@
 # Programming for Financial Technology
 
+The guide provides much of the programming materials used in Duke University's 
+[Masters of Engineering In Financial Technology](https://fintech.meng.duke.edu/) program.
+
 Over the past decade, Python has evolved into the language of choice for many different application types. 
-Most notably, it has been the de facto language for data science due to the wide variety of 3<sup>rd</sup> 
-party application programming interfaces(APIs) such as [NumPy](https://numpy.org/) and [Pandas](https://pandas.pydata.org/).. In addition, with [Apache Spark](https://spark.apache.org), Python can handle large-scale computation. 
+Python's extensive libraries such as [NumPy](https://numpy.org/), [pandas](https://pandas.pydata.org/), 
+and [matplotlib](https://matplotlib.org/) provide robust tools for data manipulation, statistical analysis, 
+and visualization, enabling developers to rapidly prototype and deploy sophisticated financial models and 
+strategies. Moreover, Python's seamless integration with other languages and platforms (e.g., [Spark](https://spark.apache.org/))
+facilitates interoperability and scalability, making it an indispensable tool for building scalable and resilient 
+FinTech solutions that drive innovation and efficiency in today's fast-paced financial landscape.
 
 Similarly, C++ serves as a cornerstone language for Financial Technology (FinTech), 
 offering unparalleled performance, robustness, and flexibility to meet the demanding requirements
@@ -17,8 +24,8 @@ efficiency in the ever-evolving landscape of finance.
 
 This resource will eventually contain nine sections:
 <ol start="0">
-  <li> <b>Preliminaries:</b> Presents installing Python and supporting tools such as <a href='https://code.visualstudio.com/'>VS Code</a> and git.</li>
-  <li> <b>Core Python:</b> Provides an introduction to programming using Python </li>
+  <li> <b>Preliminaries:</b> Presents installing Python,  C++, and supporting tools such as <a href='https://code.visualstudio.com/'>VS Code</a> and [git](https://git-scm.com/).</li>
+  <li> <b>Python Basics:</b> Provides an introduction to programming using Python </li>
   <li> <b>Advanced Python:</b> Contains additional Python topics, that while useful, are not critical to programming</li>
   <li> <b>C++:</b> Introduction to programming in C++.
   <li> <b>Databases:</b> Discusses an overview of database design, including SQL and NoSQL, and how to interact with those resources in Python.</li>
