@@ -3,7 +3,7 @@
 A critical, initial step in any software development effort is to decide upon and establish the environment
 used for the project. For many organizations, existing staff have made these decisions and you will have little choice. 
 In other situations, you will have the freedom to decide which tools to use.  For FinTech 510, 
-Programming for Financial Technology, and FinTech 512, Software Engineering at [Duke University](https://duke.edu/), the
+Programming for Financial Technology, and FinTech 512, Software Engineering, at [Duke University](https://duke.edu/), the
 course instructors recommend using either the Windows or MacOS environments as specified in this section. While you are free
 to use other tools, the course staff will only provide support these environments. 
 
@@ -17,8 +17,25 @@ used to interacting with the command-line, we encourage you to work through [Sec
 environment.
 
 ## Programming Languages
+For both platforms, the latest version of Pythons will be installed. For C++, the compiler support differs slightly between between the two platforms as well as between different OS versions. We will provide specific compiler flags to minimize these differences (e.g., to use C++ 17).  While we would prefer to use the
+latest C++ standards, the C++ compiler included in [Ubuntu 22.04 LTS](https://ubuntu.com/) does not fully support the C++ 20 standard.
+
+Note: We highly encourage students with an existing Python installation to use the environment defined in this guide.
+
+```{admonition} Existing Conda or Anaconda Installations
+If you have [Conda](https://conda.io) or [Anaconda](https://www.anaconda.com/), we recommend disabling this by default:
+
+    (base) $ conda config --set auto_activate_base false
+    (base) $ conda deactivate
+
+If you need to use the environment, execute `conda activate`
+```
 
 ## Guide
+The installation will also install the source materials and environment used to create this guide.  We highly encourage
+working through the notebooks, executing the content.  You should also make changes to the content (code blocks) to see what
+happens as you do make changes. This interaction also serves to make you more engaged with the content rather than just being
+a passive reader.
 
 ## VS Code 
 Since its initial release in 2015, [Visual Studio Code (VSCode)](https://code.visualstudio.com/) has become an extremely popular development environment for many reasons:

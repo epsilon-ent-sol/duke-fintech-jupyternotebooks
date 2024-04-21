@@ -148,14 +148,14 @@ To reach your Windows C: drive from within the WSL environment, use `/mnt/c/` to
 ```
 sudo apt install software-properties-common -y
 sudo add-apt-repository ppa:deadsnakes/ppa -y
-sudo apt install python3.11 python3.11-full -y
+sudo apt install python3.12 python3.12-full -y
 ```
 
 > The first line installs new commands that makes it easier to manage different software repositories. The second line installs a [popular repository](https://askubuntu.com/questions/1398568/installing-python-who-is-deadsnakes-and-why-should-i-trust-them) for Python versions packaged for Ubuntu: <https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa>. This repository has the latest versions of Python available unlike those directly available in the standard Ubuntu repositories. The final line actually performs the Python 3.11 install.
 
-10. Validate the installation by executing `python 3.11 --version` from the command line. You should see a response similar to -
+10. Validate the installation by executing `python3.12 --version` from the command line. You should see a response similar to -
     ```
-    Python 3.11.5
+    Python 3.12.2
     ```
 
 11. Install the general development tools for Ubuntu:
@@ -193,7 +193,7 @@ More information is available in Section 8 under Python Environments.
 
     ```
     cd ~/fintech/guide            # you may already be in this directory
-    python3.11 -m venv guidevenv
+    python3.12 -m venv guidevenv
     source guidevenv/bin/activate
     pip install --upgrade pip setuptools wheel
     pip install -r requirements.txt
