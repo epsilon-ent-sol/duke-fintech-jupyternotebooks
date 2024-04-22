@@ -26,7 +26,7 @@ The MacOS command-line tools provide a number of utilities and compilers for sof
 ##  Python
 1. Open browser window (e.g., Safari) and visit https://python.org
 
-2. Mouse over "Downloads" The page should recognize that you are using macOS. "Under Download for macOS, click on the button "Python 3.11.4". (The version number may change. You want the latest stable version. Allow downloads from this site if the message box appears. The installer will download and be placed in your downloads folder.
+2. Mouse over "Downloads" The page should recognize that you are using macOS. "Under Download for macOS, click on the button "Python 3.12.3". (The version number may change. You want the latest stable version. Allow downloads from this site if the message box appears. The installer will download and be placed in your downloads folder.
 <p align="center">
 <img src="macos_media/image3.png" width="500" alt="Python Download Page"></img>
 </p>
@@ -208,7 +208,7 @@ To reset the session state to the default, use `/lab?reset` after the port numbe
 ### Starting VS Code 
 You can start VSCode through both the Desktop environment as well as a terminal window.
 
-When starting from the Desktop, just ensure that you open the correct folder for the project under development.
+When starting from the Desktop, just ensure you open the correct folder for the project under development.
 
 To start VSCode from a terminal window.
 1. Open a terminal window (session)
@@ -265,4 +265,4 @@ chmod 755 ~/Desktop/VSCodeGuide.app/VSCodeGuide
    - <https://lxml.de/installation.html> and
    - <https://stackoverflow.com/questions/19548011/cannot-install-lxml-on-mac-os-x-10-9>
 
-   Being unable to install lxml prevents the ability to run JupyterLab locally. If you are unable to fix this issue, you can use Docker to create a development environment for your computer.
+   Being unable to install lxml prevents the ability to run JupyterLab locally. If you cannot fix this issue, you can use Docker to create a development environment for your computer.
