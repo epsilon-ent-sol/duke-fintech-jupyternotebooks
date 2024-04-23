@@ -826,17 +826,14 @@ Because we are synchronizing with an existing repository,
 do not add a README, `.gitignore`, or license;
 we'll discuss these additions in other chapters.
 
-\newpage
-
 Next,
 we need to connect our desktop repository with the one on GitHub.
 We do this by making the GitHub repository a remote of the local repository.
-The home page of our new repository on GitHub includes the string we need to identify it
-(Figure \@ref(fig:git-cmdline-repo-link)).
+The home page of our new repository on GitHub includes the string we need to identify it.
 
-```{r git-cmdline-repo-link, echo=FALSE, fig.cap="Find the link for a GitHub repository."}
-knitr::include_graphics("figures/git-cmdline/repo-link.png")
-```
+
+![Figure: Find the link for a GitHub repository](images/git-introduction/repo-link.png "Find the link for a GitHub repository")
+Figure: Find the link for a GitHub repository
 
 We can click on "HTTPS" to change the URL from SSH to HTTPS
 and then copy that URL.
@@ -845,9 +842,9 @@ and then copy that URL.
 >
 > We use HTTPS here because it does not require additional configuration.
 > If we want to set up SSH access so that we do not have to type in our password as often,
-> the tutorials from [GitHub][git-ssh-github],
-> [BitBucket][git-ssh-bitbucket],
-> or [GitLab][git-ssh-gitlab]
+> the tutorials from [GitHub](https://docs.github.com/en/authentication/connecting-to-github-with-ssh),
+> [BitBucket](https://support.atlassian.com/bitbucket-cloud/docs/configure-ssh-and-two-step-verification/),
+> or [GitLab](https://docs.gitlab.com/ee/user/ssh.html)
 > explain the steps required.
 
 Next,
@@ -858,12 +855,10 @@ $ cd ~/zipf
 $ git remote add origin https://github.com/amira-khan/zipf.git
 ```
 
-\newpage
-
 Make sure to use the URL for your repository instead of the one shown:
 the only difference should be that it includes your username instead of `amira-khan`.
 
-A Git remote is like a bookmark:\index{Git!remote}\index{Git commands!remote}\index{remote (in Git)}
+A Git remote is like a bookmark:
 it gives a short name to a URL.
 In this case the remote's name is `origin`;
 we could use anything we want,
@@ -887,8 +882,7 @@ Sensible people don't do this,
 so we won't explore this possibility any further.
 
 Now that we have configured a remote,
-we can \gref{push}{git_push} the work we have done so far\index{Git commands!push}\index{push (in Git)}
-to the repository on GitHub:
+we can push the work we have done so far to the repository on GitHub:
 
 ```bash
 $ git push origin master
@@ -912,16 +906,17 @@ To https://github.com/amira-khan/zipf.git
 
 If we view our GitHub repository in the browser,
 it now includes all of our project files,
-along with all of the commits we have made so far (Figure \@ref(fig:git-cmdline-history)).
+along with all of the commits we have made so far.
 
-```{r git-cmdline-history, echo=FALSE, fig.cap="Viewing the repository's history on GitHub."}
-knitr::include_graphics("figures/git-cmdline/repo-history.png")
-```
 
-\newpage
 
-We can also \gref{pull}{git_pull} changes\index{Git commands!pull}\index{pull (in Git)}
-from the remote repository to the local one:
+![Viewing the repository's history on GitHub](images/git-introduction/repo-history.png "Viewing the repository's history on GitHub")
+Figure: Viewing the repository's history on GitHub
+
+
+
+
+We can also pull changes from the remote repository to the local one:
 
 ```bash
 $ git pull origin master
@@ -945,20 +940,19 @@ because the two repositories are already synchronized.
 > Fetching and pulling both download new data from a remote repository,
 > but only pulling integrates those changes into your local repository's version history.
 > Because `git fetch` doesn't alter your local files, 
-> it's used to view changes between local and remote versions.\index{Git commands!fetch}
+> it's used to view changes between local and remote versions.
 
 The Git commands we've covered in this section (`git pull`, `git push`)
-are the main tasks associated with incorporating remote repositories into your workflow 
-(Figure \@ref(fig:git-cmdline-remote)b).
+are the main tasks associated with incorporating remote repositories into your workflow.
 
 > **Amira's Repository**
 >
 > Amira's repository referenced in this section
-> exists on GitHub at [amira-khan/zipf][amira-repo];
+> exists on GitHub at [amira-khan/zipf](https://github.com/amira-khan/zipf);
 > you may find it a useful reference point 
 > when proceeding through the rest of the book.
 
-## Exploring History {#git-cmdline-history}
+## Exploring History
 
 Git lets us look at previous versions of files
 and restore specific files to earlier states if we want to.
@@ -1589,4 +1583,4 @@ What does each line of the output show?
 
 ## Acknowledgments and License
 This section has largely been taken from
-[Research Software Engineering with Python: Building Software that Makes Research Possible](https://merely-useful.tech/py-rse/) [github](https://github.com/merely-useful/py-rse) by  Damien Irving, Kate Hertweck, Luke Johnston, Joel Ostblom, Charlotte Wickham, and Greg Wilson under at a [Creative Commons Attribution 4.0 International License (CC-BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+[Research Software Engineering with Python: Building Software that Makes Research Possible](https://third-bit.com/py-rse/) [github](https://github.com/merely-useful/py-rse) by  Damien Irving, Kate Hertweck, Luke Johnston, Joel Ostblom, Charlotte Wickham, and Greg Wilson under at a [Creative Commons Attribution 4.0 International License (CC-BY 4.0)](https://creativecommons.org/licenses/by/4.0/).

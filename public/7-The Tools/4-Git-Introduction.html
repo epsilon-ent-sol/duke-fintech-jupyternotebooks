@@ -460,7 +460,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#describing-commits">Describing Commits</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#saving-and-tracking-changes">Saving and Tracking Changes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#synchronizing-with-other-repositories">Synchronizing with Other Repositories</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exploring-history-git-cmdline-history">Exploring History {#git-cmdline-history}</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exploring-history">Exploring History</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#restoring-old-versions-of-files-git-cmdline-restore">Restoring Old Versions of Files {#git-cmdline-restore}</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ignoring-files-git-cmdline-ignore">Ignoring Files {#git-cmdline-ignore}</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-git-cmdline-summary">Summary {#git-cmdline-summary}</a></li>
@@ -1218,24 +1218,21 @@ The other default options are likely appropriate for your remote repository.
 Because we are synchronizing with an existing repository,
 do not add a README, <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code>, or license;
 we’ll discuss these additions in other chapters.</p>
-<p>\newpage</p>
 <p>Next,
 we need to connect our desktop repository with the one on GitHub.
 We do this by making the GitHub repository a remote of the local repository.
-The home page of our new repository on GitHub includes the string we need to identify it
-(Figure &#64;ref(fig:git-cmdline-repo-link)).</p>
-<div class="highlight-{r notranslate"><div class="highlight"><pre><span></span>knitr::include_graphics(&quot;figures/git-cmdline/repo-link.png&quot;)
-</pre></div>
-</div>
+The home page of our new repository on GitHub includes the string we need to identify it.</p>
+<p><img alt="Figure: Find the link for a GitHub repository" src="../_images/repo-link.png" />
+Figure: Find the link for a GitHub repository</p>
 <p>We can click on “HTTPS” to change the URL from SSH to HTTPS
 and then copy that URL.</p>
 <blockquote>
 <div><p><strong>HTTPS vs. SSH</strong></p>
 <p>We use HTTPS here because it does not require additional configuration.
 If we want to set up SSH access so that we do not have to type in our password as often,
-the tutorials from [GitHub][git-ssh-github],
-[BitBucket][git-ssh-bitbucket],
-or [GitLab][git-ssh-gitlab]
+the tutorials from <a class="reference external" href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh">GitHub</a>,
+<a class="reference external" href="https://support.atlassian.com/bitbucket-cloud/docs/configure-ssh-and-two-step-verification/">BitBucket</a>,
+or <a class="reference external" href="https://docs.gitlab.com/ee/user/ssh.html">GitLab</a>
 explain the steps required.</p>
 </div></blockquote>
 <p>Next,
@@ -1244,10 +1241,9 @@ let’s go into the local <code class="docutils literal notranslate"><span class
 $<span class="w"> </span>git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </span>origin<span class="w"> </span>https://github.com/amira-khan/zipf.git
 </pre></div>
 </div>
-<p>\newpage</p>
 <p>Make sure to use the URL for your repository instead of the one shown:
 the only difference should be that it includes your username instead of <code class="docutils literal notranslate"><span class="pre">amira-khan</span></code>.</p>
-<p>A Git remote is like a bookmark:\index{Git!remote}\index{Git commands!remote}\index{remote (in Git)}
+<p>A Git remote is like a bookmark:
 it gives a short name to a URL.
 In this case the remote’s name is <code class="docutils literal notranslate"><span class="pre">origin</span></code>;
 we could use anything we want,
@@ -1267,8 +1263,7 @@ to download from one URL but upload to another.
 Sensible people don’t do this,
 so we won’t explore this possibility any further.</p>
 <p>Now that we have configured a remote,
-we can \gref{push}{git_push} the work we have done so far\index{Git commands!push}\index{push (in Git)}
-to the repository on GitHub:</p>
+we can push the work we have done so far to the repository on GitHub:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>master
 </pre></div>
 </div>
@@ -1288,13 +1283,10 @@ To https://github.com/amira-khan/zipf.git
 </div>
 <p>If we view our GitHub repository in the browser,
 it now includes all of our project files,
-along with all of the commits we have made so far (Figure &#64;ref(fig:git-cmdline-history)).</p>
-<div class="highlight-{r notranslate"><div class="highlight"><pre><span></span>knitr::include_graphics(&quot;figures/git-cmdline/repo-history.png&quot;)
-</pre></div>
-</div>
-<p>\newpage</p>
-<p>We can also \gref{pull}{git_pull} changes\index{Git commands!pull}\index{pull (in Git)}
-from the remote repository to the local one:</p>
+along with all of the commits we have made so far.</p>
+<p><img alt="Viewing the repository's history on GitHub" src="../_images/repo-history.png" />
+Figure: Viewing the repository’s history on GitHub</p>
+<p>We can also pull changes from the remote repository to the local one:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>pull<span class="w"> </span>origin<span class="w"> </span>master
 </pre></div>
 </div>
@@ -1314,21 +1306,20 @@ Why is the other line labeled <code class="docutils literal notranslate"><span c
 Fetching and pulling both download new data from a remote repository,
 but only pulling integrates those changes into your local repository’s version history.
 Because <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">fetch</span></code> doesn’t alter your local files,
-it’s used to view changes between local and remote versions.\index{Git commands!fetch}</p>
+it’s used to view changes between local and remote versions.</p>
 </div></blockquote>
 <p>The Git commands we’ve covered in this section (<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span></code>, <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span></code>)
-are the main tasks associated with incorporating remote repositories into your workflow
-(Figure &#64;ref(fig:git-cmdline-remote)b).</p>
+are the main tasks associated with incorporating remote repositories into your workflow.</p>
 <blockquote>
 <div><p><strong>Amira’s Repository</strong></p>
 <p>Amira’s repository referenced in this section
-exists on GitHub at [amira-khan/zipf][amira-repo];
+exists on GitHub at <a class="reference external" href="https://github.com/amira-khan/zipf">amira-khan/zipf</a>;
 you may find it a useful reference point
 when proceeding through the rest of the book.</p>
 </div></blockquote>
 </section>
-<section id="exploring-history-git-cmdline-history">
-<h2>Exploring History {#git-cmdline-history}<a class="headerlink" href="#exploring-history-git-cmdline-history" title="Link to this heading">#</a></h2>
+<section id="exploring-history">
+<h2>Exploring History<a class="headerlink" href="#exploring-history" title="Link to this heading">#</a></h2>
 <p>Git lets us look at previous versions of files
 and restore specific files to earlier states if we want to.
 In order to do these things,
@@ -1904,7 +1895,7 @@ What does each line of the output show?</p>
 <section id="acknowledgments-and-license">
 <h2>Acknowledgments and License<a class="headerlink" href="#acknowledgments-and-license" title="Link to this heading">#</a></h2>
 <p>This section has largely been taken from
-<a class="reference external" href="https://merely-useful.tech/py-rse/">Research Software Engineering with Python: Building Software that Makes Research Possible</a> <a class="reference external" href="https://github.com/merely-useful/py-rse">github</a> by  Damien Irving, Kate Hertweck, Luke Johnston, Joel Ostblom, Charlotte Wickham, and Greg Wilson under at a <a class="reference external" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License (CC-BY 4.0)</a>.</p>
+<a class="reference external" href="https://third-bit.com/py-rse/">Research Software Engineering with Python: Building Software that Makes Research Possible</a> <a class="reference external" href="https://github.com/merely-useful/py-rse">github</a> by  Damien Irving, Kate Hertweck, Luke Johnston, Joel Ostblom, Charlotte Wickham, and Greg Wilson under at a <a class="reference external" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License (CC-BY 4.0)</a>.</p>
 </section>
 </section>
 
@@ -1978,7 +1969,7 @@ What does each line of the output show?</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#describing-commits">Describing Commits</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#saving-and-tracking-changes">Saving and Tracking Changes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#synchronizing-with-other-repositories">Synchronizing with Other Repositories</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exploring-history-git-cmdline-history">Exploring History {#git-cmdline-history}</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exploring-history">Exploring History</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#restoring-old-versions-of-files-git-cmdline-restore">Restoring Old Versions of Files {#git-cmdline-restore}</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ignoring-files-git-cmdline-ignore">Ignoring Files {#git-cmdline-ignore}</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-git-cmdline-summary">Summary {#git-cmdline-summary}</a></li>

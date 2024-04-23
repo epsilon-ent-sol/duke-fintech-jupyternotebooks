@@ -156,7 +156,7 @@ and `Users` (where users' personal directories are located).
 We know that `/Users` is stored inside the root directory `/` because its name begins with `/`,
 and that our current working directory `/Users/amira` is stored inside `/Users`
 because `/Users` is the first part of its name.
-A name like this is called a \gref{path}{path} because it tells us\index{path}
+A name like this is called a path because it tells us
 how to get from one place in the filesystem (e.g., the root directory)
 to another (e.g., Amira's home directory).
 
@@ -966,7 +966,7 @@ wc: data: read: Is a directory
 ```
 
 Instead,
-we can use [wildcards](https://en.wikipedia.org/wiki/Glob_(programming)) to specify a set of files at once.\index{wildcard!in Unix shell}
+we can use [wildcards](https://en.wikipedia.org/wiki/Glob_(programming)) to specify a set of files at once.
 The most commonly used wildcard is `*` (a single asterisk).
 It matches zero or more characters,
 so `data/*.txt` matches all of the text files in the `data` directory:
@@ -1514,4 +1514,4 @@ explain in plain language what (hypothetical) files the expression `novel-????-[
 
 ## Acknowledgments and License
 This section has largely been taken from
-[Research Software Engineering with Python: Building Software that Makes Research Possible](https://merely-useful.tech/py-rse/) [github](https://github.com/merely-useful/py-rse) by  Damien Irving, Kate Hertweck, Luke Johnston, Joel Ostblom, Charlotte Wickham, and Greg Wilson under at a [Creative Commons Attribution 4.0 International License (CC-BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+[Research Software Engineering with Python: Building Software that Makes Research Possible](https://third-bit.com/py-rse/) [github](https://github.com/merely-useful/py-rse) by  Damien Irving, Kate Hertweck, Luke Johnston, Joel Ostblom, Charlotte Wickham, and Greg Wilson under at a [Creative Commons Attribution 4.0 International License (CC-BY 4.0)](https://creativecommons.org/licenses/by/4.0/).

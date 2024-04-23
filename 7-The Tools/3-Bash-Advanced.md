@@ -131,7 +131,7 @@ $ bash book_summary.sh | wc -l
 
 What if we want our script to print the name of the book's author?
 The command `grep` ([man page](https://www.linux.org/docs/man1/grep.html)) finds and prints lines that match a pattern.
-We'll learn more about `grep` in Section [Finding Things in Files](3-Bash-Advanced#finding-things-in-files),
+We'll learn more about `grep` in the section [Finding Things in Files](3-Bash-Advanced#finding-things-in-files),
 but for now we can edit the script:
 
 ```bash
@@ -281,7 +281,7 @@ $ mv authors.txt releases.txt ../results
 
 Instead of typing those commands into a file in an editor
 (and potentially getting them wrong)
-we can use `history` and redirection to save recent commands to a file.\index{shell script!using history to create}
+we can use `history` and redirection to save recent commands to a file.
 For example,
 we can save the last six commands to `summarize_all_books.sh`:
 
@@ -540,7 +540,7 @@ $ grep -w -r pain data | wc -l
 ```
 
 `grep` becomes even more powerful
-when we start using \gref{regular expressions}{regular_expression},\index{regular expression}
+when we start using regular expressions,
 which are sets of letters, numbers, and symbols that define complex patterns.
 For example,
 this command finds lines that start with the letter 'T':
@@ -886,9 +886,8 @@ unless we type the path in explicitly
 as `./analyze` if we are in `/Users/amira`).
 
 If we want to see a variable's value,
-we can print it using the `echo` command
-introduced at the end of Section \@ref(bash-tools-history).
-Let's look at the value of the variable `HOME`,\index{HOME variable (in Unix shell)}\index{Unix shell!HOME variable}
+we can print it using the `echo` command.
+Let's look at the value of the variable `HOME`,
 which keeps track of our home directory:
 
 ```bash
@@ -977,7 +976,7 @@ because `.bashrc` is only executed when the shell starts up.
 > and is now just a convention everyone follows without understanding why.
 
 While we're here,
-it's also common to use the `alias` command\index{Unix commands!alias}\index{alias (Unix command)}
+it's also common to use the `alias` command
 to create shortcuts for things we frequently type.
 For example,
 we can define the alias `backup`
@@ -1224,4 +1223,4 @@ Explain why the value for `-mtime` needs to be negative.
 
 ## Acknowledgments and License
 This section has largely been taken from
-[Research Software Engineering with Python: Building Software that Makes Research Possible](https://merely-useful.tech/py-rse/) [github](https://github.com/merely-useful/py-rse) by  Damien Irving, Kate Hertweck, Luke Johnston, Joel Ostblom, Charlotte Wickham, and Greg Wilson under at a [Creative Commons Attribution 4.0 International License (CC-BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+[Research Software Engineering with Python: Building Software that Makes Research Possible](https://third-bit.com/py-rse/) [github](https://github.com/merely-useful/py-rse) by  Damien Irving, Kate Hertweck, Luke Johnston, Joel Ostblom, Charlotte Wickham, and Greg Wilson under at a [Creative Commons Attribution 4.0 International License (CC-BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
