@@ -89,119 +89,145 @@ You can use comparison operators such as `>=` or `<=` to specify a range of vers
 pip install package_name>=1.3.2
 pip install package_name<=2.1.0
 ```
-You can also use the `~=` operator to specify a range of compatible versions. The follow installs any version
+You can also use the `~=` operator to specify a range of compatible versions. The following installs any version
 of *package_name* that is compatible with version 3.0:
 ```bash
 pip install package_name~=3.0
 ```
 
-## requirements.txt
+## Tracking Packages
+You should track the necessary packages installed for a virtual environment in a file.  Typically, for `venv`/`pip` a file
+named *requirements.txt* is used for this purpose. (Technically, the filename does not matter, but by 
+convention most developers use *requirements.txt*.
 
-A requirements.txt file lists all the dependencies of your project along with their versions. This file is crucial for replicating the environment on another machine or for deployment. Here's how to create and maintain it:
+This file lists all the dependencies of your project along with their versions. This file is crucial for replicating the environment on another machine or for deployment.  You can use any text editor to create and maintain this file.
 
-Generating requirements.txt:While your virtual environment is activated, use pip to freeze the current state of dependencies into a requirements.txt file:
-Copy code
-pip freeze > requirements.txt
-Installing Dependencies from requirements.txt:To install dependencies listed in requirements.txt, navigate to your project directory, activate the virtual environment, and execute:
-Copy code
+As of the time of writing this paragraph, the requirements.txt file had the following contents:
+([cat](https://man7.org/linux/man-pages/man1/cat.1.html) display a file's contents.)
+```
+% cat requirements.txt 
+seaborn
+google
+scikit-learn
+certifi
+pendulum
+arrow
+chardet
+jupyterlab
+coverage
+pyaml
+jupyter-book
+```
+To add a single package to the file:
+```
+echo package_name >> requirements.txt
+```
+To install all of the dependencies from a requirements.txt, navigate to your project directory, activate the virtual environment, and execute:
+```
 pip install -r requirements.txt
-Updating requirements.txt:As you add or update dependencies in your project, remember to update requirements.txt accordingly. You can do this by running the pip freeze command again and redirecting the output to requirements.txt.
+```
 
+To remove/uninstall a package, activate the environment and execute:
+```
+pip uninstall package_name
+```
 
-
-
-
-It doesn’t have to be named requirements.txt
-pip install -r requirements.txt
--r means to read
-requirements.txt is just an arbitrary text file named out of convention
-
-
-
-
-### Repeatability
+To list all of the currently installed packages for the activated virtual environment, execute
+```
 pip freeze
+```
+If you execute this within the virtual environment for this guide, you'll see that there's over 170 packages
+installed despite approxiametely the dozen packages listed in `requirements.txt`. For instance, `seaborn` brings in
+`pandas`, `numpy`, `matplotlib`, and several other essential libraries that it uses.
 
-### Including additional files
-6) requirements.txt can contain other requirements.txt files
-Let’s say we have a 2 requirements.txt files
-
-requirements.txt
-requirements_windows.txt
-requirements.txt contains the main stuff
-requirements_windows.txt contains specialized windows libraries
-Since we want requirements_windows.txt to also contain the stuff inside requirements.txt, we can do this. In requirements_windows.txt:
-
-library-one
-library-two
--r requirements.txt
-library-one and library-two will be installed
-everything in requirements.txt will also be installed
-
-## Supply-Chain Issues and Security
-
-Secure installs
-By default, pip does not perform any checks to protect against remote tampering and involves running arbitrary code from distributions. It is, however, possible to use pip in a manner that changes these behaviours, to provide a more secure installation mechanism.
-
-This can be achieved by doing the following:
-
-Enable Hash-checking Mode, by passing --require-hashes
-
-Disallow source distributions, by passing --only-binary :all:
-
-https://pip.pypa.io/en/latest/topics/secure-installs/
-
-Security Best Practices for Python Developers
-Use the latest version, where possible: Regularly update your Python dependencies and libraries to the latest stable release to benefit from enhanced security and performance improvements.
-Monitor security vulnerabilities: Utilize tools like Safety to monitor your codebase for known vulnerabilities across all dependencies.
-Shift Left Security: Monitoring at CI/CD and beyond is often too late. By using Safety to identify vulnerabilities at the developer machine level, we help to prevent vulnerabilities from reaching CI/CD or Production. 
-Limit the use of unpopular packages: Minimize dependency on unverified third-party libraries to mitigate potential security risks. By employing Safety Gateway, we can set policies that prevent the installation of malicious packages or packages that don’t meet the security criteria of your organization.
-Enforce access management: Establish proper authentication and authorization mechanisms and manage user roles within your development process.
-Embrace code peer reviews: Encourage your development team to review each other’s code, helping to identify security vulnerabilities and improve code quality collectively.
+You can also utilize `pip freeze` to create a *requirements.txt* file:
+```
+pip freeze > requirements.txt
+```
+The resulting file contains all of the packages installed with their corresponding versions. This would allow you
+to replicate the environment exactly if needed.
 
 
-pip install safety
+## Software Supply-Chain Security
+Software supply chain security refers to the practices and measures taken to secure the entire lifecycle of software development, 
+from sourcing third-party components and dependencies to the final deployment and maintenance of the software. Some of the top 
+risks in software supply chain security include:
+* Vulnerabilities in third-party components and open-source libraries
+* Insider threats and unauthorized code modifications
+* Compromised build environments and toolchains
+* Lack of visibility into software dependencies (software bill of materials)
+* Lack of secure coding practices and security testing
 
-safety scan   / check
+One recent example with open-source libraries is [xz Utils backdoor](https://arstechnica.com/security/2024/04/what-we-know-about-the-xz-utils-backdoor-that-almost-infected-the-world/) in April, 2024. xz utils provides functionality to compress and decompress data and is ubiquitous
+in Linux. Overtime, an attacker gained trust and then carefully implanted a [backdoor](https://en.wikipedia.org/wiki/Backdoor_(computing)) into the software component.  Another widely known security vulnerability was [Apache Log4j](https://www.cisa.gov/news-events/news/apache-log4j-vulnerability-guidance). One of the largest impacts in the financial industry was when 
+[Equifax](https://www.equifax.com/) experienced a significant data breach in 2017 through a [known 
+vulnerability in Apache Struts](https://arstechnica.com/information-technology/2017/09/massive-equifax-breach-caused-by-failure-to-patch-two-month-old-bug/).  Over 147 million sensitive consumer records were exposed. Equifax has paid over $575 million in settlement agreements. 
+[Wikipedia Article](https://en.wikipedia.org/wiki/2017_Equifax_data_breach)
 
-https://safetycli.com/resources/plans
+Some of the best practices to mitigate these attacks include: 
+* Vet and continuously monitor third-party components and open-source libraries for vulnerabilities
+* Implement secure coding practices, security testing, and code reviews throughout the development lifecycle
+* Maintain a software bill of materials (SBOM) for each software package and limit dependencies
+* Secure the build environment, toolchains, and code repositories with access controls and integrity checks
+* Educate and train development teams on supply chain security risks and best practices
+
+As you decide when to bring in an open-source package/project, several considerations exist:
+* **Functionality**: Ensuring the package meets your project's needs.
+* **Community**: Evaluate both the size of the open-source project's community (i.e., the number and activity level of the developers) as
+  well as the project's users. Do developers respond to issues? When was the most recent update? In how many other projects is it used?
+* **Dependencies**: Investigate the dependencies of the open-source package to understand its potential impact on your project's ecosystem.
+  Within a project's repository on Github, you can look at the *requirements.txt* file or the *pyproject.toml* file. As you investigate
+  the dependencies in these files, realize that those dependencies will include additional dependencies.
+* **Licensing**: Ensure that the open-source package's license is compatible with your project's licensing requirements. Some licenses may restrict how the software can be used or distributed, which may not align with your project's goals.
+* **Security**: Assess the open-source package's security posture by reviewing its security history, known vulnerabilities, and how quickly security patches are released and adopted by the community.
+
+You should regularly monitor the dependencies in your project for known vulnerabilities by using 
+[software component analysis](https://owasp.org/www-community/Component_Analysis) tools. A couple of Python tools include - 
+* [Safety Cybersecurity](https://safetycli.com/)
+* [snyk](https://snyk.io/)
+
+While both of these are commercial offerings and do require registration, they do offer free plans.  The figure below shows the snyk results
+of this project's virtual environment prior to an upgrade:
+![snyk component analysis](images/python-virtual-environment/snyk_results.png)
+
+For more details and a broad overview of this subject, read this page: https://www.gitguardian.com/learning-center/software-supply-chain-security
 
 
 ## venv Alternatives
+While for the FinTech program, the venv/pip combination should suffice, circumstances may warrant the use of other tools
+for environment management, package management, building, and deployment.
 
-### conda
+### Conda
+[Conda](https://conda.io) is a popular package manager and environment manager for installing, running, and managing software packages and dependencies in various programming languages such as Python and R. Conda is an appropriate choice when you need to manage multiple versions of Python or need to integrate with external software packages such as [CUDA](https://developer.nvidia.com/cuda-zone).
 
+If you are just using a specific version of Python and installing packages, the overhead of Conda may not be necessary.
 
 ```{note}
-We explicitly recommend not to utilize Anaconda. By default, [over 250 packages](https://docs.anaconda.com/free/anaconda/pkg-docs/) 
+We explicitly recommend not using Anaconda. By default, [over 250 packages](https://docs.anaconda.com/free/anaconda/pkg-docs/) 
 are installed into the environment. This makes is difficult to determine which packages are actually in use by a project 
-as well as possible conflict/compatibility issues if new pacakges need to be added.
+as well as possible conflict/compatibility issues if new packages need to be added.
 
 Rather, you should explicitly start with an empty environment and add the packages required for the current project.
 ```
 
 ### poetry
-### 
+[Poetry](https://python-poetry.org/) is a popular Python packaging and dependency management tool that aims to simplify the process of building, packaging, and distributing Python applications and libraries. We do recommend using Poetry due to the packaging and build management capabilities.
+
 ### virtualenv
-virtualenv can create virtual environments for other versions of Python, which it locates using the PATH environment variable. It also provides convenient features for configuring, maintaining, duplicating, and troubleshooting virtual environments. F
+[virtualenv](https://virtualenv.pypa.io) is another alternative for creating virtual environments for Python. 
+However, given the declining use of Python 2, virtualenv does not provide any solid advantages over just using venv.
+
+### pyenv
+[pyenv](https://github.com/pyenv/pyenv) allows you to manage and install different versions of Python. It does not require Python to be installed. 
 
 ### pipenv
+[Pipenv](https://pipenv.pypa.io/) is yet another package manager
+that attempts to "bridge the gaps between pip, python (using system python, pyenv or asdf) and virtualenv". Looking at sites such as 
+[reddit]( https://www.reddit.com/r/Python/comments/10762ga/pipenv_or_virtualenv/), many posters suggest avoiding it.
+
 
 ## Additional Resources
 [Python Packaging User Guide/Installing Packages](https://packaging.python.org/en/latest/tutorials/installing-packages/)
-
-
-  - use conda if you need specific versions, especially older versions of Python, put then use
-    pip to install dependencies.  
-
-  - virtualenv was predominantly used in older Python releases. venv has overtaken it
-  - pipenv - has gotten a lot of press and web searches will come back with results stating that it's the ope
-    to use.  2021-2022.  More recent posts will complain about issues
-  - best practices
-    -- always use an environment
-    -- requirements.txt file
-       -- soome practices: https://levelup.gitconnected.com/6-things-i-wish-i-knew-earlier-about-requirements-txt-1f89b689f362
-  - Installing conda: https://conda.io/projects/conda/en/latest/user-guide/install/index.html
 
 ## Summary
 Virtual environments, coupled with venv and pip, are indispensable tools for Python developers. They streamline dependency management, ensure project isolation, and enhance portability. By mastering these tools and practices, you can maintain clean, organized, and reproducible Python projects.

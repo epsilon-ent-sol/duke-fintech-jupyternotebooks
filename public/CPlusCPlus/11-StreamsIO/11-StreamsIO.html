@@ -1,13 +1,12 @@
 
-
 <!DOCTYPE html>
 
 
-<html lang="en" >
+<html lang="en" data-content_root="../../" >
 
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>11. Streams Input and Output in C++ &#8212; Programming for Financial Technology</title>
   
@@ -19,50 +18,46 @@
   </script>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=365ca57ee442770a23c6" rel="stylesheet" />
-<link href="../../_static/styles/bootstrap.css?digest=365ca57ee442770a23c6" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=365ca57ee442770a23c6" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=8d27b9dea8ad943066ae" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=8d27b9dea8ad943066ae" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8d27b9dea8ad943066ae" rel="stylesheet" />
 
   
-  <link href="../../_static/vendor/fontawesome/6.1.2/css/all.min.css?digest=365ca57ee442770a23c6" rel="stylesheet" />
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.1.2/webfonts/fa-solid-900.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.1.2/webfonts/fa-brands-400.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.1.2/webfonts/fa-regular-400.woff2" />
+  <link href="../../_static/vendor/fontawesome/6.5.1/css/all.min.css?digest=8d27b9dea8ad943066ae" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.1/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.1/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.1/webfonts/fa-regular-400.woff2" />
 
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
-    <link rel="stylesheet" href="../../_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=384b581d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/custom.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/design-style.4045f2051d55cab465a707391d5b2007.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/design-style.1e8bd061cd6da7fc9cf755528e8ffc24.min.css?v=0a3b3ea7" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=bdd6e5f7" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=365ca57ee442770a23c6" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=365ca57ee442770a23c6" />
-  <script src="../../_static/vendor/fontawesome/6.1.2/js/all.min.js?digest=365ca57ee442770a23c6"></script>
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8d27b9dea8ad943066ae" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8d27b9dea8ad943066ae" />
+  <script src="../../_static/vendor/fontawesome/6.5.1/js/all.min.js?digest=8d27b9dea8ad943066ae"></script>
 
-    <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-    <script src="../../_static/jquery.js"></script>
-    <script src="../../_static/underscore.js"></script>
-    <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-    <script src="../../_static/doctools.js"></script>
-    <script src="../../_static/clipboard.min.js"></script>
-    <script src="../../_static/copybutton.js"></script>
-    <script src="../../_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=efea14e4"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../../_static/togglebutton.js"></script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script src="../../_static/design-tabs.js"></script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
-const thebe_selector = ".thebe,.cell"
-const thebe_selector_input = "pre"
-const thebe_selector_output = ".output, .cell_output"
-</script>
-    <script async="async" src="../../_static/sphinx-thebe.js"></script>
+    <script src="../../_static/design-tabs.js?v=36754332"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'CPlusCPlus/11-StreamsIO/11-StreamsIO';</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -77,10 +72,9 @@ const thebe_selector_output = ".output, .cell_output"
 
   
   
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <a id="pst-skip-link" class="skip-link" href="#main-content">Skip to main content</a>
   
   <div id="pst-scroll-pixel-helper"></div>
-
   
   <button type="button" class="btn rounded-pill" id="pst-back-to-top">
     <i class="fa-solid fa-arrow-up"></i>
@@ -121,11 +115,14 @@ const thebe_selector_output = ".output, .cell_output"
 </form></div>
   </div>
   
-    <nav class="bd-header navbar navbar-expand-lg bd-navbar">
-    </nav>
+    <header class="bd-header navbar navbar-expand-lg bd-navbar">
+    </header>
   
+
   <div class="bd-container">
     <div class="bd-container__inner bd-page-width">
+      
+      
       
       <div class="bd-sidebar-primary bd-sidebar">
         
@@ -140,6 +137,7 @@ const thebe_selector_output = ".output, .cell_output"
   
     <div class="sidebar-primary-items__start sidebar-primary__section">
         <div class="sidebar-primary-item">
+
   
 
 <a class="navbar-brand logo" href="../../intro.html">
@@ -158,7 +156,18 @@ const thebe_selector_output = ".output, .cell_output"
   
   
 </a></div>
-        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn navbar-btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         
         <ul class="nav bd-sidenav bd-sidenav__home-link">
@@ -293,18 +302,50 @@ const thebe_selector_output = ".output, .cell_output"
 <div class="article-header-buttons">
 
 
-<a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks" target="_blank"
-   class="btn btn-sm btn-source-repository-button"
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-gitlab"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
    title="Source repository"
-   data-bs-placement="bottom" data-bs-toggle="tooltip"
+   data-bs-placement="left" data-bs-toggle="tooltip"
 >
   
 
 <span class="btn__icon-container">
   <i class="fab fa-gitlab"></i>
   </span>
-
+<span class="btn__text-container">Repository</span>
 </a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks/-/issues/new?issue[title]=Issue%20on%20page%20%2FCPlusCPlus/11-StreamsIO/11-StreamsIO.html&issue[description]=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
 
 
 
@@ -371,6 +412,7 @@ const thebe_selector_output = ".output, .cell_output"
 </button>
 
 
+
 <script>
 document.write(`
   <button class="btn btn-sm navbar-btn theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
@@ -380,6 +422,7 @@ document.write(`
   </button>
 `);
 </script>
+
 
 <script>
 document.write(`
@@ -432,10 +475,10 @@ document.write(`
               
                 
 <div id="searchbox"></div>
-                <article class="bd-article" role="main">
+                <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="streams-input-and-output-in-c">
-<h1><span class="section-number">11. </span>Streams Input and Output in C++<a class="headerlink" href="#streams-input-and-output-in-c" title="Permalink to this heading">#</a></h1>
+<h1><span class="section-number">11. </span>Streams Input and Output in C++<a class="headerlink" href="#streams-input-and-output-in-c" title="Link to this heading">#</a></h1>
 <p>With Unix(Linux), streams provide an abstraction for files but also for other devices such as the keyboard (usually, standard input), the console (standard output), errors (stderr), and sockets for network communication.  As part of the initial design of C++, Bjarne Stroustrup chose to develop a framework of classes to abstract/model this stream concept.</p>
 <p><img alt="" src="../../_images/stream.png" /></p>
 <p>To use input/output streams within your programs, include the following at the top of your source files:</p>
@@ -443,7 +486,7 @@ document.write(`
 </pre></div>
 </div>
 <section id="output">
-<h2><span class="section-number">11.1. </span>Output -<a class="headerlink" href="#output" title="Permalink to this heading">#</a></h2>
+<h2><span class="section-number">11.1. </span>Output -<a class="headerlink" href="#output" title="Link to this heading">#</a></h2>
 <p>Use <code class="docutils literal notranslate"><span class="pre">cout</span></code> to send output to standard out and <code class="docutils literal notranslate"><span class="pre">cerr</span></code> for standard error.  Both of these belong to the namespace std.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -468,7 +511,7 @@ document.write(`
 <p><code class="docutils literal notranslate"><span class="pre">std:endl</span></code> is a stream manipulator that sends a newline into the stream and flushes the stream (forces output to be written from any buffers). Generally, you will want to just use the “\n” character for output to the terminal.</p>
 </section>
 <section id="stream-manipulators">
-<h2><span class="section-number">11.2. </span>Stream Manipulators<a class="headerlink" href="#stream-manipulators" title="Permalink to this heading">#</a></h2>
+<h2><span class="section-number">11.2. </span>Stream Manipulators<a class="headerlink" href="#stream-manipulators" title="Link to this heading">#</a></h2>
 <p>The streams library (as demonstrated with <code class="docutils literal notranslate"><span class="pre">endl</span></code>, <code class="docutils literal notranslate"><span class="pre">fixed</span></code>, and <code class="docutils literal notranslate"><span class="pre">setprecision</span></code> above) uses manipulators to affect the input and output of streams. These two references pages provide a terse overview of the available options to manipulate streams:</p>
 <ul class="simple">
 <li><p><a class="reference external" href="https://cplusplus.com/reference/library/manipulators/">https://cplusplus.com/reference/library/manipulators/</a></p></li>
@@ -654,7 +697,7 @@ document.write(`
 </div>
 <p>(Code copied/adapted from <a href="https://www.cs.mtsu.edu/~rwsmith/2170/examples/formattingOutput.html">https://www.cs.mtsu.edu/~rwsmith/2170/examples/formattingOutput.html</a>)</p>
 <section id="integer-base-formatting">
-<h3><span class="section-number">11.2.1. </span>Integer Base Formatting<a class="headerlink" href="#integer-base-formatting" title="Permalink to this heading">#</a></h3>
+<h3><span class="section-number">11.2.1. </span>Integer Base Formatting<a class="headerlink" href="#integer-base-formatting" title="Link to this heading">#</a></h3>
 <p>The following example shows output of an integer in various bases:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -679,7 +722,7 @@ document.write(`
 </section>
 </section>
 <section id="boolean-format">
-<h2><span class="section-number">11.3. </span>Boolean Format<a class="headerlink" href="#boolean-format" title="Permalink to this heading">#</a></h2>
+<h2><span class="section-number">11.3. </span>Boolean Format<a class="headerlink" href="#boolean-format" title="Link to this heading">#</a></h2>
 <p>By default, C++ will output 1 or 0 into a stream.  By using the <code class="docutils literal notranslate"><span class="pre">boolalpha</span></code>, you can output <code class="docutils literal notranslate"><span class="pre">true</span></code> or <code class="docutils literal notranslate"><span class="pre">false</span></code> instead.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -708,87 +751,87 @@ document.write(`
 </div>
 </section>
 <section id="reading-from-an-input-file">
-<h2><span class="section-number">11.4. </span>Reading from an Input File<a class="headerlink" href="#reading-from-an-input-file" title="Permalink to this heading">#</a></h2>
+<h2><span class="section-number">11.4. </span>Reading from an Input File<a class="headerlink" href="#reading-from-an-input-file" title="Link to this heading">#</a></h2>
 <p>The following program is a simplified version of cat.  The program execution has been set to execute with “cat cat.cpp” as the command-line - i.e., the execution displays cat.cpp.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>//filename: cat.cpp
-//complile: g++ -std=c++17 -o cat cat.cpp
-//execute: ./cat
-#include &lt;iostream&gt;
-#include &lt;fstream&gt;
-#include &lt;string&gt;
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">cat</span><span class="o">.</span><span class="n">cpp</span>
+<span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">cat</span> <span class="n">cat</span><span class="o">.</span><span class="n">cpp</span>
+<span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">cat</span>
+<span class="c1">#include &lt;iostream&gt;</span>
+<span class="c1">#include &lt;fstream&gt;</span>
+<span class="c1">#include &lt;string&gt;</span>
 
-std::ifstream openFile(std::string name) { // abstract into a function
-    std::ifstream in(name);
-    if (!in.is_open()) {
-        std::cerr &lt;&lt; &quot;Unable to open &quot; &lt;&lt; name &lt;&lt; std::endl;
-        exit(EXIT_FAILURE);  // since we are in function, return would go back to main
-    }
-    return in;
-}
+<span class="n">std</span><span class="p">::</span><span class="n">ifstream</span> <span class="n">openFile</span><span class="p">(</span><span class="n">std</span><span class="p">::</span><span class="n">string</span> <span class="n">name</span><span class="p">)</span> <span class="p">{</span> <span class="o">//</span> <span class="n">abstract</span> <span class="n">into</span> <span class="n">a</span> <span class="n">function</span>
+    <span class="n">std</span><span class="p">::</span><span class="n">ifstream</span> <span class="ow">in</span><span class="p">(</span><span class="n">name</span><span class="p">);</span>
+    <span class="k">if</span> <span class="p">(</span><span class="err">!</span><span class="ow">in</span><span class="o">.</span><span class="n">is_open</span><span class="p">())</span> <span class="p">{</span>
+        <span class="n">std</span><span class="p">::</span><span class="n">cerr</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Unable to open &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">name</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">endl</span><span class="p">;</span>
+        <span class="n">exit</span><span class="p">(</span><span class="n">EXIT_FAILURE</span><span class="p">);</span>  <span class="o">//</span> <span class="n">since</span> <span class="n">we</span> <span class="n">are</span> <span class="ow">in</span> <span class="n">function</span><span class="p">,</span> <span class="k">return</span> <span class="n">would</span> <span class="n">go</span> <span class="n">back</span> <span class="n">to</span> <span class="n">main</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="ow">in</span><span class="p">;</span>
+<span class="p">}</span>
 
-int main(int argc, char *argv[]) {
-    if (argc &lt; 2) {
-        std::cerr &lt;&lt; &quot;Usage: &quot; &lt;&lt; argv[0] &lt;&lt; &quot; inputFile ...&quot; &lt;&lt; std::endl;
-        return EXIT_FAILURE;
-    }
+<span class="nb">int</span> <span class="n">main</span><span class="p">(</span><span class="nb">int</span> <span class="n">argc</span><span class="p">,</span> <span class="n">char</span> <span class="o">*</span><span class="n">argv</span><span class="p">[])</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">argc</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">std</span><span class="p">::</span><span class="n">cerr</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Usage: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">argv</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot; inputFile ...&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">endl</span><span class="p">;</span>
+        <span class="k">return</span> <span class="n">EXIT_FAILURE</span><span class="p">;</span>
+    <span class="p">}</span>
 
-    for (int i = 1; i &lt; argc; i++) {
-        std::ifstream in = openFile(argv[1]);
-        if (!in.is_open()) {
-            std::cerr &lt;&lt; &quot;Unable to open - &quot; &lt;&lt; argv[1] &lt;&lt; &quot;\n&quot;;
-            return EXIT_FAILURE;
-        }
+    <span class="k">for</span> <span class="p">(</span><span class="nb">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">argc</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">std</span><span class="p">::</span><span class="n">ifstream</span> <span class="ow">in</span> <span class="o">=</span> <span class="n">openFile</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">]);</span>
+        <span class="k">if</span> <span class="p">(</span><span class="err">!</span><span class="ow">in</span><span class="o">.</span><span class="n">is_open</span><span class="p">())</span> <span class="p">{</span>
+            <span class="n">std</span><span class="p">::</span><span class="n">cerr</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Unable to open - &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+            <span class="k">return</span> <span class="n">EXIT_FAILURE</span><span class="p">;</span>
+        <span class="p">}</span>
 
-        std::string line;
-        while (getline(in,line)) {        //continually reads until end of file
-            std::cout &lt;&lt; line &lt;&lt; &quot;\n&quot;;    // line does not include a newline
-        }
+        <span class="n">std</span><span class="p">::</span><span class="n">string</span> <span class="n">line</span><span class="p">;</span>
+        <span class="k">while</span> <span class="p">(</span><span class="n">getline</span><span class="p">(</span><span class="ow">in</span><span class="p">,</span><span class="n">line</span><span class="p">))</span> <span class="p">{</span>        <span class="o">//</span><span class="n">continually</span> <span class="n">reads</span> <span class="n">until</span> <span class="n">end</span> <span class="n">of</span> <span class="n">file</span>
+            <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">line</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>    <span class="o">//</span> <span class="n">line</span> <span class="n">does</span> <span class="ow">not</span> <span class="n">include</span> <span class="n">a</span> <span class="n">newline</span>
+        <span class="p">}</span>
 
-        in.close();   // allocate a resource, use it, release it.
-    }
-}
+        <span class="ow">in</span><span class="o">.</span><span class="n">close</span><span class="p">();</span>   <span class="o">//</span> <span class="n">allocate</span> <span class="n">a</span> <span class="n">resource</span><span class="p">,</span> <span class="n">use</span> <span class="n">it</span><span class="p">,</span> <span class="n">release</span> <span class="n">it</span><span class="o">.</span>
+    <span class="p">}</span>
+<span class="p">}</span>
 </pre></div>
 </div>
 </div>
 </div>
 </section>
 <section id="writing-to-a-file">
-<h2><span class="section-number">11.5. </span>Writing to a File<a class="headerlink" href="#writing-to-a-file" title="Permalink to this heading">#</a></h2>
+<h2><span class="section-number">11.5. </span>Writing to a File<a class="headerlink" href="#writing-to-a-file" title="Link to this heading">#</a></h2>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>//filename: output.cpp
-//complile: g++ -std=c++17 -o output output.cpp
-//execute: ./output
-#include &lt;iostream&gt;
-#include &lt;fstream&gt;
-#include &lt;string&gt;
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">output</span><span class="o">.</span><span class="n">cpp</span>
+<span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">output</span> <span class="n">output</span><span class="o">.</span><span class="n">cpp</span>
+<span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">output</span>
+<span class="c1">#include &lt;iostream&gt;</span>
+<span class="c1">#include &lt;fstream&gt;</span>
+<span class="c1">#include &lt;string&gt;</span>
 
-#include &lt;iostream&gt;
-#include &lt;fstream&gt;
-using namespace std;
+<span class="c1">#include &lt;iostream&gt;</span>
+<span class="c1">#include &lt;fstream&gt;</span>
+<span class="n">using</span> <span class="n">namespace</span> <span class="n">std</span><span class="p">;</span>
 
 
-int main(int argc, char *argv[]) {
-    std::string filename = &quot;file_name.txt&quot;;
+<span class="nb">int</span> <span class="n">main</span><span class="p">(</span><span class="nb">int</span> <span class="n">argc</span><span class="p">,</span> <span class="n">char</span> <span class="o">*</span><span class="n">argv</span><span class="p">[])</span> <span class="p">{</span>
+    <span class="n">std</span><span class="p">::</span><span class="n">string</span> <span class="n">filename</span> <span class="o">=</span> <span class="s2">&quot;file_name.txt&quot;</span><span class="p">;</span>
 
-    std::ofstream myFile(filename);
-    if (!myFile.is_open()) {
-        std::cerr &lt;&lt; &quot;Unable to open file: &quot; &lt;&lt; filename &lt;&lt; std::endl;
-        return EXIT_FAILURE;
-    }
+    <span class="n">std</span><span class="p">::</span><span class="n">ofstream</span> <span class="n">myFile</span><span class="p">(</span><span class="n">filename</span><span class="p">);</span>
+    <span class="k">if</span> <span class="p">(</span><span class="err">!</span><span class="n">myFile</span><span class="o">.</span><span class="n">is_open</span><span class="p">())</span> <span class="p">{</span>
+        <span class="n">std</span><span class="p">::</span><span class="n">cerr</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Unable to open file: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">filename</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">endl</span><span class="p">;</span>
+        <span class="k">return</span> <span class="n">EXIT_FAILURE</span><span class="p">;</span>
+    <span class="p">}</span>
 
-    myFile &lt;&lt; &quot;It was the best of times, it was the worst of times, \n&quot;;
-    myFile &lt;&lt; &quot;it was the age of wisdom, it was the age of foolishness, \n&quot;;
-    myFile &lt;&lt; &quot;it was the epoch of belief, it was the epoch of incredulity, \n&quot;;
-    myFile &lt;&lt; &quot;it was the season of light, it was the season of darkness, \n&quot;;
-    myFile &lt;&lt; &quot;it was the spring of hope, it was the winter of despair. - Charles Dickens\n&quot;;
+    <span class="n">myFile</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;It was the best of times, it was the worst of times, </span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+    <span class="n">myFile</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;it was the age of wisdom, it was the age of foolishness, </span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+    <span class="n">myFile</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;it was the epoch of belief, it was the epoch of incredulity, </span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+    <span class="n">myFile</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;it was the season of light, it was the season of darkness, </span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+    <span class="n">myFile</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;it was the spring of hope, it was the winter of despair. - Charles Dickens</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
 
-    myFile.close();
+    <span class="n">myFile</span><span class="o">.</span><span class="n">close</span><span class="p">();</span>
 
-    return EXIT_SUCCESS;
-}
+    <span class="k">return</span> <span class="n">EXIT_SUCCESS</span><span class="p">;</span>
+<span class="p">}</span>
 </pre></div>
 </div>
 </div>
@@ -796,7 +839,7 @@ int main(int argc, char *argv[]) {
 <p>Now, find the file and display the contents in the terminal:<br><code class="docutils literal notranslate"><span class="pre">ls</span></code><br><code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">file_name.txt</span></code><br></p>
 </section>
 <section id="using-sstream">
-<h2><span class="section-number">11.6. </span>Using sstream<a class="headerlink" href="#using-sstream" title="Permalink to this heading">#</a></h2>
+<h2><span class="section-number">11.6. </span>Using sstream<a class="headerlink" href="#using-sstream" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">sstream</span></code> is a special stream that allows us to send data into a “string buffer”, which we can then convert to <code class="docutils literal notranslate"><span class="pre">string</span></code> object.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -823,7 +866,7 @@ int main(int argc, char *argv[]) {
 </div>
 </section>
 <section id="stream-error-states">
-<h2><span class="section-number">11.7. </span>Stream Error States<a class="headerlink" href="#stream-error-states" title="Permalink to this heading">#</a></h2>
+<h2><span class="section-number">11.7. </span>Stream Error States<a class="headerlink" href="#stream-error-states" title="Link to this heading">#</a></h2>
 <p>Input streams such as as <code class="docutils literal notranslate"><span class="pre">cin</span></code> and those created for reading from files (<code class="docutils literal notranslate"><span class="pre">ifstream</span></code>) can encounter various error states reading data. These error states are typically represented using the stream’s state flags, which are part of the stream’s internal state.</p>
 <ol class="arabic simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">std::ios::eofbit</span></code> (End of File Bit): This error state is set when an attempt to read past the end of the input stream is made - no more data is available to read from the stream.</p></li>
@@ -874,7 +917,7 @@ int main(int argc, char *argv[]) {
 </div>
 </section>
 <section id="saving-and-restoring-stream-state">
-<h2><span class="section-number">11.8. </span>Saving and Restoring Stream State<a class="headerlink" href="#saving-and-restoring-stream-state" title="Permalink to this heading">#</a></h2>
+<h2><span class="section-number">11.8. </span>Saving and Restoring Stream State<a class="headerlink" href="#saving-and-restoring-stream-state" title="Link to this heading">#</a></h2>
 <p>One of the difficulties with the stream manipulators is that some of the manipulators are persistent while others just apply to the next value placed onto the stream. As such, it may be useful to save the stream state and then restore that state once you are complete.  The most complete way for doing this is to use .<code class="docutils literal notranslate"><span class="pre">copyfmt()</span></code> <a class="reference external" href="https://stackoverflow.com/questions/2273330/restore-the-state-of-stdcout-after-manipulating-it%22">source</a>.</p>
 <p><strong>Implementation Note:</strong> If you override the <code class="docutils literal notranslate"><span class="pre">&lt;&lt;</span></code> operator and use a stream manipulator, you should restore the stream back to the prior without that manipulator set.</p>
 <div class="cell docutils container">
@@ -910,7 +953,7 @@ int main(int argc, char *argv[]) {
 </div>
 </section>
 <section id="c-20-format">
-<h2><span class="section-number">11.9. </span>C++20: format<a class="headerlink" href="#c-20-format" title="Permalink to this heading">#</a></h2>
+<h2><span class="section-number">11.9. </span>C++20: format<a class="headerlink" href="#c-20-format" title="Link to this heading">#</a></h2>
 <p>While the Streams IO approach does have an advantage over the <code class="docutils literal notranslate"><span class="pre">printf</span></code> and <code class="docutils literal notranslate"><span class="pre">scanf</span></code> capabilities within C with regard to type safety, the need to use multiple operator instances of <code class="docutils literal notranslate"><span class="pre">&amp;lt;&amp;lt;</span></code> and stream manipulators have led many to criticize the design for the resulting “chevron hell”.</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="c1">// C++ Streams I/O</span>
 <span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Value: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">hex</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">uppercase</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">setw</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span>
@@ -958,7 +1001,7 @@ int main(int argc, char *argv[]) {
               
               
                 <footer class="prev-next-footer">
-                  <!-- Previous / next buttons -->
+                  
 <div class="prev-next-area">
     <a class="left-prev"
        href="../10-CommandLineArguments/10-CommandLineArguments.html"
@@ -986,6 +1029,7 @@ int main(int argc, char *argv[]) {
             
               
                 <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
 
   <div class="sidebar-secondary-item">
   <div class="page-toc tocsection onthispage">
@@ -1026,6 +1070,7 @@ By FinTech Course Staff
   
   <div class="footer-item">
     
+
   </div>
   
   <div class="footer-item">
@@ -1051,8 +1096,8 @@ License: <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/'>CC BY-NC-S
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script src="../../_static/scripts/bootstrap.js?digest=365ca57ee442770a23c6"></script>
-<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=365ca57ee442770a23c6"></script>
+  <script src="../../_static/scripts/bootstrap.js?digest=8d27b9dea8ad943066ae"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=8d27b9dea8ad943066ae"></script>
 
   <footer class="bd-footer">
   </footer>
