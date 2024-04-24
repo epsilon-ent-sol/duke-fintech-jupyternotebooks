@@ -256,6 +256,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../7-The%20Tools/4-Git-Introduction.html">Using Git at the Command Line</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../7-The%20Tools/5-Git-Advanced.html">Going Further with Git</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../7-The%20Tools/6-PythonVirtualEnvironments.html">Python Virtual Environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../7-The%20Tools/7-Makefiles.html">Make and Makefiles</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendix</span></p>
 <ul class="nav bd-sidenav">
@@ -1462,6 +1463,11 @@ A pointer is variable that contains an explicit memory address. As discussed in 
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Enter your annual gross income: 85000
+Enter your credit score (0-850) 715
+Enter the amount of money you have available for a down payment: 20000
+</pre></div>
+</div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Congratulations, you can afford a house worth $ 317970.71002268925 with a 4.35 % loan
 </pre></div>
 </div>
@@ -1485,9 +1491,53 @@ where</p>
 </section>
 <section id="exercises">
 <h2>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
-<ol class="arabic">
+<ol class="arabic simple">
+<li><p>Sleep Time?
+Complete the following function -</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">sleep_in</span><span class="p">(</span><span class="n">weekday</span><span class="p">,</span> <span class="n">vacation</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Returns True if we are on vacation or if it is not a weekday - that is we can sleep late.</span>
+<span class="sd">    Otherwise, False is returned.  Both arguments are Boolean.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+</pre></div>
+</div>
+<p>Original Source: <a class="reference external" href="https://codingbat.com/prob/p173401">https://codingbat.com/prob/p173401</a></p>
+<ol class="arabic simple" start="2">
+<li><p>Sum or Multiply - Complete the following function:</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">sum_or_multiply</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    if a and b are the same number, return their sum.</span>
+<span class="sd">    Otherwise return the value of multiplying a by b.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+</pre></div>
+</div>
+<p>Adapted from: <a class="reference external" href="https://codingbat.com/prob/p141905">https://codingbat.com/prob/p141905</a></p>
+<ol class="arabic simple" start="3">
+<li><p>Near Value?  Complete the following function -</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">near_value</span><span class="p">(</span><span class="n">number</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">margin</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Checks if the parameter number is close to the parameter value by being within the given margin.</span>
+<span class="sd">    near_value(97,100,5) returns True</span>
+<span class="sd">    near_value(110,100,5) returns False</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">       number (int/float): what number to check to see if its close to value</span>
+<span class="sd">       value (int/float): check that the number is within margin of the value (+/-)</span>
+<span class="sd">       margin (int/float): how close does the number need to be</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">    True if number is within margin of the given value.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+</pre></div>
+</div>
+<p>Note: abs(num) computes the absolute value of a number.
+Adapted from: <a class="reference external" href="https://codingbat.com/prob/p124676">https://codingbat.com/prob/p124676</a></p>
+<ol class="arabic" start="4">
 <li><p>Using the formula for compound interest, write a function named compute_compound_interest to compute and return the result.  The function should take three parameters (in this order): the initial principal, the interest rate, and the number of years.  Assume the interest is compounded monthly.</p></li>
-<li><p>Repeat exercise 1, but add an optional parameter that determines the number of periods annually.  The default should be 12.</p></li>
+<li><p>Repeat exercise 4, but add an optional parameter that determines the number of periods annually.  The default should be 12.</p></li>
 <li><p>Using the formula to compute monthly payments for a loan, write a function named compute_monthly_payments to compute those payment amounts.  The function should take the following parameters: principal, interest_rate, and number_of_payments.</p>
 <p><span class="math notranslate nohighlight">\( A = P \times \dfrac{r(1+r)^n}{(1+r)^n - 1} \)</span></p>
 </li>
@@ -1498,7 +1548,7 @@ where</p>
 <li><p><span class="math notranslate nohighlight">\(r\)</span> is the rate of interest expressed as a fraction; for a monthly payment, take the (Annual Rate)/12</p></li>
 <li><p><span class="math notranslate nohighlight">\(n\)</span> is the number of payments; for monthly payments over 30 years, 12 months x 30 years = 360 payments.</p></li>
 </ul>
-<ol class="arabic simple" start="4">
+<ol class="arabic simple" start="7">
 <li><p>While the standard unit of measurement for mass is the kilogram, many different units exist for measuring mass (and weight).  Create a function called convert_mass with three parameters: <em>value</em> - the number for the current mass, <em>current</em> - the unit currently used for the mass, and <em>target</em> - the unit to convert the mass for the result.  The function should return the number for the current mass expressed in the <em>target</em> unit.  Use the following conversion tables for the possible <em>current</em> and <em>target</em> units.</p></li>
 </ol>
 <table class="table">

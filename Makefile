@@ -1,4 +1,4 @@
-# Use this makefile for general tests that get executed (e.g., most programming exercises)
+# Builds the static version of the notebooks and markdown pages for the Programming Guide for Financial Technology
 .PHONY: clean preview book
 
 preview: book
