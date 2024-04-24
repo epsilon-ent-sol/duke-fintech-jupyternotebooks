@@ -65,8 +65,8 @@ The following pages document how to install and configure your local environment
 - [Install MacOS Envrionment](../0-Preliminaries/02-MacOS_Installation)
 - [Install Windows Subsystem for Linux](../0-Preliminaries/03-Windows_Installation) 
 
-If you are readying this from with JupyterLab, you can launFrom JupyterLab, you can 
-open a launcher tab (click on the `+` sign on the right side of the tabs). Then
+If you are reading this within JupyterLab, you can launch a Terminal / Shell Session by 
+opening a launcher tab (click on the `+` sign on the right side of the tabs). Then
 click on the `Terminal` icon under the "Other" section.
 
 <img src="images/bash-basics/jupyter-lab-launcher.png" width="500"/>

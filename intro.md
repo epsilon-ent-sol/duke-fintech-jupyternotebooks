@@ -24,7 +24,7 @@ efficiency in the ever-evolving landscape of finance.
 
 This resource will eventually contain nine sections:
 <ol start="0">
-  <li> <b>Preliminaries:</b> Presents installing Python,  C++, and supporting tools such as <a href='https://code.visualstudio.com/'>VS Code</a> and [git](https://git-scm.com/).</li>
+  <li> <b>Preliminaries:</b> Presents installing Python,  C++, and supporting tools such as <a href='https://code.visualstudio.com/'>VS Code</a> and <a href='https://git-scm.com/'>Git</a>.</li>
   <li> <b>Python Basics:</b> Provides an introduction to programming using Python </li>
   <li> <b>Advanced Python:</b> Contains additional Python topics, that while useful, are not critical to programming</li>
   <li> <b>C++:</b> Introduction to programming in C++.
