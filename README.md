@@ -1,10 +1,8 @@
-python3 -m venv venv
-source venv/bin/activate
-pip install --upgrade pip setuptools wheel
-pip install -r requirements.txt
+# Programming for Financial Technology
+The guide provides much of the programming materials used in Duke University’s [Masters of Engineering In Financial Technology](https://fintech.meng.duke.edu/) program.
 
-For WSL, chose which browser to automatically start   (Note, your script may belong in different locations)
-by adding one of three following lines to the bottom of your .bashrc file.
-export BROWSER='/mnt/c/Program Files/Mozilla Firefox/firefox.exe'
-export BROWSER='/mnt/c/Program Files (x86)/Google/Chrome/Application/chrome.exe'
-export BROWSER='/mnt/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
+You can access a static version of the guide at https://fintechpython.pages.oit.duke.edu/jupyternotebooks/intro.html
+
+To install the guide locally (allows for interactive use), follow the instructions in 
+[Establishing Your Environment](https://fintechpython.pages.oit.duke.edu/jupyternotebooks/0-Preliminaries/01-Environment.html).
+
