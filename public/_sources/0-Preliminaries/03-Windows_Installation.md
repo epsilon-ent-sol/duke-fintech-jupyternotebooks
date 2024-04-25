@@ -141,7 +141,7 @@ jbs108@DESKTOP:\~\$
     You will need to utilize the WSL password from step 6.
 
 ```{hint}
-To reach your Windows C: drive from within the WSL environment, use `/mnt/c/` to start the directory path.
+To reach your Windows C: drive from within the WSL environment, use `/mnt/c/` as the start of the directory path.
 ``` 
 
 9. Next, we must install Python 3.11 in your Ubuntu environment. From the console (i.e., the WSL / Ubuntu window), execute the followingcommands: (Instructions are from [https://computingforgeeks.com/how-to-install-python-on-ubuntu-linux-system/](https://computingforgeeks.com/how-to-install-python-on-ubuntu-linux-system/)).
