@@ -14,19 +14,21 @@ As LLMs generate content based upon their training data, existing biases within 
 Additionally, LLMs often struggle in common problems such as mathematics and logic.  Here, you need to make sure you are using the appropriate tool such as [Wolfram Alpha](https://www.wolframalpha.com/) for computational logic.
 
 ## General Advice for LLMs
-Providing relevant context is essential to using LLMs correctly.  Context can - 
+[Prompt engineering](https://en.wikipedia.org/wiki/Prompt_engineering) is the process of crafting effective prompts or instructions for large language models to produce desired outputs. It involves careful framing of queries, providing relevant context, and iteratively refining prompts based on the model's responses. An excellent prompt engineering guide is available at [https://www.promptingguide.ai/](https://www.promptingguide.ai/).
+
+In terms of immediate advice, providing relevant context is essential to using LLMs correctly.  Context can - 
 * improve accuracy.  Providing the appropriate context to an LLM can significantly improve the accuracy of its outputs. On the flip side, if an LLM is given an entire document when only a specific section is relevant to the user's query, it can become confused and provide less accurate responses
 * prevent hallucination. Providing the right context can help mitigate this issue, as the LLM will have a better understanding of the task at hand and the information it should be drawing from.
 * provide in-context learning. LLMs have the remarkable ability to learn new concepts and skills within the context of a given prompt, without requiring changes to the model's underlying weights. This "in-context learning" allows LLMs to adapt to specific use cases and tasks, but it relies heavily on the quality and relevance of the provided context. For one such technique, explore [retrieval augmented generation](https://www.google.com/search?q=retrieval+augmented+generation).
 
-Provide precise instructions in saying what you are asking the LLM to produce.  This includes an overall instruction such as write, summarize, extract, etc.  These instructions should also include specific numbers if you are asking for a list of items.  You can specific tags or specific formats (e.g., [JSON](https://en.wikipedia.org/wiki/JSON)) for the  output.  You can also ask the LLM to provide a justification for its answer. Tell the LLM what to do, not what not to do - otherwise this can lead to confusion.
+Specify precise instructions for what you ask the LLM to produce.  This includes an overall instruction such as write, summarize, extract, etc.  These instructions should also include specific numbers if you are asking for a list of items.  You can specific tags or specific formats (e.g., [JSON](https://en.wikipedia.org/wiki/JSON)) for the output. You can also ask the LLM to provide a justification for its answer. Tell the LLM what to do, not what not to do - otherwise this can lead to confusion.
 
-## Sample Tasks for LLMS to help learning 
+## Sample Tasks for LLMS to Help You Learn to Code
 The following are some possibilities on how you can start to use an LLM to learn how to program:
 * Provide 5 pieces of advice to give to a novice on how to learn to program
-* I'm trying to write a programs to read stock data from a CSV file and compute the daily average returns, but I'm not sure how to get started. Please give me some hints and advice without telling me the solution.
+* I'm trying to write a program to read stock data from a CSV file and compute the daily average returns, but I'm not sure how to get started. Please give me some hints and advice without telling me the solution.
 * Explain the following code block: *add code*
-* You can also build upon the explaination approach to ask the LLM to use an analogy for a given circumstance:
+* You can also build upon the explanation approach to ask the LLM to use an analogy for a given circumstance:
   Explain the following code block to me using an analogy as if I was a high school student: *add code* 
-* Provide five uses cases in the financial domain for using Python lists.
+* Provide five use cases in the financial domain for using Python lists.
 * Why does the following code block not work when trying to do *x*? *add code*
