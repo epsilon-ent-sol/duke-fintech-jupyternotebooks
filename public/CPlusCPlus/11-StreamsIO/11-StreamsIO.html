@@ -981,10 +981,12 @@ document.write(`
 <div class="cell_input docutils container">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="nb">format</span><span class="o">.</span><span class="n">cpp</span>
 <span class="o">//</span><span class="n">complile</span> <span class="o">-</span> <span class="n">MacOS</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">2</span><span class="n">b</span> <span class="o">-</span><span class="n">o</span> <span class="nb">format</span> <span class="nb">format</span><span class="o">.</span><span class="n">cpp</span>
+<span class="o">//</span>         <span class="o">-</span> <span class="n">Ubuntu</span> <span class="mf">24.04</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">20</span> <span class="o">-</span><span class="n">o</span> <span class="nb">format</span> <span class="nb">format</span><span class="o">.</span><span class="n">cpp</span>    <span class="p">(</span><span class="n">requires</span> <span class="mi">2</span> <span class="n">code</span> <span class="n">changes</span><span class="p">)</span>
 <span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">manip_int</span>
 <span class="c1">#include &lt;iostream&gt;</span>
-<span class="c1">#include &lt;format&gt; // Include the &lt;format&gt; header for C++20 formatting</span>
-<span class="c1">#include &lt;print&gt;</span>
+<span class="c1">#include &lt;format&gt;    // Include the &lt;format&gt; header for C++20 formatting</span>
+<span class="c1">#include &lt;print&gt;     // Requires C++23.</span>
+                     <span class="o">//</span> <span class="n">Need</span> <span class="n">to</span> <span class="n">remove</span> <span class="n">on</span> <span class="n">Ubuntu</span> <span class="mf">24.04</span> <span class="ow">and</span> <span class="n">change</span> <span class="s2">&quot;std::print&quot;</span> <span class="n">to</span> <span class="s2">&quot;std::cout &lt;&lt; std::format&quot;</span>
 
 <span class="nb">int</span> <span class="n">main</span><span class="p">()</span> <span class="p">{</span>
     <span class="nb">int</span> <span class="n">value</span> <span class="o">=</span> <span class="mi">42</span><span class="p">;</span>
@@ -1001,7 +1003,7 @@ document.write(`
     <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="nb">format</span><span class="p">(</span><span class="s2">&quot;Value: </span><span class="si">{:&lt;5}</span><span class="s2"> Pi: </span><span class="si">{:.2f}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">pi</span><span class="p">);</span>
 
     <span class="o">//</span> <span class="n">Formatting</span> <span class="k">with</span> <span class="n">padding</span> <span class="ow">and</span> <span class="n">precision</span>
-    <span class="n">std</span><span class="p">::</span><span class="n">println</span><span class="p">(</span><span class="s2">&quot;Value: </span><span class="si">{:-^10}</span><span class="s2"> Pi: </span><span class="si">{:.3f}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">pi</span><span class="p">);</span>
+    <span class="n">std</span><span class="p">::</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Value: </span><span class="si">{:-^10}</span><span class="s2"> Pi: </span><span class="si">{:.3f}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">pi</span><span class="p">);</span>   <span class="o">//</span><span class="n">std</span><span class="p">::</span><span class="n">println</span><span class="p">()</span> <span class="ow">is</span> <span class="n">also</span> <span class="n">available</span>
 
     <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
 <span class="p">}</span>
