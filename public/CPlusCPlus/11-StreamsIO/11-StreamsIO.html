@@ -242,10 +242,11 @@
 <li class="toctree-l1"><a class="reference internal" href="../13-Pointers/13-Pointers.html">13. Pointers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../14-Built-InArrays/14-Built-InArrays.html">14. Arrays</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../15-MemoryManagement/15-MemoryManagement.html">15. Memory Management</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../16-GenericProgrammingAndTemplates/16-GenericProgrammingAndTemplates.html">16. Generic Programming and Templates</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../17-StandardTemplateLibary/17-StandardTemplateLibrary.html">17. C++ Standard Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../16-EssentialClassOperations/16-EssentialClassOperations.html">16. Essential Class Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../17-GenericProgrammingAndTemplates/17-GenericProgrammingAndTemplates.html">17. Generic Programming and Templates</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../18-Inheritance/18-Inheritance.html">18. Inheritance in C++</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../19-Resources/resources.html">19. C++ Resources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../19-StandardTemplateLibary/19-StandardTemplateLibrary.html">19. C++ Standard Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../20-Resources/resources.html">20. C++ Resources</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">The Tools</span></p>
 <ul class="nav bd-sidenav">
@@ -956,22 +957,58 @@ document.write(`
 </section>
 <section id="c-20-format">
 <h2><span class="section-number">11.9. </span>C++20: format<a class="headerlink" href="#c-20-format" title="Link to this heading">#</a></h2>
-<p>While the Streams IO approach does have an advantage over the <code class="docutils literal notranslate"><span class="pre">printf</span></code> and <code class="docutils literal notranslate"><span class="pre">scanf</span></code> capabilities within C with regard to type safety, the need to use multiple operator instances of <code class="docutils literal notranslate"><span class="pre">&amp;lt;&amp;lt;</span></code> and stream manipulators have led many to criticize the design for the resulting “chevron hell”.</p>
+<p>While the Streams IO approach does have an advantage over the <code class="docutils literal notranslate"><span class="pre">printf</span></code> and <code class="docutils literal notranslate"><span class="pre">scanf</span></code> capabilities within C with regard to type safety, the need to use multiple operator instances of <code class="docutils literal notranslate"><span class="pre">&lt;&lt;</span></code> and stream manipulators have led many to criticize the design for the resulting “chevron hell”.</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="c1">// C++ Streams I/O</span>
 <span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Value: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">hex</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">uppercase</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">setw</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span>
 <span class="w">              </span><span class="n">value</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
 
 
-<span class="c1">// C - printf</span>
+<span class="c1">// C - printf (not type safe)</span>
 <span class="n">printf</span><span class="p">(</span><span class="s">&quot;%08X</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">);</span>
 
 
-<span class="c1">// C++ Format Library</span>
+<span class="c1">// C++ Format Library (requires C++ 20)</span>
+<span class="n">d</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">format</span><span class="p">(</span><span class="s">&quot;{:08X}&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">);</span>
+
+<span class="c1">// C++ Format and Print Library (requires C++ 23)</span>
 <span class="n">std</span><span class="o">::</span><span class="n">println</span><span class="p">(</span><span class="s">&quot;{:08X}&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">);</span>
 </pre></div>
 </div>
-<p>In response, many developers simply resorted to using the C facilities (<code class="docutils literal notranslate"><span class="pre">printf</span></code>) or using third party developed libraries.  One of the most successful libraries has been <a class="reference external" href="https://fmt.dev/">fmt.dev</a>, which provides type-safe formatting comparable to that in Python. In response to developer requests for better string formatting capabilities, the C++ standards committee adopted that library (with various improvements throughout the approval process - <a class="reference external" href="https://www.zverovich.net/2019/07/23/std-format-cpp20.html">Text Formatting Proposal Timeline</a>). Using the format library requires using newer versions of compilers than those currently distributed with most operating systems.</p>
+<p>In response, many developers simply resorted to using the C facilities (<code class="docutils literal notranslate"><span class="pre">printf</span></code>), which is not type-safe, or using third party developed libraries.  One of the most successful libraries has been <a class="reference external" href="https://fmt.dev/">fmt.dev</a>, which provides type-safe formatting comparable to that in Python. In response to developer requests for better string formatting capabilities, the C++ standards committee adopted that library (with various improvements throughout the approval process - <a class="reference external" href="https://www.zverovich.net/2019/07/23/std-format-cpp20.html">Text Formatting Proposal Timeline</a>). Using the format library requires using newer versions of compilers than those currently distributed with most operating systems.</p>
 <p>Victor Zverovich, the primary author of the <a class="reference external" href="https://fmt.dev/">fmt.dev</a> library, wrote this <a class="reference external" href="https://www.cppstories.com/2020/02/extra-format-cpp20.html/">blog post</a> highlighting some of the issues with streams and formatting.</p>
+<p>Note: The C++ format specification was based upon Python’s f-string specification: [C++ Standard format Specification]:(<a class="reference external" href="https://en.cppreference.com/w/cpp/utility/format/spec">https://en.cppreference.com/w/cpp/utility/format/spec</a>)</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="nb">format</span><span class="o">.</span><span class="n">cpp</span>
+<span class="o">//</span><span class="n">complile</span> <span class="o">-</span> <span class="n">MacOS</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">2</span><span class="n">b</span> <span class="o">-</span><span class="n">o</span> <span class="nb">format</span> <span class="nb">format</span><span class="o">.</span><span class="n">cpp</span>
+<span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">manip_int</span>
+<span class="c1">#include &lt;iostream&gt;</span>
+<span class="c1">#include &lt;format&gt; // Include the &lt;format&gt; header for C++20 formatting</span>
+<span class="c1">#include &lt;print&gt;</span>
+
+<span class="nb">int</span> <span class="n">main</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nb">int</span> <span class="n">value</span> <span class="o">=</span> <span class="mi">42</span><span class="p">;</span>
+    <span class="n">double</span> <span class="n">pi</span> <span class="o">=</span> <span class="mf">3.14159</span><span class="p">;</span>
+
+    <span class="o">//</span> <span class="n">Basic</span> <span class="n">formatting</span> <span class="n">using</span> <span class="n">std</span><span class="p">::</span><span class="nb">format</span>
+    <span class="n">std</span><span class="p">::</span><span class="n">string</span> <span class="n">formatted_string</span> <span class="o">=</span> <span class="n">std</span><span class="p">::</span><span class="nb">format</span><span class="p">(</span><span class="s2">&quot;The value is </span><span class="si">{}</span><span class="s2"> and pi is </span><span class="si">{}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">pi</span><span class="p">);</span>
+    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">formatted_string</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">endl</span><span class="p">;</span>
+
+    <span class="o">//</span> <span class="n">Formatting</span> <span class="k">with</span> <span class="n">width</span> <span class="ow">and</span> <span class="n">precision</span>
+    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="nb">format</span><span class="p">(</span><span class="s2">&quot;Value: </span><span class="si">{:5}</span><span class="s2"> Pi: </span><span class="si">{:.2f}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">pi</span><span class="p">);</span>
+
+    <span class="o">//</span> <span class="n">Aligning</span> <span class="n">text</span> <span class="n">to</span> <span class="n">the</span> <span class="n">left</span>
+    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="nb">format</span><span class="p">(</span><span class="s2">&quot;Value: </span><span class="si">{:&lt;5}</span><span class="s2"> Pi: </span><span class="si">{:.2f}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">pi</span><span class="p">);</span>
+
+    <span class="o">//</span> <span class="n">Formatting</span> <span class="k">with</span> <span class="n">padding</span> <span class="ow">and</span> <span class="n">precision</span>
+    <span class="n">std</span><span class="p">::</span><span class="n">println</span><span class="p">(</span><span class="s2">&quot;Value: </span><span class="si">{:-^10}</span><span class="s2"> Pi: </span><span class="si">{:.3f}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">pi</span><span class="p">);</span>
+
+    <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
 </section>
 </section>
 

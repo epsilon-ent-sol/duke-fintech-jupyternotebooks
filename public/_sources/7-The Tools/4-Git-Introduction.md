@@ -960,12 +960,12 @@ In order to do these things,
 we need to identify the versions we want.
 
 The two ways to do this
-are analogous to \gref{absolute}{absolute_path} and \gref{relative}{relative_path} paths.
+are analogous to absolute and relative paths.
 The "absolute" version is the unique identifier that Git gives to each commit.
 These identifiers are 40 characters long,
 but in most situations Git will let us use just the first half dozen characters or so.
 For example,
-if we run `git log`\index{Git commands!log} right now,
+if we run `git log` right now,
 it shows us something like this:
 
 ```text
@@ -1029,7 +1029,7 @@ b/results/dracula.png differ
 ```
 
 Alternatively,
-we can use `git diff` directly\index{Git commands!diff}
+we can use `git diff` directly
 to examine the differences between files at any stage in the repository's history.
 Let's explore this with the `plotcounts.py` file.
 We no longer need the line of code in `plotcounts.py`
@@ -1087,11 +1087,11 @@ since Git assigned your commit a different unique identifier.
 Note also that we have *not* committed the last change to `plotcounts.py`;
 we will look at ways of undoing it in the next section.
 
-The "relative" version of history relies on a special identifier called `HEAD`,\index{Git!HEAD}\index{HEAD (in Git)}
+The "relative" version of history relies on a special identifier called `HEAD`,
 which always refers to the most recent version in the repository.
 `git diff HEAD` therefore shows the same thing as `git diff`,
 but instead of typing in a version identifier to back up one commit,
-we can use `HEAD~1` (where `~` is the tilde symbol).\index{Git!relative revision}
+we can use `HEAD~1` (where `~` is the tilde symbol).
 This shorthand is read "HEAD minus one,"
 and gives us the difference to the previous saved version.
 `git diff HEAD~2` goes back two revisions and so on.
@@ -1119,7 +1119,7 @@ index c4c5b5a..f274473 100644
 ```
 
 If we want to see the changes made in a particular commit,
-we can use `git show`\index{Git commands!show}
+we can use `git show`
 with an identifier and a filename:
 
 ```bash
@@ -1159,15 +1159,14 @@ $ git show HEAD~1:bin/plotcounts.py
 
 This allows us to look through the file using a paging program.
 
-## Restoring Old Versions of Files {#git-cmdline-restore}
+## Restoring Old Versions of Files
 
-We can see what we changed,
-but how can we restore it?\index{Git!restore old versions}
+We can see what we changed, but how can we restore it?
 Suppose we change our mind about the last update to `bin/plotcounts.py`
 (removing `df['inverse_rank'] = 1 / df['rank']`)
 before we add or commit it.
 `git status` tells us that the file has been changed,
-but those changes haven't been \gref{staged}{git_stage}:\index{Git!staging area}
+but those changes haven't been staged:
 
 ```bash
 $ git status
@@ -1176,18 +1175,15 @@ $ git status
 ```text
 On branch master
 Changes not staged for commit:
-  (use "git add <file>..." to update what will be 
-  committed)
-  (use "git restore <file>..." to discard changes in 
-  working directory)
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
 	modified:   bin/plotcounts.py
 
 no changes added to commit (use "git add" or "git commit -a")
 ```
 
 We can put things back the way they were in the last saved revision 
-using `git restore`,\index{Git commands!restore}
-as the screen output suggests:
+using `git restore`, as the screen output suggests:
 
 ```bash
 $ git restore bin/plotcounts.py
@@ -1232,7 +1228,7 @@ $ head -n 19 bin/plotcounts.py | tail -n 8
 ```
 
 Because `git restore` is designed to restore working files, 
-we'll need to use `git checkout` to revert to earlier versions of files.\index{Git commands!checkout}
+we'll need to use `git checkout` to revert to earlier versions of files.
 We can use a specific commit identifier rather than `HEAD` to go back as far as we want:
 
 ```bash
@@ -1245,8 +1241,7 @@ Updated 1 path from c8d6a33
 
 Doing this does not change the history:
 `git log` still shows our four commits.
-Instead,
-it replaces the content of the file with the old content:
+Instead, it replaces the content of the file with the old content:
 
 ```bash
 $ git status
@@ -1319,13 +1314,13 @@ that work is now lost:
 Git can only go back and forth between committed versions of files.
 
 This section has demonstrated a few different ways to view differences among versions,
-and to work with those changes (Figure \@ref(fig:git-cmdline-remote)c). 
+and to work with those changes (Figure \@ref(fig:git-cmdline-remote)c).   TODO !!!!!!!!
 These commands can operate on either individual files or entire commits,
 and the behavior of them can sometimes differ based on your version of Git.
 Remember to reference documentation,
 and use `git status` and `git log` frequently to understand your workflow.
 
-## Ignoring Files {#git-cmdline-ignore}
+## Ignoring Files
 
 We don't always want Git to track every file's history.
 For example,
@@ -1333,9 +1328,9 @@ we might want to track text files with names ending in `.txt`
 but not data files with names ending in `.dat`.
 
 To stop Git from telling us about these files every time we call `git status`,
-we can create a file in the root directory of our project called `.gitignore`.\index{Git!ignoring files}\index{.gitignore file (in Git)}
+we can create a file in the root directory of our project called `.gitignore`.
 This file can contain filenames like `thesis.pdf`
-or \gref{wildcard}{wildcard} patterns like `*.dat`.\index{wildcard!in .gitignore}
+or wildcard patterns like `*.dat`.
 Each must be on a line of its own,
 and Git will ignore anything that matches any of these lines.
 For now we only need one entry in our `.gitignore` file:
@@ -1344,15 +1339,15 @@ For now we only need one entry in our `.gitignore` file:
 __pycache__
 ```
 
-which tells Git to ignore any `__pycache__` directory created by Python\index{\_\_pycache\_\_ directory!ignoring in Git}
-(Section \@ref(scripting-modules)).
+which tells Git to ignore any `__pycache__` directory created by Python
+(Section \@ref(scripting-modules)).   TODO - !!!  FIX ME
 
 > **Remember to Ignore**
 >
 > Don't forget to commit `.gitignore` to your repository
 > so that Git knows to use it.
 
-## Summary {#git-cmdline-summary}
+## Summary
 
 The biggest benefit of version control for individual research is that
 we can always go back to the precise set of files
@@ -1363,7 +1358,7 @@ with just a few keystrokes can save us a lot of pain,
 and some of Git's advanced features make it even more powerful.
 We will explore these in the next chapter.
 
-## Exercises {#git-cmdline-exercises}
+## Exercises
 
 ### Places to create Git repositories {#git-cmdline-ex-places}
 

@@ -242,10 +242,11 @@
 <li class="toctree-l1"><a class="reference internal" href="../CPlusCPlus/13-Pointers/13-Pointers.html">13. Pointers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../CPlusCPlus/14-Built-InArrays/14-Built-InArrays.html">14. Arrays</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../CPlusCPlus/15-MemoryManagement/15-MemoryManagement.html">15. Memory Management</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../CPlusCPlus/16-GenericProgrammingAndTemplates/16-GenericProgrammingAndTemplates.html">16. Generic Programming and Templates</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../CPlusCPlus/17-StandardTemplateLibary/17-StandardTemplateLibrary.html">17. C++ Standard Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CPlusCPlus/16-EssentialClassOperations/16-EssentialClassOperations.html">16. Essential Class Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CPlusCPlus/17-GenericProgrammingAndTemplates/17-GenericProgrammingAndTemplates.html">17. Generic Programming and Templates</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../CPlusCPlus/18-Inheritance/18-Inheritance.html">18. Inheritance in C++</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../CPlusCPlus/19-Resources/resources.html">19. C++ Resources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CPlusCPlus/19-StandardTemplateLibary/19-StandardTemplateLibrary.html">19. C++ Standard Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CPlusCPlus/20-Resources/resources.html">20. C++ Resources</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">The Tools</span></p>
 <ul class="current nav bd-sidenav">
@@ -463,10 +464,10 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#saving-and-tracking-changes">Saving and Tracking Changes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#synchronizing-with-other-repositories">Synchronizing with Other Repositories</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exploring-history">Exploring History</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#restoring-old-versions-of-files-git-cmdline-restore">Restoring Old Versions of Files {#git-cmdline-restore}</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ignoring-files-git-cmdline-ignore">Ignoring Files {#git-cmdline-ignore}</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-git-cmdline-summary">Summary {#git-cmdline-summary}</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises-git-cmdline-exercises">Exercises {#git-cmdline-exercises}</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#restoring-old-versions-of-files">Restoring Old Versions of Files</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ignoring-files">Ignoring Files</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#places-to-create-git-repositories-git-cmdline-ex-places">Places to create Git repositories {#git-cmdline-ex-places}</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#removing-before-saving-git-cmdline-ex-unsave">Removing before saving {#git-cmdline-ex-unsave}</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#viewing-changes-git-cmdline-ex-word-diff">Viewing changes {#git-cmdline-ex-word-diff}</a></li>
@@ -1327,12 +1328,12 @@ and restore specific files to earlier states if we want to.
 In order to do these things,
 we need to identify the versions we want.</p>
 <p>The two ways to do this
-are analogous to \gref{absolute}{absolute_path} and \gref{relative}{relative_path} paths.
+are analogous to absolute and relative paths.
 The “absolute” version is the unique identifier that Git gives to each commit.
 These identifiers are 40 characters long,
 but in most situations Git will let us use just the first half dozen characters or so.
 For example,
-if we run <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span></code>\index{Git commands!log} right now,
+if we run <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span></code> right now,
 it shows us something like this:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>commit ee8684ca123e1e829fc995d672e3d7e4b00f2610
 (HEAD -&gt; master, origin/master)
@@ -1389,7 +1390,7 @@ b/results/dracula.png differ
 </pre></div>
 </div>
 <p>Alternatively,
-we can use <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code> directly\index{Git commands!diff}
+we can use <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code> directly
 to examine the differences between files at any stage in the repository’s history.
 Let’s explore this with the <code class="docutils literal notranslate"><span class="pre">plotcounts.py</span></code> file.
 We no longer need the line of code in <code class="docutils literal notranslate"><span class="pre">plotcounts.py</span></code>
@@ -1440,11 +1441,11 @@ b/results/dracula.png differ
 since Git assigned your commit a different unique identifier.
 Note also that we have <em>not</em> committed the last change to <code class="docutils literal notranslate"><span class="pre">plotcounts.py</span></code>;
 we will look at ways of undoing it in the next section.</p>
-<p>The “relative” version of history relies on a special identifier called <code class="docutils literal notranslate"><span class="pre">HEAD</span></code>,\index{Git!HEAD}\index{HEAD (in Git)}
+<p>The “relative” version of history relies on a special identifier called <code class="docutils literal notranslate"><span class="pre">HEAD</span></code>,
 which always refers to the most recent version in the repository.
 <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">HEAD</span></code> therefore shows the same thing as <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code>,
 but instead of typing in a version identifier to back up one commit,
-we can use <code class="docutils literal notranslate"><span class="pre">HEAD~1</span></code> (where <code class="docutils literal notranslate"><span class="pre">~</span></code> is the tilde symbol).\index{Git!relative revision}
+we can use <code class="docutils literal notranslate"><span class="pre">HEAD~1</span></code> (where <code class="docutils literal notranslate"><span class="pre">~</span></code> is the tilde symbol).
 This shorthand is read “HEAD minus one,”
 and gives us the difference to the previous saved version.
 <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">HEAD~2</span></code> goes back two revisions and so on.
@@ -1469,7 +1470,7 @@ by separating their identifiers with two dots <code class="docutils literal notr
 </pre></div>
 </div>
 <p>If we want to see the changes made in a particular commit,
-we can use <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">show</span></code>\index{Git commands!show}
+we can use <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">show</span></code>
 with an identifier and a filename:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>show<span class="w"> </span>HEAD~1<span class="w"> </span>bin/plotcounts.py
 </pre></div>
@@ -1504,32 +1505,28 @@ but separating the identifier and file with a colon:</p>
 </div>
 <p>This allows us to look through the file using a paging program.</p>
 </section>
-<section id="restoring-old-versions-of-files-git-cmdline-restore">
-<h2>Restoring Old Versions of Files {#git-cmdline-restore}<a class="headerlink" href="#restoring-old-versions-of-files-git-cmdline-restore" title="Link to this heading">#</a></h2>
-<p>We can see what we changed,
-but how can we restore it?\index{Git!restore old versions}
+<section id="restoring-old-versions-of-files">
+<h2>Restoring Old Versions of Files<a class="headerlink" href="#restoring-old-versions-of-files" title="Link to this heading">#</a></h2>
+<p>We can see what we changed, but how can we restore it?
 Suppose we change our mind about the last update to <code class="docutils literal notranslate"><span class="pre">bin/plotcounts.py</span></code>
 (removing <code class="docutils literal notranslate"><span class="pre">df['inverse_rank']</span> <span class="pre">=</span> <span class="pre">1</span> <span class="pre">/</span> <span class="pre">df['rank']</span></code>)
 before we add or commit it.
 <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code> tells us that the file has been changed,
-but those changes haven’t been \gref{staged}{git_stage}:\index{Git!staging area}</p>
+but those changes haven’t been staged:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>status
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>On branch master
 Changes not staged for commit:
-  (use &quot;git add &lt;file&gt;...&quot; to update what will be 
-  committed)
-  (use &quot;git restore &lt;file&gt;...&quot; to discard changes in 
-  working directory)
+  (use &quot;git add &lt;file&gt;...&quot; to update what will be committed)
+  (use &quot;git restore &lt;file&gt;...&quot; to discard changes in working directory)
 	modified:   bin/plotcounts.py
 
 no changes added to commit (use &quot;git add&quot; or &quot;git commit -a&quot;)
 </pre></div>
 </div>
 <p>We can put things back the way they were in the last saved revision
-using <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">restore</span></code>,\index{Git commands!restore}
-as the screen output suggests:</p>
+using <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">restore</span></code>, as the screen output suggests:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>restore<span class="w"> </span>bin/plotcounts.py
 $<span class="w"> </span>git<span class="w"> </span>status
 </pre></div>
@@ -1567,7 +1564,7 @@ by printing the relevant lines of the file:</p>
 </pre></div>
 </div>
 <p>Because <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">restore</span></code> is designed to restore working files,
-we’ll need to use <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout</span></code> to revert to earlier versions of files.\index{Git commands!checkout}
+we’ll need to use <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout</span></code> to revert to earlier versions of files.
 We can use a specific commit identifier rather than <code class="docutils literal notranslate"><span class="pre">HEAD</span></code> to go back as far as we want:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>checkout<span class="w"> </span>851d590<span class="w"> </span>bin/plotcounts.py
 </pre></div>
@@ -1577,8 +1574,7 @@ We can use a specific commit identifier rather than <code class="docutils litera
 </div>
 <p>Doing this does not change the history:
 <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span></code> still shows our four commits.
-Instead,
-it replaces the content of the file with the old content:</p>
+Instead, it replaces the content of the file with the old content:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>status
 </pre></div>
 </div>
@@ -1638,38 +1634,38 @@ that removed the line that calculates the inverse rank,
 that work is now lost:
 Git can only go back and forth between committed versions of files.</p>
 <p>This section has demonstrated a few different ways to view differences among versions,
-and to work with those changes (Figure &#64;ref(fig:git-cmdline-remote)c).
+and to work with those changes (Figure &#64;ref(fig:git-cmdline-remote)c).   TODO !!!!!!!!
 These commands can operate on either individual files or entire commits,
 and the behavior of them can sometimes differ based on your version of Git.
 Remember to reference documentation,
 and use <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code> and <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span></code> frequently to understand your workflow.</p>
 </section>
-<section id="ignoring-files-git-cmdline-ignore">
-<h2>Ignoring Files {#git-cmdline-ignore}<a class="headerlink" href="#ignoring-files-git-cmdline-ignore" title="Link to this heading">#</a></h2>
+<section id="ignoring-files">
+<h2>Ignoring Files<a class="headerlink" href="#ignoring-files" title="Link to this heading">#</a></h2>
 <p>We don’t always want Git to track every file’s history.
 For example,
 we might want to track text files with names ending in <code class="docutils literal notranslate"><span class="pre">.txt</span></code>
 but not data files with names ending in <code class="docutils literal notranslate"><span class="pre">.dat</span></code>.</p>
 <p>To stop Git from telling us about these files every time we call <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code>,
-we can create a file in the root directory of our project called <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code>.\index{Git!ignoring files}\index{.gitignore file (in Git)}
+we can create a file in the root directory of our project called <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code>.
 This file can contain filenames like <code class="docutils literal notranslate"><span class="pre">thesis.pdf</span></code>
-or \gref{wildcard}{wildcard} patterns like <code class="docutils literal notranslate"><span class="pre">*.dat</span></code>.\index{wildcard!in .gitignore}
+or wildcard patterns like <code class="docutils literal notranslate"><span class="pre">*.dat</span></code>.
 Each must be on a line of its own,
 and Git will ignore anything that matches any of these lines.
 For now we only need one entry in our <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> file:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>__pycache__
 </pre></div>
 </div>
-<p>which tells Git to ignore any <code class="docutils literal notranslate"><span class="pre">__pycache__</span></code> directory created by Python\index{__pycache__ directory!ignoring in Git}
-(Section &#64;ref(scripting-modules)).</p>
+<p>which tells Git to ignore any <code class="docutils literal notranslate"><span class="pre">__pycache__</span></code> directory created by Python
+(Section &#64;ref(scripting-modules)).   TODO - !!!  FIX ME</p>
 <blockquote>
 <div><p><strong>Remember to Ignore</strong></p>
 <p>Don’t forget to commit <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> to your repository
 so that Git knows to use it.</p>
 </div></blockquote>
 </section>
-<section id="summary-git-cmdline-summary">
-<h2>Summary {#git-cmdline-summary}<a class="headerlink" href="#summary-git-cmdline-summary" title="Link to this heading">#</a></h2>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
 <p>The biggest benefit of version control for individual research is that
 we can always go back to the precise set of files
 that we used to produce a particular result.
@@ -1679,8 +1675,8 @@ with just a few keystrokes can save us a lot of pain,
 and some of Git’s advanced features make it even more powerful.
 We will explore these in the next chapter.</p>
 </section>
-<section id="exercises-git-cmdline-exercises">
-<h2>Exercises {#git-cmdline-exercises}<a class="headerlink" href="#exercises-git-cmdline-exercises" title="Link to this heading">#</a></h2>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
 <section id="places-to-create-git-repositories-git-cmdline-ex-places">
 <h3>Places to create Git repositories {#git-cmdline-ex-places}<a class="headerlink" href="#places-to-create-git-repositories-git-cmdline-ex-places" title="Link to this heading">#</a></h3>
 <p>Along with information about the Zipf’s Law project,
@@ -1972,10 +1968,10 @@ What does each line of the output show?</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#saving-and-tracking-changes">Saving and Tracking Changes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#synchronizing-with-other-repositories">Synchronizing with Other Repositories</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exploring-history">Exploring History</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#restoring-old-versions-of-files-git-cmdline-restore">Restoring Old Versions of Files {#git-cmdline-restore}</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ignoring-files-git-cmdline-ignore">Ignoring Files {#git-cmdline-ignore}</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-git-cmdline-summary">Summary {#git-cmdline-summary}</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises-git-cmdline-exercises">Exercises {#git-cmdline-exercises}</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#restoring-old-versions-of-files">Restoring Old Versions of Files</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ignoring-files">Ignoring Files</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">Exercises</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#places-to-create-git-repositories-git-cmdline-ex-places">Places to create Git repositories {#git-cmdline-ex-places}</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#removing-before-saving-git-cmdline-ex-unsave">Removing before saving {#git-cmdline-ex-unsave}</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#viewing-changes-git-cmdline-ex-word-diff">Viewing changes {#git-cmdline-ex-word-diff}</a></li>

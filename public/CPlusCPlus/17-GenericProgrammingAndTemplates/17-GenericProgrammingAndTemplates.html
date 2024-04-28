@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>16. Generic Programming and Templates &#8212; Programming for Financial Technology</title>
+    <title>17. Generic Programming and Templates &#8212; Programming for Financial Technology</title>
   
   
   
@@ -58,11 +58,11 @@
     <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'CPlusCPlus/16-GenericProgrammingAndTemplates/16-GenericProgrammingAndTemplates';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'CPlusCPlus/17-GenericProgrammingAndTemplates/17-GenericProgrammingAndTemplates';</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="17. C++ Standard Library" href="../17-StandardTemplateLibary/17-StandardTemplateLibrary.html" />
-    <link rel="prev" title="15. Memory Management" href="../15-MemoryManagement/15-MemoryManagement.html" />
+    <link rel="next" title="18. Inheritance in C++" href="../18-Inheritance/18-Inheritance.html" />
+    <link rel="prev" title="16. Essential Class Operations" href="../16-EssentialClassOperations/16-EssentialClassOperations.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
@@ -242,10 +242,11 @@
 <li class="toctree-l1"><a class="reference internal" href="../13-Pointers/13-Pointers.html">13. Pointers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../14-Built-InArrays/14-Built-InArrays.html">14. Arrays</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../15-MemoryManagement/15-MemoryManagement.html">15. Memory Management</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">16. Generic Programming and Templates</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../17-StandardTemplateLibary/17-StandardTemplateLibrary.html">17. C++ Standard Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../16-EssentialClassOperations/16-EssentialClassOperations.html">16. Essential Class Operations</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">17. Generic Programming and Templates</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../18-Inheritance/18-Inheritance.html">18. Inheritance in C++</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../19-Resources/resources.html">19. C++ Resources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../19-StandardTemplateLibary/19-StandardTemplateLibrary.html">19. C++ Standard Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../20-Resources/resources.html">20. C++ Resources</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">The Tools</span></p>
 <ul class="nav bd-sidenav">
@@ -332,7 +333,7 @@
       
       
       
-      <li><a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks/-/issues/new?issue[title]=Issue%20on%20page%20%2FCPlusCPlus/16-GenericProgrammingAndTemplates/16-GenericProgrammingAndTemplates.html&issue[description]=Your%20issue%20content%20here." target="_blank"
+      <li><a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks/-/issues/new?issue[title]=Issue%20on%20page%20%2FCPlusCPlus/17-GenericProgrammingAndTemplates/17-GenericProgrammingAndTemplates.html&issue[description]=Your%20issue%20content%20here." target="_blank"
    class="btn btn-sm btn-source-issues-button dropdown-item"
    title="Open an issue"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -362,7 +363,7 @@
       
       
       
-      <li><a href="../../_sources/CPlusCPlus/16-GenericProgrammingAndTemplates/16-GenericProgrammingAndTemplates.ipynb" target="_blank"
+      <li><a href="../../_sources/CPlusCPlus/17-GenericProgrammingAndTemplates/17-GenericProgrammingAndTemplates.ipynb" target="_blank"
    class="btn btn-sm btn-download-source-button dropdown-item"
    title="Download source file"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -456,8 +457,8 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#templated-functions">16.1. Templated Functions</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#templated-classes">16.2. Templated Classes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#templated-functions">17.1. Templated Functions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#templated-classes">17.2. Templated Classes</a></li>
 </ul>
             </nav>
         </div>
@@ -470,7 +471,7 @@ document.write(`
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="generic-programming-and-templates">
-<h1><span class="section-number">16. </span>Generic Programming and Templates<a class="headerlink" href="#generic-programming-and-templates" title="Link to this heading">#</a></h1>
+<h1><span class="section-number">17. </span>Generic Programming and Templates<a class="headerlink" href="#generic-programming-and-templates" title="Link to this heading">#</a></h1>
 <p>In Python, we could easily write functions that dealt with a variety of different input types without knowing those exact types as we wrote our code.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -492,7 +493,7 @@ document.write(`
 <p>With C++’s static typing, we need to explicitly define those types.</p>
 <p>The idea behind generic programming is to have templated functions and classes in which the logic is written independently of any particular type. As we use templated code, we then supply the appropriate types and the compiler instantiates functions and/or classes specific to the specified type(s). Effectively, these templates serve as blueprints and we still have the advantage of well-defined types.</p>
 <section id="templated-functions">
-<h2><span class="section-number">16.1. </span>Templated Functions<a class="headerlink" href="#templated-functions" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">17.1. </span>Templated Functions<a class="headerlink" href="#templated-functions" title="Link to this heading">#</a></h2>
 <p>In the following code, we define a templated function min that works for a variety of different types as long as that type (class) implements the <code class="docutils literal notranslate"><span class="pre">&amp;lt;</span></code> operator.</p>
 <p>In this example, we declare a placeholder for the type name immediately before the function definition: <code class="docutils literal notranslate"><span class="pre">template</span> <span class="pre">&amp;lt;typename</span> <span class="pre">t&amp;gt;</span></code></p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
@@ -539,7 +540,7 @@ document.write(`
 </div>
 </section>
 <section id="templated-classes">
-<h2><span class="section-number">16.2. </span>Templated Classes<a class="headerlink" href="#templated-classes" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">17.2. </span>Templated Classes<a class="headerlink" href="#templated-classes" title="Link to this heading">#</a></h2>
 <p>Templated classes operate much the same way templated functions do. We specify the type substitutions ahead of the class definition instead of the function defintion.</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">ClassName</span><span class="w"> </span><span class="p">{</span>
@@ -654,7 +655,7 @@ document.write(`
         },
         kernelOptions: {
             name: "python3",
-            path: "./CPlusCPlus/16-GenericProgrammingAndTemplates"
+            path: "./CPlusCPlus/17-GenericProgrammingAndTemplates"
         },
         predefinedOutput: true
     }
@@ -672,20 +673,20 @@ document.write(`
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../15-MemoryManagement/15-MemoryManagement.html"
+       href="../16-EssentialClassOperations/16-EssentialClassOperations.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">15. </span>Memory Management</p>
+        <p class="prev-next-title"><span class="section-number">16. </span>Essential Class Operations</p>
       </div>
     </a>
     <a class="right-next"
-       href="../17-StandardTemplateLibary/17-StandardTemplateLibrary.html"
+       href="../18-Inheritance/18-Inheritance.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">17. </span>C++ Standard Library</p>
+        <p class="prev-next-title"><span class="section-number">18. </span>Inheritance in C++</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -705,8 +706,8 @@ document.write(`
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#templated-functions">16.1. Templated Functions</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#templated-classes">16.2. Templated Classes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#templated-functions">17.1. Templated Functions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#templated-classes">17.2. Templated Classes</a></li>
 </ul>
   </nav></div>
 
