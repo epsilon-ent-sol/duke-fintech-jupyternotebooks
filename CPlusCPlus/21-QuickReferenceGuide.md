@@ -293,7 +293,8 @@ N::T t;                     // Use name T in namespace N
 using namespace N;          // Make T visible without N::
 ```
 
-## `memory` (dynamic memory management)
+## `memory` 
+dynamic memory management
 
 ```cpp
 #include <memory>           // Include memory (std namespace)
