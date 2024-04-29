@@ -1,5 +1,10 @@
 # MacOS Installation
 
+This chapter walks you through installing several different components for software development for the FinTech program:
+- Command-line tools
+- Python
+- VS Code
+- Programming for Financial Technology (this guide)
 
 ## Command-line Tools
 The MacOS command-line tools provide a number of utilities and compilers for software development.

@@ -1,17 +1,16 @@
 # Windows 10/11 Installation
 
-This chapter walks you through installing several different components for Python Development:
+This chapter walks you through installing several different components for software development for the FinTech program:
 - Windows Subsystem for Linux (WSL)
 - Python
-- Standard Linux development tools (git, make, ...)
+- Standard Linux development tools (C++, git, make, ...)
 - VS Code
-- Python for Financial Technology (this guide)
+- Programming for Financial Technology (this guide)
 
 Note: Unless otherwise stated, enter commands in the WSL terminal.
 
 ## Windows Subsystem for Linux
-
-For Windows 10/11, the recommended environment for this class is to use the
+For Windows 10/11, the recommended environment is to use the
 [Windows Subsystem for
 Linux](https://docs.microsoft.com/en-us/windows/wsl/). This
 environment allows developers to run and edit programs in a Linux
