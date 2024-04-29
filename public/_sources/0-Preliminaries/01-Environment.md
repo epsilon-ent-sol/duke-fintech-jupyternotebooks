@@ -18,7 +18,7 @@ environment.
 
 ## Programming Languages
 For both platforms, the latest version of Pythons will be installed. For C++, the compiler support differs slightly between between the two platforms as well as between different OS versions. We will provide specific compiler flags to minimize these differences (e.g., to use C++ 17).  While we would prefer to use the
-latest C++ standards, the C++ compiler included in [Ubuntu 22.04 LTS](https://ubuntu.com/) does not fully support the C++ 20 standard.
+latest C++ standards, the C++ compiler included in [Ubuntu 24.04 LTS](https://ubuntu.com/) does not fully support the C++ 23 standard.
 
 Note: We highly encourage students with an existing Python installation to use the environment defined in this guide.
 

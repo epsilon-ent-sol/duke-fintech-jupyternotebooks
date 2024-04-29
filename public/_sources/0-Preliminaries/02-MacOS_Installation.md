@@ -75,14 +75,14 @@ This section explains cloning the gitlab repository that contains the book and t
 
 1. Open a terminal window and execute the following commands:
     ```
-    cd ~/Documents
+    cd ~
     mkdir fintech
     cd fintech
     git clone https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks.git guide
     ```
 
     ```{attention} 
-    You may be asked to grant privileges for Terminal to read Documents, accept.
+    You may be asked to grant privileges for Terminal to read Documents (or some other folder), accept.
     ```
 
 
@@ -102,9 +102,9 @@ This section explains cloning the gitlab repository that contains the book and t
 
    Execute the following commands -
    ```
-   cd ~/Documents/fintech/guide
-   python3.11 -m venv guidevenv
-   source guidevenv/bin/activate
+   cd ~/fintech/guide
+   python3.12 -m venv venv
+   source venv/bin/activate
    pip install --upgrade pip setuptools wheel
    pip install -r requirements.txt
    ```
@@ -116,13 +116,13 @@ This section explains cloning the gitlab repository that contains the book and t
    
 
 ```{admonition} Using Virtual Environments
-Any time you need to use a virtual environment, you will need to activate the environment. The "activation" step updates the OS environment such that Python executables and libraries point to a specific location defined for your project.  Activate the environment by executing `source guidevenv/bin/activate`.  'guidevenv' is the name of the created environment from the second line in the above command block. 
+Any time you need to use a virtual environment, you will need to activate the environment. The "activation" step updates the OS environment such that Python executables and libraries point to a specific location defined for your project.  Activate the environment by executing `source venv/bin/activate`.  'venv' is the name of the created environment from the second line in the above command block. 
 ```
 
 You can use these commands to view the guide in JupyterLab:
 ```
-cd ~/Documents/fintech/guide
-source guidevenv/bin/activate
+cd ~/fintech/guide
+source venv/bin/activate
 jupyter lab
 ```
 JupyterLab should open in a browser window
@@ -146,6 +146,14 @@ To reset the session state to the default, use `/lab?reset` after the port numbe
 <http://127.0.0.1:8888/lab?reset>
 ```
 
+To stop Jupyter Lab, you can use either of these methods:
+1. Within the browser window, click "File" and then "Shut Down". 
+   <p>
+   <img src="windows_media/shutdownJupyterLab.png" width=300 alt="" ></img>
+   </p>
+2. Activate (click in) the terminal that is running Jupyter Lab. Type
+   <span class="keys"><kbd class="key-ctrl">Ctrl</kbd><span>+</span><kbd class="key-c">c</kbd></span>.  Then press 
+   <span class="keys"><kbd class="key-y">y</kbd></span> to confirm the shutdown.
 
 ## VSCode
 
@@ -178,7 +186,7 @@ To reset the session state to the default, use `/lab?reset` after the port numbe
 
 3.  In a new terminal window, execute
     ```
-    cd ~/Documents/fintech/guide
+    cd ~/fintech/guide
     code .
     ```
 
@@ -214,16 +222,16 @@ To start VSCode from a terminal window.
 1. Open a terminal window (session)
 2. Execute these commands in that session:
     ```
-    cd ~/Documents/fintech/guide
+    cd ~/fintech/guide
     code .
     ```
     The primary concern when starting VSCode is to ensure both the guide's notebooks (i.e., the code) and the virtual environment are available from directory in which you start VSCode.  
     
     ```{note}
-    Rather than using `.` to open the current working directory.  You can open a specific directory directly: `code ~/Documents/fintech/guide`
+    Rather than using `.` to open the current working directory.  You can open a specific directory directly: `code ~/fintech/guide`
     ```
 
-3.  The last commands opens VSCode in the Documents/fintech/guide directory under your home directory(folder). The window
+3.  The last commands opens VSCode in the fintech/guide directory under your home directory(folder). The window
     should look similar to -
     <p align=center>
         <img src="macos_media/vscode-welcome.png" width=600 alt="" ></img>
@@ -239,9 +247,9 @@ To start JupyterLab from your desktop, you can create a shell command by executi
 ```
 cat > ~/Desktop/PythonGuide << EOF
 #!/bin/zsh
-cd ~/Documents/fintech/guide
-source guidevenv/bin/activate
-jupyter lab --notebook-dir=~/Documents/fintech/guide
+cd ~/fintech/guide
+source venv/bin/activate
+jupyter lab --notebook-dir=~/fintech/guide
 EOF
 chmod 755 ~/Desktop/PythonGuide
 ```
@@ -251,7 +259,7 @@ To start VSCode for a specific folder from your desktop, we can create a minimal
 mkdir -p ~/Desktop/VSCodeGuide.app
 cat > ~/Desktop/VSCodeGuide.app/VSCodeGuide << EOF
 #!/bin/zsh
-/usr/local/bin/code ~/Documents/fintech/guide
+/usr/local/bin/code ~/fintech/guide
 EOF
 chmod 755 ~/Desktop/VSCodeGuide.app/VSCodeGuide
 ```

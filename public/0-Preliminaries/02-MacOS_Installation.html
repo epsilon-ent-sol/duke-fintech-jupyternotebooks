@@ -556,7 +556,7 @@ terminal windows. Close the installer window as well.</p>
 <p>This section explains cloning the gitlab repository that contains the book and then creating a python environment so users can execute the content locally.</p>
 <ol class="arabic">
 <li><p>Open a terminal window and execute the following commands:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="o">~/</span><span class="n">Documents</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="o">~</span>
 <span class="n">mkdir</span> <span class="n">fintech</span>
 <span class="n">cd</span> <span class="n">fintech</span>
 <span class="n">git</span> <span class="n">clone</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">gitlab</span><span class="o">.</span><span class="n">oit</span><span class="o">.</span><span class="n">duke</span><span class="o">.</span><span class="n">edu</span><span class="o">/</span><span class="n">fintechpython</span><span class="o">/</span><span class="n">jupyternotebooks</span><span class="o">.</span><span class="n">git</span> <span class="n">guide</span>
@@ -564,7 +564,7 @@ terminal windows. Close the installer window as well.</p>
 </div>
 <div class="admonition attention">
 <p class="admonition-title">Attention</p>
-<p>You may be asked to grant privileges for Terminal to read Documents, accept.</p>
+<p>You may be asked to grant privileges for Terminal to read Documents (or some other folder), accept.</p>
 </div>
 </li>
 <li><p>In the same window, configure your git installation by executing the following commands.  Use appropriate values for your name and email address.</p>
@@ -583,9 +583,9 @@ terminal windows. Close the installer window as well.</p>
 </ul>
 <p>More information is available in Section 8 under Python Environments.</p>
 <p>Execute the following commands -</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="o">~/</span><span class="n">Documents</span><span class="o">/</span><span class="n">fintech</span><span class="o">/</span><span class="n">guide</span>
-<span class="n">python3</span><span class="mf">.11</span> <span class="o">-</span><span class="n">m</span> <span class="n">venv</span> <span class="n">guidevenv</span>
-<span class="n">source</span> <span class="n">guidevenv</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">activate</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="o">~/</span><span class="n">fintech</span><span class="o">/</span><span class="n">guide</span>
+<span class="n">python3</span><span class="mf">.12</span> <span class="o">-</span><span class="n">m</span> <span class="n">venv</span> <span class="n">venv</span>
+<span class="n">source</span> <span class="n">venv</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">activate</span>
 <span class="n">pip</span> <span class="n">install</span> <span class="o">--</span><span class="n">upgrade</span> <span class="n">pip</span> <span class="n">setuptools</span> <span class="n">wheel</span>
 <span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">r</span> <span class="n">requirements</span><span class="o">.</span><span class="n">txt</span>
 </pre></div>
@@ -601,11 +601,11 @@ terminal windows. Close the installer window as well.</p>
 </ol>
 <div class="admonition-using-virtual-environments admonition">
 <p class="admonition-title">Using Virtual Environments</p>
-<p>Any time you need to use a virtual environment, you will need to activate the environment. The “activation” step updates the OS environment such that Python executables and libraries point to a specific location defined for your project.  Activate the environment by executing <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">guidevenv/bin/activate</span></code>.  ‘guidevenv’ is the name of the created environment from the second line in the above command block.</p>
+<p>Any time you need to use a virtual environment, you will need to activate the environment. The “activation” step updates the OS environment such that Python executables and libraries point to a specific location defined for your project.  Activate the environment by executing <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">venv/bin/activate</span></code>.  ‘venv’ is the name of the created environment from the second line in the above command block.</p>
 </div>
 <p>You can use these commands to view the guide in JupyterLab:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="o">~/</span><span class="n">Documents</span><span class="o">/</span><span class="n">fintech</span><span class="o">/</span><span class="n">guide</span>
-<span class="n">source</span> <span class="n">guidevenv</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">activate</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="o">~/</span><span class="n">fintech</span><span class="o">/</span><span class="n">guide</span>
+<span class="n">source</span> <span class="n">venv</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">activate</span>
 <span class="n">jupyter</span> <span class="n">lab</span>
 </pre></div>
 </div>
@@ -627,6 +627,17 @@ set the open directory to the one used previously.</p>
 <p>To reset the session state to the default, use <code class="docutils literal notranslate"><span class="pre">/lab?reset</span></code> after the port number in the URL.
 <a class="reference external" href="http://127.0.0.1:8888/lab?reset">http://127.0.0.1:8888/lab?reset</a></p>
 </div>
+<p>To stop Jupyter Lab, you can use either of these methods:</p>
+<ol class="arabic">
+<li><p>Within the browser window, click “File” and then “Shut Down”.</p>
+<p>
+<img src="windows_media/shutdownJupyterLab.png" width=300 alt="" ></img>
+</p>
+</li>
+<li><p>Activate (click in) the terminal that is running Jupyter Lab. Type
+<span class="keys"><kbd class="key-ctrl">Ctrl</kbd><span>+</span><kbd class="key-c">c</kbd></span>.  Then press
+<span class="keys"><kbd class="key-y">y</kbd></span> to confirm the shutdown.</p></li>
+</ol>
 </section>
 <section id="vscode">
 <h2>VSCode<a class="headerlink" href="#vscode" title="Link to this heading">#</a></h2>
@@ -653,7 +664,7 @@ set the open directory to the one used previously.</p>
 <p>e.  Install these extensions: Python, Python Extension Pack, Jupyter, and Remote Development</p>
 </li>
 <li><p>In a new terminal window, execute</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="o">~/</span><span class="n">Documents</span><span class="o">/</span><span class="n">fintech</span><span class="o">/</span><span class="n">guide</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="o">~/</span><span class="n">fintech</span><span class="o">/</span><span class="n">guide</span>
 <span class="n">code</span> <span class="o">.</span>
 </pre></div>
 </div>
@@ -688,17 +699,17 @@ Now, in the notebook, you will see the result of executing that cell:
 <ol class="arabic">
 <li><p>Open a terminal window (session)</p></li>
 <li><p>Execute these commands in that session:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="o">~/</span><span class="n">Documents</span><span class="o">/</span><span class="n">fintech</span><span class="o">/</span><span class="n">guide</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="o">~/</span><span class="n">fintech</span><span class="o">/</span><span class="n">guide</span>
 <span class="n">code</span> <span class="o">.</span>
 </pre></div>
 </div>
 <p>The primary concern when starting VSCode is to ensure both the guide’s notebooks (i.e., the code) and the virtual environment are available from directory in which you start VSCode.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Rather than using <code class="docutils literal notranslate"><span class="pre">.</span></code> to open the current working directory.  You can open a specific directory directly: <code class="docutils literal notranslate"><span class="pre">code</span> <span class="pre">~/Documents/fintech/guide</span></code></p>
+<p>Rather than using <code class="docutils literal notranslate"><span class="pre">.</span></code> to open the current working directory.  You can open a specific directory directly: <code class="docutils literal notranslate"><span class="pre">code</span> <span class="pre">~/fintech/guide</span></code></p>
 </div>
 </li>
-<li><p>The last commands opens VSCode in the Documents/fintech/guide directory under your home directory(folder). The window
+<li><p>The last commands opens VSCode in the fintech/guide directory under your home directory(folder). The window
 should look similar to -</p>
 <p align=center>
     <img src="macos_media/vscode-welcome.png" width=600 alt="" ></img>
@@ -714,9 +725,9 @@ should look similar to -</p>
 <p>To start JupyterLab from your desktop, you can create a shell command by executing the following commands in a terminal window:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cat</span> <span class="o">&gt;</span> <span class="o">~/</span><span class="n">Desktop</span><span class="o">/</span><span class="n">PythonGuide</span> <span class="o">&lt;&lt;</span> <span class="n">EOF</span>
 <span class="c1">#!/bin/zsh</span>
-<span class="n">cd</span> <span class="o">~/</span><span class="n">Documents</span><span class="o">/</span><span class="n">fintech</span><span class="o">/</span><span class="n">guide</span>
-<span class="n">source</span> <span class="n">guidevenv</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">activate</span>
-<span class="n">jupyter</span> <span class="n">lab</span> <span class="o">--</span><span class="n">notebook</span><span class="o">-</span><span class="nb">dir</span><span class="o">=~/</span><span class="n">Documents</span><span class="o">/</span><span class="n">fintech</span><span class="o">/</span><span class="n">guide</span>
+<span class="n">cd</span> <span class="o">~/</span><span class="n">fintech</span><span class="o">/</span><span class="n">guide</span>
+<span class="n">source</span> <span class="n">venv</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">activate</span>
+<span class="n">jupyter</span> <span class="n">lab</span> <span class="o">--</span><span class="n">notebook</span><span class="o">-</span><span class="nb">dir</span><span class="o">=~/</span><span class="n">fintech</span><span class="o">/</span><span class="n">guide</span>
 <span class="n">EOF</span>
 <span class="n">chmod</span> <span class="mi">755</span> <span class="o">~/</span><span class="n">Desktop</span><span class="o">/</span><span class="n">PythonGuide</span>
 </pre></div>
@@ -725,7 +736,7 @@ should look similar to -</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mkdir</span> <span class="o">-</span><span class="n">p</span> <span class="o">~/</span><span class="n">Desktop</span><span class="o">/</span><span class="n">VSCodeGuide</span><span class="o">.</span><span class="n">app</span>
 <span class="n">cat</span> <span class="o">&gt;</span> <span class="o">~/</span><span class="n">Desktop</span><span class="o">/</span><span class="n">VSCodeGuide</span><span class="o">.</span><span class="n">app</span><span class="o">/</span><span class="n">VSCodeGuide</span> <span class="o">&lt;&lt;</span> <span class="n">EOF</span>
 <span class="c1">#!/bin/zsh</span>
-<span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">local</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">code</span> <span class="o">~/</span><span class="n">Documents</span><span class="o">/</span><span class="n">fintech</span><span class="o">/</span><span class="n">guide</span>
+<span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">local</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">code</span> <span class="o">~/</span><span class="n">fintech</span><span class="o">/</span><span class="n">guide</span>
 <span class="n">EOF</span>
 <span class="n">chmod</span> <span class="mi">755</span> <span class="o">~/</span><span class="n">Desktop</span><span class="o">/</span><span class="n">VSCodeGuide</span><span class="o">.</span><span class="n">app</span><span class="o">/</span><span class="n">VSCodeGuide</span>
 </pre></div>

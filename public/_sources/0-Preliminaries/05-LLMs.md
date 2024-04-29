@@ -32,3 +32,4 @@ The following are some possibilities on how you can start to use an LLM to learn
   Explain the following code block to me using an analogy as if I was a high school student: *add code* 
 * Provide five use cases in the financial domain for using Python lists.
 * Why does the following code block not work when trying to do *x*? *add code*
+* While we have provided answers to the review questions, you can also put these questions into a LLM.

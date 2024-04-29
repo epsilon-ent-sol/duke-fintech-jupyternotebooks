@@ -530,17 +530,18 @@ been cropped.</p></li>
 <img src="windows_media/image4.png" width="400" alt="User Account Control Dialog"></img>
 </p>
 <ol class="arabic simple" start="3">
-<li><p>Once the PowerShell window opens, type <code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">--install</span> <span class="pre">-d</span> <span class="pre">Ubuntu-22.04</span></code> and hit the ‘enter’ key.</p></li>
+<li><p>Once the PowerShell window opens, type <code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">--install</span> <span class="pre">-d</span> <span class="pre">Ubuntu-24.04</span></code> and hit the ‘enter’ key.</p></li>
 </ol>
 <p align=center>
 <img src="windows_media/image5.png" width=400 alt="entering wsl --install" />
 </p>
 <p>This starts the WSL installation process which takes a few minutes to
-complete. This also downloads and installs Ubuntu 22.04 to run under
+complete. This also downloads and installs Ubuntu 24.04 to run under
 WSL.</p>
 <ol class="arabic simple" start="4">
 <li><p>Once the installation is complete, you’ll need to reboot your
-computer if this is the first installation of a Linux distribution.</p></li>
+computer if this is the first installation of a Linux distribution.
+(Note, the below screenshot shows Ubuntu 20.04 rather than Ubuntu 24.04, you should use and expect to see 24.04.)</p></li>
 </ol>
 <p align=center>
 <img src="windows_media/image6.png" width=600 alt="" ></img>
@@ -555,7 +556,7 @@ with the new window that appears.</p>
 <ol class="arabic simple" start="5">
 <li><p>Once your computer has been rebooted and you log back into your
 Windows account, the WSL system will continue the installation
-process for Ubuntu 22.04 LTS</p></li>
+process for Ubuntu 24.04 LTS</p></li>
 </ol>
 <p align=center>
 <img src="windows_media/image8.png" width=400 alt="" ></img>
@@ -564,7 +565,7 @@ process for Ubuntu 22.04 LTS</p></li>
 <p class="admonition-title">Attention</p>
 <p>If you receive a WslRegisterDistribution failed with error: 0x80370102
 error, visit <a class="reference external" href="https://www.thewindowsclub.com/error-0x80370102-the-virtual-machine-could-not-be-started">https://www.thewindowsclub.com/error-0x80370102-the-virtual-machine-could-not-be-started</a>
-to look at the different possible solutions. Once you have applied the appropriate changes (most likely enabling virtualization in the BIOS and enabling the Windows Hypervisor Platform/Hypter-V feature), you’ll need to start the process again by starting the Ubuntu 22.04 LTS from the start menu</p>
+to look at the different possible solutions. Once you have applied the appropriate changes (most likely enabling virtualization in the BIOS and enabling the Windows Hypervisor Platform/Hypter-V feature), you’ll need to start the process again by starting the Ubuntu 24.04 LTS from the start menu</p>
 </div>
 <ol class="arabic simple" start="6">
 <li><p>Once the installation completes you’ll need to configure Ubuntu. For
@@ -574,28 +575,33 @@ need to enter a password for the WSL environment. This password is
 used to verify the user when “root” (administrator) privileges are
 requested. We refer to this password as the “WSL password”.</p></li>
 </ol>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Installing, this may take a few minutes ...
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Installing, this may take a few minutes...
 Please create a default UNIX user account. The username does not need to match your Windows username.
-
 For more information visit: https://aka.ms/wslusers
 Enter new UNIX username: jbs108
 New password:
 Retype new password:
 passwd: password updated successfully
-
 Installation successful!
-
 To run a command as administrator (user &quot;root&quot;), use &quot;sudo &lt;command&gt;&quot;.
 See &quot;man sudo_root&quot; for details.
 
-Welcome to Ubuntu 22.04.2 LTS (GNU/Linux 5.10.16.3-microsoft-standard-WSL2 x86_64)
- * Documentation: https://help.ubuntu.com
- * Management: https://landscape.canonical.com
- * Support: https://ubuntu.com/advantage
+Welcome to Ubuntu 24.04 LTS (GNU/Linux 5.10.16.3-microsoft-standard-WSL2 x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Sun Apr 28 22:14:03 EDT 2024
+
+  System load:  0.37               Processes:             9
+  Usage of /:   0.5% of 250.98GB   Users logged in:       0
+  Memory usage: 0%                 IPv4 address for eth0: 192.168.105.1661
+  Swap usage:   0%
 
 This message is shown once a day. To disable it please create the
 /home/jbs108/.hushlogin file.
-jbs108@DESKTOP:\~\$
+jbs108@DESKTOP-1T48COB:~$
 </pre></div>
 </div>
 <ol class="arabic" start="7">
@@ -628,7 +634,7 @@ environment.</p>
 <p>To reach your Windows C: drive from within the WSL environment, use <code class="docutils literal notranslate"><span class="pre">/mnt/c/</span></code> as the start of the directory path.</p>
 </div>
 <ol class="arabic simple" start="9">
-<li><p>Next, we must install Python 3.11 in your Ubuntu environment. From the console (i.e., the WSL / Ubuntu window), execute the followingcommands: (Instructions are from <a class="reference external" href="https://computingforgeeks.com/how-to-install-python-on-ubuntu-linux-system/">https://computingforgeeks.com/how-to-install-python-on-ubuntu-linux-system/</a>).</p></li>
+<li><p>Next, we must install Python 3.12 in your Ubuntu environment. From the console (i.e., the WSL / Ubuntu window), execute the followingcommands:</p></li>
 </ol>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sudo</span> <span class="n">apt</span> <span class="n">install</span> <span class="n">software</span><span class="o">-</span><span class="n">properties</span><span class="o">-</span><span class="n">common</span> <span class="o">-</span><span class="n">y</span>
 <span class="n">sudo</span> <span class="n">add</span><span class="o">-</span><span class="n">apt</span><span class="o">-</span><span class="n">repository</span> <span class="n">ppa</span><span class="p">:</span><span class="n">deadsnakes</span><span class="o">/</span><span class="n">ppa</span> <span class="o">-</span><span class="n">y</span>
@@ -636,11 +642,11 @@ environment.</p>
 </pre></div>
 </div>
 <blockquote>
-<div><p>The first line installs new commands that makes it easier to manage different software repositories. The second line installs a <a class="reference external" href="https://askubuntu.com/questions/1398568/installing-python-who-is-deadsnakes-and-why-should-i-trust-them">popular repository</a> for Python versions packaged for Ubuntu: <a class="reference external" href="https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa">https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa</a>. This repository has the latest versions of Python available unlike those directly available in the standard Ubuntu repositories. The final line actually performs the Python 3.11 install.</p>
+<div><p>The first line installs new commands that makes it easier to manage different software repositories. The second line installs a <a class="reference external" href="https://askubuntu.com/questions/1398568/installing-python-who-is-deadsnakes-and-why-should-i-trust-them">popular repository</a> for Python versions packaged for Ubuntu: <a class="reference external" href="https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa">https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa</a>. This repository has the latest versions of Python available unlike those directly available in the standard Ubuntu repositories. The final line actually performs the Python 3.12 install.</p>
 </div></blockquote>
 <ol class="arabic" start="10">
 <li><p>Validate the installation by executing <code class="docutils literal notranslate"><span class="pre">python3.12</span> <span class="pre">--version</span></code> from the command line. You should see a response similar to -</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Python</span> <span class="mf">3.12.2</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Python</span> <span class="mf">3.12.3</span>
 </pre></div>
 </div>
 </li>
@@ -683,8 +689,8 @@ environment.</p>
 <p>More information is available in Section 8 under Python Environments.</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>```
 cd ~/fintech/guide            # you may already be in this directory
-python3.12 -m venv guidevenv
-source guidevenv/bin/activate
+python3.12 -m venv venv
+source venv/bin/activate
 pip install --upgrade pip setuptools wheel
 pip install -r requirements.txt
 ```
@@ -692,11 +698,11 @@ pip install -r requirements.txt
 </div>
 <div class="admonition-using-virtual-environments admonition">
 <p class="admonition-title">Using Virtual Environments</p>
-<p>Any time you need to use a virtual environment, you will need to activate the environment. The “activation” step updates the Linux environment such that Python executables and libraries point to a specific location defined for your project.  Activate the environment by executing <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">guidevenv/bin/activate</span></code>.  ‘guidevenv’ is the name of the created environment from the second line in the above command block.</p>
+<p>Any time you need to use a virtual environment, you will need to activate the environment. The “activation” step updates the Linux environment such that Python executables and libraries point to a specific location defined for your project.  Activate the environment by executing <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">venv/bin/activate</span></code>.  ‘venv’ is the name of the created environment from the second line in the above command block.</p>
 </div>
 <p>You can use these commands to view the guide in JupyterLab:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="o">~/</span><span class="n">fintech</span><span class="o">/</span><span class="n">guide</span>
-<span class="n">source</span> <span class="n">guideenv</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">activate</span>
+<span class="n">source</span> <span class="n">venv</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">activate</span>
 <span class="n">jupyter</span> <span class="n">lab</span>
 </pre></div>
 </div>
@@ -722,13 +728,16 @@ set the open directory to the one used previously.</p>
 <li><p>Next, create a shell script that we can use to start the JupyterLab server from the home directory in WSL. Later, we will create a shortcut on your Desktop to start JupyterLab.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cat</span> <span class="o">&gt;</span> <span class="o">~/</span><span class="n">startJuypter</span><span class="o">.</span><span class="n">sh</span> <span class="o">&lt;&lt;</span> <span class="n">EOF</span>
 <span class="c1">#!/bin/bash</span>
-<span class="n">source</span> <span class="o">~/</span><span class="n">fintech</span><span class="o">/</span><span class="n">guide</span><span class="o">/</span><span class="n">guidevenv</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">activate</span>
+<span class="n">source</span> <span class="o">~/</span><span class="n">fintech</span><span class="o">/</span><span class="n">guide</span><span class="o">/</span><span class="n">venv</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">activate</span>
 <span class="n">jupyter</span> <span class="n">lab</span> <span class="o">--</span><span class="n">notebook</span><span class="o">-</span><span class="nb">dir</span><span class="o">=~/</span><span class="n">fintech</span><span class="o">/</span><span class="n">guide</span>
 <span class="n">EOF</span>
 
-<span class="n">chmod</span> <span class="mi">755</span> <span class="n">startJuypter</span><span class="o">.</span><span class="n">sh</span>
+<span class="n">chmod</span> <span class="mi">755</span> <span class="o">~/</span><span class="n">startJuypter</span><span class="o">.</span><span class="n">sh</span>
 </pre></div>
 </div>
+<p>Note: The initial five lines use a “<a class="reference external" href="https://tldp.org/LDP/abs/html/here-docs.html">here document</a>” to create a file in your home
+directory. The last line uses the linux commmand “<a class="reference external" href="https://tldp.org/LDP/GNU-Linux-Tools-Summary/html/x9543.htm">chmod</a>” to set
+execute permisions on the file.</p>
 <p>Now to view the guide within JupyterLab, start WSL. Then in the terminal, type <code class="docutils literal notranslate"><span class="pre">~/startJupyter.sh</span></code> and hit enter.</p>
 </li>
 </ol>
@@ -737,10 +746,25 @@ set the open directory to the one used previously.</p>
 <p>If JupyterLab does not start properly and the terminal contains this message at the bottom of the output: <code class="docutils literal notranslate"><span class="pre">Running</span> <span class="pre">as</span> <span class="pre">root</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">recommended.</span> <span class="pre">Use</span> <span class="pre">--allow-root</span> <span class="pre">to</span> <span class="pre">bypass.</span></code>, you can fix this condition in three ways:</p>
 <ol class="arabic simple">
 <li><p>Add the <code class="docutils literal notranslate"><span class="pre">--allow-root</span></code> flag to the end of the <code class="docutils literal notranslate"><span class="pre">jupyter</span> <span class="pre">lab</span></code> line. While this is the simplest solution, it does leave your computer vulnerable to mistakes and attacks executed within JupyerLab.  Since the program executes as the administrative (root) user, the notebook will have full authority to change anything both within the WSL environment as well as within the Windows environment as files can easily be modified through the <code class="docutils literal notranslate"><span class="pre">/mnt/c</span></code> path to access the Windows system.  While attacks are mitigated by JupyterLab only listening to requests that originate from your own computer, it’s still inadvisable to execute systems in this manner.</p></li>
-<li><p>Fix your WSL installation such that <code class="docutils literal notranslate"><span class="pre">root</span></code> is no longer the default user.  Open a PowerShell terminal and execute: <code class="docutils literal notranslate"><span class="pre">ubuntu2204.exe</span> <span class="pre">config</span> <span class="pre">--default-user</span> <span class="pre">&lt;ID&gt;</span></code>. Replace <code class="docutils literal notranslate"><span class="pre">&lt;ID&gt;</span></code> with the ID you created in step 6. Close all WSL terminal windows. Restart WSL. You should be able to start these instructions again at step 12.</p></li>
+<li><p>Fix your WSL installation such that <code class="docutils literal notranslate"><span class="pre">root</span></code> is no longer the default user.  Open a PowerShell terminal and execute: <code class="docutils literal notranslate"><span class="pre">ubuntu2404.exe</span> <span class="pre">config</span> <span class="pre">--default-user</span> <span class="pre">&lt;ID&gt;</span></code>. Replace <code class="docutils literal notranslate"><span class="pre">&lt;ID&gt;</span></code> with the ID you created in step 6. Close all WSL terminal windows. Restart WSL. You should be able to start these instructions again at step 12.</p></li>
 <li><p>After we install VS Code, you can view and execute the guide’s notebooks in that tool.</p></li>
 </ol>
 </div>
+<p>To stop Jupyter Lab, you can use either of these methods:</p>
+<ol class="arabic">
+<li><p>Within the browser window, click “File” and then “Shut Down”.</p>
+<p>
+<img src="windows_media/shutdownJupyterLab.png" width=300 alt="" ></img>
+</p>
+</li>
+<li><p>Activate (click in) the terminal or Powershell window that is running Jupyter Lab. Type
+<span class="keys"><kbd class="key-ctrl">Ctrl</kbd><span>+</span><kbd class="key-c">c</kbd></span>.  Then press
+<span class="keys"><kbd class="key-y">y</kbd></span> to confirm the shutdown.</p>
+<p>
+<img src="windows_media/shutdownJupyterLabViaTerminal.png"  alt="" ></img>
+</p>
+</li>
+</ol>
 </section>
 <section id="vscode">
 <h2>VSCode<a class="headerlink" href="#vscode" title="Link to this heading">#</a></h2>
@@ -760,7 +784,7 @@ boxes, with the top right separated from the rest).</p></li>
 <img src="windows_media/image10.png" width=400 alt="" ></img>
 </p>
 <ol class="arabic" start="4">
-<li><p>Install these Extensions: Python, Python Extension Pack, Jupyter, and Remote Development.  Close VSCode once this is complete.</p></li>
+<li><p>Install these extensions: Python, Python Extension Pack, Jupyter, C/C++, and Remote Development.  Close VSCode once this is complete.</p></li>
 <li><p>Close your Ubuntu/WSL terminal window and start a new one. In the
 terminal, run these commands:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="o">~/</span><span class="n">fintech</span><span class="o">/</span><span class="n">guide</span>
@@ -773,7 +797,7 @@ terminal, run these commands:</p>
 environment. Click on the extensions icon. You should see a button
 under your “Local – Installed” extensions to install that extension
 in WSL. Make sure the following are installed in the WSL
-environment: Python, Python Extension Pack, and Jupyter.</p></li>
+environment: Python, Python Extension Pack, C/C++, and Jupyter.</p></li>
 </ol>
 <section id="starting-vs-code">
 <h3>Starting VS Code<a class="headerlink" href="#starting-vs-code" title="Link to this heading">#</a></h3>
@@ -820,7 +844,6 @@ and VS Code in the correct locations.</p>
 <p align=center>
 <img src="windows_media/image13.png" width=400 alt="" ></img>
 </p>
-   TODO REPLACE ABOVE IMAGE (shows wrong path in location)
 <ol class="arabic simple" start="3">
 <li><p>Click “Next”. For “Type a name for this shortcut:”, you can use a
 name of your choice.</p></li>
@@ -844,6 +867,23 @@ browser:</p></li>
 <p align=center>
 <img src="windows_media/image16.png" width=600 alt="" ></img>
 </p>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>If the shortcut does not work, you should attempt to run the shortcut command manually in a Powershell window.</p>
+<ol class="arabic simple">
+<li><p>Right-click on the shortcut and select properties.</p></li>
+<li><p>Copy the text in the Target text box.</p></li>
+<li><p>Open a Powershell window.</p></li>
+<li><p>Paste the target text into the Powershell window and execute the command. Examine the output to see the
+see any issues that occur. From these issues, you should be able to find a possible solution.  Web
+searches are often helpful.</p></li>
+</ol>
+<p>For example, if you see a message similar to “/bin/ash: bash: not found” or
+“bash: line 1: cd: /home/username/fintech/guide: No such file or directory”,
+it’s possible that Ubuntu 24.04 is not your default WSL distribution and the system is attempting to run the
+command in another environment. To fix this, execute the follow command in a Powershell window to change
+the default WSL distribution to Ubuntu 24.04: <code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">-s</span> <span class="pre">Ubuntu-24.04</span></code></p>
+</div>
 </section>
 <section id="id1">
 <h3>VSCode<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>

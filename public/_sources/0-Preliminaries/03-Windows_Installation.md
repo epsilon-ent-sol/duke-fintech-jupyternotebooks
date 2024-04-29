@@ -47,17 +47,18 @@ To install WSL 2, follow these steps which were taken from
 
 
 
-3.  Once the PowerShell window opens, type `wsl --install -d Ubuntu-22.04` and hit the 'enter' key.
+3.  Once the PowerShell window opens, type `wsl --install -d Ubuntu-24.04` and hit the 'enter' key.
 <p align=center>
 <img src="windows_media/image5.png" width=400 alt="entering wsl --install" />
 </p>
 
 This starts the WSL installation process which takes a few minutes to
-complete. This also downloads and installs Ubuntu 22.04 to run under
+complete. This also downloads and installs Ubuntu 24.04 to run under
 WSL.
 
 4.  Once the installation is complete, you'll need to reboot your
-    computer if this is the first installation of a Linux distribution.
+    computer if this is the first installation of a Linux distribution. 
+    (Note, the below screenshot shows Ubuntu 20.04 rather than Ubuntu 24.04, you should use and expect to see 24.04.)
 
 <p align=center>
 <img src="windows_media/image6.png" width=600 alt="" ></img>
@@ -74,7 +75,7 @@ with the new window that appears.
 
 5.  Once your computer has been rebooted and you log back into your
     Windows account, the WSL system will continue the installation
-    process for Ubuntu 22.04 LTS
+    process for Ubuntu 24.04 LTS
 <p align=center>
 <img src="windows_media/image8.png" width=400 alt="" ></img>
 </p>
@@ -82,7 +83,7 @@ with the new window that appears.
 ```{attention}
 If you receive a WslRegisterDistribution failed with error: 0x80370102
 error, visit [https://www.thewindowsclub.com/error-0x80370102-the-virtual-machine-could-not-be-started](https://www.thewindowsclub.com/error-0x80370102-the-virtual-machine-could-not-be-started)
-to look at the different possible solutions. Once you have applied the appropriate changes (most likely enabling virtualization in the BIOS and enabling the Windows Hypervisor Platform/Hypter-V feature), you'll need to start the process again by starting the Ubuntu 22.04 LTS from the start menu
+to look at the different possible solutions. Once you have applied the appropriate changes (most likely enabling virtualization in the BIOS and enabling the Windows Hypervisor Platform/Hypter-V feature), you'll need to start the process again by starting the Ubuntu 24.04 LTS from the start menu
 ```
 
 
@@ -94,28 +95,33 @@ to look at the different possible solutions. Once you have applied the appropria
     requested. We refer to this password as the "WSL password".
 
 ```
-Installing, this may take a few minutes ...
+Installing, this may take a few minutes...
 Please create a default UNIX user account. The username does not need to match your Windows username.
-
 For more information visit: https://aka.ms/wslusers
 Enter new UNIX username: jbs108
 New password:
 Retype new password:
 passwd: password updated successfully
-
 Installation successful!
-
 To run a command as administrator (user "root"), use "sudo <command>".
 See "man sudo_root" for details.
 
-Welcome to Ubuntu 22.04.2 LTS (GNU/Linux 5.10.16.3-microsoft-standard-WSL2 x86_64)
- * Documentation: https://help.ubuntu.com
- * Management: https://landscape.canonical.com
- * Support: https://ubuntu.com/advantage
+Welcome to Ubuntu 24.04 LTS (GNU/Linux 5.10.16.3-microsoft-standard-WSL2 x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Sun Apr 28 22:14:03 EDT 2024
+
+  System load:  0.37               Processes:             9
+  Usage of /:   0.5% of 250.98GB   Users logged in:       0
+  Memory usage: 0%                 IPv4 address for eth0: 192.168.105.1661
+  Swap usage:   0%
 
 This message is shown once a day. To disable it please create the
 /home/jbs108/.hushlogin file.
-jbs108@DESKTOP:\~\$
+jbs108@DESKTOP-1T48COB:~$
 ```
 7.  The final line in the output will differ -- based on the user name
     you entered as well as the name of your laptop/workstation. This
@@ -144,18 +150,18 @@ jbs108@DESKTOP:\~\$
 To reach your Windows C: drive from within the WSL environment, use `/mnt/c/` as the start of the directory path.
 ``` 
 
-9. Next, we must install Python 3.11 in your Ubuntu environment. From the console (i.e., the WSL / Ubuntu window), execute the followingcommands: (Instructions are from [https://computingforgeeks.com/how-to-install-python-on-ubuntu-linux-system/](https://computingforgeeks.com/how-to-install-python-on-ubuntu-linux-system/)).
+9. Next, we must install Python 3.12 in your Ubuntu environment. From the console (i.e., the WSL / Ubuntu window), execute the followingcommands:
 ```
 sudo apt install software-properties-common -y
 sudo add-apt-repository ppa:deadsnakes/ppa -y
 sudo apt install python3.12 python3.12-full -y
 ```
 
-> The first line installs new commands that makes it easier to manage different software repositories. The second line installs a [popular repository](https://askubuntu.com/questions/1398568/installing-python-who-is-deadsnakes-and-why-should-i-trust-them) for Python versions packaged for Ubuntu: <https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa>. This repository has the latest versions of Python available unlike those directly available in the standard Ubuntu repositories. The final line actually performs the Python 3.11 install.
+> The first line installs new commands that makes it easier to manage different software repositories. The second line installs a [popular repository](https://askubuntu.com/questions/1398568/installing-python-who-is-deadsnakes-and-why-should-i-trust-them) for Python versions packaged for Ubuntu: <https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa>. This repository has the latest versions of Python available unlike those directly available in the standard Ubuntu repositories. The final line actually performs the Python 3.12 install.
 
 10. Validate the installation by executing `python3.12 --version` from the command line. You should see a response similar to -
     ```
-    Python 3.12.2
+    Python 3.12.3
     ```
 
 11. Install the general development tools for Ubuntu:
@@ -193,20 +199,20 @@ More information is available in Section 8 under Python Environments.
 
     ```
     cd ~/fintech/guide            # you may already be in this directory
-    python3.12 -m venv guidevenv
-    source guidevenv/bin/activate
+    python3.12 -m venv venv
+    source venv/bin/activate
     pip install --upgrade pip setuptools wheel
     pip install -r requirements.txt
     ```
 
 ```{admonition} Using Virtual Environments
-Any time you need to use a virtual environment, you will need to activate the environment. The "activation" step updates the Linux environment such that Python executables and libraries point to a specific location defined for your project.  Activate the environment by executing `source guidevenv/bin/activate`.  'guidevenv' is the name of the created environment from the second line in the above command block. 
+Any time you need to use a virtual environment, you will need to activate the environment. The "activation" step updates the Linux environment such that Python executables and libraries point to a specific location defined for your project.  Activate the environment by executing `source venv/bin/activate`.  'venv' is the name of the created environment from the second line in the above command block. 
 ```
 
 You can use these commands to view the guide in JupyterLab:
 ```
 cd ~/fintech/guide
-source guideenv/bin/activate
+source venv/bin/activate
 jupyter lab
 ```
 JupyterLab should open in a browser window
@@ -234,21 +240,36 @@ To reset the session state to the default, use `/lab?reset` after the port numbe
     ```
     cat > ~/startJuypter.sh << EOF
     #!/bin/bash
-    source ~/fintech/guide/guidevenv/bin/activate
+    source ~/fintech/guide/venv/bin/activate
     jupyter lab --notebook-dir=~/fintech/guide
     EOF
 
-    chmod 755 startJuypter.sh
+    chmod 755 ~/startJuypter.sh
     ```
+    Note: The initial five lines use a "[here document](https://tldp.org/LDP/abs/html/here-docs.html)" to create a file in your home 
+    directory. The last line uses the linux commmand "[chmod](https://tldp.org/LDP/GNU-Linux-Tools-Summary/html/x9543.htm)" to set
+    execute permisions on the file.
+
     Now to view the guide within JupyterLab, start WSL. Then in the terminal, type `~/startJupyter.sh` and hit enter.
 
 ```{attention}
 If JupyterLab does not start properly and the terminal contains this message at the bottom of the output: `Running as root is not recommended. Use --allow-root to bypass.`, you can fix this condition in three ways:
 1. Add the `--allow-root` flag to the end of the `jupyter lab` line. While this is the simplest solution, it does leave your computer vulnerable to mistakes and attacks executed within JupyerLab.  Since the program executes as the administrative (root) user, the notebook will have full authority to change anything both within the WSL environment as well as within the Windows environment as files can easily be modified through the `/mnt/c` path to access the Windows system.  While attacks are mitigated by JupyterLab only listening to requests that originate from your own computer, it's still inadvisable to execute systems in this manner.
-2. Fix your WSL installation such that `root` is no longer the default user.  Open a PowerShell terminal and execute: `ubuntu2204.exe config --default-user <ID>`. Replace `<ID>` with the ID you created in step 6. Close all WSL terminal windows. Restart WSL. You should be able to start these instructions again at step 12.
+2. Fix your WSL installation such that `root` is no longer the default user.  Open a PowerShell terminal and execute: `ubuntu2404.exe config --default-user <ID>`. Replace `<ID>` with the ID you created in step 6. Close all WSL terminal windows. Restart WSL. You should be able to start these instructions again at step 12.
 3. After we install VS Code, you can view and execute the guide's notebooks in that tool.
 ```
 
+To stop Jupyter Lab, you can use either of these methods:
+1. Within the browser window, click "File" and then "Shut Down". 
+   <p>
+   <img src="windows_media/shutdownJupyterLab.png" width=300 alt="" ></img>
+   </p>
+2. Activate (click in) the terminal or Powershell window that is running Jupyter Lab. Type
+   <span class="keys"><kbd class="key-ctrl">Ctrl</kbd><span>+</span><kbd class="key-c">c</kbd></span>.  Then press 
+   <span class="keys"><kbd class="key-y">y</kbd></span> to confirm the shutdown.
+   <p>
+   <img src="windows_media/shutdownJupyterLabViaTerminal.png"  alt="" ></img>
+   </p>
 ## VSCode
 
 1.  Follow the instructions at
@@ -268,7 +289,7 @@ If JupyterLab does not start properly and the terminal contains this message at 
 <img src="windows_media/image10.png" width=400 alt="" ></img>
 </p>
 
-4.  Install these Extensions: Python, Python Extension Pack, Jupyter, and Remote Development.  Close VSCode once this is complete.
+4.  Install these extensions: Python, Python Extension Pack, Jupyter, C/C++, and Remote Development.  Close VSCode once this is complete.
 
 5.  Close your Ubuntu/WSL terminal window and start a new one. In the
     terminal, run these commands:
@@ -282,7 +303,7 @@ If JupyterLab does not start properly and the terminal contains this message at 
     environment. Click on the extensions icon. You should see a button
     under your "Local -- Installed" extensions to install that extension
     in WSL. Make sure the following are installed in the WSL
-    environment: Python, Python Extension Pack, and Jupyter.
+    environment: Python, Python Extension Pack, C/C++, and Jupyter.
 
 ### Starting VS Code 
 Use these steps as needed to start VS Code.
@@ -325,7 +346,6 @@ and VS Code in the correct locations.
 <p align=center>
 <img src="windows_media/image13.png" width=400 alt="" ></img>
 </p>
-   TODO REPLACE ABOVE IMAGE (shows wrong path in location)
   
 
 3.  Click "Next". For "Type a name for this shortcut:", you can use a
@@ -348,6 +368,22 @@ and VS Code in the correct locations.
 <p align=center>
 <img src="windows_media/image16.png" width=600 alt="" ></img>
 </p>
+
+```{attention}
+If the shortcut does not work, you should attempt to run the shortcut command manually in a Powershell window.
+1. Right-click on the shortcut and select properties.
+2. Copy the text in the Target text box.
+3. Open a Powershell window.
+4. Paste the target text into the Powershell window and execute the command. Examine the output to see the 
+   see any issues that occur. From these issues, you should be able to find a possible solution.  Web
+   searches are often helpful.
+
+For example, if you see a message similar to "/bin/ash: bash: not found" or 
+"bash: line 1: cd: /home/username/fintech/guide: No such file or directory", 
+it's possible that Ubuntu 24.04 is not your default WSL distribution and the system is attempting to run the
+command in another environment. To fix this, execute the follow command in a Powershell window to change
+the default WSL distribution to Ubuntu 24.04: `wsl -s Ubuntu-24.04`
+```
 
 ### VSCode
 
