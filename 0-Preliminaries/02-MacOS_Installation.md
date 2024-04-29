@@ -29,7 +29,7 @@ The MacOS command-line tools provide a number of utilities and compilers for sof
 
 
 ##  Python
-1. Open browser window (e.g., Safari) and visit https://python.org
+1. Open a browser window (e.g., Safari) and visit https://python.org
 
 2. Mouse over "Downloads" The page should recognize that you are using macOS. "Under Download for macOS, click on the button "Python 3.12.3". (The version number may change. You want the latest stable version. Allow downloads from this site if the message box appears. The installer will download and be placed in your downloads folder.
 <p align="center">
