@@ -486,18 +486,23 @@ document.write(`
 <h1><span class="section-number">13. </span>Pointers<a class="headerlink" href="#pointers" title="Link to this heading">#</a></h1>
 <p>A pointer is a variable that stores/contains a memory address. Often, these addresses are just those of other variables. However, in later lectures/pages, we will dynamically allocate memory and assign the initial address of that allocated memory to a pointer variable.</p>
 <p>In some ways, we’ve already been using pointers through object references in Python.  Consider this Python code:</p>
-<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">primes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">11</span><span class="p">,</span><span class="mi">13</span><span class="p">,</span><span class="mi">17</span><span class="p">,</span><span class="mi">19</span><span class="p">]</span>
-<span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">primes</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">primes</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">11</span><span class="p">,</span><span class="mi">13</span><span class="p">,</span><span class="mi">17</span><span class="p">,</span><span class="mi">19</span><span class="p">]</span>
+<span class="n">p</span> <span class="o">=</span> <span class="n">primes</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">primes</span></code> and <code class="docutils literal notranslate"><span class="pre">p</span></code> both refer to the same underlying list object.  We just have not had the capability to directly access or manipulate those address values. Notice that they have they same object ID:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">python_id</span><span class="o">.</span><span class="n">py</span>
-<span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">python_id</span> <span class="n">python_id</span><span class="o">.</span><span class="n">py</span>
-<span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">python_id</span>
+<span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="ow">not</span> <span class="n">applicable</span>
+<span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="n">python</span> <span class="n">python_id</span><span class="o">.</span><span class="n">py</span>
 <span class="n">primes</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">11</span><span class="p">,</span><span class="mi">13</span><span class="p">,</span><span class="mi">17</span><span class="p">,</span><span class="mi">19</span><span class="p">]</span>
 <span class="n">p</span> <span class="o">=</span> <span class="n">primes</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">primes</span><span class="p">));</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">p</span><span class="p">));</span>
+</pre></div>
+</div>
+<p>Output: (numbers may differ, but both lines will be the same)</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mi">4374464832</span>
+<span class="mi">4374464832</span>
 </pre></div>
 </div>
 <p>In the center of the image below, we have an example of some arbitrary computer memory.  We have defined a variable <code class="docutils literal notranslate"><span class="pre">b</span></code> that’s stored at location 1008.  We then define a pointer named <code class="docutils literal notranslate"><span class="pre">a</span></code>.  That variable’s contents contains the address of <code class="docutils literal notranslate"><span class="pre">b</span></code>.</p>
@@ -505,7 +510,7 @@ document.write(`
 <span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">b</span><span class="p">;</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">*a</span></code> defines an int pointer.  The unary operator <code class="docutils literal notranslate"><span class="pre">&amp;</span></code> (address of) gives the address of an object in memory. The address of operator can only be applied to variables and array elements.  To access the contents of the memory location that a pointer references, we use the unary operator * (dereferences).</p>
+<p><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">*a</span></code> defines an int pointer.  The unary operator <code class="docutils literal notranslate"><span class="pre">&amp;</span></code> (address of) gives the address of an object in memory. The address of operator can only be applied to variables and array elements.  To access the contents of the memory location that a pointer references, we use the unary operator * (dereferences).  Going back to the third Python notebook, you can equate this address to the address of a building in a city - it just references a location in memory.</p>
 <p>Adding a <code class="docutils literal notranslate"><span class="pre">*</span></code> after any type name changes that type declaration to a pointer of that type.</p>
 <p><img alt="" src="../../_images/rvm4WIV.png" /></p>
 <div class="cell docutils container">
