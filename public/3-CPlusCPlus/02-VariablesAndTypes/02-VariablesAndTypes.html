@@ -1,0 +1,1225 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>2. Variables and Types &#8212; Programming for Financial Technology</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8d27b9dea8ad943066ae" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=8d27b9dea8ad943066ae" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8d27b9dea8ad943066ae" rel="stylesheet" />
+
+  
+  <link href="../../_static/vendor/fontawesome/6.5.1/css/all.min.css?digest=8d27b9dea8ad943066ae" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.1/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.1/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.1/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=384b581d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/design-style.1e8bd061cd6da7fc9cf755528e8ffc24.min.css?v=0a3b3ea7" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=bdd6e5f7" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8d27b9dea8ad943066ae" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8d27b9dea8ad943066ae" />
+  <script src="../../_static/vendor/fontawesome/6.5.1/js/all.min.js?digest=8d27b9dea8ad943066ae"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=efea14e4"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/design-tabs.js?v=36754332"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '3-CPlusCPlus/02-VariablesAndTypes/02-VariablesAndTypes';</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="3. Expressions and Operators" href="../03-ExpressionsAndOperators/03-ExpressionsAndOperators.html" />
+    <link rel="prev" title="1. Introduction to C++" href="../01-Introduction/01-Introduction.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <a id="pst-skip-link" class="skip-link" href="#main-content">Skip to main content</a>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>
+    Back to top
+  </button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__primary"
+          id="__primary"/>
+  <label class="overlay overlay-primary" for="__primary"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__secondary"
+          id="__secondary"/>
+  <label class="overlay overlay-secondary" for="__secondary"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/fintech_logo.png" class="logo__image only-light" alt="Programming for Financial Technology - Home"/>
+    <script>document.write(`<img src="../../_static/fintech_logo.png" class="logo__image only-dark" alt="Programming for Financial Technology - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn navbar-btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Programming for Financial Technology
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Preliminaries</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../0-Preliminaries/01-Environment.html">Establishing Your Environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../0-Preliminaries/02-MacOS_Installation.html">MacOS Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../0-Preliminaries/03-Windows_Installation.html">Windows 10/11 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../0-Preliminaries/04-JupyterNotebooks.html">Jupyter Lab Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../0-Preliminaries/05-LLMs.html">Generative AI and Large Language Models</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Python Basics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/01-Introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/02-ProblemSolvingByProgramming.html">2. Problem Solving by Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/03-Types%2CValues%2CVariables%2CNames.html">3. Data: Types, Values, Variables, and Names</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/04-Boolean%2CNumbers%2COperations.html">4. Booleans, Numbers, and Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/05-BasicInputAndOutput.html">5. Basic Input and Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/06-Control.html">6. Control Statements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/07-Functions.html">7. Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/08-Strings.html">8. Strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/08.a-Strings-OtherFunctions.html">9. Strings - Other Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/09-FormattingStrings.html">10. Formatting Strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/09.a-FormattingStrings-OldStyle.html">11. Formatting Strings - Old Style</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/09.b-FormattingStrings-fStrings.html">12. Formatting Strings -  f-strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/10-Lists.html">13. Lists</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/11-Tuples.html">14. Tuples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/12-RandomNumbers.html">15. Random Numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/13-Iteration.html">16. Iteration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/14-Dictionaries.html">17. Dictionaries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/15-Sets.html">18. Sets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/16-Miscellaneous.html">19. Miscellaneous Topics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/17-Files.html">20. Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/18-FileOperations.html">21. File Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/19-Recursion.html">22. Recursion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/20-Modules.html">23. Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.html">24. Validation, Exceptions, and Error Handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/22-Testing.html">25. Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/23-Debugging.html">26. Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/24-ClassesAndObjects.html">27. Classes and Objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/25-ClassesAndObjects-Inheritance.html">28. Classes: Inheritance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/26-Comprehensions.html">29. Comprehensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/27-DateTime.html">30. Dates and Times</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/28-RegularExpressions.html">31. Finite Automata and Regular Expressions</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced Python</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../2-Advanced%20Python/38-FunctionsAdditionalTopics.html">Functions - Additional Topics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../2-Advanced%20Python/39-Lambdas.html">Lambdas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../2-Advanced%20Python/40-Decorators.html">Decorators</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">C++</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../01-Introduction/01-Introduction.html">1. Introduction to C++</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">2. Variables and Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../03-ExpressionsAndOperators/03-ExpressionsAndOperators.html">3. Expressions and Operators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../04-ControlStructures/04-ControlStructures.html">4. Control Structures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../05-Functions/05-Functions.html">5. Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../06-Strings/06-Strings.html">6. Strings in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../07-Vectors/07-Vectors.html">7. Vectors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../08-Exceptions/08-Exceptions.html">8. Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../09-Namespaces/09-Namespace.html">9. Namespaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../10-CommandLineArguments/10-CommandLineArguments.html">10. Command Line Arguments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../11-StreamsIO/11-StreamsIO.html">11. Streams Input and Output in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../12-Classes/12-Classes.html">12. Object-Oriented Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../13-Pointers/13-Pointers.html">13. Pointers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../14-Built-InArrays/14-Built-InArrays.html">14. Arrays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../15-MemoryManagement/15-MemoryManagement.html">15. Memory Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../16-EssentialClassOperations/16-EssentialClassOperations.html">16. Essential Class Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../17-GenericProgrammingAndTemplates/17-GenericProgrammingAndTemplates.html">17. Generic Programming and Templates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../18-Inheritance/18-Inheritance.html">18. Inheritance in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../19-StandardTemplateLibary/19-StandardTemplateLibrary.html">19. C++ Standard Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../20-Resources.html">20. C++ Resources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../21-QuickReferenceGuide.html">21. C++ Quick Reference Guide</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">The Tools</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../8-The%20Tools/1-Bash-Basics.html">The Basics of the Unix Shell</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../8-The%20Tools/2-Bash-Tools.html">Building Tools with the Unix Shell</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../8-The%20Tools/3-Bash-Advanced.html">Going Further with the Unix Shell</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../8-The%20Tools/4-Git-Introduction.html">Using Git at the Command Line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../8-The%20Tools/5-Git-Advanced.html">Going Further with Git</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../8-The%20Tools/6-PythonVirtualEnvironments.html">Python Virtual Environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../8-The%20Tools/7-Makefiles.html">Make and Makefiles</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendix</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../9-Appendix/References.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../9-Appendix/Acknowledgments.html">Acknowledgments</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Answers - Python Basics Review Questions</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/answers/rq-01-answers.html">1. Core Python / Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/answers/rq-02-answers.html">2. Core Python / Problem Solving by Programming</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-gitlab"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-gitlab"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks/-/issues/new?issue[title]=Issue%20on%20page%20%2F3-CPlusCPlus/02-VariablesAndTypes/02-VariablesAndTypes.html&issue[description]=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/3-CPlusCPlus/02-VariablesAndTypes/02-VariablesAndTypes.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="theme-switch nav-link" data-mode="light"><i class="fa-solid fa-sun fa-lg"></i></span>
+    <span class="theme-switch nav-link" data-mode="dark"><i class="fa-solid fa-moon fa-lg"></i></span>
+    <span class="theme-switch nav-link" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg"></i></span>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Variables and Types</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variables">2.1. Variables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#types">2.2. Types</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#boolean">2.2.1. Boolean</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#arithmetic-types">2.2.2. Arithmetic Types</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#char">2.2.2.1. Char</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#integer-types">2.2.2.2. Integer Types</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#code-example">2.2.2.3. Code Example</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floating-point-types">2.2.2.4. Floating-Point Types</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#overflow-and-underflow">2.2.2.5. Overflow and Underflow</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#loss-of-precision">2.2.2.6. Loss of Precision</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#type-conversions">2.2.2.7. Type Conversions</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-numeric-data-types">2.2.2.8. Choosing Numeric Data Types</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#enumerated-types">2.3. Enumerated Types</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#void">2.4. void</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#strings">2.5. Strings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#class-and-structures">2.6. Class and Structures</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="variables-and-types">
+<h1><span class="section-number">2. </span>Variables and Types<a class="headerlink" href="#variables-and-types" title="Link to this heading">#</a></h1>
+<p>Note: This document contains very specific details - the intention is not for you to memorize these details but to be aware of them and how they can affect your programs.</p>
+<p>Generally speaking, we’ll use a subset of these types as we programm in C++.</p>
+<section id="variables">
+<h2><span class="section-number">2.1. </span>Variables<a class="headerlink" href="#variables" title="Link to this heading">#</a></h2>
+<p>While potentially confusing to developers with experience in object-oriented languages (e.g., Python), C and C++ define the term <em>object</em> as “a region of data storage in the execution environment, the contents of which can represent values”. (This has been present since the C89 ANSI Standard). The C Programming Language book defines an <em>object</em> “(sometimes called a variable) as a location in storage, and its interpretation depends upon two main attributes: its storage class and its type. The storage class determines the lifetime of the storage associated with the identified object; the type determines the meaning of the values found in the identified object. A name also has a scope, which is the region of the program in which it is known”. We’ll discuss types throughout the rest of this page, while storage class and scope will be discussed in the function notebook. C++ also uses the term <em>object</em> as an instance of a class, also to be discussed later.
+A variable is a name that refers to a particular data storage location in the computer’s memory.  Unlike Python, variables must be declared prior to their use in C++. In both languages, variables have an associated type that gives meaning to the data. Unlike Python, C++ variables cannot change types once defined. Everything is an object in Python with state and behavior, while in C++, only variables declared from classes have behavior.
+The following code example declares four variables in C++:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+<span class="kt">double</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.3</span><span class="p">;</span>
+<span class="kt">char</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">&#39;h&#39;</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>C++ variable naming rules are very similar to those in Python.  A variable name can consist of alphabetical characters (lower and upper case), numbers, and the underscore character.  Names may not start with a number. Names may not be a C++ <a class="reference external" href="https://en.cppreference.com/w/cpp/keyword">keyword</a>.  By convention, variable names use camelCase rather than separating words by underscores.</p>
+</section>
+<section id="types">
+<h2><span class="section-number">2.2. </span>Types<a class="headerlink" href="#types" title="Link to this heading">#</a></h2>
+<p>Within C++, we can divide the available types into several different categories:</p>
+<ol class="arabic simple">
+<li><p>Boolean</p></li>
+<li><p>Basic/Arithmetic Types: char, integer, and floating-point</p></li>
+<li><p>Enumerated Types: integer types, but assigned discrete values</p></li>
+<li><p>void - indicates no value is assigned</p></li>
+<li><p>Strings</p></li>
+<li><p>Classes / Structures</p></li>
+<li><p>Pointers (presented later)</p></li>
+</ol>
+<section id="boolean">
+<h3><span class="section-number">2.2.1. </span>Boolean<a class="headerlink" href="#boolean" title="Link to this heading">#</a></h3>
+<p>Unlike Python, C++ did not originally have a Boolean data type until it’s initial standardization in 1998.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="kt">bool</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Note that the keywords for true and false are both lower case. Boolean values are also typically represented as integers where 0 represents false and any non-zero value represents true.</p>
+</section>
+<section id="arithmetic-types">
+<h3><span class="section-number">2.2.2. </span>Arithmetic Types<a class="headerlink" href="#arithmetic-types" title="Link to this heading">#</a></h3>
+<section id="char">
+<h4><span class="section-number">2.2.2.1. </span>Char<a class="headerlink" href="#char" title="Link to this heading">#</a></h4>
+<p>A <code class="docutils literal notranslate"><span class="pre">char</span></code> type represents a single character.  Typically this is a signed value and is mapped to the <a class="reference external" href="https://en.wikipedia.org/wiki/ASCII">ASCII values</a>. They can be assigned through a character literal that is represented by single quotes. Within C++, we can perform arithmetic on this data type.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="kt">char</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">&#39;A&#39;</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="integer-types">
+<h4><span class="section-number">2.2.2.2. </span>Integer Types<a class="headerlink" href="#integer-types" title="Link to this heading">#</a></h4>
+<p>Unlike Python, C++ contains a number of different integer types.  Additionally, these types can be defined as signed or unsigned.  Additionally, integers have limits in C++, unlike their counterparts within Python.</p>
+<table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Type</p></th>
+<th class="head"><p>Storage Size</p></th>
+<th class="head"><p>Value Range</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>char</p></td>
+<td><p>1 byte</p></td>
+<td><p>-128 to 127</p></td>
+</tr>
+<tr class="row-odd"><td><p>unsigned char</p></td>
+<td><p>1 byte</p></td>
+<td><p>0 to 255</p></td>
+</tr>
+<tr class="row-even"><td><p>signed char</p></td>
+<td><p>1 byte</p></td>
+<td><p>-128 to 127</p></td>
+</tr>
+<tr class="row-odd"><td><p>int</p></td>
+<td><p>4 bytes</p></td>
+<td><p>-2,147,483,648 to 2,147,483,647</p></td>
+</tr>
+<tr class="row-even"><td><p>unsigned int</p></td>
+<td><p>4 bytes</p></td>
+<td><p>0 to 4,294,967,295</p></td>
+</tr>
+<tr class="row-odd"><td><p>short</p></td>
+<td><p>2 bytes</p></td>
+<td><p>-32,768 to 32,767</p></td>
+</tr>
+<tr class="row-even"><td><p>unsigned short</p></td>
+<td><p>2 bytes</p></td>
+<td><p>0 to 65535</p></td>
+</tr>
+<tr class="row-odd"><td><p>long</p></td>
+<td><p>8 bytes</p></td>
+<td><p>-9223372036854775808 to 9223372036854775807</p></td>
+</tr>
+<tr class="row-even"><td><p>unsigned long</p></td>
+<td><p>8 bytes</p></td>
+<td><p>0 to 18446744073709551615</p></td>
+</tr>
+</tbody>
+</table>
+<p>Unfortunately, with C++, these limits can vary based on the platform. The following program shows how we can find the specific limits.  Also, notice how we can use the <code class="docutils literal notranslate"><span class="pre">sizeof``</span> <span class="pre">operator</span> <span class="pre">to</span> <span class="pre">get</span> <span class="pre">the</span> <span class="pre">number</span> <span class="pre">of</span> <span class="pre">bytes</span> <span class="pre">for</span> <span class="pre">a</span> <span class="pre">particular</span> <span class="pre">type</span> <span class="pre">(line</span> <span class="pre">45).</span>&#160; </code>digits`` provides the number of digits the variable type can represent without a sign.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">integers</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 2</span><span class="o">//</span><span class="nb">compile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">integers</span> <span class="n">integers</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">integers</span>
+<span class="linenos"> 4</span><span class="c1">#include &lt;iostream&gt;</span>
+<span class="linenos"> 5</span><span class="c1">#include &lt;limits&gt;</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="nb">int</span> <span class="n">main</span><span class="p">()</span> <span class="p">{</span>
+<span class="linenos"> 8</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;char:</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">&lt;&lt;</span>
+<span class="linenos"> 9</span>                 <span class="s2">&quot;  bits: &quot;</span>   <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="n">char</span><span class="o">&gt;</span><span class="p">::</span><span class="n">digits</span>      <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">&lt;&lt;</span>
+<span class="linenos">10</span>                 <span class="s2">&quot;  signed: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="n">char</span><span class="o">&gt;</span><span class="p">::</span><span class="n">is_signed</span>   <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">&lt;&lt;</span>
+<span class="linenos">11</span>                 <span class="s2">&quot;  min: &quot;</span>    <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="nb">int</span><span class="p">)</span> <span class="n">std</span><span class="p">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="n">char</span><span class="o">&gt;</span><span class="p">::</span><span class="nb">min</span><span class="p">()</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">&lt;&lt;</span>
+<span class="linenos">12</span>                 <span class="s2">&quot;  max: &quot;</span>    <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="nb">int</span><span class="p">)</span> <span class="n">std</span><span class="p">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="n">char</span><span class="o">&gt;</span><span class="p">::</span><span class="nb">max</span><span class="p">()</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">13</span>
+<span class="linenos">14</span>    <span class="o">//</span> <span class="n">the</span> <span class="n">cast</span> <span class="n">to</span> <span class="n">an</span> <span class="nb">int</span> <span class="nb">type</span> <span class="n">was</span> <span class="n">necessary</span> <span class="k">as</span> <span class="n">C</span><span class="o">++</span> <span class="n">would</span> <span class="n">have</span> <span class="n">displayed</span> <span class="n">the</span> <span class="nb">min</span><span class="o">/</span><span class="nb">max</span>
+<span class="linenos">15</span>    <span class="o">//</span> <span class="n">char</span> <span class="n">instead</span>
+<span class="linenos">16</span>
+<span class="linenos">17</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;int:</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">&lt;&lt;</span>
+<span class="linenos">18</span>                 <span class="s2">&quot;  bits: &quot;</span>   <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="nb">int</span><span class="o">&gt;</span><span class="p">::</span><span class="n">digits</span>    <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">&lt;&lt;</span>
+<span class="linenos">19</span>                 <span class="s2">&quot;  signed: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="nb">int</span><span class="o">&gt;</span><span class="p">::</span><span class="n">is_signed</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">&lt;&lt;</span>
+<span class="linenos">20</span>                 <span class="s2">&quot;  min: &quot;</span>    <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="nb">int</span><span class="o">&gt;</span><span class="p">::</span><span class="nb">min</span><span class="p">()</span>     <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">&lt;&lt;</span>
+<span class="linenos">21</span>                 <span class="s2">&quot;  max: &quot;</span>    <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="nb">int</span><span class="o">&gt;</span><span class="p">::</span><span class="nb">max</span><span class="p">()</span>     <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>                 
+<span class="linenos">22</span>
+<span class="linenos">23</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;long:</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">&lt;&lt;</span>
+<span class="linenos">24</span>                 <span class="s2">&quot;  bits: &quot;</span>   <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="n">long</span><span class="o">&gt;</span><span class="p">::</span><span class="n">digits</span>    <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">&lt;&lt;</span>
+<span class="linenos">25</span>                 <span class="s2">&quot;  signed: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="n">long</span><span class="o">&gt;</span><span class="p">::</span><span class="n">is_signed</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">&lt;&lt;</span>
+<span class="linenos">26</span>                 <span class="s2">&quot;  min: &quot;</span>    <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="n">long</span><span class="o">&gt;</span><span class="p">::</span><span class="nb">min</span><span class="p">()</span>     <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">&lt;&lt;</span>
+<span class="linenos">27</span>                 <span class="s2">&quot;  max: &quot;</span>    <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="n">long</span><span class="o">&gt;</span><span class="p">::</span><span class="nb">max</span><span class="p">()</span>     <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>                 
+<span class="linenos">28</span>
+<span class="linenos">29</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;short:</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">&lt;&lt;</span>
+<span class="linenos">30</span>                 <span class="s2">&quot;  bits: &quot;</span>   <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="n">short</span><span class="o">&gt;</span><span class="p">::</span><span class="n">digits</span>    <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">&lt;&lt;</span>
+<span class="linenos">31</span>                 <span class="s2">&quot;  signed: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="n">short</span><span class="o">&gt;</span><span class="p">::</span><span class="n">is_signed</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">&lt;&lt;</span>
+<span class="linenos">32</span>                 <span class="s2">&quot;  min: &quot;</span>    <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="n">short</span><span class="o">&gt;</span><span class="p">::</span><span class="nb">min</span><span class="p">()</span>     <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">&lt;&lt;</span>
+<span class="linenos">33</span>                 <span class="s2">&quot;  max: &quot;</span>    <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="n">short</span><span class="o">&gt;</span><span class="p">::</span><span class="nb">max</span><span class="p">()</span>     <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>      
+<span class="linenos">34</span>
+<span class="linenos">35</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;unsigned char:</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">&lt;&lt;</span>
+<span class="linenos">36</span>                 <span class="s2">&quot;  bits: &quot;</span>   <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="n">unsigned</span> <span class="n">char</span><span class="o">&gt;</span><span class="p">::</span><span class="n">digits</span>      <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">&lt;&lt;</span>
+<span class="linenos">37</span>                 <span class="s2">&quot;  signed: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="n">unsigned</span> <span class="n">char</span><span class="o">&gt;</span><span class="p">::</span><span class="n">is_signed</span>   <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">&lt;&lt;</span>
+<span class="linenos">38</span>                 <span class="s2">&quot;  min: &quot;</span>    <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="nb">int</span><span class="p">)</span> <span class="n">std</span><span class="p">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="n">unsigned</span> <span class="n">char</span><span class="o">&gt;</span><span class="p">::</span><span class="nb">min</span><span class="p">()</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">&lt;&lt;</span>
+<span class="linenos">39</span>                 <span class="s2">&quot;  max: &quot;</span>    <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="nb">int</span><span class="p">)</span> <span class="n">std</span><span class="p">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="n">unsigned</span> <span class="n">char</span><span class="o">&gt;</span><span class="p">::</span><span class="nb">max</span><span class="p">()</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>                   
+<span class="linenos">40</span>
+<span class="linenos">41</span>   <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;unsigned int:</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">&lt;&lt;</span>
+<span class="linenos">42</span>                 <span class="s2">&quot;  bits: &quot;</span>   <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="n">unsigned</span> <span class="nb">int</span><span class="o">&gt;</span><span class="p">::</span><span class="n">digits</span>    <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">&lt;&lt;</span>
+<span class="linenos">43</span>                 <span class="s2">&quot;  signed: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="n">unsigned</span> <span class="nb">int</span><span class="o">&gt;</span><span class="p">::</span><span class="n">is_signed</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">&lt;&lt;</span>
+<span class="linenos">44</span>                 <span class="s2">&quot;  min: &quot;</span>    <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="n">unsigned</span> <span class="nb">int</span><span class="o">&gt;</span><span class="p">::</span><span class="nb">min</span><span class="p">()</span>     <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">&lt;&lt;</span>
+<span class="linenos">45</span>                 <span class="s2">&quot;  max: &quot;</span>    <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="n">unsigned</span> <span class="nb">int</span><span class="o">&gt;</span><span class="p">::</span><span class="nb">max</span><span class="p">()</span>     <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>                   
+<span class="linenos">46</span>
+<span class="linenos">47</span>    <span class="nb">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span>
+<span class="linenos">48</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;int size (bytes): &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">sizeof</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">49</span>    
+<span class="linenos">50</span>    <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+<span class="linenos">51</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="code-example">
+<h4><span class="section-number">2.2.2.3. </span>Code Example<a class="headerlink" href="#code-example" title="Link to this heading">#</a></h4>
+<p>The following programming first declares and initializes two char variables.  Notice that in C++, we represent a single char value with single quotes ‘ . Within C++, it is important that you properly initialize variables before their use - by default, we don’t know what value they represent otherwise. In the next section of the code, we declare two int values and convert the Celsius value to its corresponding Fahrenheit value. Note that the formula produces a double due to the <code class="docutils literal notranslate"><span class="pre">1.8</span></code> in the expression.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">example</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 2</span><span class="o">//</span><span class="nb">compile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">example</span> <span class="n">example</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">example</span>
+<span class="linenos"> 4</span><span class="c1">#include &lt;iostream&gt;</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="nb">int</span> <span class="n">main</span><span class="p">()</span> <span class="p">{</span>
+<span class="linenos"> 7</span>    <span class="n">char</span> <span class="n">a_lower</span> <span class="o">=</span> <span class="s1">&#39;a&#39;</span><span class="p">;</span>
+<span class="linenos"> 8</span>    <span class="n">char</span> <span class="n">a_upper</span> <span class="o">=</span> <span class="s1">&#39;A&#39;</span><span class="p">;</span>
+<span class="linenos"> 9</span>    
+<span class="linenos">10</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">a_lower</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot; &quot;</span> <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="nb">int</span><span class="p">)</span> <span class="n">a_lower</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">11</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">a_upper</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot; &quot;</span> <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="nb">int</span><span class="p">)</span> <span class="n">a_upper</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">12</span>    <span class="n">a_lower</span> <span class="o">+=</span> <span class="mi">5</span><span class="p">;</span>
+<span class="linenos">13</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">a_lower</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot; &quot;</span> <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="nb">int</span><span class="p">)</span> <span class="n">a_lower</span> <span class="o">&lt;&lt;</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">14</span>
+<span class="linenos">15</span>    <span class="nb">int</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">97</span><span class="p">;</span>
+<span class="linenos">16</span>    <span class="nb">int</span> <span class="n">f</span> <span class="o">=</span> <span class="n">c</span> <span class="o">*</span> <span class="mf">1.8</span> <span class="o">+</span> <span class="mi">32</span><span class="p">;</span>
+<span class="linenos">17</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">c</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;  Celsius to &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">f</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot; Fahrenheit&quot;</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;, &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">c</span> <span class="o">*</span> <span class="mf">1.8</span> <span class="o">+</span> <span class="mi">32</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">18</span>
+<span class="linenos">19</span>    <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+<span class="linenos">20</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="mi">97</span>
+<span class="n">A</span> <span class="mi">65</span>
+<span class="n">f</span> <span class="mi">102</span>
+<span class="mi">97</span>  <span class="n">Celsius</span> <span class="n">to</span> <span class="mi">206</span> <span class="n">Fahrenheit</span><span class="p">,</span> <span class="mf">206.6</span>
+</pre></div>
+</div>
+</section>
+<section id="floating-point-types">
+<h4><span class="section-number">2.2.2.4. </span>Floating-Point Types<a class="headerlink" href="#floating-point-types" title="Link to this heading">#</a></h4>
+<p>The following table shows the available floating-points and their limits with C++.</p>
+<table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Type</p></th>
+<th class="head"><p>Storage Size</p></th>
+<th class="head"><p>Value Range</p></th>
+<th class="head"><p>Precision</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>float</p></td>
+<td><p>4 bytes</p></td>
+<td><p>1.2E-38 to 3.4E+38</p></td>
+<td><p>6 decimal places</p></td>
+</tr>
+<tr class="row-odd"><td><p>double</p></td>
+<td><p>8 bytes</p></td>
+<td><p>2.3E-308 to 1.7E+308</p></td>
+<td><p>15 decimal places</p></td>
+</tr>
+<tr class="row-even"><td><p>long double</p></td>
+<td><p>10 bytes</p></td>
+<td><p>3.4E-4932 to 1.1E+4932</p></td>
+<td><p>19 decimal places</p></td>
+</tr>
+</tbody>
+</table>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="nb">float</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 2</span><span class="o">//</span><span class="nb">compile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="nb">float</span> <span class="nb">float</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="nb">float</span>
+<span class="linenos"> 4</span><span class="c1">#include &lt;iostream&gt;</span>
+<span class="linenos"> 5</span><span class="c1">#include &lt;limits&gt;</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="nb">int</span> <span class="n">main</span><span class="p">()</span> <span class="p">{</span>
+<span class="linenos"> 8</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;double:</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">&lt;&lt;</span>
+<span class="linenos"> 9</span>                 <span class="s2">&quot;  precision bits: &quot;</span>   <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="n">double</span><span class="o">&gt;</span><span class="p">::</span><span class="n">digits</span>      <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">&lt;&lt;</span>
+<span class="linenos">10</span>                 <span class="s2">&quot;  signed: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="n">double</span><span class="o">&gt;</span><span class="p">::</span><span class="n">is_signed</span>   <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">&lt;&lt;</span>
+<span class="linenos">11</span>                 <span class="s2">&quot;  min: &quot;</span>    <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="n">double</span><span class="o">&gt;</span><span class="p">::</span><span class="nb">min</span><span class="p">()</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">&lt;&lt;</span>
+<span class="linenos">12</span>                 <span class="s2">&quot;  max: &quot;</span>    <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="n">double</span><span class="o">&gt;</span><span class="p">::</span><span class="nb">max</span><span class="p">()</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span>
+<span class="linenos">13</span>                 <span class="s2">&quot;  exponent bits: &quot;</span> <span class="o">&lt;&lt;</span> 
+<span class="linenos">14</span>                    <span class="n">sizeof</span><span class="p">(</span><span class="n">double</span><span class="p">)</span> <span class="o">*</span> <span class="mi">8</span> <span class="o">-</span>  
+<span class="linenos">15</span>                    <span class="n">std</span><span class="p">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="n">double</span><span class="o">&gt;</span><span class="p">::</span><span class="n">digits</span> <span class="o">-</span>
+<span class="linenos">16</span>                    <span class="n">std</span><span class="p">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="n">double</span><span class="o">&gt;</span><span class="p">::</span><span class="n">is_signed</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">17</span>
+<span class="linenos">18</span>    <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+<span class="linenos">19</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>You should modify the program to look at the float and long double types.</p>
+<p>In this class, we will primarily use <code class="docutils literal notranslate"><span class="pre">double</span></code>.</p>
+</section>
+<section id="overflow-and-underflow">
+<h4><span class="section-number">2.2.2.5. </span>Overflow and Underflow<a class="headerlink" href="#overflow-and-underflow" title="Link to this heading">#</a></h4>
+<p>One of the dangers with C++ and the type representation is that it’s possible for the value of an int variable to overflow - this condition occurs when a calculation produces a result that can longer be represented within the given type (its magnitude is too great.).  Similarly, an underflow occurs when the magnitude becomes smaller than the smallest value representable.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">overflow</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 2</span><span class="o">//</span><span class="nb">compile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">overflow</span> <span class="n">overflow</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">overflow</span>
+<span class="linenos"> 4</span><span class="c1">#include &lt;iostream&gt;</span>
+<span class="linenos"> 5</span><span class="n">using</span> <span class="n">namespace</span> <span class="n">std</span><span class="p">;</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="nb">int</span> <span class="n">main</span><span class="p">()</span> <span class="p">{</span>
+<span class="linenos"> 8</span>    <span class="nb">int</span> <span class="n">value</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span>    <span class="k">for</span> <span class="p">(</span><span class="nb">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="mi">21</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span>  <span class="p">{</span>
+<span class="linenos">11</span>        <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">i</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot; &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">value</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">12</span>        <span class="n">value</span> <span class="o">*=</span> <span class="mi">3</span><span class="p">;</span>
+<span class="linenos">13</span>    <span class="p">}</span>
+<span class="linenos">14</span>    <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+<span class="linenos">15</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="loss-of-precision">
+<h4><span class="section-number">2.2.2.6. </span>Loss of Precision<a class="headerlink" href="#loss-of-precision" title="Link to this heading">#</a></h4>
+<p>Loss of precision issues occur with floating-point numbers when the true result of a floating point operation has a smaller precision than can represented in the given data type.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">precision</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 2</span><span class="o">//</span><span class="nb">compile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">precision</span> <span class="n">precision</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">precision</span>
+<span class="linenos"> 4</span><span class="c1">#include &lt;iostream&gt;</span>
+<span class="linenos"> 5</span><span class="n">using</span> <span class="n">namespace</span> <span class="n">std</span><span class="p">;</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="nb">int</span> <span class="n">main</span><span class="p">()</span> <span class="p">{</span>
+<span class="linenos"> 8</span>    <span class="nb">float</span> <span class="n">value</span> <span class="o">=</span> <span class="mf">0.3</span><span class="p">;</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span>    <span class="k">for</span> <span class="p">(</span><span class="nb">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="mi">12</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span>  <span class="p">{</span>
+<span class="linenos">11</span>        <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">i</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot; &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">value</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">12</span>        <span class="n">value</span> <span class="o">/=</span> <span class="mi">300000</span><span class="p">;</span>
+<span class="linenos">13</span>    <span class="p">}</span>
+<span class="linenos">14</span>    <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+<span class="linenos">15</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="type-conversions">
+<h4><span class="section-number">2.2.2.7. </span>Type Conversions<a class="headerlink" href="#type-conversions" title="Link to this heading">#</a></h4>
+<p>The C++ compiler will implicitly convert data types when a lower data type can be converted into a higher one without losing meaning.</p>
+<p><img alt="Conversion Hierarchy" src="../../_images/conversionHierarchy.jpg" /></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">conversion</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 2</span><span class="o">//</span><span class="nb">compile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">conversion</span> <span class="n">conversion</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">conversion</span>
+<span class="linenos"> 4</span><span class="c1">#include &lt;iostream&gt;</span>
+<span class="linenos"> 5</span><span class="n">using</span> <span class="n">namespace</span> <span class="n">std</span><span class="p">;</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="nb">int</span> <span class="n">main</span><span class="p">()</span> <span class="p">{</span>
+<span class="linenos"> 8</span>    <span class="n">char</span> <span class="n">c</span> <span class="o">=</span> <span class="s1">&#39;A&#39;</span><span class="p">;</span>
+<span class="linenos"> 9</span>    <span class="n">short</span> <span class="n">s</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+<span class="linenos">10</span>    <span class="nb">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">;</span>
+<span class="linenos">11</span>    <span class="nb">float</span> <span class="n">f</span> <span class="o">=</span> <span class="mf">1.05</span><span class="p">;</span>
+<span class="linenos">12</span>    <span class="n">s</span> <span class="o">=</span> <span class="n">s</span> <span class="o">+</span> <span class="n">c</span><span class="p">;</span>
+<span class="linenos">13</span>    <span class="n">i</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="n">s</span><span class="p">;</span>
+<span class="linenos">14</span>    <span class="n">f</span> <span class="o">=</span> <span class="n">f</span> <span class="o">+</span> <span class="n">i</span> <span class="o">+</span> <span class="n">c</span><span class="p">;</span>
+<span class="linenos">15</span>    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;s: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">s</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">16</span>    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;i: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">i</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">17</span>    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;f: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">f</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">18</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">s</span><span class="p">:</span> <span class="mi">66</span>
+<span class="n">i</span><span class="p">:</span> <span class="mi">1066</span>
+<span class="n">f</span><span class="p">:</span> <span class="mf">1132.05</span>
+</pre></div>
+</div>
+<p>Programmers can explicitly perform type conversions in C++ by using type casting. This has the form of <code class="docutils literal notranslate"><span class="pre">(dataType)</span></code> expression where dataType is a valid C++ data type.  Performing such casts may result in the loss of information. C++ will also automatically perform a conversion when values are assigned to a variable or parameter when the destination type does not match.  You can use the g++ option <code class="docutils literal notranslate"><span class="pre">-Wconversion</span></code> to find warnings of such behavior.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">casting</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 2</span><span class="o">//</span><span class="nb">compile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">casting</span> <span class="n">casting</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">casting</span>
+<span class="linenos"> 4</span><span class="c1">#include &lt;iostream&gt;</span>
+<span class="linenos"> 5</span><span class="n">using</span> <span class="n">namespace</span> <span class="n">std</span><span class="p">;</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="nb">int</span> <span class="n">main</span><span class="p">()</span> <span class="p">{</span>
+<span class="linenos"> 8</span>    <span class="nb">int</span> <span class="nb">sum</span> <span class="o">=</span> <span class="mi">22</span><span class="p">;</span>
+<span class="linenos"> 9</span>    <span class="nb">int</span> <span class="n">count</span> <span class="o">=</span> <span class="mi">7</span><span class="p">;</span>
+<span class="linenos">10</span>    <span class="n">double</span> <span class="n">mean</span><span class="p">;</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span>    <span class="o">/*</span> <span class="n">implicit</span> <span class="n">conversion</span> <span class="n">after</span> <span class="n">perform</span> <span class="n">integer</span> <span class="n">division</span> <span class="o">*/</span>
+<span class="linenos">13</span>    <span class="n">mean</span> <span class="o">=</span>  <span class="nb">sum</span> <span class="o">/</span> <span class="n">count</span><span class="p">;</span>
+<span class="linenos">14</span>    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Value of mean: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">mean</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">15</span>
+<span class="linenos">16</span>    <span class="o">/*</span> <span class="n">explicit</span> <span class="n">conversion</span><span class="p">:</span> <span class="n">convert</span> <span class="n">an</span> <span class="nb">int</span> <span class="n">to</span> <span class="n">a</span> <span class="n">double</span><span class="p">,</span> <span class="n">then</span> <span class="n">perform</span> <span class="nb">float</span> <span class="n">division</span> <span class="o">*/</span>
+<span class="linenos">17</span>    <span class="n">mean</span> <span class="o">=</span> <span class="p">(</span><span class="n">double</span><span class="p">)</span> <span class="nb">sum</span> <span class="o">/</span> <span class="n">count</span><span class="p">;</span>
+<span class="linenos">18</span>    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Value of mean: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">mean</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">19</span>
+<span class="linenos">20</span>    <span class="o">/*</span> <span class="n">implicit</span> <span class="n">conversion</span><span class="p">,</span> <span class="n">can</span> <span class="n">be</span> <span class="n">raised</span> <span class="k">as</span> <span class="n">a</span> <span class="n">warning</span> <span class="n">through</span> <span class="n">the</span> <span class="n">gcc</span> <span class="n">option</span> <span class="o">-</span><span class="n">Wconversion</span> <span class="o">*/</span>
+<span class="linenos">21</span>    <span class="nb">int</span> <span class="n">average</span> <span class="o">=</span> <span class="n">mean</span><span class="p">;</span>
+<span class="linenos">22</span>    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Average: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">average</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">23</span>
+<span class="linenos">24</span>    <span class="o">/*</span> <span class="n">programmer</span> <span class="n">demonstrating</span> <span class="n">clear</span> <span class="n">intent</span> <span class="n">to</span> <span class="n">perform</span> <span class="n">the</span> <span class="n">conversion</span> <span class="p">(</span><span class="n">preferred</span><span class="p">)</span> <span class="o">*/</span>
+<span class="linenos">25</span>    <span class="n">average</span> <span class="o">=</span> <span class="p">(</span><span class="nb">int</span><span class="p">)</span> <span class="n">mean</span><span class="p">;</span>
+<span class="linenos">26</span>    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Average: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">average</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">27</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="choosing-numeric-data-types">
+<h4><span class="section-number">2.2.2.8. </span>Choosing Numeric Data Types<a class="headerlink" href="#choosing-numeric-data-types" title="Link to this heading">#</a></h4>
+<p>Consider the following items to select the most appropriate data  type for a variable:</p>
+<ol class="arabic simple">
+<li><p>Whether the variable needs to hold an integer or floating point numbers</p></li>
+<li><p>The maximum and smallest numbers (range) that the variable needs to store.</p></li>
+<li><p>For integers, whether the variable needs to hold signed values versus just unsigned values. Typically, if you are counting items (e.g., list size), an unsigned data type should be used.</p></li>
+<li><p>For floating point numbers, the number of decimal places (precision) required.</p></li>
+</ol>
+</section>
+</section>
+</section>
+<section id="enumerated-types">
+<h2><span class="section-number">2.3. </span>Enumerated Types<a class="headerlink" href="#enumerated-types" title="Link to this heading">#</a></h2>
+<p>In C++, an enumeration type (<code class="docutils literal notranslate"><span class="pre">enum</span></code>) is a data type consisting of integral constants. By default, these values start at 0 and increment by 1. We can also explicitly define values. Also, notice in the code that we have defined constants that can used. While C allows programmers to perform arithmetic operations on enums, C++ prevents such behavior - programmers will need to convert values explicitly and ensure the conversion is appropriate.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">enum</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 2</span><span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">enum</span> <span class="n">enum</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">enum</span>
+<span class="linenos"> 4</span><span class="c1">#include &lt;iostream&gt;</span>
+<span class="linenos"> 5</span><span class="n">using</span> <span class="n">namespace</span> <span class="n">std</span><span class="p">;</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="n">enum</span> <span class="n">week</span> <span class="p">{</span><span class="n">Sunday</span><span class="p">,</span> <span class="n">Monday</span><span class="p">,</span> <span class="n">Tuesday</span><span class="p">,</span> <span class="n">Wednesday</span><span class="p">,</span> <span class="n">Thursday</span><span class="p">,</span> <span class="n">Friday</span><span class="p">,</span> <span class="n">Saturday</span><span class="p">};</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="o">/*</span> <span class="n">change</span> <span class="n">default</span> <span class="n">values</span> <span class="o">*/</span>
+<span class="linenos">10</span><span class="n">enum</span> <span class="n">minGrade</span> <span class="p">{</span>
+<span class="linenos">11</span>   <span class="n">F</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+<span class="linenos">12</span>   <span class="n">D</span> <span class="o">=</span> <span class="mi">60</span><span class="p">,</span>
+<span class="linenos">13</span>   <span class="n">C</span> <span class="o">=</span> <span class="mi">70</span><span class="p">,</span>
+<span class="linenos">14</span>   <span class="n">B</span> <span class="o">=</span> <span class="mi">80</span><span class="p">,</span>
+<span class="linenos">15</span>   <span class="n">A</span> <span class="o">=</span> <span class="mi">90</span>
+<span class="linenos">16</span><span class="p">};</span>
+<span class="linenos">17</span>
+<span class="linenos">18</span><span class="nb">int</span> <span class="n">main</span><span class="p">(</span><span class="nb">int</span> <span class="n">argc</span><span class="p">,</span> <span class="n">char</span><span class="o">**</span> <span class="n">argv</span><span class="p">)</span> <span class="p">{</span>
+<span class="linenos">19</span>    <span class="n">enum</span> <span class="n">week</span> <span class="n">x</span> <span class="o">=</span> <span class="n">Tuesday</span><span class="p">;</span>   <span class="o">/*</span> <span class="n">declare</span> <span class="n">option</span> <span class="n">to</span> <span class="n">be</span> <span class="n">an</span> <span class="n">enum</span> <span class="o">*/</span>
+<span class="linenos">20</span>    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">x</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">21</span>
+<span class="linenos">22</span>    <span class="n">enum</span> <span class="n">minGrade</span> <span class="n">y</span> <span class="o">=</span> <span class="n">C</span><span class="p">;</span>
+<span class="linenos">23</span>    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">y</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">24</span>
+<span class="linenos">25</span>    <span class="n">enum</span> <span class="n">minGrade</span> <span class="n">a</span> <span class="o">=</span> <span class="p">(</span><span class="n">enum</span> <span class="n">minGrade</span><span class="p">)</span> <span class="mi">90</span><span class="p">;</span>
+<span class="linenos">26</span>    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">a</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">27</span>
+<span class="linenos">28</span>    <span class="o">//</span> <span class="n">Be</span> <span class="n">careful</span> <span class="o">-</span> <span class="n">C</span><span class="o">++</span> <span class="n">does</span> <span class="ow">not</span> <span class="n">validate</span> <span class="n">the</span> <span class="n">numbers</span> <span class="n">when</span> <span class="n">casting</span>
+<span class="linenos">29</span>    <span class="n">enum</span> <span class="n">minGrade</span> <span class="n">e</span> <span class="o">=</span> <span class="p">(</span><span class="n">enum</span> <span class="n">minGrade</span><span class="p">)</span> <span class="mi">95</span><span class="p">;</span>
+<span class="linenos">30</span>    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">e</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">31</span>    <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+<span class="linenos">32</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>C++ can also define enum classes in addition to the “plain” enumerations presented here.</p>
+</section>
+<section id="void">
+<h2><span class="section-number">2.4. </span>void<a class="headerlink" href="#void" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">void</span></code> type specifies that no value is available - think of it as “not present”. We cannot create variables of the type <code class="docutils literal notranslate"><span class="pre">void</span></code>. C++ uses <code class="docutils literal notranslate"><span class="pre">void</span></code> for several reasons:</p>
+<ol class="arabic simple">
+<li><p>Functions with no return value.  Such functions are declared as <code class="inline-code">void functionName(int argument) { }</code></p></li>
+<li><p>Functions with no arguments.  For example, <code class="inline-code">int functionName(void) {}</code>.   Unlike C, C++ allows us to leave the keyword <code class="inline-code">void</code> off in this situation.</p></li>
+<li><p>Pointers to void.  Pointers of type <code class="inline-code">void *</code> represent the address of an object, but not its type.  We’ll need to convert (cast) these to an appropriate type for use.  We will present pointers in a later notebook.</p></li>
+</ol>
+</section>
+<section id="strings">
+<h2><span class="section-number">2.5. </span>Strings<a class="headerlink" href="#strings" title="Link to this heading">#</a></h2>
+<p>C++ has two primary ways of representing strings. (Additional representations are available for Unicode-based strings which will not be covered in this class.)
+As C++ was derived from C and attempts to maintain backward compatibility, the C representation is one way. Here, strings are represented as one-dimensional arrays of characters terminated by a null character <code class="docutils literal notranslate"><span class="pre">'\0'</span></code>. This method can be error-prone and can lead to security issues, such as buffer overflows if these strings are not handled carefully.
+The preferred way is to use the <code class="docutils literal notranslate"><span class="pre">std::string</span></code> class provided by the C++ Standard Library encapsulates and simplifies the manipulation of strings.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+
+<span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">myString</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Hello, World!&quot;</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>With std::string, the class -</p>
+<ul class="simple">
+<li><p>represents strings as a dynamic array of characters tracking the actual length of the string.</p></li>
+<li><p>provides many built-in functions for string manipulation, like <code>append</code>, <code>insert</code>, <code>replace</code>, <code>substr</code>, etc.</p></li>
+<li><p>handles memory allocation and deallocation automatically, reducing the risk of memory leaks and errors.</p></li>
+</ul>
+</section>
+<section id="class-and-structures">
+<h2><span class="section-number">2.6. </span>Class and Structures<a class="headerlink" href="#class-and-structures" title="Link to this heading">#</a></h2>
+<p>Classes allow us to combine a group of related variables and keep them together as a single unit. As with Python, we’ll also be able to define behavior (methods associated with this data).
+As C++ uses C as its original basis, we’ll first examine how structs were defined in C. As you can see from the code below, structs in C only contain data elements. Most programmers as used <code class="docutils literal notranslate"><span class="pre">typedef</span></code> to be able to use a more “user-friendly” type name such as <code class="docutils literal notranslate"><span class="pre">point</span></code>. In C, we cannot just use <code class="docutils literal notranslate"><span class="pre">_point</span></code> as the type name - we’d have to use <code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">_point</span></code> - C++, though, allows us to use <code class="docutils literal notranslate"><span class="pre">_point</span></code> as the type name.
+We refer to a member of a particular structure by using <code class="docutils literal notranslate"><span class="pre">.</span></code> (structure member operator) - see lines 19 and 20. We can also provide a list of initializer values to a structure, as presented in line 16. In C,
+structures may not be compared with the comparison operators such as <code class="docutils literal notranslate"><span class="pre">==</span></code>. However in C++, a programmer can  override those operators in a struct definition and provide the necessary functionality.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">struct</span><span class="o">.</span><span class="n">c</span>
+<span class="linenos"> 2</span><span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">gcc</span> <span class="o">-</span><span class="n">o</span> <span class="n">struct</span> <span class="n">struct</span><span class="o">.</span><span class="n">c</span>
+<span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">struct</span>
+<span class="linenos"> 4</span><span class="c1">#include &lt;stdio.h&gt;</span>
+<span class="linenos"> 5</span><span class="c1">#include &lt;stdlib.h&gt;</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="n">typedef</span> <span class="n">struct</span> <span class="n">_point</span> <span class="n">point</span><span class="p">;</span>
+<span class="linenos"> 8</span><span class="n">struct</span> <span class="n">_point</span> <span class="p">{</span>
+<span class="linenos"> 9</span>    <span class="nb">int</span> <span class="n">x</span><span class="p">;</span>
+<span class="linenos">10</span>    <span class="nb">int</span> <span class="n">y</span><span class="p">;</span>
+<span class="linenos">11</span><span class="p">};</span>
+<span class="linenos">12</span>
+<span class="linenos">13</span><span class="nb">int</span> <span class="n">main</span><span class="p">(</span><span class="nb">int</span> <span class="n">argc</span><span class="p">,</span> <span class="n">char</span> <span class="o">*</span><span class="n">argv</span><span class="p">[])</span> <span class="p">{</span>
+<span class="linenos">14</span>    <span class="n">point</span> <span class="n">p</span><span class="p">;</span>
+<span class="linenos">15</span>    
+<span class="linenos">16</span>    <span class="n">p</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+<span class="linenos">17</span>    <span class="n">p</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span>
+<span class="linenos">18</span>
+<span class="linenos">19</span>    <span class="n">point</span> <span class="n">q</span> <span class="o">=</span> <span class="p">{</span><span class="mi">40</span><span class="p">,</span> <span class="mi">60</span><span class="p">};</span>
+<span class="linenos">20</span>
+<span class="linenos">21</span>    <span class="n">printf</span><span class="p">(</span><span class="s2">&quot;(x,y): (</span><span class="si">%d</span><span class="s2">,</span><span class="si">%d</span><span class="s2">)</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">y</span><span class="p">);</span>
+<span class="linenos">22</span>    <span class="n">printf</span><span class="p">(</span><span class="s2">&quot;(x,y): (</span><span class="si">%d</span><span class="s2">,</span><span class="si">%d</span><span class="s2">)</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">q</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">q</span><span class="o">.</span><span class="n">y</span><span class="p">);</span>
+<span class="linenos">23</span>
+<span class="linenos">24</span>    <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+<span class="linenos">25</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">struct_examples</span><span class="o">.</span><span class="n">c</span>
+<span class="linenos"> 2</span><span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">gcc</span> <span class="o">-</span><span class="n">o</span> <span class="n">struct_examples</span> <span class="n">struct_examples</span><span class="o">.</span><span class="n">c</span>
+<span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">struct_examples</span>
+<span class="linenos"> 4</span><span class="c1">#include &lt;stdio.h&gt;</span>
+<span class="linenos"> 5</span><span class="c1">#include &lt;stdlib.h&gt;</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="n">typedef</span> <span class="n">struct</span> <span class="n">_point</span> <span class="n">point</span><span class="p">;</span>
+<span class="linenos"> 8</span><span class="n">struct</span> <span class="n">_point</span> <span class="p">{</span>
+<span class="linenos"> 9</span>    <span class="nb">int</span> <span class="n">x</span><span class="p">;</span>
+<span class="linenos">10</span>    <span class="nb">int</span> <span class="n">y</span><span class="p">;</span>
+<span class="linenos">11</span><span class="p">};</span>
+<span class="linenos">12</span>
+<span class="linenos">13</span><span class="n">typedef</span> <span class="n">struct</span> <span class="n">_rect</span> <span class="n">rect</span><span class="p">;</span>
+<span class="linenos">14</span><span class="n">struct</span> <span class="n">_rect</span> <span class="p">{</span>
+<span class="linenos">15</span>    <span class="n">point</span> <span class="n">pt1</span><span class="p">;</span>
+<span class="linenos">16</span>    <span class="n">point</span> <span class="n">pt2</span><span class="p">;</span>
+<span class="linenos">17</span><span class="p">};</span>
+<span class="linenos">18</span>
+<span class="linenos">19</span><span class="n">typedef</span> <span class="n">struct</span> <span class="n">_circle</span> <span class="n">circle</span><span class="p">;</span>
+<span class="linenos">20</span><span class="n">struct</span> <span class="n">_circle</span> <span class="p">{</span>
+<span class="linenos">21</span>    <span class="n">point</span> <span class="n">center</span><span class="p">;</span>
+<span class="linenos">22</span>    <span class="nb">float</span> <span class="n">radius</span><span class="p">;</span>
+<span class="linenos">23</span><span class="p">};</span>
+<span class="linenos">24</span>
+<span class="linenos">25</span>
+<span class="linenos">26</span><span class="nb">int</span> <span class="n">main</span><span class="p">(</span><span class="nb">int</span> <span class="n">argc</span><span class="p">,</span> <span class="n">char</span> <span class="o">*</span><span class="n">argv</span><span class="p">[])</span> <span class="p">{</span>
+<span class="linenos">27</span>    <span class="n">circle</span> <span class="n">c</span> <span class="o">=</span> <span class="p">{</span> <span class="p">{</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">},</span> <span class="mi">5</span><span class="p">};</span>
+<span class="linenos">28</span>    <span class="n">printf</span><span class="p">(</span><span class="s2">&quot;(</span><span class="si">%d</span><span class="s2">,</span><span class="si">%d</span><span class="s2">) - area: </span><span class="si">%f</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">center</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">center</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">radius</span> <span class="o">*</span> <span class="n">c</span><span class="o">.</span><span class="n">radius</span> <span class="o">*</span> <span class="mf">3.14</span><span class="p">);</span>
+<span class="linenos">29</span>
+<span class="linenos">30</span>    <span class="n">point</span> <span class="n">a</span> <span class="o">=</span> <span class="p">{</span><span class="mi">6</span><span class="p">,</span><span class="mi">6</span><span class="p">};</span>
+<span class="linenos">31</span>    <span class="n">point</span> <span class="n">b</span> <span class="o">=</span> <span class="p">{</span><span class="mi">3</span><span class="p">,</span> <span class="o">-</span><span class="mi">6</span><span class="p">};</span>
+<span class="linenos">32</span>    <span class="n">rect</span> <span class="n">r</span><span class="p">;</span>
+<span class="linenos">33</span>    <span class="n">r</span><span class="o">.</span><span class="n">pt1</span> <span class="o">=</span> <span class="n">a</span><span class="p">;</span>
+<span class="linenos">34</span>    <span class="n">r</span><span class="o">.</span><span class="n">pt2</span> <span class="o">=</span> <span class="n">b</span><span class="p">;</span>
+<span class="linenos">35</span>    <span class="n">printf</span><span class="p">(</span><span class="s2">&quot;(</span><span class="si">%d</span><span class="s2">,</span><span class="si">%d</span><span class="s2">) (</span><span class="si">%d</span><span class="s2">,</span><span class="si">%d</span><span class="s2">), area: </span><span class="si">%d</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">pt1</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">pt1</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">pt2</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">pt2</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="nb">abs</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">pt1</span><span class="o">.</span><span class="n">x</span> <span class="o">-</span> <span class="n">r</span><span class="o">.</span><span class="n">pt2</span><span class="o">.</span><span class="n">x</span><span class="p">)</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">pt1</span><span class="o">.</span><span class="n">y</span> <span class="o">-</span> <span class="n">r</span><span class="o">.</span><span class="n">pt2</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>   <span class="p">);</span>
+<span class="linenos">36</span>
+<span class="linenos">37</span>
+<span class="linenos">38</span>    <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+<span class="linenos">39</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>C++ builds upon this foundation by allowing us to define behavior within a <code class="docutils literal notranslate"><span class="pre">struct</span></code>. The language also adds the keyword <code class="docutils literal notranslate"><span class="pre">class</span></code>. <code class="docutils literal notranslate"><span class="pre">struct</span></code> and <code class="docutils literal notranslate"><span class="pre">class</span></code> provide the same capabilities to programmers. They differ, though, in the default visibility of their members. In a <code class="docutils literal notranslate"><span class="pre">struct</span></code> type, members have public visibility by default - that is, programmers can directly access those members (variables and functions). In a <code class="docutils literal notranslate"><span class="pre">class</span></code> type, members have private visibility by default, requiring methods with public visibility to be able to indirectly reference them. In both <code class="docutils literal notranslate"><span class="pre">class</span></code> and <code class="docutils literal notranslate"><span class="pre">struct</span></code>, it is possible to create sections of different accessible modifiers (<code class="docutils literal notranslate"><span class="pre">private</span></code>, <code class="docutils literal notranslate"><span class="pre">public</span></code>, and <code class="docutils literal notranslate"><span class="pre">protected</span></code>). We will primarily use classes, explicitly setting the visibility modifier to public. The following code block demonstrates this -</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">RetireInfo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">months</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">contribution</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">rate_of_return</span><span class="p">;</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">class</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 2</span><span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="k">class</span> <span class="nc">class</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="k">class</span>
+<span class="linenos"> 4</span><span class="err">#</span><span class="nc">include</span> <span class="o">&lt;</span><span class="n">iostream</span><span class="o">&gt;</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="k">class</span> <span class="nc">Point</span> <span class="p">{</span>
+<span class="linenos"> 7</span>    <span class="n">public</span><span class="p">:</span>
+<span class="linenos"> 8</span>    <span class="nb">int</span> <span class="n">x</span><span class="p">;</span>
+<span class="linenos"> 9</span>    <span class="nb">int</span> <span class="n">y</span><span class="p">;</span>
+<span class="linenos">10</span><span class="p">};</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="k">class</span> <span class="nc">Rect</span> <span class="p">{</span>
+<span class="linenos">13</span>    <span class="n">public</span><span class="p">:</span>
+<span class="linenos">14</span>    <span class="n">Point</span> <span class="n">pt1</span><span class="p">;</span>
+<span class="linenos">15</span>    <span class="n">Point</span> <span class="n">pt2</span><span class="p">;</span>
+<span class="linenos">16</span>    <span class="n">double</span> <span class="n">area</span><span class="p">()</span> <span class="p">{</span>
+<span class="linenos">17</span>        <span class="k">return</span> <span class="nb">abs</span><span class="p">(</span><span class="n">pt1</span><span class="o">.</span><span class="n">x</span> <span class="o">-</span> <span class="n">pt2</span><span class="o">.</span><span class="n">x</span><span class="p">)</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">pt1</span><span class="o">.</span><span class="n">y</span> <span class="o">-</span> <span class="n">pt2</span><span class="o">.</span><span class="n">y</span><span class="p">);</span>
+<span class="linenos">18</span>    <span class="p">}</span>
+<span class="linenos">19</span><span class="p">};</span>
+<span class="linenos">20</span>
+<span class="linenos">21</span><span class="n">struct</span> <span class="n">Circle</span> <span class="p">{</span>
+<span class="linenos">22</span>    <span class="n">Point</span> <span class="n">center</span><span class="p">;</span>
+<span class="linenos">23</span>    <span class="n">double</span> <span class="n">radius</span><span class="p">;</span>
+<span class="linenos">24</span>
+<span class="linenos">25</span>    <span class="n">double</span> <span class="n">area</span><span class="p">()</span> <span class="p">{</span>
+<span class="linenos">26</span>        <span class="k">return</span> <span class="n">radius</span> <span class="o">*</span> <span class="n">radius</span> <span class="o">*</span> <span class="mf">3.14</span><span class="p">;</span>
+<span class="linenos">27</span>    <span class="p">}</span>
+<span class="linenos">28</span><span class="p">};</span>
+<span class="linenos">29</span>
+<span class="linenos">30</span>
+<span class="linenos">31</span><span class="nb">int</span> <span class="n">main</span><span class="p">(</span><span class="nb">int</span> <span class="n">argc</span><span class="p">,</span> <span class="n">char</span> <span class="o">*</span><span class="n">argv</span><span class="p">[])</span> <span class="p">{</span>
+<span class="linenos">32</span>    <span class="n">Circle</span> <span class="n">c</span> <span class="o">=</span> <span class="p">{</span> <span class="p">{</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">},</span> <span class="mi">5</span><span class="p">};</span>
+<span class="linenos">33</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;(&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">c</span><span class="o">.</span><span class="n">center</span><span class="o">.</span><span class="n">x</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;, &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">c</span><span class="o">.</span><span class="n">center</span><span class="o">.</span><span class="n">y</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;) - area: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">c</span><span class="o">.</span><span class="n">area</span><span class="p">()</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">34</span>
+<span class="linenos">35</span>    <span class="n">Point</span> <span class="n">a</span> <span class="o">=</span> <span class="p">{</span><span class="mi">6</span><span class="p">,</span><span class="mi">6</span><span class="p">};</span>
+<span class="linenos">36</span>    <span class="n">Point</span> <span class="n">b</span> <span class="o">=</span> <span class="p">{</span><span class="mi">3</span><span class="p">,</span> <span class="o">-</span><span class="mi">6</span><span class="p">};</span>
+<span class="linenos">37</span>    <span class="n">Rect</span> <span class="n">r</span><span class="p">;</span>
+<span class="linenos">38</span>    <span class="n">r</span><span class="o">.</span><span class="n">pt1</span> <span class="o">=</span> <span class="n">a</span><span class="p">;</span>
+<span class="linenos">39</span>    <span class="n">r</span><span class="o">.</span><span class="n">pt2</span> <span class="o">=</span> <span class="n">b</span><span class="p">;</span>
+<span class="linenos">40</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;(&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">r</span><span class="o">.</span><span class="n">pt1</span><span class="o">.</span><span class="n">x</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;, &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">r</span><span class="o">.</span><span class="n">pt1</span><span class="o">.</span><span class="n">y</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;) (&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">r</span><span class="o">.</span><span class="n">pt2</span><span class="o">.</span><span class="n">x</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;, &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">r</span><span class="o">.</span><span class="n">pt2</span><span class="o">.</span><span class="n">y</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;) - area: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">r</span><span class="o">.</span><span class="n">area</span><span class="p">()</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">41</span>
+<span class="linenos">42</span>    <span class="k">return</span> <span class="n">EXIT_SUCCESS</span><span class="p">;</span>
+<span class="linenos">43</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Note: We intentionally used the <code class="docutils literal notranslate"><span class="pre">struct</span></code> keyword with Circle to demonstrate the difference between <code class="docutils literal notranslate"><span class="pre">struct</span></code> and <code class="docutils literal notranslate"><span class="pre">class</span></code>. We also added some behavior to start introducing the concept of object-oriented programming that you have already seen with Python. For this class, we will predominantly use <code class="docutils literal notranslate"><span class="pre">class</span></code> rather than <code class="docutils literal notranslate"><span class="pre">struct</span></code>. If nothing else, <code class="docutils literal notranslate"><span class="pre">class</span></code> makes the programmer explicitly choose which attributes and methods to be public.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./3-CPlusCPlus/02-VariablesAndTypes"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../01-Introduction/01-Introduction.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">1. </span>Introduction to C++</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../03-ExpressionsAndOperators/03-ExpressionsAndOperators.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">3. </span>Expressions and Operators</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variables">2.1. Variables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#types">2.2. Types</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#boolean">2.2.1. Boolean</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#arithmetic-types">2.2.2. Arithmetic Types</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#char">2.2.2.1. Char</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#integer-types">2.2.2.2. Integer Types</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#code-example">2.2.2.3. Code Example</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#floating-point-types">2.2.2.4. Floating-Point Types</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#overflow-and-underflow">2.2.2.5. Overflow and Underflow</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#loss-of-precision">2.2.2.6. Loss of Precision</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#type-conversions">2.2.2.7. Type Conversions</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-numeric-data-types">2.2.2.8. Choosing Numeric Data Types</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#enumerated-types">2.3. Enumerated Types</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#void">2.4. void</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#strings">2.5. Strings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#class-and-structures">2.6. Class and Structures</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By FinTech Course Staff
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>
+License: <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/'>CC BY-NC-SA 4.0</a>
+</p>
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=8d27b9dea8ad943066ae"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=8d27b9dea8ad943066ae"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

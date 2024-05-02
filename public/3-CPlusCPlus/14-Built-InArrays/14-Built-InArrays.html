@@ -1,0 +1,1142 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>14. Arrays &#8212; Programming for Financial Technology</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8d27b9dea8ad943066ae" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=8d27b9dea8ad943066ae" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8d27b9dea8ad943066ae" rel="stylesheet" />
+
+  
+  <link href="../../_static/vendor/fontawesome/6.5.1/css/all.min.css?digest=8d27b9dea8ad943066ae" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.1/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.1/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.1/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=384b581d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/design-style.1e8bd061cd6da7fc9cf755528e8ffc24.min.css?v=0a3b3ea7" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=bdd6e5f7" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8d27b9dea8ad943066ae" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8d27b9dea8ad943066ae" />
+  <script src="../../_static/vendor/fontawesome/6.5.1/js/all.min.js?digest=8d27b9dea8ad943066ae"></script>
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=efea14e4"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/design-tabs.js?v=36754332"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '3-CPlusCPlus/14-Built-InArrays/14-Built-InArrays';</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="15. Memory Management" href="../15-MemoryManagement/15-MemoryManagement.html" />
+    <link rel="prev" title="13. Pointers" href="../13-Pointers/13-Pointers.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <a id="pst-skip-link" class="skip-link" href="#main-content">Skip to main content</a>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>
+    Back to top
+  </button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__primary"
+          id="__primary"/>
+  <label class="overlay overlay-primary" for="__primary"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          name="__secondary"
+          id="__secondary"/>
+  <label class="overlay overlay-secondary" for="__secondary"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/fintech_logo.png" class="logo__image only-light" alt="Programming for Financial Technology - Home"/>
+    <script>document.write(`<img src="../../_static/fintech_logo.png" class="logo__image only-dark" alt="Programming for Financial Technology - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn navbar-btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Programming for Financial Technology
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Preliminaries</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../0-Preliminaries/01-Environment.html">Establishing Your Environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../0-Preliminaries/02-MacOS_Installation.html">MacOS Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../0-Preliminaries/03-Windows_Installation.html">Windows 10/11 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../0-Preliminaries/04-JupyterNotebooks.html">Jupyter Lab Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../0-Preliminaries/05-LLMs.html">Generative AI and Large Language Models</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Python Basics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/01-Introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/02-ProblemSolvingByProgramming.html">2. Problem Solving by Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/03-Types%2CValues%2CVariables%2CNames.html">3. Data: Types, Values, Variables, and Names</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/04-Boolean%2CNumbers%2COperations.html">4. Booleans, Numbers, and Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/05-BasicInputAndOutput.html">5. Basic Input and Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/06-Control.html">6. Control Statements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/07-Functions.html">7. Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/08-Strings.html">8. Strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/08.a-Strings-OtherFunctions.html">9. Strings - Other Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/09-FormattingStrings.html">10. Formatting Strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/09.a-FormattingStrings-OldStyle.html">11. Formatting Strings - Old Style</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/09.b-FormattingStrings-fStrings.html">12. Formatting Strings -  f-strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/10-Lists.html">13. Lists</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/11-Tuples.html">14. Tuples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/12-RandomNumbers.html">15. Random Numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/13-Iteration.html">16. Iteration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/14-Dictionaries.html">17. Dictionaries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/15-Sets.html">18. Sets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/16-Miscellaneous.html">19. Miscellaneous Topics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/17-Files.html">20. Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/18-FileOperations.html">21. File Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/19-Recursion.html">22. Recursion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/20-Modules.html">23. Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/21-Validation%2CExceptionsAndErrorHandling.html">24. Validation, Exceptions, and Error Handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/22-Testing.html">25. Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/23-Debugging.html">26. Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/24-ClassesAndObjects.html">27. Classes and Objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/25-ClassesAndObjects-Inheritance.html">28. Classes: Inheritance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/26-Comprehensions.html">29. Comprehensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/27-DateTime.html">30. Dates and Times</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/28-RegularExpressions.html">31. Finite Automata and Regular Expressions</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced Python</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../2-Advanced%20Python/38-FunctionsAdditionalTopics.html">Functions - Additional Topics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../2-Advanced%20Python/39-Lambdas.html">Lambdas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../2-Advanced%20Python/40-Decorators.html">Decorators</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">C++</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../01-Introduction/01-Introduction.html">1. Introduction to C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../02-VariablesAndTypes/02-VariablesAndTypes.html">2. Variables and Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../03-ExpressionsAndOperators/03-ExpressionsAndOperators.html">3. Expressions and Operators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../04-ControlStructures/04-ControlStructures.html">4. Control Structures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../05-Functions/05-Functions.html">5. Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../06-Strings/06-Strings.html">6. Strings in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../07-Vectors/07-Vectors.html">7. Vectors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../08-Exceptions/08-Exceptions.html">8. Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../09-Namespaces/09-Namespace.html">9. Namespaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../10-CommandLineArguments/10-CommandLineArguments.html">10. Command Line Arguments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../11-StreamsIO/11-StreamsIO.html">11. Streams Input and Output in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../12-Classes/12-Classes.html">12. Object-Oriented Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../13-Pointers/13-Pointers.html">13. Pointers</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">14. Arrays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../15-MemoryManagement/15-MemoryManagement.html">15. Memory Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../16-EssentialClassOperations/16-EssentialClassOperations.html">16. Essential Class Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../17-GenericProgrammingAndTemplates/17-GenericProgrammingAndTemplates.html">17. Generic Programming and Templates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../18-Inheritance/18-Inheritance.html">18. Inheritance in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../19-StandardTemplateLibary/19-StandardTemplateLibrary.html">19. C++ Standard Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../20-Resources.html">20. C++ Resources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../21-QuickReferenceGuide.html">21. C++ Quick Reference Guide</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">The Tools</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../8-The%20Tools/1-Bash-Basics.html">The Basics of the Unix Shell</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../8-The%20Tools/2-Bash-Tools.html">Building Tools with the Unix Shell</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../8-The%20Tools/3-Bash-Advanced.html">Going Further with the Unix Shell</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../8-The%20Tools/4-Git-Introduction.html">Using Git at the Command Line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../8-The%20Tools/5-Git-Advanced.html">Going Further with Git</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../8-The%20Tools/6-PythonVirtualEnvironments.html">Python Virtual Environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../8-The%20Tools/7-Makefiles.html">Make and Makefiles</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendix</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../9-Appendix/References.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../9-Appendix/Acknowledgments.html">Acknowledgments</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Answers - Python Basics Review Questions</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/answers/rq-01-answers.html">1. Core Python / Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../1-Core%20Python/answers/rq-02-answers.html">2. Core Python / Problem Solving by Programming</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-gitlab"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-gitlab"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks/-/issues/new?issue[title]=Issue%20on%20page%20%2F3-CPlusCPlus/14-Built-InArrays/14-Built-InArrays.html&issue[description]=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/3-CPlusCPlus/14-Built-InArrays/14-Built-InArrays.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="theme-switch nav-link" data-mode="light"><i class="fa-solid fa-sun fa-lg"></i></span>
+    <span class="theme-switch nav-link" data-mode="dark"><i class="fa-solid fa-moon fa-lg"></i></span>
+    <span class="theme-switch nav-link" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg"></i></span>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Arrays</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#declaring-and-initializing-arrays">14.1. Declaring and Initializing Arrays</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-arrays">14.2. Using Arrays</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arrays-and-pointers">14.3. Arrays and Pointers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#array-limitations">14.4. Array Limitations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#invalid-array-example">14.5. Invalid Array Example</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-11-standard-library-functions-begin-and-end">14.6. C++11 - Standard Library Functions: begin and end</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-20-convert-a-built-in-array-to-std-array">14.7. C++20 - Convert a Built-in Array to std::array</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-20-use-span-to-pass-built-in-arrays">14.8. C++20 - Use Span to Pass Built-In Arrays</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-style-strings">14.9. C-Style Strings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cstring">14.10. &lt;cstring&gt;</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#strlen">14.10.1. strlen()</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#strpy">14.10.2. strpy()</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#strcat">14.10.3. strcat()</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#others">14.10.4. Others</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#converting-to-and-from-std-string">14.11. Converting to and from std::string</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iteration-with-pointers">14.12. Iteration with Pointers</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#advantages-of-using-pointers-with-c-style-strings">14.12.1. Advantages of Using Pointers with C-Style Strings</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#risks-with-c-style-strings">14.13. Risks with C-Style Strings</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="arrays">
+<h1><span class="section-number">14. </span>Arrays<a class="headerlink" href="#arrays" title="Link to this heading">#</a></h1>
+<p>An array is an ordered collection of items all of the same type. Arrays are somewhat similar to the lists we used in Python. We index them with square brackets <code class="docutils literal notranslate"><span class="pre">[]</span></code>, and the indexing starts at zero.  However, the size of an array is fixed when it is declared.</p>
+<section id="declaring-and-initializing-arrays">
+<h2><span class="section-number">14.1. </span>Declaring and Initializing Arrays<a class="headerlink" href="#declaring-and-initializing-arrays" title="Link to this heading">#</a></h2>
+<p>Array variables are similar to normal variables, but after the variable name, one pair of square [ ] brackets is present for each dimension of the array.  Uninitialized arrays must have the dimension(s) listed within the brackets.</p>
+<p>To initialize an array, place data in curly <code class="docutils literal notranslate"><span class="pre">{}</span></code> braces following the equals sign, with each value separated by commas. Arrays may be partially initialized by providing fewer elements than the size of the array.  The remaining array elements are initialized to zero. If an array is completely initialized, then the dimension of the array is not required - the compiler has enough information to appropriately size the array.  When explicitly declaring the size of the array, the dimensions must be positive integer constants, constant expressions, or positive integer variables.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">array_declare</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 2</span><span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">array_declare</span> <span class="n">array_declare</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">array_declare</span>
+<span class="linenos"> 4</span><span class="c1">#include &lt;iostream&gt;</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="nb">int</span> <span class="n">main</span><span class="p">(</span><span class="nb">int</span> <span class="n">argc</span><span class="p">,</span> <span class="n">char</span> <span class="o">*</span><span class="n">argv</span><span class="p">[])</span> <span class="p">{</span>
+<span class="linenos"> 7</span>    <span class="nb">int</span> <span class="n">numbers</span><span class="p">[</span><span class="mi">10</span><span class="p">];</span> <span class="o">/*</span> <span class="n">declares</span> <span class="n">an</span> <span class="n">array</span> <span class="n">called</span> <span class="n">numbers</span> <span class="k">with</span> <span class="mi">10</span> <span class="n">integers</span><span class="p">,</span> <span class="n">values</span> <span class="ow">not</span> <span class="n">initialized</span> <span class="o">*/</span> 
+<span class="linenos"> 8</span>    <span class="nb">int</span> <span class="n">contestants</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">};</span> <span class="o">/*</span> <span class="n">array</span> <span class="n">of</span> <span class="mi">3</span> <span class="n">elements</span> <span class="n">initialized</span> <span class="k">with</span> <span class="n">the</span> <span class="n">values</span> <span class="n">of</span> <span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span> <span class="o">*/</span>
+<span class="linenos"> 9</span>    <span class="nb">float</span> <span class="n">averages</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="mf">7.6</span><span class="p">,</span> <span class="mf">3.2</span><span class="p">};</span> <span class="o">/*</span> <span class="n">array</span> <span class="n">of</span> <span class="mi">5</span> <span class="n">elements</span><span class="p">,</span> <span class="n">the</span> <span class="n">last</span> <span class="mi">3</span> <span class="n">elements</span> <span class="n">are</span> <span class="n">zeros</span> <span class="o">*/</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span>    <span class="n">const</span> <span class="nb">int</span> <span class="n">nRows</span> <span class="o">=</span> <span class="mi">20</span><span class="p">;</span>
+<span class="linenos">12</span>    <span class="n">const</span> <span class="nb">int</span> <span class="n">nColumns</span> <span class="o">=</span> <span class="mi">40</span><span class="p">;</span>
+<span class="linenos">13</span>    <span class="nb">int</span> <span class="n">matrix</span><span class="p">[</span><span class="n">nRows</span><span class="p">][</span><span class="n">nColumns</span><span class="p">];</span> <span class="o">/*</span> <span class="n">declares</span> <span class="n">a</span> <span class="n">matrix</span> <span class="o">*/</span>
+<span class="linenos">14</span>
+<span class="linenos">15</span>    <span class="o">/*</span> <span class="n">Create</span> <span class="n">an</span> <span class="n">array</span> <span class="n">where</span> <span class="n">the</span> <span class="n">size</span> <span class="n">comes</span> <span class="kn">from</span> <span class="nn">a</span> <span class="n">variable</span> <span class="o">*/</span>
+<span class="linenos">16</span>    <span class="nb">int</span> <span class="n">numElements</span> <span class="o">=</span> <span class="mi">30</span><span class="p">;</span>
+<span class="linenos">17</span>    <span class="n">double</span> <span class="n">data</span><span class="p">[</span><span class="n">numElements</span><span class="p">];</span>
+<span class="linenos">18</span>    <span class="n">double</span> <span class="n">d</span> <span class="o">=</span> <span class="mf">3.14</span><span class="p">;</span>
+<span class="linenos">19</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;data array size: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">sizeof</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">20</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;size of d: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">sizeof</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">21</span>
+<span class="linenos">22</span>   <span class="k">return</span> <span class="n">EXIT_SUCCESS</span><span class="p">;</span>
+<span class="linenos">23</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="using-arrays">
+<h2><span class="section-number">14.2. </span>Using Arrays<a class="headerlink" href="#using-arrays" title="Link to this heading">#</a></h2>
+<p>Access elements of an array by specifying their index in square brackets after the variable name.  Array indices must be an integer type (char, int, size_t, etc.).  <strong>Indices start at 0 and go to the array size - 1.</strong></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">factorial</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 2</span><span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">factorial</span> <span class="n">factorial</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">factorial</span>
+<span class="linenos"> 4</span><span class="c1">#include &lt;iostream&gt;</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span> <span class="nb">int</span> <span class="n">main</span><span class="p">(</span><span class="nb">int</span> <span class="n">argc</span><span class="p">,</span> <span class="n">char</span> <span class="o">*</span><span class="n">argv</span><span class="p">[]</span> <span class="p">)</span> <span class="p">{</span>
+<span class="linenos"> 7</span>     <span class="nb">int</span> <span class="n">factorial</span><span class="p">[</span><span class="mi">7</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">};</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span>     <span class="k">for</span> <span class="p">(</span><span class="nb">int</span> <span class="n">i</span><span class="o">=</span><span class="mi">1</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="mi">7</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+<span class="linenos">10</span>         <span class="n">factorial</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">i</span> <span class="o">*</span> <span class="n">factorial</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">];</span>
+<span class="linenos">11</span>     <span class="p">}</span>
+<span class="linenos">12</span>                
+<span class="linenos">13</span>    <span class="k">for</span> <span class="p">(</span><span class="nb">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="mi">7</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+<span class="linenos">14</span>        <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Factorial[&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">i</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;] = &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">factorial</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">15</span>    <span class="p">}</span>
+<span class="linenos">16</span>
+<span class="linenos">17</span>    <span class="k">return</span> <span class="n">EXIT_SUCCESS</span><span class="p">;</span>
+<span class="linenos">18</span> <span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>For two-dimensional arrays, the first dimension is generally considered to be the number of rows, and the second dimension to be the number of columns. As with Python and lists of lists, two-dimensional arrays are considered to be an array of “single dimension arrays”.  E.g., int a[3][4] is a single-dimension array of three elements. Each of those elements is a single-dimension array of 4 elements. At the bottom of the following example, you can see how C++ stores a two-dimensional array in memory.  (The section discusses arrays and pointers.)</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">add_matrix</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 2</span><span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">add_matrix</span> <span class="n">add_matrix</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">add_matrix</span>
+<span class="linenos"> 4</span><span class="c1">#include &lt;iostream&gt;</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="nb">int</span> <span class="n">main</span><span class="p">(</span><span class="nb">int</span> <span class="n">argc</span><span class="p">,</span> <span class="n">char</span> <span class="o">*</span><span class="n">argv</span><span class="p">[])</span> <span class="p">{</span>
+<span class="linenos"> 7</span>    <span class="nb">int</span> <span class="n">a</span><span class="p">[</span><span class="mi">3</span><span class="p">][</span><span class="mi">4</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span> <span class="p">{</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span> <span class="p">},</span> <span class="p">{</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span> <span class="p">},</span> <span class="p">{</span><span class="mi">5</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">25</span><span class="p">}</span> <span class="p">};</span>
+<span class="linenos"> 8</span>    <span class="nb">int</span> <span class="n">b</span><span class="p">[</span><span class="mi">3</span><span class="p">][</span><span class="mi">4</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span> <span class="p">{</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span> <span class="p">},</span> <span class="p">{</span>  <span class="mi">3</span><span class="p">,</span>  <span class="mi">2</span><span class="p">,</span>  <span class="mi">1</span><span class="p">,</span>  <span class="mi">0</span> <span class="p">},</span> <span class="p">{</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span>  <span class="mi">2</span><span class="p">,</span>  <span class="mi">3</span> <span class="p">}</span> <span class="p">};</span>
+<span class="linenos"> 9</span>    <span class="nb">int</span> <span class="nb">sum</span><span class="p">[</span><span class="mi">3</span><span class="p">][</span><span class="mi">4</span><span class="p">];</span>
+<span class="linenos">10</span>    
+<span class="linenos">11</span>    <span class="k">for</span> <span class="p">(</span><span class="nb">int</span> <span class="n">row</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">row</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">;</span> <span class="n">row</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+<span class="linenos">12</span>        <span class="k">for</span> <span class="p">(</span><span class="nb">int</span> <span class="n">column</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">column</span> <span class="o">&lt;</span> <span class="mi">4</span><span class="p">;</span> <span class="n">column</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+<span class="linenos">13</span>            <span class="nb">sum</span><span class="p">[</span><span class="n">row</span><span class="p">][</span><span class="n">column</span><span class="p">]</span> <span class="o">=</span> <span class="n">a</span><span class="p">[</span><span class="n">row</span><span class="p">][</span><span class="n">column</span><span class="p">]</span> <span class="o">+</span> <span class="n">b</span><span class="p">[</span><span class="n">row</span><span class="p">][</span><span class="n">column</span><span class="p">];</span> 
+<span class="linenos">14</span>        <span class="p">}</span>
+<span class="linenos">15</span>    <span class="p">}</span>
+<span class="linenos">16</span>
+<span class="linenos">17</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Result:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>    
+<span class="linenos">18</span>    <span class="k">for</span> <span class="p">(</span><span class="nb">int</span> <span class="n">row</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">row</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">;</span> <span class="n">row</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+<span class="linenos">19</span>        <span class="k">for</span> <span class="p">(</span><span class="nb">int</span> <span class="n">column</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">column</span> <span class="o">&lt;</span> <span class="mi">4</span><span class="p">;</span> <span class="n">column</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+<span class="linenos">20</span>            <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span> <span class="o">&lt;&lt;</span> <span class="nb">sum</span><span class="p">[</span><span class="n">row</span><span class="p">][</span><span class="n">column</span><span class="p">];</span> 
+<span class="linenos">21</span>        <span class="p">}</span>
+<span class="linenos">22</span>        <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>    <span class="o">/*</span><span class="n">new</span> <span class="n">line</span> <span class="n">to</span> <span class="n">end</span> <span class="n">the</span> <span class="n">row</span> <span class="o">*/</span>
+<span class="linenos">23</span>    <span class="p">}</span>    
+<span class="linenos">24</span>
+<span class="linenos">25</span>    <span class="o">/*</span> <span class="n">demonstrates</span> <span class="n">how</span> <span class="n">the</span> <span class="n">data</span> <span class="ow">is</span> <span class="n">layed</span> <span class="n">out</span> <span class="ow">in</span> <span class="n">memory</span> <span class="o">*/</span>
+<span class="linenos">26</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">27</span>    <span class="nb">int</span> <span class="o">*</span><span class="n">ptr</span> <span class="o">=</span> <span class="p">(</span><span class="nb">int</span> <span class="o">*</span><span class="p">)</span> <span class="n">a</span><span class="p">;</span>
+<span class="linenos">28</span>    <span class="k">for</span> <span class="p">(</span><span class="nb">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="mi">12</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+<span class="linenos">29</span>        <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="o">*</span><span class="n">ptr</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot; &quot;</span><span class="p">;</span>
+<span class="linenos">30</span>        <span class="n">ptr</span><span class="o">++</span><span class="p">;</span>
+<span class="linenos">31</span>    <span class="p">}</span>
+<span class="linenos">32</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">33</span>
+<span class="linenos">34</span>    <span class="k">return</span> <span class="n">EXIT_SUCCESS</span><span class="p">;</span>
+<span class="linenos">35</span>
+<span class="linenos">36</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="arrays-and-pointers">
+<h2><span class="section-number">14.3. </span>Arrays and Pointers<a class="headerlink" href="#arrays-and-pointers" title="Link to this heading">#</a></h2>
+<p>Arrays and pointers are inextricably linked in C and C++.  Passing an array to a function causes the array to <em>decay</em> into pointer to the relevant type.  By <em>decay</em>, the compiler loses information about the type and dimension(s) of the array.  Consider the following code - in the function <em>f</em>, the array has decayed/become a pointer to a double.</p>
+<p>Note: Any function that takes a built-in array as a parameter, takes a pointer to that array as well as another argument that specifies the array’s length.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">decay</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 2</span><span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">decay</span> <span class="n">decay</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">decay</span>
+<span class="linenos"> 4</span><span class="c1">#include &lt;iostream&gt;</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="n">void</span> <span class="n">f</span><span class="p">(</span><span class="n">double</span> <span class="n">param</span><span class="p">[],</span> <span class="n">size_t</span> <span class="n">param_length</span><span class="p">)</span> <span class="p">{</span>
+<span class="linenos"> 7</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;size of param: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">sizeof</span><span class="p">(</span><span class="n">param</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;.  Address: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">param</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos"> 8</span><span class="p">}</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="nb">int</span> <span class="n">main</span><span class="p">(</span><span class="nb">int</span> <span class="n">argc</span><span class="p">,</span> <span class="n">char</span> <span class="o">*</span><span class="n">argv</span><span class="p">[])</span> <span class="p">{</span>
+<span class="linenos">11</span>    <span class="n">double</span> <span class="n">data</span><span class="p">[</span><span class="mi">30</span><span class="p">];</span>
+<span class="linenos">12</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;data array size: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">sizeof</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;.  Address: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">data</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">13</span>    <span class="n">f</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="mi">30</span><span class="p">);</span>
+<span class="linenos">14</span>
+<span class="linenos">15</span>    <span class="k">return</span> <span class="n">EXIT_SUCCESS</span><span class="p">;</span>
+<span class="linenos">16</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>As array elements are accessed, we effectively perform pointer arithmetic.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="n">array</span><span class="p">[</span><span class="mi">10</span><span class="p">];</span>
+<span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">ptr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">array</span><span class="p">;</span>
+
+<span class="cm">/* the following pairs of lines are equivalent */</span>
+<span class="n">array</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span>
+<span class="o">*</span><span class="n">ptr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span>
+
+<span class="n">array</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">500</span><span class="p">;</span>
+<span class="o">*</span><span class="p">(</span><span class="n">ptr</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">500</span><span class="p">;</span>
+
+<span class="n">array</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">50</span><span class="p">;</span>
+<span class="n">ptr</span><span class="o">++</span><span class="p">;</span><span class="w"> </span><span class="o">*</span><span class="n">ptr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">50</span><span class="p">;</span><span class="w">  </span><span class="cm">/* increment the pointer, then dereference for the assignment */</span>
+</pre></div>
+</div>
+<p>The initial declaration of a static array forms a constant that cannot be altered. The constant value is the same as the address of the first element.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="n">arr</span><span class="p">[</span><span class="mi">10</span><span class="p">];</span><span class="w">    </span><span class="cm">/* arr is &quot;pointer constant&quot;, value equals &amp;arr[0] */</span>
+<span class="n">arr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">arr</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">  </span><span class="cm">/* ERROR: can&#39;t re-assign to arr. Compiler message: assignment to expression with array type */</span>
+</pre></div>
+</div>
+<p>We can declare pointer variables to locations in the array and manipulate/update the pointer variable (i.e., the address that it points to).</p>
+<p>The arithmetic that we can perform on pointers is basically adding or subtracting integers from the address values.  Effectively, we move our pointer left (subtract) or right (addition) to a memory location.  These moves occurs in steps of the size of the thing pointed to by the address. For example, incrementing a char pointer increases the value by one as a char variable is just a single byte. Incrementing an int pointer increases the value by four as ints use four bytes in memory.</p>
+<p>Manipulating a pointer value that points to a regular variable, though, could change that pointer to refer to an invalid memory location.  With arrays, the compiler allocates a contiguous sequence of memory locations; hence, we can manipulate pointer values as long as we stay within the bounds of that allocated space for the array.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">ptr_arithm</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 2</span><span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">ptr_arithm</span> <span class="n">ptr_arithm</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">ptr_arithm</span>
+<span class="linenos"> 4</span><span class="c1">#include &lt;iostream&gt;</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="nb">int</span> <span class="n">main</span><span class="p">(</span><span class="nb">int</span> <span class="n">argc</span><span class="p">,</span> <span class="n">char</span> <span class="o">*</span><span class="n">argv</span><span class="p">[])</span> <span class="p">{</span>
+<span class="linenos"> 7</span>    <span class="nb">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">10</span><span class="p">;</span>
+<span class="linenos"> 8</span>    <span class="n">char</span> <span class="n">c</span> <span class="o">=</span> <span class="s1">&#39;A&#39;</span><span class="p">;</span>
+<span class="linenos"> 9</span>    
+<span class="linenos">10</span>    <span class="nb">int</span> <span class="o">*</span><span class="n">ip</span> <span class="o">=</span> <span class="o">&amp;</span><span class="n">i</span><span class="p">;</span>
+<span class="linenos">11</span>    <span class="n">char</span> <span class="o">*</span><span class="n">cp</span> <span class="o">=</span> <span class="o">&amp;</span><span class="n">c</span><span class="p">;</span>
+<span class="linenos">12</span>
+<span class="linenos">13</span>    <span class="o">/*</span> <span class="n">demonstrates</span> <span class="n">the</span> <span class="n">difference</span> <span class="n">when</span> <span class="n">adding</span> <span class="mi">1</span> <span class="n">between</span> <span class="nb">int</span> <span class="ow">and</span> <span class="n">char</span> <span class="n">pointer</span> <span class="n">types</span> <span class="o">*/</span>
+<span class="linenos">14</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;i: initial address &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">ip</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;, incremented address &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">ip</span><span class="o">+</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>   <span class="o">/*</span> <span class="n">Note</span><span class="p">:</span> <span class="n">ip</span><span class="o">+</span><span class="mi">1</span> <span class="n">does</span> <span class="ow">not</span> <span class="n">point</span> <span class="n">to</span> <span class="n">valid</span> <span class="n">memory</span> <span class="n">location</span> <span class="o">*/</span>
+<span class="linenos">15</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;c: initial address &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">cp</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;, incremented address &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">cp</span><span class="o">+</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>   <span class="o">//</span> <span class="n">notice</span> <span class="n">how</span> <span class="n">C</span><span class="o">++</span> <span class="n">streams</span> <span class="n">assumes</span> <span class="n">char</span> <span class="o">*</span> <span class="ow">is</span> <span class="n">C</span><span class="o">-</span><span class="n">style</span> <span class="n">string</span><span class="o">.</span> 
+<span class="linenos">16</span>                                                                                            <span class="o">//</span> <span class="n">this</span> <span class="n">output</span> <span class="n">line</span> <span class="n">behavior</span> <span class="ow">is</span> <span class="n">undefined</span>
+<span class="linenos">17</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;c: initial address &quot;</span> <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="n">void</span> <span class="o">*</span><span class="p">)</span> <span class="n">cp</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;, incremented address &quot;</span> <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="n">void</span> <span class="o">*</span><span class="p">)</span> <span class="n">cp</span><span class="o">+</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>  <span class="o">//</span> <span class="n">cast</span> <span class="n">to</span> <span class="n">void</span> <span class="o">*</span> <span class="n">to</span> <span class="n">show</span> <span class="n">the</span> <span class="n">address</span>
+<span class="linenos">18</span>
+<span class="linenos">19</span>    <span class="nb">int</span> <span class="n">arr</span><span class="p">[</span><span class="mi">10</span><span class="p">]</span> <span class="o">=</span> <span class="p">{};</span> 
+<span class="linenos">20</span>    <span class="nb">int</span> <span class="o">*</span><span class="n">ptr</span> <span class="o">=</span> <span class="n">arr</span><span class="p">;</span>
+<span class="linenos">21</span>
+<span class="linenos">22</span>    <span class="n">ptr</span><span class="o">++</span><span class="p">;</span>        <span class="o">/*</span> <span class="n">this</span> <span class="n">now</span> <span class="n">points</span> <span class="n">to</span> <span class="n">arr</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*/</span>
+<span class="linenos">23</span>    <span class="o">*</span><span class="n">ptr</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+<span class="linenos">24</span>    
+<span class="linenos">25</span>    <span class="o">*</span><span class="p">(</span><span class="n">ptr</span><span class="o">+</span><span class="mi">5</span><span class="p">)</span> <span class="o">=</span> <span class="mi">6</span><span class="p">;</span>   <span class="o">/*</span> <span class="n">ptr</span> <span class="o">+</span> <span class="mi">5</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">arr</span><span class="p">[</span><span class="mi">6</span><span class="p">],</span> <span class="n">we</span> <span class="n">had</span> <span class="n">incremented</span> <span class="n">ptr</span> <span class="ow">in</span> <span class="n">line</span> <span class="mi">17</span> <span class="o">*/</span>
+<span class="linenos">26</span>    
+<span class="linenos">27</span>    <span class="n">ptr</span> <span class="o">=</span> <span class="o">&amp;</span><span class="n">arr</span><span class="p">[</span><span class="mi">9</span><span class="p">];</span>   <span class="o">/*</span> <span class="n">point</span> <span class="n">ptr</span> <span class="n">to</span> <span class="n">the</span> <span class="n">memory</span> <span class="n">address</span> <span class="n">of</span> <span class="n">the</span> <span class="n">last</span> <span class="n">element</span> <span class="o">*/</span>
+<span class="linenos">28</span>    <span class="o">*</span><span class="n">ptr</span> <span class="o">=</span> <span class="mi">9</span><span class="p">;</span>
+<span class="linenos">29</span>
+<span class="linenos">30</span>    <span class="o">--</span><span class="n">ptr</span><span class="p">;</span>     <span class="o">/*</span> <span class="n">ptr</span> <span class="n">now</span> <span class="n">points</span> <span class="n">to</span> <span class="n">arr</span><span class="p">[</span><span class="mi">8</span><span class="p">]</span> <span class="o">*/</span>
+<span class="linenos">31</span>    <span class="o">*</span><span class="n">ptr</span> <span class="o">=</span> <span class="mi">8</span><span class="p">;</span>
+<span class="linenos">32</span>
+<span class="linenos">33</span>    <span class="k">for</span> <span class="p">(</span><span class="nb">int</span> <span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="n">i</span><span class="o">&lt;</span><span class="mi">10</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+<span class="linenos">34</span>        <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">arr</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot; &quot;</span><span class="p">;</span>
+<span class="linenos">35</span>    <span class="p">}</span>
+<span class="linenos">36</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">37</span>
+<span class="linenos">38</span>
+<span class="linenos">39</span>    <span class="k">return</span> <span class="n">EXIT_SUCCESS</span><span class="p">;</span>
+<span class="linenos">40</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>One way to think about pointers and array indexing is that the array index <code class="docutils literal notranslate"><span class="pre">[]</span></code>is “syntactic sugar” for pointer arithmetic.  The formula to compute the index i of an array of type T, where ptr points to the array becomes:  addr(ptr + i) = addr(ptr) + (sizeof(T) + i)</p>
+</section>
+<section id="array-limitations">
+<h2><span class="section-number">14.4. </span>Array Limitations<a class="headerlink" href="#array-limitations" title="Link to this heading">#</a></h2>
+<p>Arrays have a number of limitations compared to just a simple type (e.g., an int).  These limitations also show the differences from Python’s lists.</p>
+<ol class="arabic simple">
+<li><p>We cannot assign one array to another.</p></li>
+<li><p>We cannot directly compare arrays.  We need to loop through the arrays and compare each element one by one.</p></li>
+<li><p>Arrays do not know their own size.  If the array has not decayed into a pointer, we can compute the size with the sizeof operators. However, the correct and safe thing to do is to track the number of elements in the array.</p></li>
+<li><p>Arrays do not provide automatic bounds checking.</p></li>
+</ol>
+</section>
+<section id="invalid-array-example">
+<h2><span class="section-number">14.5. </span>Invalid Array Example<a class="headerlink" href="#invalid-array-example" title="Link to this heading">#</a></h2>
+<p>While the following code does compile (although with warning messages), we cannot return the address of the array defined in the function <em>f</em>. Once the function exists, any space allocated to that frame on the stack is removed and can no longer be safely accessed. Either a segmentation fault will occur or an invalid value will be printed on line 11. This demonstrates a dangling pointer.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">bad</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 2</span><span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">bad</span> <span class="n">bad</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">bad</span>
+<span class="linenos"> 4</span><span class="c1">#include &lt;iostream&gt;</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="nb">int</span><span class="o">*</span> <span class="n">f</span><span class="p">(</span><span class="n">size_t</span> <span class="n">array_length</span><span class="p">)</span> <span class="p">{</span>
+<span class="linenos"> 7</span>    <span class="nb">int</span> <span class="n">a</span><span class="p">[</span><span class="n">array_length</span><span class="p">]</span> <span class="p">;</span>     <span class="o">/*</span> <span class="n">allocates</span> <span class="n">space</span> <span class="k">for</span> <span class="n">this</span> <span class="n">on</span> <span class="n">the</span> <span class="n">call</span> <span class="n">stack</span> <span class="o">*/</span>
+<span class="linenos"> 8</span>    <span class="k">return</span> <span class="n">a</span><span class="p">;</span>
+<span class="linenos"> 9</span><span class="p">}</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="nb">int</span> <span class="n">main</span><span class="p">(</span><span class="nb">int</span> <span class="n">argc</span><span class="p">,</span> <span class="n">char</span> <span class="o">*</span><span class="n">argv</span><span class="p">[])</span> <span class="p">{</span>
+<span class="linenos">12</span>    <span class="nb">int</span> <span class="o">*</span><span class="n">ptr</span> <span class="o">=</span> <span class="n">f</span><span class="p">(</span><span class="mi">5</span><span class="p">);</span>    <span class="o">/*</span> <span class="sa">f</span><span class="s1">&#39;s return value points to a memory address */</span>
+<span class="linenos">13</span>                        <span class="o">/*</span> <span class="n">that</span> <span class="n">has</span> <span class="n">been</span> <span class="n">deallocated</span> <span class="o">/</span> <span class="n">no</span> <span class="n">longer</span> <span class="n">exists</span> <span class="o">*/</span>
+<span class="linenos">14</span>
+<span class="linenos">15</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span>  <span class="o">&lt;&lt;</span> <span class="o">*</span><span class="n">ptr</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">16</span>
+<span class="linenos">17</span>    <span class="k">return</span> <span class="n">EXIT_SUCCESS</span><span class="p">;</span>
+<span class="linenos">18</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="c-11-standard-library-functions-begin-and-end">
+<h2><span class="section-number">14.6. </span>C++11 - Standard Library Functions: begin and end<a class="headerlink" href="#c-11-standard-library-functions-begin-and-end" title="Link to this heading">#</a></h2>
+<p>We can also use the built-in function, <code class="docutils literal notranslate"><span class="pre">sort</span></code>, available in the <code class="docutils literal notranslate"><span class="pre">algorithm</span> </code>include to sort arrays.  Note, that the array name needs to be passed here, not a pointer to the first element.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">sort</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 2</span><span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">sort</span> <span class="n">sort</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">sort</span>
+<span class="linenos"> 4</span><span class="c1">#include &lt;iostream&gt;</span>
+<span class="linenos"> 5</span><span class="c1">#include &lt;algorithm&gt;</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="nb">int</span> <span class="n">main</span><span class="p">(</span><span class="nb">int</span> <span class="n">argc</span><span class="p">,</span> <span class="n">char</span> <span class="o">*</span><span class="n">argv</span><span class="p">[])</span> <span class="p">{</span>
+<span class="linenos"> 8</span>    <span class="nb">int</span> <span class="n">numbers</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span> <span class="mi">4820</span><span class="p">,</span> <span class="mi">3130</span><span class="p">,</span> <span class="mi">3124</span><span class="p">,</span> <span class="mi">1992</span><span class="p">,</span> <span class="mi">1842</span> <span class="p">};</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span>    <span class="n">std</span><span class="p">::</span><span class="n">sort</span><span class="p">(</span><span class="n">std</span><span class="p">::</span><span class="n">begin</span><span class="p">(</span><span class="n">numbers</span><span class="p">),</span><span class="n">std</span><span class="p">::</span><span class="n">end</span><span class="p">(</span><span class="n">numbers</span><span class="p">));</span>  <span class="o">//</span> <span class="k">try</span> <span class="n">placing</span> <span class="s2">&quot;&amp;numbers[0]&quot;</span> <span class="k">as</span> <span class="n">the</span> <span class="n">argument</span> <span class="n">to</span> <span class="n">begin</span><span class="p">()</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span>    <span class="k">for</span> <span class="p">(</span><span class="nb">int</span> <span class="n">num</span><span class="p">:</span> <span class="n">numbers</span><span class="p">)</span> <span class="p">{</span>
+<span class="linenos">13</span>        <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">num</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">14</span>    <span class="p">}</span>
+<span class="linenos">15</span>
+<span class="linenos">16</span>    <span class="k">return</span> <span class="n">EXIT_SUCCESS</span><span class="p">;</span>
+<span class="linenos">17</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="c-20-convert-a-built-in-array-to-std-array">
+<h2><span class="section-number">14.7. </span>C++20 - Convert a Built-in Array to std::array<a class="headerlink" href="#c-20-convert-a-built-in-array-to-std-array" title="Link to this heading">#</a></h2>
+<p>Under C++20, we can easily convert a built-in array to std::array.  Note: To compile this example, use<code class="docutils literal notranslate"> <span class="pre">g++</span> <span class="pre">-std=c++20</span> <span class="pre">-o</span> <span class="pre">convert</span> <span class="pre">convert.cpp</span></code></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">convert</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 2</span><span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">convert</span> <span class="n">convert</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">convert</span>
+<span class="linenos"> 4</span><span class="c1">#include &lt;iostream&gt;</span>
+<span class="linenos"> 5</span><span class="c1">#include &lt;array&gt;</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="nb">int</span> <span class="n">main</span><span class="p">(</span><span class="nb">int</span> <span class="n">argc</span><span class="p">,</span> <span class="n">char</span> <span class="o">*</span><span class="n">argv</span><span class="p">[])</span> <span class="p">{</span> 
+<span class="linenos"> 8</span>    <span class="nb">int</span> <span class="n">numbers</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span> <span class="mi">4820</span><span class="p">,</span> <span class="mi">3130</span><span class="p">,</span> <span class="mi">3124</span><span class="p">,</span> <span class="mi">1992</span><span class="p">,</span> <span class="mi">1842</span> <span class="p">};</span>
+<span class="linenos"> 9</span>   
+<span class="linenos">10</span>    <span class="o">//</span> <span class="n">create</span> <span class="n">std</span><span class="p">::</span><span class="n">array</span> <span class="kn">from</span> <span class="nn">a</span> <span class="n">built</span><span class="o">-</span><span class="ow">in</span> <span class="n">array</span>
+<span class="linenos">11</span>    <span class="n">auto</span> <span class="n">array</span><span class="p">{</span><span class="n">std</span><span class="p">::</span><span class="n">to_array</span><span class="p">(</span><span class="n">numbers</span><span class="p">)};</span>
+<span class="linenos">12</span>
+<span class="linenos">13</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;array.size() = &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">array</span><span class="o">.</span><span class="n">size</span><span class="p">()</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">14</span>    <span class="k">for</span> <span class="p">(</span><span class="nb">int</span> <span class="n">num</span><span class="p">:</span> <span class="n">numbers</span><span class="p">)</span> <span class="p">{</span>
+<span class="linenos">15</span>        <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">num</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot; &quot;</span><span class="p">;</span>
+<span class="linenos">16</span>    <span class="p">}</span>
+<span class="linenos">17</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">18</span>
+<span class="linenos">19</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="c-20-use-span-to-pass-built-in-arrays">
+<h2><span class="section-number">14.8. </span>C++20 - Use Span to Pass Built-In Arrays<a class="headerlink" href="#c-20-use-span-to-pass-built-in-arrays" title="Link to this heading">#</a></h2>
+<p>The C++20 standard added a new type - <code class="docutils literal notranslate"><span class="pre">std::span</span></code> - that is a “non-owning” view over a contiguous sequence (or part of that sequence) and provides a way to safely access that data without owning or duplicating that data.  By non-owning, <code class="docutils literal notranslate"><span class="pre">std::span</span></code> does not manage the lifetime of the data that it point to - if the data is destroyed while a <code class="docutils literal notranslate"><span class="pre">std::span</span> </code>still references it, accessing the <code class="docutils literal notranslate"><span class="pre">std::span</span> </code>would lead to undefined behavior.  <code class="docutils literal notranslate"><span class="pre">std::span</span></code> by be using with any contiguous memory sequence such as <code class="docutils literal notranslate"><span class="pre">std::vector</span></code>, <code class="docutils literal notranslate"><span class="pre">std::array</span></code>, and built-in arrays.  <code class="docutils literal notranslate"><span class="pre">std::span</span></code> does provide bounds-checked access to the underlying data.  Essentially, <code class="docutils literal notranslate"><span class="pre">std::span</span> </code>is a lightweight container tracking a pointer to the data and the corresponding size of that data. <a class="reference external" href="https://en.cppreference.com/w/cpp/container/span">https://en.cppreference.com/w/cpp/container/span</a></p>
+<p>Note: To compile this example, use<code class="docutils literal notranslate"> <span class="pre">g++</span> <span class="pre">-std=c++20</span> <span class="pre">-o</span> <span class="pre">span</span> <span class="pre">span.cpp</span></code></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">span</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 2</span><span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">span</span> <span class="n">span</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">span</span>
+<span class="linenos"> 4</span><span class="c1">#include &lt;array&gt;</span>
+<span class="linenos"> 5</span><span class="c1">#include &lt;iostream&gt;</span>
+<span class="linenos"> 6</span><span class="c1">#include &lt;numeric&gt;</span>
+<span class="linenos"> 7</span><span class="c1">#include &lt;span&gt;</span>
+<span class="linenos"> 8</span><span class="c1">#include &lt;vector&gt;</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="o">//</span> <span class="n">passing</span> <span class="n">built</span><span class="o">-</span><span class="ow">in</span> <span class="n">array</span><span class="p">,</span> <span class="n">need</span> <span class="n">size</span> <span class="n">to</span> <span class="n">due</span> <span class="n">to</span> <span class="s2">&quot;decay&quot;</span>
+<span class="linenos">11</span><span class="n">void</span> <span class="n">displayArray</span><span class="p">(</span><span class="n">const</span> <span class="nb">int</span> <span class="n">items</span><span class="p">[],</span> <span class="n">size_t</span> <span class="n">size</span><span class="p">)</span> <span class="p">{</span>
+<span class="linenos">12</span>    <span class="k">for</span> <span class="p">(</span><span class="n">size_t</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">size</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+<span class="linenos">13</span>        <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">items</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot; &quot;</span><span class="p">;</span>
+<span class="linenos">14</span>    <span class="p">}</span>
+<span class="linenos">15</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">16</span><span class="p">}</span>
+<span class="linenos">17</span>
+<span class="linenos">18</span><span class="n">void</span> <span class="n">displaySpan</span><span class="p">(</span><span class="n">std</span><span class="p">::</span><span class="n">span</span><span class="o">&lt;</span><span class="n">const</span> <span class="nb">int</span><span class="o">&gt;</span> <span class="n">items</span><span class="p">)</span> <span class="p">{</span>
+<span class="linenos">19</span>    <span class="k">for</span> <span class="p">(</span><span class="n">const</span> <span class="n">auto</span><span class="o">&amp;</span> <span class="n">item</span> <span class="p">:</span> <span class="n">items</span><span class="p">)</span> <span class="p">{</span> <span class="o">//</span> <span class="n">spans</span> <span class="n">are</span> <span class="n">iterable</span>
+<span class="linenos">20</span>        <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">item</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot; &quot;</span><span class="p">;</span>
+<span class="linenos">21</span>    <span class="p">}</span>
+<span class="linenos">22</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">23</span><span class="p">}</span>
+<span class="linenos">24</span>
+<span class="linenos">25</span><span class="o">//</span> <span class="n">modify</span> <span class="n">elements</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">original</span> <span class="n">data</span> <span class="n">structure</span>
+<span class="linenos">26</span><span class="n">void</span> <span class="n">square</span><span class="p">(</span><span class="n">std</span><span class="p">::</span><span class="n">span</span><span class="o">&lt;</span><span class="nb">int</span><span class="o">&gt;</span> <span class="n">items</span><span class="p">)</span> <span class="p">{</span>
+<span class="linenos">27</span>    <span class="k">for</span> <span class="p">(</span><span class="nb">int</span><span class="o">&amp;</span> <span class="n">item</span> <span class="p">:</span> <span class="n">items</span><span class="p">)</span> <span class="p">{</span>
+<span class="linenos">28</span>        <span class="n">item</span> <span class="o">*=</span> <span class="n">item</span><span class="p">;</span>
+<span class="linenos">29</span>    <span class="p">}</span>
+<span class="linenos">30</span><span class="p">}</span>
+<span class="linenos">31</span>
+<span class="linenos">32</span><span class="nb">int</span> <span class="n">main</span><span class="p">()</span> <span class="p">{</span>
+<span class="linenos">33</span>    <span class="nb">int</span> <span class="n">value_array</span><span class="p">[]</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">};</span>
+<span class="linenos">34</span>    <span class="n">std</span><span class="p">::</span><span class="n">array</span> <span class="n">value_stdarray</span><span class="p">{</span><span class="mi">11</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">13</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">15</span><span class="p">};</span>
+<span class="linenos">35</span>    <span class="n">std</span><span class="p">::</span><span class="n">vector</span> <span class="n">value_vector</span><span class="p">{</span><span class="mi">101</span><span class="p">,</span> <span class="mi">102</span><span class="p">,</span> <span class="mi">103</span><span class="p">,</span> <span class="mi">104</span><span class="p">,</span> <span class="mi">105</span><span class="p">};</span>
+<span class="linenos">36</span>
+<span class="linenos">37</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;value_array via displayArray: &quot;</span><span class="p">;</span>
+<span class="linenos">38</span>    <span class="n">displayArray</span><span class="p">(</span><span class="n">value_array</span><span class="p">,</span> <span class="mi">4</span><span class="p">);</span>
+<span class="linenos">39</span>
+<span class="linenos">40</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;values_array via displaySpan: &quot;</span><span class="p">;</span>
+<span class="linenos">41</span>    <span class="n">displaySpan</span><span class="p">(</span><span class="n">value_array</span><span class="p">);</span> <span class="o">//</span> <span class="n">notice</span> <span class="n">how</span> <span class="n">the</span> <span class="n">complile</span> <span class="n">automatically</span> <span class="n">creates</span> <span class="n">the</span> <span class="n">span</span>
+<span class="linenos">42</span>
+<span class="linenos">43</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;value_stdarray via displaySpan: &quot;</span><span class="p">;</span>
+<span class="linenos">44</span>    <span class="n">displaySpan</span><span class="p">(</span><span class="n">value_stdarray</span><span class="p">);</span>
+<span class="linenos">45</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;value_vector via displaySpan: &quot;</span><span class="p">;</span>
+<span class="linenos">46</span>    <span class="n">displaySpan</span><span class="p">(</span><span class="n">value_vector</span><span class="p">);</span>
+<span class="linenos">47</span>
+<span class="linenos">48</span>    <span class="o">//</span> <span class="n">Show</span> <span class="n">that</span> <span class="n">passing</span> <span class="n">a</span> <span class="n">span</span> <span class="n">still</span> <span class="n">refers</span> <span class="n">to</span> <span class="n">the</span> <span class="n">underlying</span> <span class="n">data</span> <span class="p">(</span><span class="n">a</span> <span class="n">view</span> <span class="n">into</span> <span class="n">it</span><span class="p">)</span>
+<span class="linenos">49</span>    <span class="n">square</span><span class="p">(</span><span class="n">value_array</span><span class="p">);</span>
+<span class="linenos">50</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;value_array after squaring each element: &quot;</span><span class="p">;</span>
+<span class="linenos">51</span>    <span class="n">displaySpan</span><span class="p">(</span><span class="n">value_array</span><span class="p">);</span>
+<span class="linenos">52</span>
+<span class="linenos">53</span>    <span class="o">//</span> <span class="n">create</span> <span class="n">a</span> <span class="n">span</span> <span class="nb">object</span> <span class="n">directly</span><span class="p">,</span> <span class="n">use</span> <span class="n">some</span> <span class="n">of</span> <span class="n">the</span> <span class="n">methods</span> <span class="ow">in</span> <span class="n">span</span><span class="p">:</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">en</span><span class="o">.</span><span class="n">cppreference</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">w</span><span class="o">/</span><span class="n">cpp</span><span class="o">/</span><span class="n">container</span><span class="o">/</span><span class="n">span</span>
+<span class="linenos">54</span>    <span class="n">std</span><span class="p">::</span><span class="n">span</span> <span class="n">mySpan</span><span class="p">{</span><span class="n">value_array</span><span class="p">};</span> <span class="o">//</span> <span class="n">span</span><span class="o">&lt;</span><span class="nb">int</span><span class="o">&gt;</span>
+<span class="linenos">55</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;mySpan&#39;s first element: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">mySpan</span><span class="o">.</span><span class="n">front</span><span class="p">()</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">mySpan&#39;s last element: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">mySpan</span><span class="o">.</span><span class="n">back</span><span class="p">()</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">56</span>
+<span class="linenos">57</span>    <span class="o">//</span> <span class="n">access</span> <span class="n">a</span> <span class="n">span</span> <span class="n">element</span> <span class="n">via</span> <span class="p">[]</span>
+<span class="linenos">58</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;The element at index 2 is: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">mySpan</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">59</span>
+<span class="linenos">60</span>    <span class="o">//</span> <span class="n">spans</span> <span class="n">can</span> <span class="n">be</span> <span class="n">used</span> <span class="k">with</span> <span class="n">standard</span> <span class="n">library</span> <span class="n">algorithms</span> 
+<span class="linenos">61</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Sum mySpan: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">accumulate</span><span class="p">(</span><span class="n">std</span><span class="p">::</span><span class="n">begin</span><span class="p">(</span><span class="n">mySpan</span><span class="p">),</span> <span class="n">std</span><span class="p">::</span><span class="n">end</span><span class="p">(</span><span class="n">mySpan</span><span class="p">),</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">62</span>
+<span class="linenos">63</span>    <span class="o">//</span> <span class="n">Create</span> <span class="n">subviews</span> <span class="n">of</span> <span class="n">a</span> <span class="n">container</span>
+<span class="linenos">64</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;First three elements of mySpan: &quot;</span><span class="p">;</span>
+<span class="linenos">65</span>    <span class="n">displaySpan</span><span class="p">(</span><span class="n">mySpan</span><span class="o">.</span><span class="n">first</span><span class="p">(</span><span class="mi">3</span><span class="p">));</span>
+<span class="linenos">66</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Last three elements of mySpan: &quot;</span><span class="p">;</span>
+<span class="linenos">67</span>    <span class="n">displaySpan</span><span class="p">(</span><span class="n">mySpan</span><span class="o">.</span><span class="n">last</span><span class="p">(</span><span class="mi">3</span><span class="p">));</span>
+<span class="linenos">68</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Middle three elements of mySpan: &quot;</span><span class="p">;</span>
+<span class="linenos">69</span>    <span class="n">displaySpan</span><span class="p">(</span><span class="n">mySpan</span><span class="o">.</span><span class="n">subspan</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">));</span>
+<span class="linenos">70</span>
+<span class="linenos">71</span>    <span class="n">square</span><span class="p">(</span><span class="n">mySpan</span><span class="o">.</span><span class="n">subspan</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">));</span> <span class="o">//</span> <span class="n">change</span> <span class="n">subview</span><span class="s1">&#39;s contents.</span>
+<span class="linenos">72</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;value_array after modify subspan: &quot;</span><span class="p">;</span>
+<span class="linenos">73</span>    <span class="n">displaySpan</span><span class="p">(</span><span class="n">value_array</span><span class="p">);</span> 
+<span class="linenos">74</span><span class="p">}</span>
+<span class="linenos">75</span><span class="o">//</span> <span class="n">Note</span><span class="p">:</span> <span class="n">Adapted</span> <span class="kn">from</span> <span class="nn">C</span><span class="o">++</span><span class="mi">20</span><span class="p">:</span> <span class="n">How</span> <span class="n">to</span> <span class="n">Program</span> <span class="n">by</span> <span class="n">Deitel</span> <span class="ow">and</span> <span class="n">Deitel</span><span class="o">.</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="c-style-strings">
+<h2><span class="section-number">14.9. </span>C-Style Strings<a class="headerlink" href="#c-style-strings" title="Link to this heading">#</a></h2>
+<p>A C-style string is an array of charaters terminated by a null character <code class="docutils literal notranslate"><span class="pre">'\0'</span></code>, which signifies the end of the string.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="kt">char</span><span class="w"> </span><span class="n">message</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Hello!&quot;</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>In the above example, <code class="docutils literal notranslate"><span class="pre">message</span></code> is an array of 7 characters - the six visible characters plus the terminating null character.  Note that we could have manually initialized each element of the array:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="kt">char</span><span class="w"> </span><span class="n">message</span><span class="p">[</span><span class="mi">7</span><span class="p">];</span>
+<span class="n">message</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">&#39;H&#39;</span><span class="p">;</span>
+<span class="n">message</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">&#39;e&#39;</span><span class="p">;</span>
+<span class="n">message</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">&#39;l&#39;</span><span class="p">;</span>
+<span class="n">message</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">&#39;l&#39;</span><span class="p">;</span>
+<span class="n">message</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">&#39;o&#39;</span><span class="p">;</span>
+<span class="n">message</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">&#39;!&#39;</span><span class="p">;</span>
+<span class="n">message</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">&#39;\0&#39;</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="cstring">
+<h2><span class="section-number">14.10. </span>&lt;cstring&gt;<a class="headerlink" href="#cstring" title="Link to this heading">#</a></h2>
+<p>The header <code class="docutils literal notranslate"><span class="pre">&lt;cstring&gt;</span></code> provides several functions to examine and manipulate C-style strings.</p>
+<section id="strlen">
+<h3><span class="section-number">14.10.1. </span>strlen()<a class="headerlink" href="#strlen" title="Link to this heading">#</a></h3>
+<p>Returns the length of a string, not including the null terminator.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstring&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">str</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Hello&quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">strlen</span><span class="p">(</span><span class="n">str</span><span class="p">);</span><span class="w">  </span><span class="c1">// Outputs: 5</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="strpy">
+<h3><span class="section-number">14.10.2. </span>strpy()<a class="headerlink" href="#strpy" title="Link to this heading">#</a></h3>
+<p>Copies a string</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="kt">char</span><span class="w"> </span><span class="n">source</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;World&quot;</span><span class="p">;</span>
+<span class="kt">char</span><span class="w"> </span><span class="n">destination</span><span class="p">[</span><span class="mi">6</span><span class="p">];</span>
+<span class="n">strcpy</span><span class="p">(</span><span class="n">destination</span><span class="p">,</span><span class="w"> </span><span class="n">source</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="strcat">
+<h3><span class="section-number">14.10.3. </span>strcat()<a class="headerlink" href="#strcat" title="Link to this heading">#</a></h3>
+<p>Concatenates (appends) one string to another. When using strcat(), the destination string must have enough space to accommodate the concatenated result.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="kt">char</span><span class="w"> </span><span class="n">hello</span><span class="p">[</span><span class="mi">12</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Hello &quot;</span><span class="p">;</span><span class="w">  </span><span class="c1">// 6 characters + 6 more for &quot;World&quot; and the null terminator</span>
+<span class="kt">char</span><span class="w"> </span><span class="n">world</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;World&quot;</span><span class="p">;</span>
+<span class="n">strcat</span><span class="p">(</span><span class="n">hello</span><span class="p">,</span><span class="w"> </span><span class="n">world</span><span class="p">);</span><span class="w">  </span><span class="c1">// hello now contains &quot;Hello World&quot;</span>
+</pre></div>
+</div>
+<p>__Note: __<code class="docutils literal notranslate"><span class="pre">strcpy()</span></code> and <code class="docutils literal notranslate"><span class="pre">strcat()</span> </code>as presented are problematic to use - especially as the destination must have sufficient room to store the resulting string.  Using <code class="docutils literal notranslate"><span class="pre">strncpy()</span></code> and <code class="docutils literal notranslate"><span class="pre">strncat()</span></code> are alternatives, but not risk-free (e.g., <code class="docutils literal notranslate"><span class="pre">strncpy()</span></code> can leave a string without a null terminator.)</p>
+</section>
+<section id="others">
+<h3><span class="section-number">14.10.4. </span>Others<a class="headerlink" href="#others" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">strcmp()</span></code>: Compare two strings.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">strchr()</span></code>: Find first occurrence of a character.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">strstr()</span></code>: Find first occurrence of a substring.</p></li>
+</ul>
+<p>See <a class="reference external" href="https://en.cppreference.com/w/cpp/header/cstring">https://en.cppreference.com/w/cpp/header/cstring</a></p>
+</section>
+</section>
+<section id="converting-to-and-from-std-string">
+<h2><span class="section-number">14.11. </span>Converting to and from std::string<a class="headerlink" href="#converting-to-and-from-std-string" title="Link to this heading">#</a></h2>
+<p>With C++, you can easily convert between both styles of strings.</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="kt">char</span><span class="w"> </span><span class="n">cstr</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Hello&quot;</span><span class="p">;</span>
+<span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">cppstr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cstr</span><span class="p">;</span><span class="w">   </span><span class="c1">// Convert to std::string</span>
+
+<span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">backToC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cppstr</span><span class="p">.</span><span class="n">c_str</span><span class="p">();</span><span class="w">  </span><span class="c1">// Convert back to C-style string</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">backToC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cppstr</span><span class="p">.</span><span class="n">data</span><span class="p">();</span><span class="w">   </span><span class="c1">// Convert back to C-style string.  Requires C++11 or greater. Prior versions did not include null terminator</span>
+</pre></div>
+</div>
+</section>
+<section id="iteration-with-pointers">
+<h2><span class="section-number">14.12. </span>Iteration with Pointers<a class="headerlink" href="#iteration-with-pointers" title="Link to this heading">#</a></h2>
+<p>One of interesting things that you can do with C-style strings is to iterate over them with pointers.  As you perform pointer arithmetic, the pointer can “start at” different points in the string.</p>
+<p>In the following code block, we create a C-style string <code class="docutils literal notranslate"><span class="pre">greeting</span></code>. A char pointer, <code class="docutils literal notranslate"><span class="pre">p</span></code>, is then initialized to point to the start of the string.  The <code class="docutils literal notranslate"><span class="pre">while</span></code> loop then iterates through the string until it reaches the null terminator. Within the loop, we print out the current character, the string as it points, and then the memory address that p contains.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">iterate</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 2</span><span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">iterate</span> <span class="n">iterate</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">iterate</span>
+<span class="linenos"> 4</span><span class="c1">#include &lt;iostream&gt;</span>
+<span class="linenos"> 5</span><span class="c1">#include &lt;iomanip&gt;</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="nb">int</span> <span class="n">main</span><span class="p">()</span> <span class="p">{</span>
+<span class="linenos"> 8</span>    <span class="n">char</span> <span class="n">greeting</span><span class="p">[]</span> <span class="o">=</span> <span class="s2">&quot;Hello, World!&quot;</span><span class="p">;</span>
+<span class="linenos"> 9</span>    <span class="n">char</span><span class="o">*</span> <span class="n">p</span> <span class="o">=</span> <span class="n">greeting</span><span class="p">;</span>  <span class="o">//</span> <span class="n">Pointer</span> <span class="n">initialized</span> <span class="n">to</span> <span class="n">the</span> <span class="n">start</span> <span class="n">of</span> <span class="n">the</span> <span class="n">string</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span>    <span class="k">while</span> <span class="p">(</span><span class="o">*</span><span class="n">p</span> <span class="o">!=</span> <span class="s1">&#39;</span><span class="se">\0</span><span class="s1">&#39;</span><span class="p">)</span> <span class="p">{</span>
+<span class="linenos">12</span>        <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="o">*</span><span class="n">p</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">setw</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">left</span> <span class="o">&lt;&lt;</span> <span class="n">p</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot; address: &quot;</span> <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="n">void</span> <span class="o">*</span><span class="p">)</span> <span class="n">p</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">13</span>        <span class="n">p</span><span class="o">++</span><span class="p">;</span>
+<span class="linenos">14</span>    <span class="p">}</span>
+<span class="linenos">15</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">16</span>
+<span class="linenos">17</span>    <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+<span class="linenos">18</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="advantages-of-using-pointers-with-c-style-strings">
+<h3><span class="section-number">14.12.1. </span>Advantages of Using Pointers with C-Style Strings<a class="headerlink" href="#advantages-of-using-pointers-with-c-style-strings" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Efficiency: Direct memory access through pointers can be more efficient than array indexing because no additional arithmetic (like base address addition) is involved.</p></li>
+<li><p>Flexibility: Pointers provide a flexible way to work with substrings. You can easily move the pointer to a desired position within the string and start operations from there. This is particularly useful in string parsing tasks.</p></li>
+<li><p>Interoperability: Many C and C++ libraries/APIs use pointer-based access to C-style strings, so being comfortable with this approach allows for smoother integration with such libraries.</p></li>
+<li><p>Dynamic Memory: If the C-style string is allocated dynamically (using malloc<code class="docutils literal notranslate"> <span class="pre">in</span> <span class="pre">C</span> <span class="pre">or</span> <span class="pre">new</span></code> in C++), pointers are essential for accessing the string.</p></li>
+<li><p>Advanced Operations: Pointers can be used to implement more advanced operations, like reversing a string in-place, or performing other in-memory manipulations directly.</p></li>
+</ol>
+</section>
+</section>
+<section id="risks-with-c-style-strings">
+<h2><span class="section-number">14.13. </span>Risks with C-Style Strings<a class="headerlink" href="#risks-with-c-style-strings" title="Link to this heading">#</a></h2>
+<p>C-Style strings have been extremely problematic - especially as it’s easy to have buffer overflow situations where a program writes past the allocated array and into adjacent memory or missing null terminators, which leds to undefined behavior.  <a class="reference external" href="https://en.wikipedia.org/wiki/Buffer_overflow">Wikipedia: Buffer Overflow</a>.  Whenever possible you should prefer using std::string in C++ - both safer and more versatile.  If you do have to use C-style strings, be wary of buffer sizes and always ensure null termination.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./3-CPlusCPlus/14-Built-InArrays"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../13-Pointers/13-Pointers.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">13. </span>Pointers</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../15-MemoryManagement/15-MemoryManagement.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">15. </span>Memory Management</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#declaring-and-initializing-arrays">14.1. Declaring and Initializing Arrays</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-arrays">14.2. Using Arrays</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arrays-and-pointers">14.3. Arrays and Pointers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#array-limitations">14.4. Array Limitations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#invalid-array-example">14.5. Invalid Array Example</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-11-standard-library-functions-begin-and-end">14.6. C++11 - Standard Library Functions: begin and end</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-20-convert-a-built-in-array-to-std-array">14.7. C++20 - Convert a Built-in Array to std::array</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-20-use-span-to-pass-built-in-arrays">14.8. C++20 - Use Span to Pass Built-In Arrays</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#c-style-strings">14.9. C-Style Strings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cstring">14.10. &lt;cstring&gt;</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#strlen">14.10.1. strlen()</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#strpy">14.10.2. strpy()</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#strcat">14.10.3. strcat()</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#others">14.10.4. Others</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#converting-to-and-from-std-string">14.11. Converting to and from std::string</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iteration-with-pointers">14.12. Iteration with Pointers</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#advantages-of-using-pointers-with-c-style-strings">14.12.1. Advantages of Using Pointers with C-Style Strings</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#risks-with-c-style-strings">14.13. Risks with C-Style Strings</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By FinTech Course Staff
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>
+License: <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/'>CC BY-NC-SA 4.0</a>
+</p>
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=8d27b9dea8ad943066ae"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=8d27b9dea8ad943066ae"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
