@@ -468,7 +468,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generalize-your-steps">2.3. Generalize your Steps</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#test-your-steps">2.4. Test your Steps</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#steps-5-7-convert-to-code">2.5. Steps 5-7, Convert to Code</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ipo-chart">2.6. IPO Chart</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ipot-chart">2.6. IPOT Chart</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-llm-prompts">2.7. Suggested LLM Prompts</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">2.8. Summary</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">2.9. Review Questions</a></li>
@@ -532,7 +532,7 @@ document.write(`
 <p>In Step Four, we then manually perform the steps to ensure we have a correct, working algorithm. We test these steps by varying the inputs to see how our algorithm reacts and whether it will produce the expected output.  This example is relatively straightforward, but in more complex situations, we will want to have at least some assurance that our approach is sound.</p>
 <p>We also need to consider potential error conditions. What happens if we enter an empty URL or date?  What if the URL does not exist in the Wayback Machine?  What happens if the date is in the wrong format? How does the program behave if our network connection is down?</p>
 <p>These types of tests are considered <em>corner cases</em>, where the algorithm’s (system’s) behavior may be unexpected due to extreme or missing values. As another example, consider the traveling salesperson problem from the previous notebook.  What happens if no cities are passed into the algorithm? One? A hundred? The “extreme” value of one hundred may cause the algorithm to appear as it will never produce a solution due to the amount of possibilities being considered. You may need to write specific steps to handle corner cases.</p>
-<p>For all but the most straightforward situations, it is impossible to determine how many test cases are required: tests can demonstrate that defects exist but cannot prove that no defects exist.  Such proof requires formal verification using models and logical reasoning.  Hardware manufacturers are probably the leading users of formal verification in industry, but widespread use among software developers is practically nonexistent. As we discuss testing in later notebooks,  we will look at different ways to quantify the appropriate amount of testing required.</p>
+<p>For all but the most straightforward situations, it is impossible to determine how many test cases are required: tests can demonstrate that defects exist but cannot prove that no defects exist.  Such proof requires formal verification using models and logical reasoning.  Hardware manufacturers are probably the leading users of formal verification in industry, but widespread use among software developers is practically nonexistent. As we discuss testing in later notebooks,  we will look at different ways to determine the appropriate test cases.</p>
 <p>Side Note: One of the fundamental questions within Computer Science has been to prove if an arbitrary program will halt for a given input. This problem, known as the <a class="reference external" href="https://en.wikipedia.org/wiki/Halting_problem">Halting Problem</a>, has been used to show other problems are equivalent to it and hence unsolvable.  Proving the absence of all defects is one such problem.</p>
 <p>The goal of these first four steps is to have performed sufficient planning to minimize and eliminate issues before we convert our steps into computer code and test that code.  This plan is referred to as “design”.  Our “requirement” was to develop a routine to search the Wayback Machine for a particular URL and date, and then to open a web browser with the closest URL available in the archive.</p>
 <p>From a documentation perspective, the expected outcome of the first four steps should contain:</p>
@@ -557,18 +557,23 @@ document.write(`
 <p>In Step 6, we test the program to see if it works.  If all of our tests pass, we are complete. However, if we find issues, we need to debug our program (Step 7) to discover those issues, which we will correct by circling back to Step 5.</p>
 <p>As you increase your coding skills, much of this process will become second nature, and you can minimize/combine steps. However, you should always spend an appropriate amount of time planning out your solution. This can just be a few scribbles or notes for more straightforward problems.  For more complex problems and large systems, you will spend a substantial amount of time researching the best approach and then documenting that approach.</p>
 </section>
-<section id="ipo-chart">
-<h2><span class="section-number">2.6. </span>IPO Chart<a class="headerlink" href="#ipo-chart" title="Link to this heading">#</a></h2>
-<p>One way to document our algorithms is to an IPO Chart.  The acronym stands for input, processing, and output of an algorithm.  These elements can either form  section headers within a document or columns within a table:</p>
+<section id="ipot-chart">
+<h2><span class="section-number">2.6. </span>IPOT Chart<a class="headerlink" href="#ipot-chart" title="Link to this heading">#</a></h2>
+<p>One way to document our algorithms is to an IPOT Chart.  The acronym stands for input, processing, output, and testing of an algorithm.  These elements can either form  section headers within a document or as a table:</p>
 <table style='border: 1px solid;'>
     <tr><td colspan=3 style='border: 1px solid; text-align: left; background-color: #deefff;'><b>Algorithm Name</b></td></tr>
-    <tr><td style='border: 1px solid; text-align: left;'>Input</td>
-        <td style='border: 1px solid; text-align: left;'>Processing</td>
-        <td style='border: 1px solid; text-align: left;'>Output</td></tr>
+    <tr><td style='border: 1px solid; text-align: left;'><i>Input<i></td>
+        <td style='border: 1px solid; text-align: left;'><i>Processing<i></td>
+        <td style='border: 1px solid; text-align: left;'><i>Output<i></td></tr>
     <tr><td style='border: 1px solid; text-align: left; background-color: #fff;'>List inputs<br>List other known values</td>
         <td style='border: 1px solid; text-align: left; background-color: #fff;'>Processing steps (pseudocode) in order</td>
-        <td style='border: 1px solid; text-align: left; background-color: #fff;'>Output/results of the processing<br>(including any messages/formatting required)</td></tr> 
-</table></section>
+        <td style='border: 1px solid; text-align: left; background-color: #fff;'>Output/results of the processing<br>(including any messages/formatting required)</td></tr>
+    <tr><td colspan=3 style='border: 1px solid; text-align: left; '><i>Test Cases</i><br>Input and expected output(result) combinations validating the algorithm</td></tr> 
+</table>
+<p>The test cases form a foundation for our algorithm by ensuring the algorithm’s behavior is fully documented and how the
+algorithm behaves under different conditions. Test cases serve as concrete examples that help programmers understand the algorithm’s
+functionality.</p>
+</section>
 <section id="suggested-llm-prompts">
 <h2><span class="section-number">2.7. </span>Suggested LLM Prompts<a class="headerlink" href="#suggested-llm-prompts" title="Link to this heading">#</a></h2>
 <ul class="simple">
@@ -586,12 +591,13 @@ document.write(`
 <li><p>decisions as to which series of steps to execute.</p></li>
 </ul>
 <p>As we document our algorithms, we should include the following elements:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Algorithm</span> <span class="n">Name</span>
-<span class="n">Inputs</span>
-<span class="n">Outputs</span>
-<span class="n">Pseudocode</span> <span class="p">(</span><span class="n">description</span> <span class="n">of</span> <span class="n">the</span> <span class="n">steps</span> <span class="n">to</span> <span class="n">solve</span> <span class="n">the</span> <span class="n">problem</span><span class="p">)</span>
-</pre></div>
-</div>
+<ul class="simple">
+<li><p>Algorithm Name</p></li>
+<li><p>Inputs</p></li>
+<li><p>Outputs</p></li>
+<li><p>Pseudocode (description of the steps to solve the problem)</p></li>
+<li><p>Test cases (inputs and expected behavior/output)</p></li>
+</ul>
 <p><img alt="" src="../_images/prob_algo_prog.png" /></p>
 </section>
 <section id="review-questions">
@@ -600,7 +606,8 @@ document.write(`
 <li><p>Describe the steps outlined in “The Seven Steps” approach for creating algorithms. How does this method facilitate problem-solving in computer programming?</p></li>
 <li><p>How does Step Three in “The Seven Steps” involve generalizing the solution to a problem? Provide an example of how this step can lead to more versatile algorithms.</p></li>
 <li><p>What is the importance of testing algorithms, as mentioned in Step Four? How do corner cases contribute to testing the robustness of an algorithm?</p></li>
-<li><p>What is an IPO Chart, and how does it aid in documenting algorithms?  Create a generalized version for the travelling saleperson problem listed in the previous notebook.</p></li>
+<li><p>What is an IPOT Chart, and how does it aid in documenting algorithms?  Create a generalized version for the travelling saleperson problem listed in the previous notebook.</p></li>
+<li><p>Why do we need to explicitly document the steps in an algorithm?  Create an IPOT chart for making a bowl of cereal.</p></li>
 <li><p>What is an algorithm?</p>
 <ol type="a">
   <li>A clear set of steps to solve any instance of a particular class of problems.</li>
@@ -713,7 +720,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generalize-your-steps">2.3. Generalize your Steps</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#test-your-steps">2.4. Test your Steps</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#steps-5-7-convert-to-code">2.5. Steps 5-7, Convert to Code</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ipo-chart">2.6. IPO Chart</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ipot-chart">2.6. IPOT Chart</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-llm-prompts">2.7. Suggested LLM Prompts</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">2.8. Summary</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">2.9. Review Questions</a></li>

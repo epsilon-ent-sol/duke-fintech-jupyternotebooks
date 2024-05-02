@@ -32,9 +32,9 @@
    - **Maximum or minimum input values**: How does the algorithm behave when presented with the largest or smallest possible input values?
 
 
-4. *What is an IPO Chart, and how does it aid in documenting algorithms?  Create a generalized version for the travelling saleperson problem listed in the previous notebook.*
+4. *What is an IPOT Chart, and how does it aid in documenting algorithms?  Create a generalized version for the travelling saleperson problem listed in the previous notebook.*
 
-   An IPO chart, short for Input-Process-Output chart, is a representation used to document algorithms breaking an algorithm down into those three main components.
+   An IPOT chart, short for Input-Process-Output-Testing chart, is a representation used to document algorithms breaking an algorithm down into those components.
 
    For the problem: (time required to check all permutations)
    - **inputs**: number of cities, number of tries per seconds
@@ -43,22 +43,57 @@
      2. Divide that number by the number of tries per second
      3. Convert the number of seconds to days
    - **outputs**: number of days to check all permutations of visiting the cities
+   - **tests**:
+     - 20 cities, 20,158 days
+     - 0 cities, 0 days
+     - -1 cities, invalid (factorial is not defined for negative numbers)
+     - a large number to look at what happens when the output can not be shown would also be useful.
 
-5. *What is an algorithm?*
+5. *Why do we need to explicitly document the steps in an algorithm?  Create an IPOT chart for making a bowl of cereal.*
+   Computers cannot infer activities. They follow directions precisely.
+
+   - **inputs**: cereal, milk, bowl
+   - **processing**: 
+     1. Prepare Work Surface: Ensure a clean and dry surface area to work on.
+     2. Open cereal box: Use hands to open the cereal box by lifting or tearing the top flap.
+     3. Retrieve bowl: Reach for a clean bowl from the designated storage area.
+     4. Pour cereal into bowl:
+        a. Hold the opened cereal box over the bowl.
+        b. Gently tilt the box to pour the desired amount of cereal into the bowl.
+        c. Stop pouring when the desired portion is reached.
+     5. Close cereal box: Seal the cereal box by folding or securing the top flap.
+     6. Retrieve milk container: Reach for the milk container from the designated storage area.
+     7. Open milk container: Use hands to twist or lift the lid of the milk container.
+     8. Pour milk into bowl:
+
+        1. Hold the opened milk container over the bowl containing cereal.
+        2. Gently tilt the container to pour the desired amount of milk over the cereal.
+        3. Stop pouring when the desired amount is reached.
+     9. Close milk container: Securely close the lid of the milk container by twisting or sealing it.
+   - **outputs**: number of days to check all permutations of visiting the cities
+   - **tests**:
+     - missing ingredients, unable to proceed
+     - some milk, will need to make a smaller bowl of cereal
+     - proper sizing of cereal, milk, and bowl -> the perfect breakfast
+     - some cereal, use smaller amounts of milk
+     - small bowl - use less cereal and milk
+
+
+6. *What is an algorithm?*
   
    A clear set of steps to solve any instance of a particular class of problems. A key part of programming is developing unique algorithms to 
    solve problems as well as figuring out when to use existing algorithms to aid in those solutions.
 
-6. *If you are unable to complete Step 1 of the Seven Steps, which of the following could be a viable path forward?*
+7. *If you are unable to complete Step 1 of the Seven Steps, which of the following could be a viable path forward?*
    
    Gain more domain knowledge for the particular problem's domain. You can also look to get help from others - whether it's fellow students, co-workers, or people
    on the internet, but recognize the difference between doing the work for you versus helping you overcome a barrier.
 
-7. *What are parameters?*
+8. *What are parameters?*
 
     Symbolic placeholders in an algorithm for the values that specify what particular instance of the problem is being solved. For the travelling salesperson person problem,
     this could be a different number of cities to visit and the number of tries per second.
    
-8. *What are corner cases?*
+9. *What are corner cases?*
 
    Combinations of parameter values that require special handling. For the travelling salesperson person problem, this could be setting the number of cities to 0,1, or a very large number.
