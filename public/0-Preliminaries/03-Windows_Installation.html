@@ -629,24 +629,16 @@ environment.</p>
 </div>
 <p>These commands first update the list of available software for Ubuntu. Next, we update the currently installed software to the latest versions.  Finally, we install a utility that we can use to retrieve the username of the user logged into the primary Windows environment.</p>
 <p>You will need to utilize the WSL password from step 6.</p>
-</li>
-</ol>
 <div class="admonition hint">
 <p class="admonition-title">Hint</p>
 <p>To reach your Windows C: drive from within the WSL environment, use <code class="docutils literal notranslate"><span class="pre">/mnt/c/</span></code> as the start of the directory path.</p>
 </div>
-<ol class="arabic simple" start="9">
-<li><p>Next, we must install Python 3.12 in your Ubuntu environment. From the console (i.e., the WSL / Ubuntu window), execute the followingcommands:</p></li>
-</ol>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sudo</span> <span class="n">apt</span> <span class="n">install</span> <span class="n">software</span><span class="o">-</span><span class="n">properties</span><span class="o">-</span><span class="n">common</span> <span class="o">-</span><span class="n">y</span>
-<span class="n">sudo</span> <span class="n">add</span><span class="o">-</span><span class="n">apt</span><span class="o">-</span><span class="n">repository</span> <span class="n">ppa</span><span class="p">:</span><span class="n">deadsnakes</span><span class="o">/</span><span class="n">ppa</span> <span class="o">-</span><span class="n">y</span>
-<span class="n">sudo</span> <span class="n">apt</span> <span class="n">install</span> <span class="n">python3</span><span class="mf">.12</span> <span class="n">python3</span><span class="mf">.12</span><span class="o">-</span><span class="n">full</span> <span class="o">-</span><span class="n">y</span>
+</li>
+<li><p>While Ubuntu 24.04 does contain Python 3.12, some of the components are not installed. The following line installs all of the Python 3.12 components.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sudo</span> <span class="n">apt</span> <span class="n">install</span> <span class="n">python3</span><span class="mf">.12</span> <span class="n">python3</span><span class="mf">.12</span><span class="o">-</span><span class="n">full</span> <span class="o">-</span><span class="n">y</span>
 </pre></div>
 </div>
-<blockquote>
-<div><p>The first line installs new commands that makes it easier to manage different software repositories. The second line installs a <a class="reference external" href="https://askubuntu.com/questions/1398568/installing-python-who-is-deadsnakes-and-why-should-i-trust-them">popular repository</a> for Python versions packaged for Ubuntu: <a class="reference external" href="https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa">https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa</a>. This repository has the latest versions of Python available unlike those directly available in the standard Ubuntu repositories. The final line actually performs the Python 3.12 install.</p>
-</div></blockquote>
-<ol class="arabic" start="10">
+</li>
 <li><p>Validate the installation by executing <code class="docutils literal notranslate"><span class="pre">python3.12</span> <span class="pre">--version</span></code> from the command line. You should see a response similar to -</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Python</span> <span class="mf">3.12.3</span>
 </pre></div>

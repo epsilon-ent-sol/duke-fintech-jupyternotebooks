@@ -145,18 +145,14 @@ jbs108@DESKTOP-1T48COB:~$
 
     You will need to utilize the WSL password from step 6.
 
-```{hint}
-To reach your Windows C: drive from within the WSL environment, use `/mnt/c/` as the start of the directory path.
-``` 
+    ```{hint}
+    To reach your Windows C: drive from within the WSL environment, use `/mnt/c/` as the start of the directory path.
+    ``` 
 
-9. Next, we must install Python 3.12 in your Ubuntu environment. From the console (i.e., the WSL / Ubuntu window), execute the followingcommands:
-```
-sudo apt install software-properties-common -y
-sudo add-apt-repository ppa:deadsnakes/ppa -y
-sudo apt install python3.12 python3.12-full -y
-```
-
-> The first line installs new commands that makes it easier to manage different software repositories. The second line installs a [popular repository](https://askubuntu.com/questions/1398568/installing-python-who-is-deadsnakes-and-why-should-i-trust-them) for Python versions packaged for Ubuntu: <https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa>. This repository has the latest versions of Python available unlike those directly available in the standard Ubuntu repositories. The final line actually performs the Python 3.12 install.
+9. While Ubuntu 24.04 does contain Python 3.12, some of the components are not installed. The following line installs all of the Python 3.12 components.  
+   ```
+   sudo apt install python3.12 python3.12-full -y
+   ```
 
 10. Validate the installation by executing `python3.12 --version` from the command line. You should see a response similar to -
     ```
@@ -269,8 +265,8 @@ To stop Jupyter Lab, you can use either of these methods:
    <p>
    <img src="windows_media/shutdownJupyterLabViaTerminal.png"  alt="" ></img>
    </p>
-## VSCode
 
+## VSCode
 1.  Follow the instructions at
     <https://code.visualstudio.com/docs/setup/windows>
 

@@ -470,6 +470,8 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#copy-assignment-operator">12.5. Copy-Assignment Operator</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accessors-vs-mutators">12.6. Accessors vs Mutators</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#static">12.7. Static</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sample-llm-prompts">12.8. Sample LLM Prompts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">12.9. Review Questions</a></li>
 </ul>
             </nav>
         </div>
@@ -538,13 +540,13 @@ document.write(`
 </div>
 </div>
 <ul class="simple">
-<li><p>Line 4 starts the declaration of the class with the keyword <code class="docutils literal notranslate"><span class="pre">class</span></code> followed by the name of the class. As with Python, we could have created an empty class with <code class="docutils literal notranslate"><span class="pre">class</span> <span class="pre">empty</span> <span class="pre">{};</span></code>, but as C++ is statically typed, this declaration is useless.  Note that we have to end the class with a semi-colon in line 27.</p></li>
-<li><p>Line 5 contains an <em>access specifier</em> <code class="docutils literal notranslate"><span class="pre">private</span></code>. Until another access specifier appears, any methods or properties declared are considered “private” and only available for use within this class itself.  This provides information hiding (external entities do not have access to our internal implementation), which is a recommended practice with object-oriented programming.</p></li>
-<li><p>Lines 6 and 7 declare two properties (attributes) of the class: x and y. These attributes are also referred to as data members.</p></li>
-<li><p>Line 9 contains another <em>access specifier</em>, <code class="docutils literal notranslate"><span class="pre">public</span></code>.  Methods and properties in this section are available for use outside of the class.</p></li>
-<li><p>Line 10 is a constructor to create a new instance (object) of the class <code class="docutils literal notranslate"><span class="pre">Point</span></code>. As with functions, we can provide provide default values.  After the colon <code class="docutils literal notranslate"><span class="pre">:</span></code>, is an initialization list that can set the object’s properties.</p></li>
-<li><p>Lines 12-14 and 20-22 are both <em>accessor</em> methods to allow other code to access the values for x and y. The <code class="docutils literal notranslate"><span class="pre">const</span></code> keyword explicitly states to both the compiler and other developers. Variables accessed within these methods (i.e., the object’s state) cannot be altered.</p></li>
-<li><p>Lines 16-18 and 24-26 are <em>mutator</em> methods used to allow other code to modify the object’s state.</p></li>
+<li><p>Line 7 starts the declaration of the class with the keyword <code class="docutils literal notranslate"><span class="pre">class</span></code> followed by the name of the class. As with Python, we could have created an empty class with <code class="docutils literal notranslate"><span class="pre">class</span> <span class="pre">empty</span> <span class="pre">{};</span></code>, but as C++ is statically typed, this declaration is useless.  Note that we have to end the class with a semi-colon in line 27.</p></li>
+<li><p>Line 8 contains an <em>access specifier</em> <code class="docutils literal notranslate"><span class="pre">private</span></code>. Until another access specifier appears, any methods or properties declared are considered “private” and only available for use within this class itself.  This provides information hiding (external entities do not have access to our internal implementation), which is a recommended practice with object-oriented programming.</p></li>
+<li><p>Lines 9 and 10 declare two properties (attributes) of the class: x and y. These attributes are also referred to as data members.</p></li>
+<li><p>Line 12 contains another <em>access specifier</em>, <code class="docutils literal notranslate"><span class="pre">public</span></code>.  Methods and properties in this section are available for use outside of the class.</p></li>
+<li><p>Line 13 is a constructor to create a new instance (object) of the class <code class="docutils literal notranslate"><span class="pre">Point</span></code>. As with functions, we can provide provide default values.  After the colon <code class="docutils literal notranslate"><span class="pre">:</span></code>, is an initialization list that can set the object’s properties.</p></li>
+<li><p>Lines 15-17 and 23-25 are both <em>accessor</em> methods to allow other code to access the values for x and y. The <code class="docutils literal notranslate"><span class="pre">const</span></code> keyword explicitly states to both the compiler and other developers. Variables accessed within these methods (i.e., the object’s state) cannot be altered.</p></li>
+<li><p>Lines 19-21 and 27-29 are <em>mutator</em> methods used to allow other code to modify the object’s state.</p></li>
 <li><p>Within the main function, we declare and instantiate three point objects.   Notice that the constructor is automatically called in all three instances. <code class="docutils literal notranslate"><span class="pre">p1</span></code> uses both default values.  <code class="docutils literal notranslate"><span class="pre">p2</span></code> explicitly sets both <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code>. <code class="docutils literal notranslate"><span class="pre">p3</span></code> sets <code class="docutils literal notranslate"><span class="pre">x</span></code>, but leaves the default value for <code class="docutils literal notranslate"><span class="pre">y</span></code>.  The code then modifies <code class="docutils literal notranslate"><span class="pre">p1</span></code>’s state to alter <code class="docutils literal notranslate"><span class="pre">y</span></code>.</p></li>
 </ul>
 </section>
@@ -555,15 +557,15 @@ document.write(`
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;point.hpp&quot;</span>
 </pre></div>
 </div>
-<p>then the compiler will generate error messages as it does not know about the class <code class="docutils literal notranslate"><span class="pre">Point</span></code>.  The <code class="docutils literal notranslate"><span class="pre">main.cpp</span></code> file just contains sample code using the Point class.</p>
+<p>then the compiler will generate error messages as it does not know about the class <code class="docutils literal notranslate"><span class="pre">Point</span></code>.  The <code class="docutils literal notranslate"><span class="pre">main.cpp</span></code> file contains sample code using the Point class.</p>
 <p>To make building executables easier (as well as scripting other tasks such as cleaning files), we use a widely-adopted build automation tool, <a href="https://en.wikipedia.org/wiki/Make_(software)">make</a>. When you execute “make” at the command-line, the tool looks for a configuration file called “Makefile”. This file defines targets and then a series of commands to “execute”/”complete” that target.</p>
-<p><a href="https://makefiletutorial.com/">Makefile tutorial</a></p>
-<p><code class="docutils literal notranslate"><span class="pre">point.hpp</span></code>: Defines a header file that other classes can use via #include point.h at the top of the source file.  Notice this defines our state and then the interfaces (behavior) that other classes and source files can use.</p>
+<p>See the Makefile page in The Tools section for more information.</p>
+<p><code class="docutils literal notranslate"><span class="pre">point.hpp</span></code>: Defines a header file that other classes can use via #include point.h at the top of the source file.  Notice this defines our state and then the interfaces (behavior) that other classes and source files can use.  We also use a preprocessor directive, <code class="docutils literal notranslate"><span class="pre">#ifndef</span></code> to test if the <code class="docutils literal notranslate"><span class="pre">POINT_H</span></code> macro has already been defined. If it has, then the code between <code class="docutils literal notranslate"><span class="pre">#ifndef</span></code> and <code class="docutils literal notranslate"><span class="pre">#endif</span></code> is skipped.  This is useful when we have complicated includes to prevent code from appearing more than once.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">point</span><span class="o">.</span><span class="n">hpp</span>
-<span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">point</span> <span class="n">point</span><span class="o">.</span><span class="n">hpp</span>
-<span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">point</span>
+<span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">point</span><span class="o">.</span><span class="n">o</span> <span class="n">point</span><span class="o">.</span><span class="n">hpp</span>
+<span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="ow">not</span> <span class="n">applicable</span> <span class="o">-</span> <span class="n">no</span> <span class="n">main</span> <span class="n">function</span> 
 <span class="c1">#ifndef POINT_H</span>
 <span class="c1">#define POINT_H</span>
 <span class="c1">#include &lt;iostream&gt;</span>
@@ -598,14 +600,14 @@ document.write(`
 </div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">point.cpp</span></code>: Implements the behavior for the <code class="docutils literal notranslate"><span class="pre">Point</span></code> class.</p>
-<p>In lines 41-57 - The class overloads the built-in operations for <code class="docutils literal notranslate"><span class="pre">+</span></code> and <code class="docutils literal notranslate"><span class="pre">*</span></code>. Notice also that we can either multiply by a factor or we can compute the dot product.</p>
-<p>Lines 59-62 also overloads the <code class="docutils literal notranslate"><span class="pre">*</span></code>, but in this situation, we provide capabilities when the double is specified first in the expression.</p>
-<p>Lines 64-67overload the <code class="docutils literal notranslate"><span class="pre">&amp;lt;&amp;lt;</span></code> operator. Note the return of the stream reference.</p>
+<p>In lines 44-60 - The class overloads the built-in operations for <code class="docutils literal notranslate"><span class="pre">+</span></code> and <code class="docutils literal notranslate"><span class="pre">*</span></code>. Notice also that we can either multiply by a factor or we can compute the dot product.</p>
+<p>Lines 62-65 also overloads the <code class="docutils literal notranslate"><span class="pre">*</span></code>, but in this situation, we provide capabilities when the double is specified first in the expression.</p>
+<p>Lines 67-70 overload the <code class="docutils literal notranslate"><span class="pre">&lt;&lt;</span></code> operator. Note the return of the stream reference which supports chaining these method calls in an expression.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">point</span><span class="o">.</span><span class="n">cpp</span>
-<span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">point</span> <span class="n">point</span><span class="o">.</span><span class="n">cpp</span>
-<span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">point</span>
+<span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">point</span><span class="o">.</span><span class="n">o</span> <span class="n">point</span><span class="o">.</span><span class="n">cpp</span>
+<span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="ow">not</span> <span class="n">applicable</span> <span class="o">-</span> <span class="n">only</span> <span class="n">builds</span> <span class="n">an</span> <span class="nb">object</span> <span class="n">file</span><span class="o">.</span>
 <span class="c1">#include &quot;point.hpp&quot;</span>
 <span class="c1">#include &lt;cmath&gt;     // for sqrt definition</span>
 <span class="c1">#include &lt;iostream&gt;  // for use of ostream</span>
@@ -677,33 +679,44 @@ document.write(`
 </div>
 </div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">main.cpp</span></code>: Provides example code for using the <code class="docutils literal notranslate"><span class="pre">Point</span></code> class. Notice that in line 8, the uniform (brace) initialization syntax is used.</p>
-<p>//filename: main.cpp
-//complile: g++ -std=c++17 -o main main.cpp
-//execute: ./main
-#include “point.hpp”
-#include <iostream></p>
-<p>int main() {
-std::cout &lt;&lt; “Hello World!\n”;</p>
-<p>Point a;                // Declares a, initalizes with the default constructor
-Point b{5, 7};          // declares b, initilizes with a constructor
-std::cout &lt;&lt; “Point a: “ &lt;&lt; a &lt;&lt; std::endl;
-std::cout &lt;&lt; “Point b: “ &lt;&lt; b &lt;&lt; std::endl;</p>
-<p>b.scale(2);           // calls method
-std::cout &lt;&lt; “Point b(scaled): “ &lt;&lt; b &lt;&lt; std::endl;   //uses overload operator &lt;&lt; on ostream
-Point d = b * 2;       // declares d, assigns it as the result of b * 2.  * is defined in Point
-std::cout &lt;&lt; “Point d(b*2): “ &lt;&lt; d &lt;&lt; std::endl;</p>
-<p>Point e = 2 * b;       // uses the freestanding method.
-std::cout &lt;&lt; “Point e(2*b): “ &lt;&lt; e &lt;&lt; std::endl;</p>
-<p>e += b;<br />
-std::cout &lt;&lt; “Point e += b: “ &lt;&lt; e &lt;&lt; std::endl;
-}</p>
+<p><code class="docutils literal notranslate"><span class="pre">main.cpp</span></code>: Provides example code for using the <code class="docutils literal notranslate"><span class="pre">Point</span></code> class. Notice that in line 11, the uniform (brace) initialization syntax is used.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">main</span><span class="o">.</span><span class="n">cpp</span>
+<span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">make</span>
+<span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">point</span>
+<span class="c1">#include &quot;point.hpp&quot;</span>
+<span class="c1">#include &lt;iostream&gt;</span>
+
+<span class="nb">int</span> <span class="n">main</span><span class="p">()</span> <span class="p">{</span>
+  <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Hello World!</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+
+  <span class="n">Point</span> <span class="n">a</span><span class="p">;</span>                <span class="o">//</span> <span class="n">Declares</span> <span class="n">a</span><span class="p">,</span> <span class="n">initalizes</span> <span class="k">with</span> <span class="n">the</span> <span class="n">default</span> <span class="n">constructor</span>
+  <span class="n">Point</span> <span class="n">b</span><span class="p">{</span><span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">};</span>          <span class="o">//</span> <span class="n">declares</span> <span class="n">b</span><span class="p">,</span> <span class="n">initilizes</span> <span class="k">with</span> <span class="n">a</span> <span class="n">constructor</span>
+  <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Point a: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">a</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">endl</span><span class="p">;</span>
+  <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Point b: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">b</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">endl</span><span class="p">;</span>
+
+  <span class="n">b</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>           <span class="o">//</span> <span class="n">calls</span> <span class="n">method</span>
+  <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Point b(scaled): &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">b</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">endl</span><span class="p">;</span>   <span class="o">//</span><span class="n">uses</span> <span class="n">overload</span> <span class="n">operator</span> <span class="o">&lt;&lt;</span> <span class="n">on</span> <span class="n">ostream</span>
+  <span class="n">Point</span> <span class="n">d</span> <span class="o">=</span> <span class="n">b</span> <span class="o">*</span> <span class="mi">2</span><span class="p">;</span>       <span class="o">//</span> <span class="n">declares</span> <span class="n">d</span><span class="p">,</span> <span class="n">assigns</span> <span class="n">it</span> <span class="k">as</span> <span class="n">the</span> <span class="n">result</span> <span class="n">of</span> <span class="n">b</span> <span class="o">*</span> <span class="mf">2.</span>  <span class="o">*</span> <span class="ow">is</span> <span class="n">defined</span> <span class="ow">in</span> <span class="n">Point</span>
+  <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Point d(b*2): &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">d</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">endl</span><span class="p">;</span>
+ 
+  <span class="n">Point</span> <span class="n">e</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">b</span><span class="p">;</span>       <span class="o">//</span> <span class="n">uses</span> <span class="n">the</span> <span class="n">freestanding</span> <span class="n">method</span><span class="o">.</span>
+  <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Point e(2*b): &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">e</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">endl</span><span class="p">;</span>
+
+  <span class="n">e</span> <span class="o">+=</span> <span class="n">b</span><span class="p">;</span>       
+  <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Point e += b: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">e</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">endl</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
 <p><code class="docutils literal notranslate"><span class="pre">Makefile</span></code>: Compiles each of the object files (main.o and point.o) and then combines them into the executable.  Also provides another target to remove the object files and any temporary files.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">Makefile</span>
-<span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">Makefil</span> <span class="n">Makefile</span>
-<span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">Makefil</span>
+<span class="o">//</span><span class="n">Note</span> <span class="o">-</span> <span class="n">builds</span> <span class="n">to</span> <span class="n">executable</span>
+<span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="n">make</span>
 <span class="n">CPPFLAGS</span><span class="o">=-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">pedantic</span> <span class="o">-</span><span class="n">Wall</span> <span class="o">-</span><span class="n">Werror</span> <span class="o">-</span><span class="n">ggdb3</span>
 <span class="n">point</span><span class="p">:</span> <span class="n">main</span><span class="o">.</span><span class="n">o</span> <span class="n">point</span><span class="o">.</span><span class="n">o</span>
         <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">o</span> <span class="n">point</span> <span class="n">main</span><span class="o">.</span><span class="n">o</span> <span class="n">point</span><span class="o">.</span><span class="n">o</span>
@@ -715,7 +728,6 @@ std::cout &lt;&lt; “Point e += b: “ &lt;&lt; e &lt;&lt; std::endl;
 <span class="o">.</span><span class="n">PHONY</span><span class="p">:</span> <span class="n">clean</span>
 <span class="n">clean</span><span class="p">:</span>
         <span class="n">rm</span> <span class="o">-</span><span class="n">f</span> <span class="o">*.</span><span class="n">o</span> <span class="o">*~</span> <span class="n">point</span>
-<span class="err">```</span>
 </pre></div>
 </div>
 </div>
@@ -752,7 +764,7 @@ std::cout &lt;&lt; “Point e += b: “ &lt;&lt; e &lt;&lt; std::endl;
 <span class="p">};</span>
 </pre></div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">~_ClassName_</span></code>__ defines the destructor, which takes no arguments and has no return value. As a destructor takes no arguments, it cannot be overloaded.</p>
+<p>The ~<em>ClassName</em> defines the destructor, which takes no arguments and has no return value. As a destructor takes no arguments, it cannot be overloaded.</p>
 <p>The destructor is called automatically whenever an object of its type is destroyed:</p>
 <ul class="simple">
 <li><p>Variable goes out of scope.</p></li>
@@ -793,8 +805,8 @@ std::cout &lt;&lt; “Point e += b: “ &lt;&lt; e &lt;&lt; std::endl;
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">account</span><span class="o">.</span><span class="n">cpp</span>
-<span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">account</span> <span class="n">account</span><span class="o">.</span><span class="n">cpp</span>
-<span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">account</span>
+<span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">account</span><span class="o">.</span><span class="n">o</span> <span class="n">account</span><span class="o">.</span><span class="n">cpp</span>
+<span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="ow">not</span> <span class="n">applicable</span> <span class="o">-</span> <span class="n">only</span> <span class="n">an</span> <span class="nb">object</span> <span class="n">file</span> <span class="ow">is</span> <span class="n">produced</span><span class="o">.</span>
 <span class="k">class</span> <span class="nc">Account</span> <span class="p">{</span>
 <span class="n">public</span><span class="p">:</span>
     <span class="n">Account</span><span class="p">(</span><span class="n">double</span> <span class="n">initialAmount</span><span class="p">):</span> <span class="n">amount</span><span class="p">{</span><span class="n">initialAmount</span><span class="p">}</span> <span class="p">{};</span>
@@ -809,6 +821,22 @@ std::cout &lt;&lt; “Point e += b: “ &lt;&lt; e &lt;&lt; std::endl;
 </div>
 </div>
 </div>
+</section>
+<section id="sample-llm-prompts">
+<h2><span class="section-number">12.8. </span>Sample LLM Prompts<a class="headerlink" href="#sample-llm-prompts" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Should I always use access methods in c++ or is it acceptable to directly access an object’s variables(state)?</p></li>
+<li><p>Why is it important to separate the class declaration from the class definition in c++?</p></li>
+<li><p>Explain C++’s rule of three as if I student in an introductory example.  Use a finance-related code sample.</p></li>
+</ol>
+</section>
+<section id="review-questions">
+<h2><span class="section-number">12.9. </span>Review Questions<a class="headerlink" href="#review-questions" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>How do constructors and functions differ in C++?</p></li>
+<li><p>How is a defualt constructor identified? Does C++ always have a default constructor? When is the default constructor called?</p></li>
+<li><p>What actions should be performed within a destructor?</p></li>
+</ol>
 <p>Acknowledgements: The Point class has been adopted from “A Transition Guide from Python 2.x to C++” by Michael Goldwasser and David Letscher.</p>
 </section>
 </section>
@@ -884,6 +912,8 @@ std::cout &lt;&lt; “Point e += b: “ &lt;&lt; e &lt;&lt; std::endl;
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#copy-assignment-operator">12.5. Copy-Assignment Operator</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accessors-vs-mutators">12.6. Accessors vs Mutators</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#static">12.7. Static</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sample-llm-prompts">12.8. Sample LLM Prompts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">12.9. Review Questions</a></li>
 </ul>
   </nav></div>
 
