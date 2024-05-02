@@ -547,14 +547,14 @@ document.write(`
 <p>Here’s the Python implementation:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">factorial</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the factorial of n.&quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">return</span> <span class="mi">1</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">n</span> <span class="o">*</span> <span class="n">factorial</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="n">factorial</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span> <span class="nf">factorial</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="linenos">2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Return the factorial of n.&quot;&quot;&quot;</span>
+<span class="linenos">3</span>    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">4</span>        <span class="k">return</span> <span class="mi">1</span>
+<span class="linenos">5</span>    <span class="k">else</span><span class="p">:</span>
+<span class="linenos">6</span>        <span class="k">return</span> <span class="n">n</span> <span class="o">*</span> <span class="n">factorial</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<span class="linenos">7</span>
+<span class="linenos">8</span><span class="nb">print</span><span class="p">(</span><span class="n">factorial</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -579,11 +579,11 @@ document.write(`
 <p>Go ahead and run it now.  Seriously.  Your computer won’t crash.</p>
 <div class="cell tag_hide-output docutils container">
 <div class="cell_input above-output-prompt docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">say_hello</span><span class="p">():</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;hello&quot;</span><span class="p">)</span>
-    <span class="n">say_hello</span><span class="p">()</span>
-    
-<span class="n">say_hello</span><span class="p">()</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span> <span class="nf">say_hello</span><span class="p">():</span>
+<span class="linenos">2</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;hello&quot;</span><span class="p">)</span>
+<span class="linenos">3</span>    <span class="n">say_hello</span><span class="p">()</span>
+<span class="linenos">4</span>    
+<span class="linenos">5</span><span class="n">say_hello</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -3626,13 +3626,13 @@ hello
 <p>For printing a message, we track how many times the message has been printed (or, preferably, how many more times the message needs to be printed) and stop when that number is reached. The examples here will show both keeping track of a decreasing count as well as an increasing count.  By convention(and “solving smaller instances of itself”), programmers write recursive functions with decreasing values. Of course, we could use a <code class="docutils literal notranslate"><span class="pre">for</span></code> loop with a <code class="docutils literal notranslate"><span class="pre">range()</span></code> to print the message.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">say_hello_increasing</span><span class="p">(</span><span class="n">count</span><span class="p">,</span> <span class="n">max_count</span><span class="p">):</span>
-    <span class="k">if</span> <span class="p">(</span><span class="n">count</span> <span class="o">==</span> <span class="n">max_count</span><span class="p">):</span>
-        <span class="k">return</span>
-    <span class="n">say_hello_increasing</span><span class="p">(</span><span class="n">count</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">max_count</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;hello&#39;</span><span class="p">)</span>
-    
-<span class="n">say_hello_increasing</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">5</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span> <span class="nf">say_hello_increasing</span><span class="p">(</span><span class="n">count</span><span class="p">,</span> <span class="n">max_count</span><span class="p">):</span>
+<span class="linenos">2</span>    <span class="k">if</span> <span class="p">(</span><span class="n">count</span> <span class="o">==</span> <span class="n">max_count</span><span class="p">):</span>
+<span class="linenos">3</span>        <span class="k">return</span>
+<span class="linenos">4</span>    <span class="n">say_hello_increasing</span><span class="p">(</span><span class="n">count</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">max_count</span><span class="p">)</span>
+<span class="linenos">5</span>    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;hello&#39;</span><span class="p">)</span>
+<span class="linenos">6</span>    
+<span class="linenos">7</span><span class="n">say_hello_increasing</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">5</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -3648,13 +3648,13 @@ hello
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">say_hello_decreasing</span><span class="p">(</span><span class="n">count</span><span class="p">):</span>
-    <span class="k">if</span> <span class="p">(</span><span class="n">count</span> <span class="o">==</span> <span class="mi">0</span><span class="p">):</span>
-        <span class="k">return</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;hello&quot;</span><span class="p">)</span>
-    <span class="n">say_hello_decreasing</span><span class="p">(</span><span class="n">count</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
-    
-<span class="n">say_hello_decreasing</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span> <span class="nf">say_hello_decreasing</span><span class="p">(</span><span class="n">count</span><span class="p">):</span>
+<span class="linenos">2</span>    <span class="k">if</span> <span class="p">(</span><span class="n">count</span> <span class="o">==</span> <span class="mi">0</span><span class="p">):</span>
+<span class="linenos">3</span>        <span class="k">return</span>
+<span class="linenos">4</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;hello&quot;</span><span class="p">)</span>
+<span class="linenos">5</span>    <span class="n">say_hello_decreasing</span><span class="p">(</span><span class="n">count</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">6</span>    
+<span class="linenos">7</span><span class="n">say_hello_decreasing</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -3679,7 +3679,7 @@ hello
 <p>What happens if we make this function call - <code class="docutils literal notranslate"><span class="pre">say_hello_decreasing(5.5)</span></code>?  How many messages will appear?</p>
 <div class="cell tag_hide-output docutils container">
 <div class="cell_input above-output-prompt docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">say_hello_decreasing</span><span class="p">(</span><span class="mf">5.5</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">say_hello_decreasing</span><span class="p">(</span><span class="mf">5.5</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -6717,13 +6717,13 @@ hello
 <p>We can modify the condition to be more “forgiving” and, hence, prevent potential mishaps</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">say_hello_defensive</span><span class="p">(</span><span class="n">count</span><span class="p">):</span>
-    <span class="k">if</span> <span class="p">(</span><span class="n">count</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">):</span>
-        <span class="k">return</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;hello&quot;</span><span class="p">)</span>
-    <span class="n">say_hello_defensive</span><span class="p">(</span><span class="n">count</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
-    
-<span class="n">say_hello_defensive</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span> <span class="nf">say_hello_defensive</span><span class="p">(</span><span class="n">count</span><span class="p">):</span>
+<span class="linenos">2</span>    <span class="k">if</span> <span class="p">(</span><span class="n">count</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">):</span>
+<span class="linenos">3</span>        <span class="k">return</span>
+<span class="linenos">4</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;hello&quot;</span><span class="p">)</span>
+<span class="linenos">5</span>    <span class="n">say_hello_defensive</span><span class="p">(</span><span class="n">count</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">6</span>    
+<span class="linenos">7</span><span class="n">say_hello_defensive</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -6744,12 +6744,12 @@ hello
 </ol>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">say_hello_defensive_alternate</span><span class="p">(</span><span class="n">count</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;hello&quot;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="p">(</span><span class="n">count</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">):</span>
-        <span class="n">say_hello_defensive_alternate</span><span class="p">(</span><span class="n">count</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
-    
-<span class="n">say_hello_defensive_alternate</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span> <span class="nf">say_hello_defensive_alternate</span><span class="p">(</span><span class="n">count</span><span class="p">):</span>
+<span class="linenos">2</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;hello&quot;</span><span class="p">)</span>
+<span class="linenos">3</span>    <span class="k">if</span> <span class="p">(</span><span class="n">count</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">):</span>
+<span class="linenos">4</span>        <span class="n">say_hello_defensive_alternate</span><span class="p">(</span><span class="n">count</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">5</span>    
+<span class="linenos">6</span><span class="n">say_hello_defensive_alternate</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -6795,15 +6795,15 @@ hello
 <p>Time to translate the pseudocode to Python.  Remember how to slice lists?</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">sum_list</span><span class="p">(</span><span class="n">list_to_sum</span><span class="p">):</span>
-    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">list_to_sum</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">return</span> <span class="mi">0</span>
-    <span class="k">return</span> <span class="n">list_to_sum</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">sum_list</span><span class="p">(</span><span class="n">list_to_sum</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;[]:&quot;</span><span class="p">,</span> <span class="n">sum_list</span><span class="p">([]))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;[5]:&quot;</span><span class="p">,</span> <span class="n">sum_list</span><span class="p">([</span><span class="mi">5</span><span class="p">]))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;[1,2,3]:&quot;</span><span class="p">,</span> <span class="n">sum_list</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">]))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;[1,2,3,4,5,6,7,8,9,10]:&quot;</span><span class="p">,</span> <span class="n">sum_list</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">9</span><span class="p">,</span><span class="mi">10</span><span class="p">]))</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span> <span class="nf">sum_list</span><span class="p">(</span><span class="n">list_to_sum</span><span class="p">):</span>
+<span class="linenos">2</span>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">list_to_sum</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">3</span>        <span class="k">return</span> <span class="mi">0</span>
+<span class="linenos">4</span>    <span class="k">return</span> <span class="n">list_to_sum</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">sum_list</span><span class="p">(</span><span class="n">list_to_sum</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span>
+<span class="linenos">5</span>
+<span class="linenos">6</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;[]:&quot;</span><span class="p">,</span> <span class="n">sum_list</span><span class="p">([]))</span>
+<span class="linenos">7</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;[5]:&quot;</span><span class="p">,</span> <span class="n">sum_list</span><span class="p">([</span><span class="mi">5</span><span class="p">]))</span>
+<span class="linenos">8</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;[1,2,3]:&quot;</span><span class="p">,</span> <span class="n">sum_list</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">]))</span>
+<span class="linenos">9</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;[1,2,3,4,5,6,7,8,9,10]:&quot;</span><span class="p">,</span> <span class="n">sum_list</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">9</span><span class="p">,</span><span class="mi">10</span><span class="p">]))</span>
 </pre></div>
 </div>
 </div>
@@ -6820,14 +6820,14 @@ hello
 <p>Note: Intermediary variables were added to the code on PythonTutor to demonstrate the program’s state as shown below.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">sum_list</span><span class="p">(</span><span class="n">list_to_sum</span><span class="p">):</span>
-    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">list_to_sum</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">return</span> <span class="mi">0</span>
-    
-    <span class="n">current_value</span> <span class="o">=</span> <span class="n">list_to_sum</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-    <span class="n">recursive_value</span> <span class="o">=</span> <span class="n">sum_list</span><span class="p">(</span><span class="n">list_to_sum</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="n">current_value</span> <span class="o">+</span> <span class="n">recursive_value</span>
-    <span class="k">return</span> <span class="n">result</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span> <span class="nf">sum_list</span><span class="p">(</span><span class="n">list_to_sum</span><span class="p">):</span>
+<span class="linenos">2</span>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">list_to_sum</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">3</span>        <span class="k">return</span> <span class="mi">0</span>
+<span class="linenos">4</span>    
+<span class="linenos">5</span>    <span class="n">current_value</span> <span class="o">=</span> <span class="n">list_to_sum</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="linenos">6</span>    <span class="n">recursive_value</span> <span class="o">=</span> <span class="n">sum_list</span><span class="p">(</span><span class="n">list_to_sum</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span>
+<span class="linenos">7</span>    <span class="n">result</span> <span class="o">=</span> <span class="n">current_value</span> <span class="o">+</span> <span class="n">recursive_value</span>
+<span class="linenos">8</span>    <span class="k">return</span> <span class="n">result</span>
 </pre></div>
 </div>
 </div>
@@ -6847,17 +6847,17 @@ hello
 <p>Ah, we have just defined the solution in terms of itself. Now, what is the base case? Is the directory empty? Sure, but no guarantee that an empty directory exists. So when do we stop making function calls? When a directory doesnʼt contain any more subdirectories. In this situation, an explicit base condition does not exist; instead, the base condition occurs implicitly based on the directory’s contents.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">os</span>
-
-<span class="k">def</span> <span class="nf">walk_directory</span><span class="p">(</span><span class="n">directory_name</span><span class="p">):</span>
-    <span class="n">files</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">directory_name</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">file</span> <span class="ow">in</span> <span class="n">files</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="n">file</span><span class="p">)</span>
-        <span class="n">test_filename</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">directory_name</span><span class="p">,</span><span class="n">file</span><span class="p">)</span>
-        <span class="k">if</span> <span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">test_filename</span><span class="p">)):</span>
-            <span class="n">walk_directory</span><span class="p">(</span><span class="n">test_filename</span><span class="p">)</span>
-        
-<span class="n">walk_directory</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">import</span> <span class="nn">os</span>
+<span class="linenos"> 2</span>
+<span class="linenos"> 3</span><span class="k">def</span> <span class="nf">walk_directory</span><span class="p">(</span><span class="n">directory_name</span><span class="p">):</span>
+<span class="linenos"> 4</span>    <span class="n">files</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">directory_name</span><span class="p">)</span>
+<span class="linenos"> 5</span>    <span class="k">for</span> <span class="n">file</span> <span class="ow">in</span> <span class="n">files</span><span class="p">:</span>
+<span class="linenos"> 6</span>        <span class="nb">print</span><span class="p">(</span><span class="n">file</span><span class="p">)</span>
+<span class="linenos"> 7</span>        <span class="n">test_filename</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">directory_name</span><span class="p">,</span><span class="n">file</span><span class="p">)</span>
+<span class="linenos"> 8</span>        <span class="k">if</span> <span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">test_filename</span><span class="p">)):</span>
+<span class="linenos"> 9</span>            <span class="n">walk_directory</span><span class="p">(</span><span class="n">test_filename</span><span class="p">)</span>
+<span class="linenos">10</span>        
+<span class="linenos">11</span><span class="n">walk_directory</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -7042,26 +7042,26 @@ AAPL.csv
 <p>For these situations, use a <em>wrapper function</em> to perform these tasks. A <em>wrapper function</em> exists where the primary purpose is to call another routine.  In this situation, we write and then utilize a wrapper function to validate the parameters and then to correctly call the recursive function.  One of the other features of Python is the ability to nest function(s) within a function. This nesting prevents code outside of our function from calling the nested functions. So external code in this situation cannot directly call the recursive function.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">sys</span>
-
-<span class="k">def</span> <span class="nf">say_hello</span><span class="p">(</span><span class="n">num_times</span><span class="p">):</span>
-    <span class="k">def</span> <span class="nf">say_hello_increasing</span><span class="p">(</span><span class="n">count</span><span class="p">,</span> <span class="n">max_count</span><span class="p">):</span>
-        <span class="k">if</span> <span class="p">(</span><span class="n">count</span> <span class="o">==</span> <span class="n">max_count</span><span class="p">):</span>
-            <span class="k">return</span>
-        <span class="n">say_hello_increasing</span><span class="p">(</span><span class="n">count</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">max_count</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;hello&#39;</span><span class="p">)</span>
-    
-    <span class="k">if</span> <span class="p">(</span><span class="n">num_times</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">):</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;num_times cannot be negative&quot;</span><span class="p">)</span>
-        <span class="k">return</span>
-    <span class="k">if</span> <span class="p">(</span><span class="n">num_times</span> <span class="o">&gt;=</span> <span class="n">sys</span><span class="o">.</span><span class="n">getrecursionlimit</span><span class="p">()):</span> 
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;num_times greater than or equal to the recursion limit&quot;</span><span class="p">)</span>
-        <span class="k">return</span>
-    <span class="n">say_hello_increasing</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">num_times</span><span class="p">)</span>
-    
-<span class="n">say_hello</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
-<span class="n">say_hello</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
-<span class="n">say_hello</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">getrecursionlimit</span><span class="p">())</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">import</span> <span class="nn">sys</span>
+<span class="linenos"> 2</span>
+<span class="linenos"> 3</span><span class="k">def</span> <span class="nf">say_hello</span><span class="p">(</span><span class="n">num_times</span><span class="p">):</span>
+<span class="linenos"> 4</span>    <span class="k">def</span> <span class="nf">say_hello_increasing</span><span class="p">(</span><span class="n">count</span><span class="p">,</span> <span class="n">max_count</span><span class="p">):</span>
+<span class="linenos"> 5</span>        <span class="k">if</span> <span class="p">(</span><span class="n">count</span> <span class="o">==</span> <span class="n">max_count</span><span class="p">):</span>
+<span class="linenos"> 6</span>            <span class="k">return</span>
+<span class="linenos"> 7</span>        <span class="n">say_hello_increasing</span><span class="p">(</span><span class="n">count</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">max_count</span><span class="p">)</span>
+<span class="linenos"> 8</span>        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;hello&#39;</span><span class="p">)</span>
+<span class="linenos"> 9</span>    
+<span class="linenos">10</span>    <span class="k">if</span> <span class="p">(</span><span class="n">num_times</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">):</span>
+<span class="linenos">11</span>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;num_times cannot be negative&quot;</span><span class="p">)</span>
+<span class="linenos">12</span>        <span class="k">return</span>
+<span class="linenos">13</span>    <span class="k">if</span> <span class="p">(</span><span class="n">num_times</span> <span class="o">&gt;=</span> <span class="n">sys</span><span class="o">.</span><span class="n">getrecursionlimit</span><span class="p">()):</span> 
+<span class="linenos">14</span>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;num_times greater than or equal to the recursion limit&quot;</span><span class="p">)</span>
+<span class="linenos">15</span>        <span class="k">return</span>
+<span class="linenos">16</span>    <span class="n">say_hello_increasing</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">num_times</span><span class="p">)</span>
+<span class="linenos">17</span>    
+<span class="linenos">18</span><span class="n">say_hello</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<span class="linenos">19</span><span class="n">say_hello</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="linenos">20</span><span class="n">say_hello</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">getrecursionlimit</span><span class="p">())</span>
 </pre></div>
 </div>
 </div>
@@ -7081,19 +7081,19 @@ num_times greater than or equal to the recursion limit
 <p>Notice that the inner function <code class="docutils literal notranslate"><span class="pre">say_hello_increasing()</span></code> needed to be defined first.  Try re-writing the code such that the function definition occurs last.  What error occurred?</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># reorder say_hello such that say_hello_increasing is the first line in the function</span>
-<span class="k">def</span> <span class="nf">say_hello</span><span class="p">(</span><span class="n">num_times</span><span class="p">):</span>
-    <span class="k">def</span> <span class="nf">say_hello_increasing</span><span class="p">(</span><span class="n">count</span><span class="p">,</span> <span class="n">max_count</span><span class="p">):</span>
-        <span class="k">if</span> <span class="p">(</span><span class="n">count</span> <span class="o">==</span> <span class="n">max_count</span><span class="p">):</span>
-            <span class="k">return</span>
-        <span class="n">say_hello_increasing</span><span class="p">(</span><span class="n">count</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">max_count</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;hello&#39;</span><span class="p">)</span>
-        
-    <span class="n">say_hello_increasing</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">num_times</span><span class="p">)</span>
-    
-
-
-<span class="n">say_hello</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1"># reorder say_hello such that say_hello_increasing is the first line in the function</span>
+<span class="linenos"> 2</span><span class="k">def</span> <span class="nf">say_hello</span><span class="p">(</span><span class="n">num_times</span><span class="p">):</span>
+<span class="linenos"> 3</span>    <span class="k">def</span> <span class="nf">say_hello_increasing</span><span class="p">(</span><span class="n">count</span><span class="p">,</span> <span class="n">max_count</span><span class="p">):</span>
+<span class="linenos"> 4</span>        <span class="k">if</span> <span class="p">(</span><span class="n">count</span> <span class="o">==</span> <span class="n">max_count</span><span class="p">):</span>
+<span class="linenos"> 5</span>            <span class="k">return</span>
+<span class="linenos"> 6</span>        <span class="n">say_hello_increasing</span><span class="p">(</span><span class="n">count</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">max_count</span><span class="p">)</span>
+<span class="linenos"> 7</span>        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;hello&#39;</span><span class="p">)</span>
+<span class="linenos"> 8</span>        
+<span class="linenos"> 9</span>    <span class="n">say_hello_increasing</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">num_times</span><span class="p">)</span>
+<span class="linenos">10</span>    
+<span class="linenos">11</span>
+<span class="linenos">12</span>
+<span class="linenos">13</span><span class="n">say_hello</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>

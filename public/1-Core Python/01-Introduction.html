@@ -504,21 +504,21 @@ document.write(`
 <p>The following program allows users to enter a particular web address (URL) and date. The program will then query the “Wayback Machine” hosted at <a class="reference external" href="https://archive.org/">https://archive.org/</a> to find a copy of that web address closest to the entered date and then print that URL to the console.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">json</span>
-<span class="kn">from</span> <span class="nn">urllib</span> <span class="kn">import</span> <span class="n">request</span> 
-    
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Let&#39;s find an old website.&quot;</span><span class="p">)</span>
-<span class="n">site</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Type a website URL: &quot;</span><span class="p">)</span>
-<span class="n">era</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Type a year, month, and day, like 20140410: &quot;</span><span class="p">)</span>
-<span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;http://archive.org/wayback/available?url=</span><span class="si">%s</span><span class="s2">&amp;timestamp=</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">site</span><span class="p">,</span> <span class="n">era</span><span class="p">)</span>
-<span class="n">response</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">urlopen</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
-<span class="n">contents</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
-<span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">contents</span><span class="p">)</span>
-<span class="k">try</span><span class="p">:</span>
-    <span class="n">old_site_url</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;archived_snapshots&quot;</span><span class="p">][</span><span class="s2">&quot;closest&quot;</span><span class="p">][</span><span class="s2">&quot;url&quot;</span><span class="p">]</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Found this copy: &quot;</span><span class="p">,</span> <span class="n">old_site_url</span><span class="p">)</span>
-<span class="k">except</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Sorry, no luck accessing&quot;</span><span class="p">,</span> <span class="n">site</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">import</span> <span class="nn">json</span>
+<span class="linenos"> 2</span><span class="kn">from</span> <span class="nn">urllib</span> <span class="kn">import</span> <span class="n">request</span> 
+<span class="linenos"> 3</span>    
+<span class="linenos"> 4</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Let&#39;s find an old website.&quot;</span><span class="p">)</span>
+<span class="linenos"> 5</span><span class="n">site</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Type a website URL: &quot;</span><span class="p">)</span>
+<span class="linenos"> 6</span><span class="n">era</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Type a year, month, and day, like 20140410: &quot;</span><span class="p">)</span>
+<span class="linenos"> 7</span><span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;http://archive.org/wayback/available?url=</span><span class="si">%s</span><span class="s2">&amp;timestamp=</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">site</span><span class="p">,</span> <span class="n">era</span><span class="p">)</span>
+<span class="linenos"> 8</span><span class="n">response</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">urlopen</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+<span class="linenos"> 9</span><span class="n">contents</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+<span class="linenos">10</span><span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">contents</span><span class="p">)</span>
+<span class="linenos">11</span><span class="k">try</span><span class="p">:</span>
+<span class="linenos">12</span>    <span class="n">old_site_url</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;archived_snapshots&quot;</span><span class="p">][</span><span class="s2">&quot;closest&quot;</span><span class="p">][</span><span class="s2">&quot;url&quot;</span><span class="p">]</span>
+<span class="linenos">13</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Found this copy: &quot;</span><span class="p">,</span> <span class="n">old_site_url</span><span class="p">)</span>
+<span class="linenos">14</span><span class="k">except</span><span class="p">:</span>
+<span class="linenos">15</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Sorry, no luck accessing&quot;</span><span class="p">,</span> <span class="n">site</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -565,7 +565,7 @@ Found this copy:  http://web.archive.org/web/20140317220451/http://irishwildcat.
 <p>First, we need to make available the functionality to perform the search:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">googlesearch</span> <span class="kn">import</span> <span class="n">search</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="kn">from</span> <span class="nn">googlesearch</span> <span class="kn">import</span> <span class="n">search</span>
 </pre></div>
 </div>
 </div>
@@ -573,7 +573,7 @@ Found this copy:  http://web.archive.org/web/20140317220451/http://irishwildcat.
 <p>To see help information about the <code class="docutils literal notranslate"><span class="pre">search()</span></code> method from the <code class="docutils literal notranslate"><span class="pre">googlesearch</span></code> module, you can call a built-in function <code class="docutils literal notranslate"><span class="pre">help()</span></code>:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">help</span><span class="p">(</span><span class="n">search</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">help</span><span class="p">(</span><span class="n">search</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -618,7 +618,7 @@ search(query, tld=&#39;com&#39;, lang=&#39;en&#39;, tbs=&#39;0&#39;, safe=&#39;o
 <p>Within a Jupyter notebook, we can also use a <code class="docutils literal notranslate"><span class="pre">?</span></code> after an item to see the help.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>search<span class="o">?</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span>search<span class="o">?</span>
 </pre></div>
 </div>
 </div>
@@ -633,7 +633,7 @@ search(query, tld=&#39;com&#39;, lang=&#39;en&#39;, tbs=&#39;0&#39;, safe=&#39;o
 </ul>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">search_results</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">search</span><span class="p">(</span><span class="s2">&quot;financial technology&quot;</span><span class="p">,</span> <span class="n">num</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">stop</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">pause</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">search_results</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">search</span><span class="p">(</span><span class="s2">&quot;financial technology&quot;</span><span class="p">,</span> <span class="n">num</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">stop</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">pause</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -650,7 +650,7 @@ search(query, tld=&#39;com&#39;, lang=&#39;en&#39;, tbs=&#39;0&#39;, safe=&#39;o
 <p>This next cell displays the documentation associated with the type of <code class="docutils literal notranslate"><span class="pre">search_results</span></code>.</p>
 <div class="cell tag_hide-output docutils container">
 <div class="cell_input above-output-prompt docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">help</span><span class="p">(</span><span class="n">search_results</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">help</span><span class="p">(</span><span class="n">search_results</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -810,8 +810,8 @@ class list(object)
 <p>Try running the following block with different values for <code class="docutils literal notranslate"><span class="pre">0</span></code>.  What happens if <code class="docutils literal notranslate"><span class="pre">[0]</span></code> is removed?</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">search_results</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">search_results</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">search_results</span><span class="p">))</span>
+<span class="linenos">2</span><span class="nb">print</span><span class="p">(</span><span class="n">search_results</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
 </pre></div>
 </div>
 </div>
@@ -826,27 +826,27 @@ https://www.investopedia.com/terms/f/fintech.asp
 <p>Then the code uses the BeautifulSoup library to parse the returned HTML document. The program then extracts all text content, placing the results in <code class="docutils literal notranslate"><span class="pre">text</span></code>.</p>
 <div class="cell tag_hide-output docutils container">
 <div class="cell_input above-output-prompt docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">url</span> <span class="o">=</span> <span class="n">search_results</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
-<span class="kn">import</span> <span class="nn">urllib.request</span>
-<span class="kn">from</span> <span class="nn">bs4</span> <span class="kn">import</span> <span class="n">BeautifulSoup</span>
-
-<span class="n">fp</span> <span class="o">=</span> <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlopen</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
-<span class="n">mybytes</span> <span class="o">=</span> <span class="n">fp</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
-
-<span class="n">mystr</span> <span class="o">=</span> <span class="n">mybytes</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span>   <span class="c1"># convert from bytes into a string representation</span>
-<span class="n">fp</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
-
-<span class="n">soup</span> <span class="o">=</span> <span class="n">BeautifulSoup</span><span class="p">(</span><span class="n">mystr</span><span class="p">)</span>
-<span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">extract</span><span class="p">()</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">soup</span><span class="p">([</span><span class="s1">&#39;style&#39;</span><span class="p">,</span> <span class="s1">&#39;script&#39;</span><span class="p">,</span> <span class="s1">&#39;[document]&#39;</span><span class="p">,</span> <span class="s1">&#39;head&#39;</span><span class="p">,</span> <span class="s1">&#39;title&#39;</span><span class="p">])]</span>
-<span class="n">text</span> <span class="o">=</span> <span class="n">soup</span><span class="o">.</span><span class="n">getText</span><span class="p">(</span><span class="n">separator</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="c1"># break into lines and remove leading and trailing space on each</span>
-<span class="n">lines</span> <span class="o">=</span> <span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">text</span><span class="o">.</span><span class="n">splitlines</span><span class="p">())</span>
-<span class="c1"># break multi-headlines into a line each</span>
-<span class="n">chunks</span> <span class="o">=</span> <span class="p">(</span><span class="n">phrase</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">lines</span> <span class="k">for</span> <span class="n">phrase</span> <span class="ow">in</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;  &quot;</span><span class="p">))</span>
-<span class="c1"># drop blank lines</span>
-<span class="n">text</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">chunk</span> <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">chunks</span> <span class="k">if</span> <span class="n">chunk</span><span class="p">)</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="n">url</span> <span class="o">=</span> <span class="n">search_results</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+<span class="linenos"> 2</span><span class="kn">import</span> <span class="nn">urllib.request</span>
+<span class="linenos"> 3</span><span class="kn">from</span> <span class="nn">bs4</span> <span class="kn">import</span> <span class="n">BeautifulSoup</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span><span class="n">fp</span> <span class="o">=</span> <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlopen</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+<span class="linenos"> 6</span><span class="n">mybytes</span> <span class="o">=</span> <span class="n">fp</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="n">mystr</span> <span class="o">=</span> <span class="n">mybytes</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span>   <span class="c1"># convert from bytes into a string representation</span>
+<span class="linenos"> 9</span><span class="n">fp</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="n">soup</span> <span class="o">=</span> <span class="n">BeautifulSoup</span><span class="p">(</span><span class="n">mystr</span><span class="p">)</span>
+<span class="linenos">12</span><span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">extract</span><span class="p">()</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">soup</span><span class="p">([</span><span class="s1">&#39;style&#39;</span><span class="p">,</span> <span class="s1">&#39;script&#39;</span><span class="p">,</span> <span class="s1">&#39;[document]&#39;</span><span class="p">,</span> <span class="s1">&#39;head&#39;</span><span class="p">,</span> <span class="s1">&#39;title&#39;</span><span class="p">])]</span>
+<span class="linenos">13</span><span class="n">text</span> <span class="o">=</span> <span class="n">soup</span><span class="o">.</span><span class="n">getText</span><span class="p">(</span><span class="n">separator</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">14</span><span class="c1"># break into lines and remove leading and trailing space on each</span>
+<span class="linenos">15</span><span class="n">lines</span> <span class="o">=</span> <span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">text</span><span class="o">.</span><span class="n">splitlines</span><span class="p">())</span>
+<span class="linenos">16</span><span class="c1"># break multi-headlines into a line each</span>
+<span class="linenos">17</span><span class="n">chunks</span> <span class="o">=</span> <span class="p">(</span><span class="n">phrase</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">lines</span> <span class="k">for</span> <span class="n">phrase</span> <span class="ow">in</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;  &quot;</span><span class="p">))</span>
+<span class="linenos">18</span><span class="c1"># drop blank lines</span>
+<span class="linenos">19</span><span class="n">text</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">chunk</span> <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">chunks</span> <span class="k">if</span> <span class="n">chunk</span><span class="p">)</span>
+<span class="linenos">20</span>
+<span class="linenos">21</span><span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1383,14 +1383,14 @@ Accept All Cookies
 <p>Assuming we can search one billion possibilities in a second, how much time is required to solve the problem for 20 cities? 100 cities?</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">math</span>
-
-<span class="n">num_sec_in_day</span> <span class="o">=</span> <span class="mi">24</span> <span class="o">*</span> <span class="mi">60</span> <span class="o">*</span> <span class="mi">60</span>
-<span class="n">num_tries_per_second</span> <span class="o">=</span> <span class="mi">1_000_000_000</span>
-<span class="n">num_cities</span> <span class="o">=</span> <span class="mi">20</span>
-<span class="n">num_route_permutations</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">factorial</span><span class="p">(</span><span class="n">num_cities</span><span class="p">)</span>
-<span class="n">num_days</span> <span class="o">=</span> <span class="n">num_route_permutations</span> <span class="o">//</span> <span class="n">num_tries_per_second</span> <span class="o">//</span> <span class="n">num_sec_in_day</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">num_days</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="kn">import</span> <span class="nn">math</span>
+<span class="linenos">2</span>
+<span class="linenos">3</span><span class="n">num_sec_in_day</span> <span class="o">=</span> <span class="mi">24</span> <span class="o">*</span> <span class="mi">60</span> <span class="o">*</span> <span class="mi">60</span>
+<span class="linenos">4</span><span class="n">num_tries_per_second</span> <span class="o">=</span> <span class="mi">1_000_000_000</span>
+<span class="linenos">5</span><span class="n">num_cities</span> <span class="o">=</span> <span class="mi">20</span>
+<span class="linenos">6</span><span class="n">num_route_permutations</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">factorial</span><span class="p">(</span><span class="n">num_cities</span><span class="p">)</span>
+<span class="linenos">7</span><span class="n">num_days</span> <span class="o">=</span> <span class="n">num_route_permutations</span> <span class="o">//</span> <span class="n">num_tries_per_second</span> <span class="o">//</span> <span class="n">num_sec_in_day</span>
+<span class="linenos">8</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">num_days</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>

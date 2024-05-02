@@ -558,17 +558,17 @@ involves unit testing of the code we write. Generally speaking, unit tests check
 <p>We can then define a function to implement the bond yield.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">compute_bond_yield</span><span class="p">(</span><span class="n">bond_price</span><span class="p">,</span> <span class="n">face_value</span><span class="p">,</span> <span class="n">coupon_rate</span><span class="p">):</span>
-    <span class="n">annual_coupon_payment</span> <span class="o">=</span> <span class="n">face_value</span> <span class="o">*</span> <span class="n">coupon_rate</span>
-    <span class="n">bond_yield</span> <span class="o">=</span> <span class="n">annual_coupon_payment</span> <span class="o">/</span> <span class="n">face_value</span>         <span class="c1"># used face_value instead of bond price</span>
-    <span class="k">return</span> <span class="n">bond_yield</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span> <span class="nf">compute_bond_yield</span><span class="p">(</span><span class="n">bond_price</span><span class="p">,</span> <span class="n">face_value</span><span class="p">,</span> <span class="n">coupon_rate</span><span class="p">):</span>
+<span class="linenos">2</span>    <span class="n">annual_coupon_payment</span> <span class="o">=</span> <span class="n">face_value</span> <span class="o">*</span> <span class="n">coupon_rate</span>
+<span class="linenos">3</span>    <span class="n">bond_yield</span> <span class="o">=</span> <span class="n">annual_coupon_payment</span> <span class="o">/</span> <span class="n">face_value</span>         <span class="c1"># used face_value instead of bond price</span>
+<span class="linenos">4</span>    <span class="k">return</span> <span class="n">bond_yield</span>
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">compute_bond_yield</span><span class="p">(</span><span class="mi">970</span><span class="p">,</span><span class="mi">1000</span><span class="p">,</span><span class="mf">0.05</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">compute_bond_yield</span><span class="p">(</span><span class="mi">970</span><span class="p">,</span><span class="mi">1000</span><span class="p">,</span><span class="mf">0.05</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -619,36 +619,36 @@ involves unit testing of the code we write. Generally speaking, unit tests check
 <p>Following the test outline, we will write some test cases for the <code class="docutils literal notranslate"><span class="pre">compute_bond_yield()</span></code> function.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">unittest</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="kn">import</span> <span class="nn">unittest</span>
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">TestBondYield</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
-    <span class="s2">&quot;Validates compute_bond_yield&quot;</span>
-    <span class="k">def</span> <span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">pass</span>
-    <span class="k">def</span> <span class="nf">tearDown</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">pass</span>
-    
-    <span class="k">def</span> <span class="nf">test_bond_yield_5_percent</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="s2">&quot;Validate that the computed bond yield approximates 0.0515&quot;</span>
-        <span class="n">bond_yield</span> <span class="o">=</span> <span class="n">compute_bond_yield</span><span class="p">(</span><span class="mi">970</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertAlmostEqual</span><span class="p">(</span><span class="n">bond_yield</span><span class="p">,</span> <span class="mf">0.0515</span><span class="p">,</span> <span class="n">places</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
-        
-    <span class="k">def</span> <span class="nf">test_bond_yield_0_percent</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="s2">&quot;Validate that the computed bond yield equals 0 for 0%&quot;</span>
-        <span class="n">bond_yield</span> <span class="o">=</span> <span class="n">compute_bond_yield</span><span class="p">(</span><span class="mi">970</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mf">0.00</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">bond_yield</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>        
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">class</span> <span class="nc">TestBondYield</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+<span class="linenos"> 2</span>    <span class="s2">&quot;Validates compute_bond_yield&quot;</span>
+<span class="linenos"> 3</span>    <span class="k">def</span> <span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos"> 4</span>        <span class="k">pass</span>
+<span class="linenos"> 5</span>    <span class="k">def</span> <span class="nf">tearDown</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos"> 6</span>        <span class="k">pass</span>
+<span class="linenos"> 7</span>    
+<span class="linenos"> 8</span>    <span class="k">def</span> <span class="nf">test_bond_yield_5_percent</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos"> 9</span>        <span class="s2">&quot;Validate that the computed bond yield approximates 0.0515&quot;</span>
+<span class="linenos">10</span>        <span class="n">bond_yield</span> <span class="o">=</span> <span class="n">compute_bond_yield</span><span class="p">(</span><span class="mi">970</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">)</span>
+<span class="linenos">11</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertAlmostEqual</span><span class="p">(</span><span class="n">bond_yield</span><span class="p">,</span> <span class="mf">0.0515</span><span class="p">,</span> <span class="n">places</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="linenos">12</span>        
+<span class="linenos">13</span>    <span class="k">def</span> <span class="nf">test_bond_yield_0_percent</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">14</span>        <span class="s2">&quot;Validate that the computed bond yield equals 0 for 0%&quot;</span>
+<span class="linenos">15</span>        <span class="n">bond_yield</span> <span class="o">=</span> <span class="n">compute_bond_yield</span><span class="p">(</span><span class="mi">970</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mf">0.00</span><span class="p">)</span>
+<span class="linenos">16</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">bond_yield</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>        
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">unittest</span><span class="o">.</span><span class="n">main</span><span class="p">(</span><span class="n">argv</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;unittest&#39;</span><span class="p">,</span><span class="s1">&#39;TestBondYield&#39;</span><span class="p">],</span> <span class="n">verbosity</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">exit</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">unittest</span><span class="o">.</span><span class="n">main</span><span class="p">(</span><span class="n">argv</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;unittest&#39;</span><span class="p">,</span><span class="s1">&#39;TestBondYield&#39;</span><span class="p">],</span> <span class="n">verbosity</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">exit</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -695,17 +695,17 @@ FAILED (failures=1)
 <p>Let’s correct the code and then re-run the test.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">compute_bond_yield</span><span class="p">(</span><span class="n">bond_price</span><span class="p">,</span> <span class="n">face_value</span><span class="p">,</span> <span class="n">coupon_rate</span><span class="p">):</span>
-    <span class="n">annual_coupon_payment</span> <span class="o">=</span> <span class="n">face_value</span> <span class="o">*</span> <span class="n">coupon_rate</span>
-    <span class="n">bond_yield</span> <span class="o">=</span> <span class="n">annual_coupon_payment</span> <span class="o">/</span> <span class="n">bond_price</span>
-    <span class="k">return</span> <span class="n">bond_yield</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span> <span class="nf">compute_bond_yield</span><span class="p">(</span><span class="n">bond_price</span><span class="p">,</span> <span class="n">face_value</span><span class="p">,</span> <span class="n">coupon_rate</span><span class="p">):</span>
+<span class="linenos">2</span>    <span class="n">annual_coupon_payment</span> <span class="o">=</span> <span class="n">face_value</span> <span class="o">*</span> <span class="n">coupon_rate</span>
+<span class="linenos">3</span>    <span class="n">bond_yield</span> <span class="o">=</span> <span class="n">annual_coupon_payment</span> <span class="o">/</span> <span class="n">bond_price</span>
+<span class="linenos">4</span>    <span class="k">return</span> <span class="n">bond_yield</span>
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">unittest</span><span class="o">.</span><span class="n">main</span><span class="p">(</span><span class="n">argv</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;unittest&#39;</span><span class="p">,</span><span class="s1">&#39;TestBondYield&#39;</span><span class="p">],</span> <span class="n">verbosity</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">exit</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">unittest</span><span class="o">.</span><span class="n">main</span><span class="p">(</span><span class="n">argv</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;unittest&#39;</span><span class="p">,</span><span class="s1">&#39;TestBondYield&#39;</span><span class="p">],</span> <span class="n">verbosity</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">exit</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -750,18 +750,18 @@ where</p>
 </ul>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">calculate_yield_to_maturity</span><span class="p">(</span><span class="n">bond_price</span><span class="p">,</span> <span class="n">face_value</span><span class="p">,</span> <span class="n">coupon_rate</span><span class="p">,</span> <span class="n">t</span><span class="p">):</span>
-    <span class="n">c</span> <span class="o">=</span> <span class="n">coupon_rate</span> <span class="o">*</span> <span class="n">face_value</span>
-    <span class="n">ytm</span> <span class="o">=</span> <span class="p">(</span><span class="n">c</span> <span class="o">+</span> <span class="p">(</span><span class="n">face_value</span> <span class="o">-</span> <span class="n">bond_price</span><span class="p">)</span><span class="o">/</span><span class="n">t</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span> <span class="p">(</span><span class="n">face_value</span><span class="o">+</span><span class="n">bond_price</span><span class="p">)</span> <span class="o">/</span><span class="mi">2</span> <span class="p">)</span>
-    <span class="k">return</span> <span class="n">ytm</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span> <span class="nf">calculate_yield_to_maturity</span><span class="p">(</span><span class="n">bond_price</span><span class="p">,</span> <span class="n">face_value</span><span class="p">,</span> <span class="n">coupon_rate</span><span class="p">,</span> <span class="n">t</span><span class="p">):</span>
+<span class="linenos">2</span>    <span class="n">c</span> <span class="o">=</span> <span class="n">coupon_rate</span> <span class="o">*</span> <span class="n">face_value</span>
+<span class="linenos">3</span>    <span class="n">ytm</span> <span class="o">=</span> <span class="p">(</span><span class="n">c</span> <span class="o">+</span> <span class="p">(</span><span class="n">face_value</span> <span class="o">-</span> <span class="n">bond_price</span><span class="p">)</span><span class="o">/</span><span class="n">t</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span> <span class="p">(</span><span class="n">face_value</span><span class="o">+</span><span class="n">bond_price</span><span class="p">)</span> <span class="o">/</span><span class="mi">2</span> <span class="p">)</span>
+<span class="linenos">4</span>    <span class="k">return</span> <span class="n">ytm</span>
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">compute_bond_yield</span><span class="p">(</span><span class="mi">850</span><span class="p">,</span><span class="mi">1000</span><span class="p">,</span><span class="mf">0.15</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">calculate_yield_to_maturity</span><span class="p">(</span><span class="mi">850</span><span class="p">,</span><span class="mi">1000</span><span class="p">,</span><span class="mf">0.15</span><span class="p">,</span><span class="mi">7</span><span class="p">))</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="nb">print</span><span class="p">(</span><span class="n">compute_bond_yield</span><span class="p">(</span><span class="mi">850</span><span class="p">,</span><span class="mi">1000</span><span class="p">,</span><span class="mf">0.15</span><span class="p">))</span>
+<span class="linenos">2</span><span class="nb">print</span><span class="p">(</span><span class="n">calculate_yield_to_maturity</span><span class="p">(</span><span class="mi">850</span><span class="p">,</span><span class="mi">1000</span><span class="p">,</span><span class="mf">0.15</span><span class="p">,</span><span class="mi">7</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -775,17 +775,17 @@ where</p>
 <p>We can then develop another set of test cases to test that function:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">TestBondYTM</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
-    <span class="k">def</span> <span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">pass</span>
-    <span class="k">def</span> <span class="nf">tearDown</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">pass</span>
-    
-    <span class="k">def</span> <span class="nf">test_bond_ytm_5_per_10_year</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="s2">&quot;Validate that the computed bond yield approximates 0.0515&quot;</span>
-        <span class="n">bond_yield</span> <span class="o">=</span> <span class="n">calculate_yield_to_maturity</span><span class="p">(</span><span class="mi">970</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span><span class="mi">10</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertAlmostEqual</span><span class="p">(</span><span class="n">bond_yield</span><span class="p">,</span> <span class="mf">0.0538</span><span class="p">,</span> <span class="n">places</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
-  
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">class</span> <span class="nc">TestBondYTM</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+<span class="linenos"> 2</span>    <span class="k">def</span> <span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos"> 3</span>        <span class="k">pass</span>
+<span class="linenos"> 4</span>    <span class="k">def</span> <span class="nf">tearDown</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos"> 5</span>        <span class="k">pass</span>
+<span class="linenos"> 6</span>    
+<span class="linenos"> 7</span>    <span class="k">def</span> <span class="nf">test_bond_ytm_5_per_10_year</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos"> 8</span>        <span class="s2">&quot;Validate that the computed bond yield approximates 0.0515&quot;</span>
+<span class="linenos"> 9</span>        <span class="n">bond_yield</span> <span class="o">=</span> <span class="n">calculate_yield_to_maturity</span><span class="p">(</span><span class="mi">970</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span><span class="mi">10</span><span class="p">)</span>
+<span class="linenos">10</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertAlmostEqual</span><span class="p">(</span><span class="n">bond_yield</span><span class="p">,</span> <span class="mf">0.0538</span><span class="p">,</span> <span class="n">places</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="linenos">11</span>  
 </pre></div>
 </div>
 </div>
@@ -810,7 +810,7 @@ where</p>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">unittest</span><span class="o">.</span><span class="n">main</span><span class="p">(</span><span class="n">argv</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;unittest&#39;</span><span class="p">,</span><span class="s1">&#39;TestBondYTM&#39;</span><span class="p">],</span> <span class="n">verbosity</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">exit</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">unittest</span><span class="o">.</span><span class="n">main</span><span class="p">(</span><span class="n">argv</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;unittest&#39;</span><span class="p">,</span><span class="s1">&#39;TestBondYTM&#39;</span><span class="p">],</span> <span class="n">verbosity</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">exit</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -949,23 +949,23 @@ $539,901.</p>
 <p>To help define and understand these coverage concepts, consider the following function <code class="docutils literal notranslate"><span class="pre">calculate_price()</span></code>:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">calculate_price</span><span class="p">(</span><span class="n">stock_price</span><span class="p">,</span> <span class="n">num_items</span><span class="p">,</span> <span class="n">discount</span><span class="p">):</span>
-    <span class="n">quantity_discount</span> <span class="o">=</span> <span class="mf">0.0</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="mf">0.0</span>
-
-    <span class="k">if</span> <span class="n">num_items</span> <span class="o">&gt;=</span> <span class="mi">5</span><span class="p">:</span>
-        <span class="n">quantity_discount</span> <span class="o">=</span> <span class="mi">10</span><span class="p">;</span>
-    <span class="k">elif</span> <span class="n">num_items</span> <span class="o">&gt;=</span> <span class="mi">10</span><span class="p">:</span>          <span class="c1">#ordering mistake deliberately placed in code</span>
-        <span class="n">quantity_discount</span> <span class="o">=</span> <span class="mi">15</span><span class="p">;</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">quantity_discount</span> <span class="o">=</span> <span class="mi">0</span>
-
-    <span class="k">if</span> <span class="n">discount</span> <span class="o">&gt;</span> <span class="n">quantity_discount</span><span class="p">:</span>
-        <span class="n">quantity_discount</span> <span class="o">=</span> <span class="n">discount</span>
-
-    <span class="n">result</span> <span class="o">=</span> <span class="n">stock_price</span><span class="o">/</span><span class="mf">100.0</span> <span class="o">*</span> <span class="p">(</span><span class="mi">100</span><span class="o">-</span><span class="n">quantity_discountquant</span><span class="p">)</span> <span class="o">*</span> <span class="n">num_items</span><span class="p">;</span>
-
-    <span class="k">return</span> <span class="n">result</span><span class="p">;</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span> <span class="nf">calculate_price</span><span class="p">(</span><span class="n">stock_price</span><span class="p">,</span> <span class="n">num_items</span><span class="p">,</span> <span class="n">discount</span><span class="p">):</span>
+<span class="linenos"> 2</span>    <span class="n">quantity_discount</span> <span class="o">=</span> <span class="mf">0.0</span>
+<span class="linenos"> 3</span>    <span class="n">result</span> <span class="o">=</span> <span class="mf">0.0</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span>    <span class="k">if</span> <span class="n">num_items</span> <span class="o">&gt;=</span> <span class="mi">5</span><span class="p">:</span>
+<span class="linenos"> 6</span>        <span class="n">quantity_discount</span> <span class="o">=</span> <span class="mi">10</span><span class="p">;</span>
+<span class="linenos"> 7</span>    <span class="k">elif</span> <span class="n">num_items</span> <span class="o">&gt;=</span> <span class="mi">10</span><span class="p">:</span>          <span class="c1">#ordering mistake deliberately placed in code</span>
+<span class="linenos"> 8</span>        <span class="n">quantity_discount</span> <span class="o">=</span> <span class="mi">15</span><span class="p">;</span>
+<span class="linenos"> 9</span>    <span class="k">else</span><span class="p">:</span>
+<span class="linenos">10</span>        <span class="n">quantity_discount</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span>    <span class="k">if</span> <span class="n">discount</span> <span class="o">&gt;</span> <span class="n">quantity_discount</span><span class="p">:</span>
+<span class="linenos">13</span>        <span class="n">quantity_discount</span> <span class="o">=</span> <span class="n">discount</span>
+<span class="linenos">14</span>
+<span class="linenos">15</span>    <span class="n">result</span> <span class="o">=</span> <span class="n">stock_price</span><span class="o">/</span><span class="mf">100.0</span> <span class="o">*</span> <span class="p">(</span><span class="mi">100</span><span class="o">-</span><span class="n">quantity_discountquant</span><span class="p">)</span> <span class="o">*</span> <span class="n">num_items</span><span class="p">;</span>
+<span class="linenos">16</span>
+<span class="linenos">17</span>    <span class="k">return</span> <span class="n">result</span><span class="p">;</span>
 </pre></div>
 </div>
 </div>
@@ -1116,222 +1116,222 @@ individual could make.  By law, this value is limited to $27,000 for individuals
 <p>Below is the code updated to include error handling code and input validation. The code has been refactored(improved) to make testing easier. The input validation has been separated from receiving input from the user. This separation makes testing the validation feasible.  The separation also allows the validation logic to be reused elsewhere. We have also encapsulated the processing code to return the output rather than directly printing the output. Again, this makes this portion easier to test.  You will also notice that we have not tested <code class="docutils literal notranslate"><span class="pre">input()</span></code> and <code class="docutils literal notranslate"><span class="pre">print()</span></code> - as these are built-in Python functions, we assume that they work appropriately. Such assumptions may not hold true universally. In later notebooks, we will present the concept of “mocking” that allows validating results from built-in functions and externally developed code. You should also pay attention to how exceptions were tested and handled.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">input_annual_gross_income</span><span class="p">():</span> 
-    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
-        <span class="k">try</span><span class="p">:</span>
-            <span class="n">user_value</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter your annual gross income:&quot;</span><span class="p">)</span>
-            <span class="k">return</span> <span class="n">validate_positive_integer</span><span class="p">(</span><span class="n">user_value</span><span class="p">)</span>
-        <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">ve</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="n">ve</span><span class="p">)</span>
-            
-
-<span class="k">def</span> <span class="nf">validate_positive_integer</span><span class="p">(</span><span class="n">test_value</span><span class="p">):</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="n">result</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">test_value</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">result</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">result</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">()</span>   <span class="c1"># we replace this value error with the one raised in the except clause</span>
-    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;You must enter an integer greater than zero. Do not use any commas or other separating characters.&quot;</span><span class="p">)</span>
-    
-<span class="k">def</span> <span class="nf">input_credit_score</span><span class="p">():</span>
-    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
-        <span class="k">try</span><span class="p">:</span>
-            <span class="n">user_value</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter your credit score (0-850):&quot;</span><span class="p">)</span>
-            <span class="k">return</span> <span class="n">validate_integer_range</span><span class="p">(</span><span class="n">user_value</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">850</span><span class="p">)</span>
-        <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">ve</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="n">ve</span><span class="p">)</span>
-
-
-<span class="k">def</span> <span class="nf">validate_integer_range</span><span class="p">(</span><span class="n">test_value</span><span class="p">,</span><span class="n">start_value</span><span class="p">,</span><span class="n">end_value</span><span class="p">):</span>
-    <span class="k">if</span> <span class="n">end_value</span> <span class="o">&lt;</span> <span class="n">start_value</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;range specified in wrong order&quot;</span><span class="p">)</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="n">result</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">test_value</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">start_value</span> <span class="o">&lt;=</span> <span class="n">result</span> <span class="o">&lt;=</span> <span class="n">end_value</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">result</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">()</span>     <span class="c1"># replaced in except clause, which catches this one.</span>
-    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;You must enter an integer between </span><span class="si">{:d}</span><span class="s2"> and </span><span class="si">{:d}</span><span class="s2">. &quot;</span> \
-                         <span class="s2">&quot;Do not use any commas or other separating characters.&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">start_value</span><span class="p">,</span><span class="n">end_value</span><span class="p">))</span>
-
-
-<span class="k">def</span> <span class="nf">input_down_payment</span><span class="p">():</span>
-    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
-        <span class="k">try</span><span class="p">:</span>
-            <span class="n">user_value</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter the amount of money you have available for a down payment:&quot;</span><span class="p">)</span>
-            <span class="k">return</span> <span class="n">validate_positive_integer</span><span class="p">(</span><span class="n">user_value</span><span class="p">)</span>
-        <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">ve</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="n">ve</span><span class="p">)</span>
-
-
-<span class="k">def</span> <span class="nf">is_eligible_for_loan</span><span class="p">(</span><span class="n">credit_score</span><span class="p">):</span>
-    <span class="k">return</span> <span class="n">credit_score</span> <span class="o">&gt;=</span> <span class="mi">500</span>
-
-<span class="k">def</span> <span class="nf">compute_annual_percentage_rate</span><span class="p">(</span><span class="n">credit_score</span><span class="p">,</span> <span class="n">base_apr</span><span class="p">):</span>
-    <span class="c1"># should check that the credit score is between 500 and 850</span>
-    <span class="k">if</span> <span class="n">credit_score</span> <span class="o">&gt;=</span> <span class="mi">700</span><span class="p">:</span>
-        <span class="k">return</span> <span class="p">(</span><span class="mi">850</span> <span class="o">-</span> <span class="n">credit_score</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.0001</span> <span class="o">+</span> <span class="n">base_apr</span>
-    <span class="k">elif</span> <span class="n">credit_score</span> <span class="o">&gt;=</span> <span class="mi">600</span><span class="p">:</span>
-        <span class="k">return</span> <span class="p">(</span><span class="mi">850</span> <span class="o">-</span> <span class="n">credit_score</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.0002</span> <span class="o">+</span> <span class="n">base_apr</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="k">return</span> <span class="p">(</span><span class="mi">850</span> <span class="o">-</span> <span class="n">credit_score</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.0003</span> <span class="o">+</span> <span class="n">base_apr</span>
-
-<span class="k">def</span> <span class="nf">compute_max_payment</span><span class="p">(</span><span class="n">annual_gross_income</span><span class="p">):</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="n">annual_gross_income</span> <span class="o">*</span> <span class="mf">.28</span> <span class="o">/</span> <span class="mi">12</span>  <span class="c1"># max monthly payment is 28% of income</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="n">result</span> <span class="o">-</span> <span class="mi">1000</span><span class="o">/</span><span class="mi">12</span>                <span class="c1"># substract homeowners insurance</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="n">result</span> <span class="o">-</span> <span class="mi">5000</span><span class="o">/</span><span class="mi">12</span>                <span class="c1"># substract property tax</span>
-    <span class="k">return</span> <span class="n">result</span>
-
-<span class="k">def</span> <span class="nf">compute_principal</span><span class="p">(</span><span class="n">payment</span><span class="p">,</span> <span class="n">terms_per_year</span><span class="p">,</span> <span class="n">annual_interest_rate</span><span class="p">,</span> <span class="n">years</span><span class="p">):</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="n">payment</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span><span class="o">-</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">annual_interest_rate</span><span class="o">/</span><span class="n">terms_per_year</span><span class="p">)</span><span class="o">**</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span> <span class="o">*</span> <span class="n">years</span> <span class="o">*</span> <span class="n">terms_per_year</span><span class="p">))</span><span class="o">/</span> <span class="p">(</span> <span class="n">annual_interest_rate</span><span class="o">/</span><span class="n">terms_per_year</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">result</span>
-
-<span class="k">def</span> <span class="nf">compute_max_home_price</span><span class="p">(</span><span class="n">principal</span><span class="p">,</span> <span class="n">down_payment</span><span class="p">):</span>
-    <span class="k">return</span> <span class="n">principal</span> <span class="o">+</span> <span class="n">down_payment</span>
-
-<span class="k">def</span> <span class="nf">create_message_max_home_purchase</span><span class="p">(</span><span class="n">amount</span><span class="p">,</span><span class="n">apr</span><span class="p">):</span>
-    <span class="k">return</span> <span class="s2">&quot;Congratulations, you can afford a house worth $</span><span class="si">{:,.2f}</span><span class="s2"> with a </span><span class="si">{:.2f}% lo</span><span class="s2">an.&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">amount</span><span class="p">,</span><span class="n">apr</span><span class="o">*</span><span class="mi">100</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span> <span class="nf">input_annual_gross_income</span><span class="p">():</span> 
+<span class="linenos"> 2</span>    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+<span class="linenos"> 3</span>        <span class="k">try</span><span class="p">:</span>
+<span class="linenos"> 4</span>            <span class="n">user_value</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter your annual gross income:&quot;</span><span class="p">)</span>
+<span class="linenos"> 5</span>            <span class="k">return</span> <span class="n">validate_positive_integer</span><span class="p">(</span><span class="n">user_value</span><span class="p">)</span>
+<span class="linenos"> 6</span>        <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">ve</span><span class="p">:</span>
+<span class="linenos"> 7</span>            <span class="nb">print</span><span class="p">(</span><span class="n">ve</span><span class="p">)</span>
+<span class="linenos"> 8</span>            
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="k">def</span> <span class="nf">validate_positive_integer</span><span class="p">(</span><span class="n">test_value</span><span class="p">):</span>
+<span class="linenos">11</span>    <span class="k">try</span><span class="p">:</span>
+<span class="linenos">12</span>        <span class="n">result</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">test_value</span><span class="p">)</span>
+<span class="linenos">13</span>        <span class="k">if</span> <span class="n">result</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">14</span>            <span class="k">return</span> <span class="n">result</span>
+<span class="linenos">15</span>        <span class="k">else</span><span class="p">:</span>
+<span class="linenos">16</span>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">()</span>   <span class="c1"># we replace this value error with the one raised in the except clause</span>
+<span class="linenos">17</span>    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+<span class="linenos">18</span>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;You must enter an integer greater than zero. Do not use any commas or other separating characters.&quot;</span><span class="p">)</span>
+<span class="linenos">19</span>    
+<span class="linenos">20</span><span class="k">def</span> <span class="nf">input_credit_score</span><span class="p">():</span>
+<span class="linenos">21</span>    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+<span class="linenos">22</span>        <span class="k">try</span><span class="p">:</span>
+<span class="linenos">23</span>            <span class="n">user_value</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter your credit score (0-850):&quot;</span><span class="p">)</span>
+<span class="linenos">24</span>            <span class="k">return</span> <span class="n">validate_integer_range</span><span class="p">(</span><span class="n">user_value</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">850</span><span class="p">)</span>
+<span class="linenos">25</span>        <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">ve</span><span class="p">:</span>
+<span class="linenos">26</span>            <span class="nb">print</span><span class="p">(</span><span class="n">ve</span><span class="p">)</span>
+<span class="linenos">27</span>
+<span class="linenos">28</span>
+<span class="linenos">29</span><span class="k">def</span> <span class="nf">validate_integer_range</span><span class="p">(</span><span class="n">test_value</span><span class="p">,</span><span class="n">start_value</span><span class="p">,</span><span class="n">end_value</span><span class="p">):</span>
+<span class="linenos">30</span>    <span class="k">if</span> <span class="n">end_value</span> <span class="o">&lt;</span> <span class="n">start_value</span><span class="p">:</span>
+<span class="linenos">31</span>        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;range specified in wrong order&quot;</span><span class="p">)</span>
+<span class="linenos">32</span>    <span class="k">try</span><span class="p">:</span>
+<span class="linenos">33</span>        <span class="n">result</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">test_value</span><span class="p">)</span>
+<span class="linenos">34</span>        <span class="k">if</span> <span class="n">start_value</span> <span class="o">&lt;=</span> <span class="n">result</span> <span class="o">&lt;=</span> <span class="n">end_value</span><span class="p">:</span>
+<span class="linenos">35</span>            <span class="k">return</span> <span class="n">result</span>
+<span class="linenos">36</span>        <span class="k">else</span><span class="p">:</span>
+<span class="linenos">37</span>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">()</span>     <span class="c1"># replaced in except clause, which catches this one.</span>
+<span class="linenos">38</span>    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+<span class="linenos">39</span>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;You must enter an integer between </span><span class="si">{:d}</span><span class="s2"> and </span><span class="si">{:d}</span><span class="s2">. &quot;</span> \
+<span class="linenos">40</span>                         <span class="s2">&quot;Do not use any commas or other separating characters.&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">start_value</span><span class="p">,</span><span class="n">end_value</span><span class="p">))</span>
+<span class="linenos">41</span>
+<span class="linenos">42</span>
+<span class="linenos">43</span><span class="k">def</span> <span class="nf">input_down_payment</span><span class="p">():</span>
+<span class="linenos">44</span>    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+<span class="linenos">45</span>        <span class="k">try</span><span class="p">:</span>
+<span class="linenos">46</span>            <span class="n">user_value</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter the amount of money you have available for a down payment:&quot;</span><span class="p">)</span>
+<span class="linenos">47</span>            <span class="k">return</span> <span class="n">validate_positive_integer</span><span class="p">(</span><span class="n">user_value</span><span class="p">)</span>
+<span class="linenos">48</span>        <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">ve</span><span class="p">:</span>
+<span class="linenos">49</span>            <span class="nb">print</span><span class="p">(</span><span class="n">ve</span><span class="p">)</span>
+<span class="linenos">50</span>
+<span class="linenos">51</span>
+<span class="linenos">52</span><span class="k">def</span> <span class="nf">is_eligible_for_loan</span><span class="p">(</span><span class="n">credit_score</span><span class="p">):</span>
+<span class="linenos">53</span>    <span class="k">return</span> <span class="n">credit_score</span> <span class="o">&gt;=</span> <span class="mi">500</span>
+<span class="linenos">54</span>
+<span class="linenos">55</span><span class="k">def</span> <span class="nf">compute_annual_percentage_rate</span><span class="p">(</span><span class="n">credit_score</span><span class="p">,</span> <span class="n">base_apr</span><span class="p">):</span>
+<span class="linenos">56</span>    <span class="c1"># should check that the credit score is between 500 and 850</span>
+<span class="linenos">57</span>    <span class="k">if</span> <span class="n">credit_score</span> <span class="o">&gt;=</span> <span class="mi">700</span><span class="p">:</span>
+<span class="linenos">58</span>        <span class="k">return</span> <span class="p">(</span><span class="mi">850</span> <span class="o">-</span> <span class="n">credit_score</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.0001</span> <span class="o">+</span> <span class="n">base_apr</span>
+<span class="linenos">59</span>    <span class="k">elif</span> <span class="n">credit_score</span> <span class="o">&gt;=</span> <span class="mi">600</span><span class="p">:</span>
+<span class="linenos">60</span>        <span class="k">return</span> <span class="p">(</span><span class="mi">850</span> <span class="o">-</span> <span class="n">credit_score</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.0002</span> <span class="o">+</span> <span class="n">base_apr</span>
+<span class="linenos">61</span>    <span class="k">else</span><span class="p">:</span>
+<span class="linenos">62</span>        <span class="k">return</span> <span class="p">(</span><span class="mi">850</span> <span class="o">-</span> <span class="n">credit_score</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.0003</span> <span class="o">+</span> <span class="n">base_apr</span>
+<span class="linenos">63</span>
+<span class="linenos">64</span><span class="k">def</span> <span class="nf">compute_max_payment</span><span class="p">(</span><span class="n">annual_gross_income</span><span class="p">):</span>
+<span class="linenos">65</span>    <span class="n">result</span> <span class="o">=</span> <span class="n">annual_gross_income</span> <span class="o">*</span> <span class="mf">.28</span> <span class="o">/</span> <span class="mi">12</span>  <span class="c1"># max monthly payment is 28% of income</span>
+<span class="linenos">66</span>    <span class="n">result</span> <span class="o">=</span> <span class="n">result</span> <span class="o">-</span> <span class="mi">1000</span><span class="o">/</span><span class="mi">12</span>                <span class="c1"># substract homeowners insurance</span>
+<span class="linenos">67</span>    <span class="n">result</span> <span class="o">=</span> <span class="n">result</span> <span class="o">-</span> <span class="mi">5000</span><span class="o">/</span><span class="mi">12</span>                <span class="c1"># substract property tax</span>
+<span class="linenos">68</span>    <span class="k">return</span> <span class="n">result</span>
+<span class="linenos">69</span>
+<span class="linenos">70</span><span class="k">def</span> <span class="nf">compute_principal</span><span class="p">(</span><span class="n">payment</span><span class="p">,</span> <span class="n">terms_per_year</span><span class="p">,</span> <span class="n">annual_interest_rate</span><span class="p">,</span> <span class="n">years</span><span class="p">):</span>
+<span class="linenos">71</span>    <span class="n">result</span> <span class="o">=</span> <span class="n">payment</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span><span class="o">-</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">annual_interest_rate</span><span class="o">/</span><span class="n">terms_per_year</span><span class="p">)</span><span class="o">**</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span> <span class="o">*</span> <span class="n">years</span> <span class="o">*</span> <span class="n">terms_per_year</span><span class="p">))</span><span class="o">/</span> <span class="p">(</span> <span class="n">annual_interest_rate</span><span class="o">/</span><span class="n">terms_per_year</span><span class="p">)</span>
+<span class="linenos">72</span>    <span class="k">return</span> <span class="n">result</span>
+<span class="linenos">73</span>
+<span class="linenos">74</span><span class="k">def</span> <span class="nf">compute_max_home_price</span><span class="p">(</span><span class="n">principal</span><span class="p">,</span> <span class="n">down_payment</span><span class="p">):</span>
+<span class="linenos">75</span>    <span class="k">return</span> <span class="n">principal</span> <span class="o">+</span> <span class="n">down_payment</span>
+<span class="linenos">76</span>
+<span class="linenos">77</span><span class="k">def</span> <span class="nf">create_message_max_home_purchase</span><span class="p">(</span><span class="n">amount</span><span class="p">,</span><span class="n">apr</span><span class="p">):</span>
+<span class="linenos">78</span>    <span class="k">return</span> <span class="s2">&quot;Congratulations, you can afford a house worth $</span><span class="si">{:,.2f}</span><span class="s2"> with a </span><span class="si">{:.2f}% lo</span><span class="s2">an.&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">amount</span><span class="p">,</span><span class="n">apr</span><span class="o">*</span><span class="mi">100</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">main</span><span class="p">():</span>
-    <span class="n">agi</span> <span class="o">=</span> <span class="n">input_annual_gross_income</span><span class="p">()</span>
-    <span class="n">credit_score</span> <span class="o">=</span> <span class="n">input_credit_score</span><span class="p">()</span>
-    <span class="n">down_payment</span> <span class="o">=</span> <span class="n">input_down_payment</span><span class="p">()</span>
-    <span class="n">output</span> <span class="o">=</span> <span class="n">process</span><span class="p">(</span><span class="n">agi</span><span class="p">,</span><span class="n">credit_score</span><span class="p">,</span><span class="n">down_payment</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>
-
-<span class="k">def</span> <span class="nf">process</span><span class="p">(</span><span class="n">agi</span><span class="p">,</span><span class="n">credit_score</span><span class="p">,</span><span class="n">down_payment</span><span class="p">):</span>
-    <span class="n">base_apr</span> <span class="o">=</span> <span class="mf">0.03</span>
-
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">is_eligible_for_loan</span><span class="p">(</span><span class="n">credit_score</span><span class="p">):</span>
-        <span class="k">return</span> <span class="s2">&quot;Your credit score is too low to qualify for a mortgage.&quot;</span><span class="p">;</span>
-    <span class="n">apr</span> <span class="o">=</span> <span class="n">compute_annual_percentage_rate</span><span class="p">(</span><span class="n">credit_score</span><span class="p">,</span> <span class="n">base_apr</span><span class="p">)</span>
-    <span class="n">max_payment</span> <span class="o">=</span> <span class="n">compute_max_payment</span><span class="p">(</span><span class="n">agi</span><span class="p">)</span>
-    <span class="k">if</span> <span class="p">(</span><span class="n">max_payment</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">agi</span> <span class="o">&lt;</span> <span class="mi">6000</span><span class="p">:</span>
-            <span class="k">return</span> <span class="s2">&quot;You do not make enough to pay homeowners insurance and property taxes.&quot;</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="k">return</span> <span class="s2">&quot;You do not make enough money to qualify for a loan.&quot;</span>
-    <span class="n">loan_principal</span> <span class="o">=</span> <span class="n">compute_principal</span><span class="p">(</span><span class="n">max_payment</span><span class="p">,</span><span class="mi">12</span><span class="p">,</span> <span class="n">apr</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
-    <span class="n">max_home_price</span> <span class="o">=</span> <span class="n">compute_max_home_price</span><span class="p">(</span><span class="n">loan_principal</span><span class="p">,</span> <span class="n">down_payment</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">create_message_max_home_purchase</span><span class="p">(</span><span class="n">max_home_price</span><span class="p">,</span><span class="n">apr</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span> <span class="nf">main</span><span class="p">():</span>
+<span class="linenos"> 2</span>    <span class="n">agi</span> <span class="o">=</span> <span class="n">input_annual_gross_income</span><span class="p">()</span>
+<span class="linenos"> 3</span>    <span class="n">credit_score</span> <span class="o">=</span> <span class="n">input_credit_score</span><span class="p">()</span>
+<span class="linenos"> 4</span>    <span class="n">down_payment</span> <span class="o">=</span> <span class="n">input_down_payment</span><span class="p">()</span>
+<span class="linenos"> 5</span>    <span class="n">output</span> <span class="o">=</span> <span class="n">process</span><span class="p">(</span><span class="n">agi</span><span class="p">,</span><span class="n">credit_score</span><span class="p">,</span><span class="n">down_payment</span><span class="p">)</span>
+<span class="linenos"> 6</span>    <span class="nb">print</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="k">def</span> <span class="nf">process</span><span class="p">(</span><span class="n">agi</span><span class="p">,</span><span class="n">credit_score</span><span class="p">,</span><span class="n">down_payment</span><span class="p">):</span>
+<span class="linenos"> 9</span>    <span class="n">base_apr</span> <span class="o">=</span> <span class="mf">0.03</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span>    <span class="k">if</span> <span class="ow">not</span> <span class="n">is_eligible_for_loan</span><span class="p">(</span><span class="n">credit_score</span><span class="p">):</span>
+<span class="linenos">12</span>        <span class="k">return</span> <span class="s2">&quot;Your credit score is too low to qualify for a mortgage.&quot;</span><span class="p">;</span>
+<span class="linenos">13</span>    <span class="n">apr</span> <span class="o">=</span> <span class="n">compute_annual_percentage_rate</span><span class="p">(</span><span class="n">credit_score</span><span class="p">,</span> <span class="n">base_apr</span><span class="p">)</span>
+<span class="linenos">14</span>    <span class="n">max_payment</span> <span class="o">=</span> <span class="n">compute_max_payment</span><span class="p">(</span><span class="n">agi</span><span class="p">)</span>
+<span class="linenos">15</span>    <span class="k">if</span> <span class="p">(</span><span class="n">max_payment</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">):</span>
+<span class="linenos">16</span>        <span class="k">if</span> <span class="n">agi</span> <span class="o">&lt;</span> <span class="mi">6000</span><span class="p">:</span>
+<span class="linenos">17</span>            <span class="k">return</span> <span class="s2">&quot;You do not make enough to pay homeowners insurance and property taxes.&quot;</span>
+<span class="linenos">18</span>        <span class="k">else</span><span class="p">:</span>
+<span class="linenos">19</span>            <span class="k">return</span> <span class="s2">&quot;You do not make enough money to qualify for a loan.&quot;</span>
+<span class="linenos">20</span>    <span class="n">loan_principal</span> <span class="o">=</span> <span class="n">compute_principal</span><span class="p">(</span><span class="n">max_payment</span><span class="p">,</span><span class="mi">12</span><span class="p">,</span> <span class="n">apr</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
+<span class="linenos">21</span>    <span class="n">max_home_price</span> <span class="o">=</span> <span class="n">compute_max_home_price</span><span class="p">(</span><span class="n">loan_principal</span><span class="p">,</span> <span class="n">down_payment</span><span class="p">)</span>
+<span class="linenos">22</span>    <span class="k">return</span> <span class="n">create_message_max_home_purchase</span><span class="p">(</span><span class="n">max_home_price</span><span class="p">,</span><span class="n">apr</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">TestAffordabilityInputs</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
-    <span class="k">def</span> <span class="nf">test_validate_positive_integer</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">error_message</span> <span class="o">=</span> <span class="s2">&quot;You must enter an integer greater than zero. Do not use any commas or other separating characters.&quot;</span>
-
-        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">Exception</span><span class="p">)</span> <span class="k">as</span> <span class="n">context</span><span class="p">:</span>
-            <span class="n">validate_positive_integer</span><span class="p">(</span><span class="s2">&quot;asd&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="p">)</span> <span class="o">==</span> <span class="ne">ValueError</span><span class="p">,</span><span class="s2">&quot;Wrong exception type raised&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">error_message</span><span class="p">,</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-        
-        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">Exception</span><span class="p">)</span> <span class="k">as</span> <span class="n">context</span><span class="p">:</span>
-            <span class="n">validate_positive_integer</span><span class="p">(</span><span class="s2">&quot;0&quot;</span><span class="p">)</span>     
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="p">)</span> <span class="o">==</span> <span class="ne">ValueError</span><span class="p">,</span><span class="s2">&quot;Wrong exception type raised&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">error_message</span><span class="p">,</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-        
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">validate_positive_integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="mi">1</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">validate_positive_integer</span><span class="p">(</span><span class="s2">&quot;100000&quot;</span><span class="p">),</span><span class="mi">100000</span><span class="p">)</span>
-
-    <span class="k">def</span> <span class="nf">test_validate_integer_range</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">error_message</span> <span class="o">=</span> <span class="s2">&quot;You must enter an integer between 0 and 850. Do not use any commas or other separating characters.&quot;</span>
-
-        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">Exception</span><span class="p">)</span> <span class="k">as</span> <span class="n">context</span><span class="p">:</span>
-            <span class="n">validate_integer_range</span><span class="p">(</span><span class="s2">&quot;asd&quot;</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">850</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="p">)</span> <span class="o">==</span> <span class="ne">ValueError</span><span class="p">,</span><span class="s2">&quot;Wrong exception type raised&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">error_message</span><span class="p">,</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-        
-        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">Exception</span><span class="p">)</span> <span class="k">as</span> <span class="n">context</span><span class="p">:</span>
-            <span class="n">validate_integer_range</span><span class="p">(</span><span class="s2">&quot;-1&quot;</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">850</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="p">)</span> <span class="o">==</span> <span class="ne">ValueError</span><span class="p">,</span><span class="s2">&quot;Wrong exception type raised&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">error_message</span><span class="p">,</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-
-        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">Exception</span><span class="p">)</span> <span class="k">as</span> <span class="n">context</span><span class="p">:</span>
-            <span class="n">validate_integer_range</span><span class="p">(</span><span class="s2">&quot;851&quot;</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">850</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="p">)</span> <span class="o">==</span> <span class="ne">ValueError</span><span class="p">,</span><span class="s2">&quot;Wrong exception type raised&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">error_message</span><span class="p">,</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-        
-        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">Exception</span><span class="p">)</span> <span class="k">as</span> <span class="n">context</span><span class="p">:</span>
-            <span class="n">validate_integer_range</span><span class="p">(</span><span class="s2">&quot;425&quot;</span><span class="p">,</span><span class="mi">850</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="p">)</span> <span class="o">==</span> <span class="ne">RuntimeError</span><span class="p">,</span><span class="s2">&quot;Wrong exception type raised&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="s2">&quot;range specified in wrong order&quot;</span><span class="p">,</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>        
-        
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">validate_integer_range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">850</span><span class="p">),</span><span class="mi">0</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">validate_integer_range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">850</span><span class="p">),</span><span class="mi">1</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">validate_integer_range</span><span class="p">(</span><span class="mi">425</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">850</span><span class="p">),</span><span class="mi">425</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">validate_integer_range</span><span class="p">(</span><span class="mi">850</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">850</span><span class="p">),</span><span class="mi">850</span><span class="p">)</span>
-            
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">class</span> <span class="nc">TestAffordabilityInputs</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+<span class="linenos"> 2</span>    <span class="k">def</span> <span class="nf">test_validate_positive_integer</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos"> 3</span>        <span class="n">error_message</span> <span class="o">=</span> <span class="s2">&quot;You must enter an integer greater than zero. Do not use any commas or other separating characters.&quot;</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span>        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">Exception</span><span class="p">)</span> <span class="k">as</span> <span class="n">context</span><span class="p">:</span>
+<span class="linenos"> 6</span>            <span class="n">validate_positive_integer</span><span class="p">(</span><span class="s2">&quot;asd&quot;</span><span class="p">)</span>
+<span class="linenos"> 7</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="p">)</span> <span class="o">==</span> <span class="ne">ValueError</span><span class="p">,</span><span class="s2">&quot;Wrong exception type raised&quot;</span><span class="p">)</span>
+<span class="linenos"> 8</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">error_message</span><span class="p">,</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="linenos"> 9</span>        
+<span class="linenos">10</span>        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">Exception</span><span class="p">)</span> <span class="k">as</span> <span class="n">context</span><span class="p">:</span>
+<span class="linenos">11</span>            <span class="n">validate_positive_integer</span><span class="p">(</span><span class="s2">&quot;0&quot;</span><span class="p">)</span>     
+<span class="linenos">12</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="p">)</span> <span class="o">==</span> <span class="ne">ValueError</span><span class="p">,</span><span class="s2">&quot;Wrong exception type raised&quot;</span><span class="p">)</span>
+<span class="linenos">13</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">error_message</span><span class="p">,</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="linenos">14</span>        
+<span class="linenos">15</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">validate_positive_integer</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="mi">1</span><span class="p">)</span>
+<span class="linenos">16</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">validate_positive_integer</span><span class="p">(</span><span class="s2">&quot;100000&quot;</span><span class="p">),</span><span class="mi">100000</span><span class="p">)</span>
+<span class="linenos">17</span>
+<span class="linenos">18</span>    <span class="k">def</span> <span class="nf">test_validate_integer_range</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">19</span>        <span class="n">error_message</span> <span class="o">=</span> <span class="s2">&quot;You must enter an integer between 0 and 850. Do not use any commas or other separating characters.&quot;</span>
+<span class="linenos">20</span>
+<span class="linenos">21</span>        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">Exception</span><span class="p">)</span> <span class="k">as</span> <span class="n">context</span><span class="p">:</span>
+<span class="linenos">22</span>            <span class="n">validate_integer_range</span><span class="p">(</span><span class="s2">&quot;asd&quot;</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">850</span><span class="p">)</span>
+<span class="linenos">23</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="p">)</span> <span class="o">==</span> <span class="ne">ValueError</span><span class="p">,</span><span class="s2">&quot;Wrong exception type raised&quot;</span><span class="p">)</span>
+<span class="linenos">24</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">error_message</span><span class="p">,</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="linenos">25</span>        
+<span class="linenos">26</span>        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">Exception</span><span class="p">)</span> <span class="k">as</span> <span class="n">context</span><span class="p">:</span>
+<span class="linenos">27</span>            <span class="n">validate_integer_range</span><span class="p">(</span><span class="s2">&quot;-1&quot;</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">850</span><span class="p">)</span>
+<span class="linenos">28</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="p">)</span> <span class="o">==</span> <span class="ne">ValueError</span><span class="p">,</span><span class="s2">&quot;Wrong exception type raised&quot;</span><span class="p">)</span>
+<span class="linenos">29</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">error_message</span><span class="p">,</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="linenos">30</span>
+<span class="linenos">31</span>        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">Exception</span><span class="p">)</span> <span class="k">as</span> <span class="n">context</span><span class="p">:</span>
+<span class="linenos">32</span>            <span class="n">validate_integer_range</span><span class="p">(</span><span class="s2">&quot;851&quot;</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">850</span><span class="p">)</span>
+<span class="linenos">33</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="p">)</span> <span class="o">==</span> <span class="ne">ValueError</span><span class="p">,</span><span class="s2">&quot;Wrong exception type raised&quot;</span><span class="p">)</span>
+<span class="linenos">34</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">error_message</span><span class="p">,</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="linenos">35</span>        
+<span class="linenos">36</span>        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">Exception</span><span class="p">)</span> <span class="k">as</span> <span class="n">context</span><span class="p">:</span>
+<span class="linenos">37</span>            <span class="n">validate_integer_range</span><span class="p">(</span><span class="s2">&quot;425&quot;</span><span class="p">,</span><span class="mi">850</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span>
+<span class="linenos">38</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="p">)</span> <span class="o">==</span> <span class="ne">RuntimeError</span><span class="p">,</span><span class="s2">&quot;Wrong exception type raised&quot;</span><span class="p">)</span>
+<span class="linenos">39</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="s2">&quot;range specified in wrong order&quot;</span><span class="p">,</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>        
+<span class="linenos">40</span>        
+<span class="linenos">41</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">validate_integer_range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">850</span><span class="p">),</span><span class="mi">0</span><span class="p">)</span>
+<span class="linenos">42</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">validate_integer_range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">850</span><span class="p">),</span><span class="mi">1</span><span class="p">)</span>
+<span class="linenos">43</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">validate_integer_range</span><span class="p">(</span><span class="mi">425</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">850</span><span class="p">),</span><span class="mi">425</span><span class="p">)</span>
+<span class="linenos">44</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">validate_integer_range</span><span class="p">(</span><span class="mi">850</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">850</span><span class="p">),</span><span class="mi">850</span><span class="p">)</span>
+<span class="linenos">45</span>            
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">TestAffordabilityLogic</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
-    <span class="k">def</span> <span class="nf">test_is_eligible_for_loan</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">is_eligible_for_loan</span><span class="p">(</span><span class="mi">499</span><span class="p">),</span><span class="kc">False</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">is_eligible_for_loan</span><span class="p">(</span><span class="mi">500</span><span class="p">),</span><span class="kc">True</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">is_eligible_for_loan</span><span class="p">(</span><span class="mi">501</span><span class="p">),</span><span class="kc">True</span><span class="p">)</span>
-        
-    <span class="k">def</span> <span class="nf">test_compute_annual_percentage_rate</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">base_rate</span> <span class="o">=</span> <span class="mf">0.03</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">compute_annual_percentage_rate</span><span class="p">(</span><span class="mi">850</span><span class="p">,</span><span class="n">base_rate</span><span class="p">),</span><span class="n">base_rate</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">compute_annual_percentage_rate</span><span class="p">(</span><span class="mi">700</span><span class="p">,</span><span class="n">base_rate</span><span class="p">),</span><span class="n">base_rate</span><span class="o">+</span><span class="mf">0.0150</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">compute_annual_percentage_rate</span><span class="p">(</span><span class="mi">699</span><span class="p">,</span><span class="n">base_rate</span><span class="p">),</span><span class="n">base_rate</span><span class="o">+</span><span class="mf">0.0302</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">compute_annual_percentage_rate</span><span class="p">(</span><span class="mi">600</span><span class="p">,</span><span class="n">base_rate</span><span class="p">),</span><span class="n">base_rate</span><span class="o">+</span><span class="mf">0.0500</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertAlmostEqual</span><span class="p">(</span><span class="n">compute_annual_percentage_rate</span><span class="p">(</span><span class="mi">599</span><span class="p">,</span><span class="n">base_rate</span><span class="p">),</span><span class="n">base_rate</span><span class="o">+</span><span class="mf">0.0753</span><span class="p">,</span><span class="mi">4</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertAlmostEqual</span><span class="p">(</span><span class="n">compute_annual_percentage_rate</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span><span class="n">base_rate</span><span class="p">),</span><span class="n">base_rate</span><span class="o">+</span><span class="mf">0.105</span><span class="p">,</span><span class="mi">4</span><span class="p">)</span>
-        
-    <span class="k">def</span> <span class="nf">test_compute_max_payment</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">compute_max_payment</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="o">-</span><span class="mi">500</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertAlmostEqual</span><span class="p">(</span><span class="n">compute_max_payment</span><span class="p">(</span><span class="mi">21428</span><span class="p">),</span><span class="o">-</span><span class="mf">0.013</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertAlmostEqual</span><span class="p">(</span><span class="n">compute_max_payment</span><span class="p">(</span><span class="mi">21429</span><span class="p">),</span><span class="mf">0.01</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>        
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertAlmostEqual</span><span class="p">(</span><span class="n">compute_max_payment</span><span class="p">(</span><span class="mi">100000</span><span class="p">),</span><span class="mf">1833.33</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
-        
-    <span class="k">def</span> <span class="nf">test_compute_principal</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertAlmostEqual</span><span class="p">(</span><span class="n">compute_principal</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span><span class="mi">12</span><span class="p">,</span><span class="mf">0.03</span><span class="p">,</span><span class="mi">30</span><span class="p">),</span><span class="mf">237189.38</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>  <span class="c1"># manual calculate PV in MS excel</span>
-    
-    <span class="k">def</span> <span class="nf">test_max_home_price</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">compute_max_home_price</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span><span class="mi">1000</span><span class="p">),</span><span class="mi">2000</span><span class="p">)</span>
-        
-    <span class="k">def</span> <span class="nf">test_create_message_max</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">message</span> <span class="o">=</span> <span class="s2">&quot;Congratulations, you can afford a house worth $461,828.79 with a 4.50</span><span class="si">% lo</span><span class="s2">an.&quot;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">create_message_max_home_purchase</span><span class="p">(</span><span class="mf">461828.794444</span><span class="p">,</span><span class="mf">0.045</span><span class="p">),</span><span class="n">message</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">class</span> <span class="nc">TestAffordabilityLogic</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+<span class="linenos"> 2</span>    <span class="k">def</span> <span class="nf">test_is_eligible_for_loan</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos"> 3</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">is_eligible_for_loan</span><span class="p">(</span><span class="mi">499</span><span class="p">),</span><span class="kc">False</span><span class="p">)</span>
+<span class="linenos"> 4</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">is_eligible_for_loan</span><span class="p">(</span><span class="mi">500</span><span class="p">),</span><span class="kc">True</span><span class="p">)</span>
+<span class="linenos"> 5</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">is_eligible_for_loan</span><span class="p">(</span><span class="mi">501</span><span class="p">),</span><span class="kc">True</span><span class="p">)</span>
+<span class="linenos"> 6</span>        
+<span class="linenos"> 7</span>    <span class="k">def</span> <span class="nf">test_compute_annual_percentage_rate</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos"> 8</span>        <span class="n">base_rate</span> <span class="o">=</span> <span class="mf">0.03</span>
+<span class="linenos"> 9</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">compute_annual_percentage_rate</span><span class="p">(</span><span class="mi">850</span><span class="p">,</span><span class="n">base_rate</span><span class="p">),</span><span class="n">base_rate</span><span class="p">)</span>
+<span class="linenos">10</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">compute_annual_percentage_rate</span><span class="p">(</span><span class="mi">700</span><span class="p">,</span><span class="n">base_rate</span><span class="p">),</span><span class="n">base_rate</span><span class="o">+</span><span class="mf">0.0150</span><span class="p">)</span>
+<span class="linenos">11</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">compute_annual_percentage_rate</span><span class="p">(</span><span class="mi">699</span><span class="p">,</span><span class="n">base_rate</span><span class="p">),</span><span class="n">base_rate</span><span class="o">+</span><span class="mf">0.0302</span><span class="p">)</span>
+<span class="linenos">12</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">compute_annual_percentage_rate</span><span class="p">(</span><span class="mi">600</span><span class="p">,</span><span class="n">base_rate</span><span class="p">),</span><span class="n">base_rate</span><span class="o">+</span><span class="mf">0.0500</span><span class="p">)</span>
+<span class="linenos">13</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertAlmostEqual</span><span class="p">(</span><span class="n">compute_annual_percentage_rate</span><span class="p">(</span><span class="mi">599</span><span class="p">,</span><span class="n">base_rate</span><span class="p">),</span><span class="n">base_rate</span><span class="o">+</span><span class="mf">0.0753</span><span class="p">,</span><span class="mi">4</span><span class="p">)</span>
+<span class="linenos">14</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertAlmostEqual</span><span class="p">(</span><span class="n">compute_annual_percentage_rate</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span><span class="n">base_rate</span><span class="p">),</span><span class="n">base_rate</span><span class="o">+</span><span class="mf">0.105</span><span class="p">,</span><span class="mi">4</span><span class="p">)</span>
+<span class="linenos">15</span>        
+<span class="linenos">16</span>    <span class="k">def</span> <span class="nf">test_compute_max_payment</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">17</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">compute_max_payment</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="o">-</span><span class="mi">500</span><span class="p">)</span>
+<span class="linenos">18</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertAlmostEqual</span><span class="p">(</span><span class="n">compute_max_payment</span><span class="p">(</span><span class="mi">21428</span><span class="p">),</span><span class="o">-</span><span class="mf">0.013</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span>
+<span class="linenos">19</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertAlmostEqual</span><span class="p">(</span><span class="n">compute_max_payment</span><span class="p">(</span><span class="mi">21429</span><span class="p">),</span><span class="mf">0.01</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>        
+<span class="linenos">20</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertAlmostEqual</span><span class="p">(</span><span class="n">compute_max_payment</span><span class="p">(</span><span class="mi">100000</span><span class="p">),</span><span class="mf">1833.33</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
+<span class="linenos">21</span>        
+<span class="linenos">22</span>    <span class="k">def</span> <span class="nf">test_compute_principal</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">23</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertAlmostEqual</span><span class="p">(</span><span class="n">compute_principal</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span><span class="mi">12</span><span class="p">,</span><span class="mf">0.03</span><span class="p">,</span><span class="mi">30</span><span class="p">),</span><span class="mf">237189.38</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>  <span class="c1"># manual calculate PV in MS excel</span>
+<span class="linenos">24</span>    
+<span class="linenos">25</span>    <span class="k">def</span> <span class="nf">test_max_home_price</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">26</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">compute_max_home_price</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span><span class="mi">1000</span><span class="p">),</span><span class="mi">2000</span><span class="p">)</span>
+<span class="linenos">27</span>        
+<span class="linenos">28</span>    <span class="k">def</span> <span class="nf">test_create_message_max</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">29</span>        <span class="n">message</span> <span class="o">=</span> <span class="s2">&quot;Congratulations, you can afford a house worth $461,828.79 with a 4.50</span><span class="si">% lo</span><span class="s2">an.&quot;</span>
+<span class="linenos">30</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">create_message_max_home_purchase</span><span class="p">(</span><span class="mf">461828.794444</span><span class="p">,</span><span class="mf">0.045</span><span class="p">),</span><span class="n">message</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">TestAffordabilityProcess</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
-    <span class="k">def</span> <span class="nf">test_credit_score_ineligible</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">process</span><span class="p">(</span><span class="mi">100000</span><span class="p">,</span><span class="mi">499</span><span class="p">,</span><span class="mi">100000</span><span class="p">),</span><span class="s2">&quot;Your credit score is too low to qualify for a mortgage.&quot;</span><span class="p">)</span>
-    <span class="k">def</span> <span class="nf">test_income_to_low_for_ins_tax</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">process</span><span class="p">(</span><span class="mi">5999</span><span class="p">,</span><span class="mi">700</span><span class="p">,</span><span class="mi">100000</span><span class="p">),</span><span class="s2">&quot;You do not make enough to pay homeowners insurance and property taxes.&quot;</span><span class="p">)</span>
-    <span class="k">def</span> <span class="nf">test_income_to_low_for_loan</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">process</span><span class="p">(</span><span class="mi">6000</span><span class="p">,</span><span class="mi">700</span><span class="p">,</span><span class="mi">10000</span><span class="p">),</span><span class="s2">&quot;You do not make enough money to qualify for a loan.&quot;</span><span class="p">)</span>
-    <span class="k">def</span> <span class="nf">test_process_good</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">process</span><span class="p">(</span><span class="mi">100000</span><span class="p">,</span><span class="mi">700</span><span class="p">,</span><span class="mi">100000</span><span class="p">),</span><span class="s2">&quot;Congratulations, you can afford a house worth $461,828.79 with a 4.50</span><span class="si">% lo</span><span class="s2">an.&quot;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">class</span> <span class="nc">TestAffordabilityProcess</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+<span class="linenos">2</span>    <span class="k">def</span> <span class="nf">test_credit_score_ineligible</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">3</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">process</span><span class="p">(</span><span class="mi">100000</span><span class="p">,</span><span class="mi">499</span><span class="p">,</span><span class="mi">100000</span><span class="p">),</span><span class="s2">&quot;Your credit score is too low to qualify for a mortgage.&quot;</span><span class="p">)</span>
+<span class="linenos">4</span>    <span class="k">def</span> <span class="nf">test_income_to_low_for_ins_tax</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">5</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">process</span><span class="p">(</span><span class="mi">5999</span><span class="p">,</span><span class="mi">700</span><span class="p">,</span><span class="mi">100000</span><span class="p">),</span><span class="s2">&quot;You do not make enough to pay homeowners insurance and property taxes.&quot;</span><span class="p">)</span>
+<span class="linenos">6</span>    <span class="k">def</span> <span class="nf">test_income_to_low_for_loan</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">7</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">process</span><span class="p">(</span><span class="mi">6000</span><span class="p">,</span><span class="mi">700</span><span class="p">,</span><span class="mi">10000</span><span class="p">),</span><span class="s2">&quot;You do not make enough money to qualify for a loan.&quot;</span><span class="p">)</span>
+<span class="linenos">8</span>    <span class="k">def</span> <span class="nf">test_process_good</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">9</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">process</span><span class="p">(</span><span class="mi">100000</span><span class="p">,</span><span class="mi">700</span><span class="p">,</span><span class="mi">100000</span><span class="p">),</span><span class="s2">&quot;Congratulations, you can afford a house worth $461,828.79 with a 4.50</span><span class="si">% lo</span><span class="s2">an.&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">unittest</span><span class="o">.</span><span class="n">main</span><span class="p">(</span><span class="n">argv</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;unittest&#39;</span><span class="p">,</span><span class="s1">&#39;TestAffordabilityInputs&#39;</span><span class="p">,</span><span class="s1">&#39;TestAffordabilityLogic&#39;</span><span class="p">,</span><span class="s1">&#39;TestAffordabilityProcess&#39;</span><span class="p">],</span> 
-              <span class="n">verbosity</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">exit</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">unittest</span><span class="o">.</span><span class="n">main</span><span class="p">(</span><span class="n">argv</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;unittest&#39;</span><span class="p">,</span><span class="s1">&#39;TestAffordabilityInputs&#39;</span><span class="p">,</span><span class="s1">&#39;TestAffordabilityLogic&#39;</span><span class="p">,</span><span class="s1">&#39;TestAffordabilityProcess&#39;</span><span class="p">],</span> 
+<span class="linenos">2</span>              <span class="n">verbosity</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">exit</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1442,19 +1442,19 @@ OK
 </ol>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">median</span><span class="p">(</span><span class="n">l</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Finds the median value of the list&quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">l</span><span class="p">:</span>
-        <span class="n">result</span> <span class="o">=</span> <span class="mi">0</span>
-        <span class="n">s_list</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">l</span><span class="p">)</span>
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">s_list</span><span class="p">)</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
-            <span class="n">result</span> <span class="o">=</span> <span class="n">s_list</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">s_list</span><span class="p">)</span><span class="o">//</span><span class="mi">2</span><span class="p">]</span> 
-        <span class="k">else</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">s_list</span><span class="p">)</span><span class="o">//</span><span class="mi">2</span><span class="p">)</span>
-            <span class="n">result</span> <span class="o">=</span> <span class="p">(</span><span class="n">s_list</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">s_list</span><span class="p">)</span><span class="o">//</span><span class="mi">2</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">s_list</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">s_list</span><span class="p">)</span><span class="o">//</span><span class="mi">2</span><span class="p">])</span><span class="o">/</span><span class="mi">2</span>
-        <span class="k">return</span> <span class="n">result</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;list empty&quot;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span> <span class="nf">median</span><span class="p">(</span><span class="n">l</span><span class="p">):</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Finds the median value of the list&quot;&quot;&quot;</span>
+<span class="linenos"> 3</span>    <span class="k">if</span> <span class="n">l</span><span class="p">:</span>
+<span class="linenos"> 4</span>        <span class="n">result</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos"> 5</span>        <span class="n">s_list</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">l</span><span class="p">)</span>
+<span class="linenos"> 6</span>        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">s_list</span><span class="p">)</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+<span class="linenos"> 7</span>            <span class="n">result</span> <span class="o">=</span> <span class="n">s_list</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">s_list</span><span class="p">)</span><span class="o">//</span><span class="mi">2</span><span class="p">]</span> 
+<span class="linenos"> 8</span>        <span class="k">else</span><span class="p">:</span>
+<span class="linenos"> 9</span>            <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">s_list</span><span class="p">)</span><span class="o">//</span><span class="mi">2</span><span class="p">)</span>
+<span class="linenos">10</span>            <span class="n">result</span> <span class="o">=</span> <span class="p">(</span><span class="n">s_list</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">s_list</span><span class="p">)</span><span class="o">//</span><span class="mi">2</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">s_list</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">s_list</span><span class="p">)</span><span class="o">//</span><span class="mi">2</span><span class="p">])</span><span class="o">/</span><span class="mi">2</span>
+<span class="linenos">11</span>        <span class="k">return</span> <span class="n">result</span>
+<span class="linenos">12</span>    <span class="k">else</span><span class="p">:</span>
+<span class="linenos">13</span>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;list empty&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>

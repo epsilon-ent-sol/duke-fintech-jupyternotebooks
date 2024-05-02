@@ -578,75 +578,75 @@ document.write(`
 <p>The followig example of a bank account class shows both RAII and the rule of five.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">bank_account</span><span class="o">.</span><span class="n">cpp</span>
-<span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">bank_account</span> <span class="n">bank_account</span><span class="o">.</span><span class="n">cpp</span>
-<span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">bank_account</span>
-
-<span class="c1">#include &lt;iostream&gt;</span>
-<span class="c1">#include &lt;string&gt;</span>
-
-<span class="k">class</span> <span class="nc">BankAccount</span> <span class="p">{</span>
-<span class="n">public</span><span class="p">:</span>
-    <span class="o">//</span> <span class="n">Default</span> <span class="n">constructor</span>
-    <span class="n">BankAccount</span><span class="p">()</span> <span class="p">:</span> <span class="n">_balance</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span> <span class="n">_accountNumber</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span> <span class="p">{</span>
-        <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Default constructor called&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">endl</span><span class="p">;</span>
-    <span class="p">}</span>
-
-    <span class="o">//</span> <span class="n">Parameterized</span> <span class="n">constructor</span>
-    <span class="n">BankAccount</span><span class="p">(</span><span class="n">double</span> <span class="n">initialBalance</span><span class="p">,</span> <span class="n">const</span> <span class="n">std</span><span class="p">::</span><span class="n">string</span><span class="o">&amp;</span> <span class="n">accountNumber</span><span class="p">)</span>
-        <span class="p">:</span> <span class="n">_balance</span><span class="p">(</span><span class="n">initialBalance</span><span class="p">),</span> <span class="n">_accountNumber</span><span class="p">(</span><span class="n">accountNumber</span><span class="p">)</span> <span class="p">{</span>
-        <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Parameterized constructor called&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">endl</span><span class="p">;</span>
-    <span class="p">}</span>
-
-    <span class="o">//</span> <span class="n">Copy</span> <span class="n">constructor</span>
-    <span class="n">BankAccount</span><span class="p">(</span><span class="n">const</span> <span class="n">BankAccount</span><span class="o">&amp;</span> <span class="n">other</span><span class="p">)</span>
-        <span class="p">:</span> <span class="n">_balance</span><span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">_balance</span><span class="p">),</span> <span class="n">_accountNumber</span><span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">_accountNumber</span><span class="p">)</span> <span class="p">{</span>
-        <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Copy constructor called&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">endl</span><span class="p">;</span>
-    <span class="p">}</span>
-
-    <span class="o">//</span> <span class="n">Copy</span> <span class="n">assignment</span> <span class="n">operator</span>
-    <span class="n">BankAccount</span><span class="o">&amp;</span> <span class="n">operator</span><span class="o">=</span><span class="p">(</span><span class="n">const</span> <span class="n">BankAccount</span><span class="o">&amp;</span> <span class="n">other</span><span class="p">)</span> <span class="p">{</span>
-        <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Copy assignment operator called&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">endl</span><span class="p">;</span>
-        <span class="k">if</span> <span class="p">(</span><span class="n">this</span> <span class="o">!=</span> <span class="o">&amp;</span><span class="n">other</span><span class="p">)</span> <span class="p">{</span>
-            <span class="n">_balance</span> <span class="o">=</span> <span class="n">other</span><span class="o">.</span><span class="n">_balance</span><span class="p">;</span>
-            <span class="n">_accountNumber</span> <span class="o">=</span> <span class="n">other</span><span class="o">.</span><span class="n">_accountNumber</span><span class="p">;</span>
-        <span class="p">}</span>
-        <span class="k">return</span> <span class="o">*</span><span class="n">this</span><span class="p">;</span>
-    <span class="p">}</span>
-
-    <span class="o">//</span> <span class="n">Move</span> <span class="n">constructor</span>
-    <span class="n">BankAccount</span><span class="p">(</span><span class="n">BankAccount</span><span class="o">&amp;&amp;</span> <span class="n">other</span><span class="p">)</span> <span class="n">noexcept</span>
-        <span class="p">:</span> <span class="n">_balance</span><span class="p">(</span><span class="n">std</span><span class="p">::</span><span class="n">move</span><span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">_balance</span><span class="p">)),</span> <span class="n">_accountNumber</span><span class="p">(</span><span class="n">std</span><span class="p">::</span><span class="n">move</span><span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">_accountNumber</span><span class="p">))</span> <span class="p">{</span>
-        <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Move constructor called&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">endl</span><span class="p">;</span>
-        <span class="n">other</span><span class="o">.</span><span class="n">_balance</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">;</span>
-        <span class="n">other</span><span class="o">.</span><span class="n">_accountNumber</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">;</span>
-    <span class="p">}</span>
-
-    <span class="o">//</span> <span class="n">Move</span> <span class="n">assignment</span> <span class="n">operator</span>
-    <span class="n">BankAccount</span><span class="o">&amp;</span> <span class="n">operator</span><span class="o">=</span><span class="p">(</span><span class="n">BankAccount</span><span class="o">&amp;&amp;</span> <span class="n">other</span><span class="p">)</span> <span class="n">noexcept</span> <span class="p">{</span>
-        <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Move assignment operator called&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">endl</span><span class="p">;</span>
-        <span class="k">if</span> <span class="p">(</span><span class="n">this</span> <span class="o">!=</span> <span class="o">&amp;</span><span class="n">other</span><span class="p">)</span> <span class="p">{</span>
-            <span class="n">_balance</span> <span class="o">=</span> <span class="n">std</span><span class="p">::</span><span class="n">move</span><span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">_balance</span><span class="p">);</span>
-            <span class="n">_accountNumber</span> <span class="o">=</span> <span class="n">std</span><span class="p">::</span><span class="n">move</span><span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">_accountNumber</span><span class="p">);</span>
-            <span class="n">other</span><span class="o">.</span><span class="n">_balance</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">;</span>
-            <span class="n">other</span><span class="o">.</span><span class="n">_accountNumber</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">;</span>
-        <span class="p">}</span>
-        <span class="k">return</span> <span class="o">*</span><span class="n">this</span><span class="p">;</span>
-    <span class="p">}</span>
-
-    <span class="o">//</span> <span class="n">Destructor</span>
-    <span class="o">~</span><span class="n">BankAccount</span><span class="p">()</span> <span class="p">{</span>
-        <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Destructor called for account: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">_accountNumber</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">endl</span><span class="p">;</span>
-        <span class="o">//</span> <span class="n">Release</span> <span class="nb">any</span> <span class="n">resources</span> <span class="n">acquired</span><span class="p">,</span> <span class="k">if</span> <span class="n">necessary</span>
-    <span class="p">}</span>
-
-    <span class="n">double</span> <span class="n">getBalance</span><span class="p">()</span> <span class="n">const</span> <span class="p">{</span> <span class="k">return</span> <span class="n">_balance</span><span class="p">;</span> <span class="p">}</span>
-    <span class="n">std</span><span class="p">::</span><span class="n">string</span> <span class="n">getAccountNumber</span><span class="p">()</span> <span class="n">const</span> <span class="p">{</span> <span class="k">return</span> <span class="n">_accountNumber</span><span class="p">;</span> <span class="p">}</span>
-
-<span class="n">private</span><span class="p">:</span>
-    <span class="n">double</span> <span class="n">_balance</span><span class="p">;</span>
-    <span class="n">std</span><span class="p">::</span><span class="n">string</span> <span class="n">_accountNumber</span><span class="p">;</span>
-<span class="p">};</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">bank_account</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 2</span><span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">bank_account</span> <span class="n">bank_account</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">bank_account</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span><span class="c1">#include &lt;iostream&gt;</span>
+<span class="linenos"> 6</span><span class="c1">#include &lt;string&gt;</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="k">class</span> <span class="nc">BankAccount</span> <span class="p">{</span>
+<span class="linenos"> 9</span><span class="n">public</span><span class="p">:</span>
+<span class="linenos">10</span>    <span class="o">//</span> <span class="n">Default</span> <span class="n">constructor</span>
+<span class="linenos">11</span>    <span class="n">BankAccount</span><span class="p">()</span> <span class="p">:</span> <span class="n">_balance</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span> <span class="n">_accountNumber</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span> <span class="p">{</span>
+<span class="linenos">12</span>        <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Default constructor called&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">endl</span><span class="p">;</span>
+<span class="linenos">13</span>    <span class="p">}</span>
+<span class="linenos">14</span>
+<span class="linenos">15</span>    <span class="o">//</span> <span class="n">Parameterized</span> <span class="n">constructor</span>
+<span class="linenos">16</span>    <span class="n">BankAccount</span><span class="p">(</span><span class="n">double</span> <span class="n">initialBalance</span><span class="p">,</span> <span class="n">const</span> <span class="n">std</span><span class="p">::</span><span class="n">string</span><span class="o">&amp;</span> <span class="n">accountNumber</span><span class="p">)</span>
+<span class="linenos">17</span>        <span class="p">:</span> <span class="n">_balance</span><span class="p">(</span><span class="n">initialBalance</span><span class="p">),</span> <span class="n">_accountNumber</span><span class="p">(</span><span class="n">accountNumber</span><span class="p">)</span> <span class="p">{</span>
+<span class="linenos">18</span>        <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Parameterized constructor called&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">endl</span><span class="p">;</span>
+<span class="linenos">19</span>    <span class="p">}</span>
+<span class="linenos">20</span>
+<span class="linenos">21</span>    <span class="o">//</span> <span class="n">Copy</span> <span class="n">constructor</span>
+<span class="linenos">22</span>    <span class="n">BankAccount</span><span class="p">(</span><span class="n">const</span> <span class="n">BankAccount</span><span class="o">&amp;</span> <span class="n">other</span><span class="p">)</span>
+<span class="linenos">23</span>        <span class="p">:</span> <span class="n">_balance</span><span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">_balance</span><span class="p">),</span> <span class="n">_accountNumber</span><span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">_accountNumber</span><span class="p">)</span> <span class="p">{</span>
+<span class="linenos">24</span>        <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Copy constructor called&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">endl</span><span class="p">;</span>
+<span class="linenos">25</span>    <span class="p">}</span>
+<span class="linenos">26</span>
+<span class="linenos">27</span>    <span class="o">//</span> <span class="n">Copy</span> <span class="n">assignment</span> <span class="n">operator</span>
+<span class="linenos">28</span>    <span class="n">BankAccount</span><span class="o">&amp;</span> <span class="n">operator</span><span class="o">=</span><span class="p">(</span><span class="n">const</span> <span class="n">BankAccount</span><span class="o">&amp;</span> <span class="n">other</span><span class="p">)</span> <span class="p">{</span>
+<span class="linenos">29</span>        <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Copy assignment operator called&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">endl</span><span class="p">;</span>
+<span class="linenos">30</span>        <span class="k">if</span> <span class="p">(</span><span class="n">this</span> <span class="o">!=</span> <span class="o">&amp;</span><span class="n">other</span><span class="p">)</span> <span class="p">{</span>
+<span class="linenos">31</span>            <span class="n">_balance</span> <span class="o">=</span> <span class="n">other</span><span class="o">.</span><span class="n">_balance</span><span class="p">;</span>
+<span class="linenos">32</span>            <span class="n">_accountNumber</span> <span class="o">=</span> <span class="n">other</span><span class="o">.</span><span class="n">_accountNumber</span><span class="p">;</span>
+<span class="linenos">33</span>        <span class="p">}</span>
+<span class="linenos">34</span>        <span class="k">return</span> <span class="o">*</span><span class="n">this</span><span class="p">;</span>
+<span class="linenos">35</span>    <span class="p">}</span>
+<span class="linenos">36</span>
+<span class="linenos">37</span>    <span class="o">//</span> <span class="n">Move</span> <span class="n">constructor</span>
+<span class="linenos">38</span>    <span class="n">BankAccount</span><span class="p">(</span><span class="n">BankAccount</span><span class="o">&amp;&amp;</span> <span class="n">other</span><span class="p">)</span> <span class="n">noexcept</span>
+<span class="linenos">39</span>        <span class="p">:</span> <span class="n">_balance</span><span class="p">(</span><span class="n">std</span><span class="p">::</span><span class="n">move</span><span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">_balance</span><span class="p">)),</span> <span class="n">_accountNumber</span><span class="p">(</span><span class="n">std</span><span class="p">::</span><span class="n">move</span><span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">_accountNumber</span><span class="p">))</span> <span class="p">{</span>
+<span class="linenos">40</span>        <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Move constructor called&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">endl</span><span class="p">;</span>
+<span class="linenos">41</span>        <span class="n">other</span><span class="o">.</span><span class="n">_balance</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">;</span>
+<span class="linenos">42</span>        <span class="n">other</span><span class="o">.</span><span class="n">_accountNumber</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">;</span>
+<span class="linenos">43</span>    <span class="p">}</span>
+<span class="linenos">44</span>
+<span class="linenos">45</span>    <span class="o">//</span> <span class="n">Move</span> <span class="n">assignment</span> <span class="n">operator</span>
+<span class="linenos">46</span>    <span class="n">BankAccount</span><span class="o">&amp;</span> <span class="n">operator</span><span class="o">=</span><span class="p">(</span><span class="n">BankAccount</span><span class="o">&amp;&amp;</span> <span class="n">other</span><span class="p">)</span> <span class="n">noexcept</span> <span class="p">{</span>
+<span class="linenos">47</span>        <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Move assignment operator called&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">endl</span><span class="p">;</span>
+<span class="linenos">48</span>        <span class="k">if</span> <span class="p">(</span><span class="n">this</span> <span class="o">!=</span> <span class="o">&amp;</span><span class="n">other</span><span class="p">)</span> <span class="p">{</span>
+<span class="linenos">49</span>            <span class="n">_balance</span> <span class="o">=</span> <span class="n">std</span><span class="p">::</span><span class="n">move</span><span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">_balance</span><span class="p">);</span>
+<span class="linenos">50</span>            <span class="n">_accountNumber</span> <span class="o">=</span> <span class="n">std</span><span class="p">::</span><span class="n">move</span><span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">_accountNumber</span><span class="p">);</span>
+<span class="linenos">51</span>            <span class="n">other</span><span class="o">.</span><span class="n">_balance</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">;</span>
+<span class="linenos">52</span>            <span class="n">other</span><span class="o">.</span><span class="n">_accountNumber</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">;</span>
+<span class="linenos">53</span>        <span class="p">}</span>
+<span class="linenos">54</span>        <span class="k">return</span> <span class="o">*</span><span class="n">this</span><span class="p">;</span>
+<span class="linenos">55</span>    <span class="p">}</span>
+<span class="linenos">56</span>
+<span class="linenos">57</span>    <span class="o">//</span> <span class="n">Destructor</span>
+<span class="linenos">58</span>    <span class="o">~</span><span class="n">BankAccount</span><span class="p">()</span> <span class="p">{</span>
+<span class="linenos">59</span>        <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Destructor called for account: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">_accountNumber</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">endl</span><span class="p">;</span>
+<span class="linenos">60</span>        <span class="o">//</span> <span class="n">Release</span> <span class="nb">any</span> <span class="n">resources</span> <span class="n">acquired</span><span class="p">,</span> <span class="k">if</span> <span class="n">necessary</span>
+<span class="linenos">61</span>    <span class="p">}</span>
+<span class="linenos">62</span>
+<span class="linenos">63</span>    <span class="n">double</span> <span class="n">getBalance</span><span class="p">()</span> <span class="n">const</span> <span class="p">{</span> <span class="k">return</span> <span class="n">_balance</span><span class="p">;</span> <span class="p">}</span>
+<span class="linenos">64</span>    <span class="n">std</span><span class="p">::</span><span class="n">string</span> <span class="n">getAccountNumber</span><span class="p">()</span> <span class="n">const</span> <span class="p">{</span> <span class="k">return</span> <span class="n">_accountNumber</span><span class="p">;</span> <span class="p">}</span>
+<span class="linenos">65</span>
+<span class="linenos">66</span><span class="n">private</span><span class="p">:</span>
+<span class="linenos">67</span>    <span class="n">double</span> <span class="n">_balance</span><span class="p">;</span>
+<span class="linenos">68</span>    <span class="n">std</span><span class="p">::</span><span class="n">string</span> <span class="n">_accountNumber</span><span class="p">;</span>
+<span class="linenos">69</span><span class="p">};</span>
 </pre></div>
 </div>
 </div>
@@ -662,49 +662,49 @@ document.write(`
 </ol>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">file_handler</span><span class="o">.</span><span class="n">cpp</span>
-<span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">file_handler</span> <span class="n">file_handler</span><span class="o">.</span><span class="n">cpp</span>
-<span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">file_handler</span>
-<span class="o">//</span><span class="n">After</span> <span class="n">execution</span> <span class="p">(</span><span class="n">to</span> <span class="n">view</span> <span class="n">the</span> <span class="n">created</span> <span class="n">file</span><span class="p">):</span> <span class="n">cat</span> <span class="n">example</span><span class="o">.</span><span class="n">txt</span>
-<span class="c1">#include &lt;iostream&gt;</span>
-<span class="c1">#include &lt;fstream&gt;</span>
-
-<span class="k">class</span> <span class="nc">FileHandler</span> <span class="p">{</span>
-<span class="n">private</span><span class="p">:</span>
-    <span class="n">std</span><span class="p">::</span><span class="n">ofstream</span> <span class="n">file</span><span class="p">;</span> <span class="o">//</span> <span class="n">File</span> <span class="n">stream</span> <span class="k">for</span> <span class="n">resource</span> <span class="n">management</span>
-
-<span class="n">public</span><span class="p">:</span>
-    <span class="n">FileHandler</span><span class="p">(</span><span class="n">const</span> <span class="n">std</span><span class="p">::</span><span class="n">string</span><span class="o">&amp;</span> <span class="n">filename</span><span class="p">)</span> <span class="p">:</span> <span class="n">file</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span> <span class="p">{</span>
-        <span class="k">if</span> <span class="p">(</span><span class="err">!</span><span class="n">file</span><span class="o">.</span><span class="n">is_open</span><span class="p">())</span> <span class="p">{</span>
-            <span class="n">throw</span> <span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span><span class="p">(</span><span class="s2">&quot;Failed to open file&quot;</span><span class="p">);</span>
-        <span class="p">}</span>
-        <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;File opened successfully!</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
-    <span class="p">}</span>
-
-    <span class="o">~</span><span class="n">FileHandler</span><span class="p">()</span> <span class="p">{</span>
-        <span class="n">file</span><span class="o">.</span><span class="n">close</span><span class="p">();</span> <span class="o">//</span> <span class="n">Resource</span> <span class="n">cleanup</span>
-        <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;File closed</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
-    <span class="p">}</span>
-
-    <span class="n">void</span> <span class="n">write</span><span class="p">(</span><span class="n">const</span> <span class="n">std</span><span class="p">::</span><span class="n">string</span><span class="o">&amp;</span> <span class="n">data</span><span class="p">)</span> <span class="p">{</span>
-        <span class="n">file</span> <span class="o">&lt;&lt;</span> <span class="n">data</span><span class="p">;</span>
-    <span class="p">}</span>
-<span class="p">};</span>
-
-<span class="nb">int</span> <span class="n">main</span><span class="p">()</span> <span class="p">{</span>
-    <span class="k">try</span> <span class="p">{</span>
-        <span class="n">FileHandler</span> <span class="n">handler</span><span class="p">(</span><span class="s2">&quot;example.txt&quot;</span><span class="p">);</span> <span class="o">//</span> <span class="n">Object</span> <span class="n">created</span><span class="p">,</span> <span class="n">file</span> <span class="n">opened</span>
-
-        <span class="n">handler</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;Hello, RAII!</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">);</span> <span class="o">//</span> <span class="n">Using</span> <span class="n">the</span> <span class="n">file</span> <span class="n">resource</span>
-
-        <span class="o">//</span> <span class="n">File</span> <span class="n">automatically</span> <span class="n">closed</span> <span class="n">when</span> <span class="s1">&#39;handler&#39;</span> <span class="n">goes</span> <span class="n">out</span> <span class="n">of</span> <span class="n">scope</span> <span class="n">at</span> <span class="n">the</span> <span class="n">end</span> <span class="n">of</span> <span class="n">main</span><span class="p">()</span>
-    <span class="p">}</span> <span class="n">catch</span> <span class="p">(</span><span class="n">const</span> <span class="n">std</span><span class="p">::</span><span class="n">exception</span><span class="o">&amp;</span> <span class="n">e</span><span class="p">)</span> <span class="p">{</span>
-        <span class="n">std</span><span class="p">::</span><span class="n">cerr</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Error: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">e</span><span class="o">.</span><span class="n">what</span><span class="p">()</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">endl</span><span class="p">;</span>
-        <span class="k">return</span> <span class="mi">1</span><span class="p">;</span>
-    <span class="p">}</span>
-
-    <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
-<span class="p">}</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">file_handler</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 2</span><span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">file_handler</span> <span class="n">file_handler</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">file_handler</span>
+<span class="linenos"> 4</span><span class="o">//</span><span class="n">After</span> <span class="n">execution</span> <span class="p">(</span><span class="n">to</span> <span class="n">view</span> <span class="n">the</span> <span class="n">created</span> <span class="n">file</span><span class="p">):</span> <span class="n">cat</span> <span class="n">example</span><span class="o">.</span><span class="n">txt</span>
+<span class="linenos"> 5</span><span class="c1">#include &lt;iostream&gt;</span>
+<span class="linenos"> 6</span><span class="c1">#include &lt;fstream&gt;</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="k">class</span> <span class="nc">FileHandler</span> <span class="p">{</span>
+<span class="linenos"> 9</span><span class="n">private</span><span class="p">:</span>
+<span class="linenos">10</span>    <span class="n">std</span><span class="p">::</span><span class="n">ofstream</span> <span class="n">file</span><span class="p">;</span> <span class="o">//</span> <span class="n">File</span> <span class="n">stream</span> <span class="k">for</span> <span class="n">resource</span> <span class="n">management</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="n">public</span><span class="p">:</span>
+<span class="linenos">13</span>    <span class="n">FileHandler</span><span class="p">(</span><span class="n">const</span> <span class="n">std</span><span class="p">::</span><span class="n">string</span><span class="o">&amp;</span> <span class="n">filename</span><span class="p">)</span> <span class="p">:</span> <span class="n">file</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span> <span class="p">{</span>
+<span class="linenos">14</span>        <span class="k">if</span> <span class="p">(</span><span class="err">!</span><span class="n">file</span><span class="o">.</span><span class="n">is_open</span><span class="p">())</span> <span class="p">{</span>
+<span class="linenos">15</span>            <span class="n">throw</span> <span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span><span class="p">(</span><span class="s2">&quot;Failed to open file&quot;</span><span class="p">);</span>
+<span class="linenos">16</span>        <span class="p">}</span>
+<span class="linenos">17</span>        <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;File opened successfully!</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">18</span>    <span class="p">}</span>
+<span class="linenos">19</span>
+<span class="linenos">20</span>    <span class="o">~</span><span class="n">FileHandler</span><span class="p">()</span> <span class="p">{</span>
+<span class="linenos">21</span>        <span class="n">file</span><span class="o">.</span><span class="n">close</span><span class="p">();</span> <span class="o">//</span> <span class="n">Resource</span> <span class="n">cleanup</span>
+<span class="linenos">22</span>        <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;File closed</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">23</span>    <span class="p">}</span>
+<span class="linenos">24</span>
+<span class="linenos">25</span>    <span class="n">void</span> <span class="n">write</span><span class="p">(</span><span class="n">const</span> <span class="n">std</span><span class="p">::</span><span class="n">string</span><span class="o">&amp;</span> <span class="n">data</span><span class="p">)</span> <span class="p">{</span>
+<span class="linenos">26</span>        <span class="n">file</span> <span class="o">&lt;&lt;</span> <span class="n">data</span><span class="p">;</span>
+<span class="linenos">27</span>    <span class="p">}</span>
+<span class="linenos">28</span><span class="p">};</span>
+<span class="linenos">29</span>
+<span class="linenos">30</span><span class="nb">int</span> <span class="n">main</span><span class="p">()</span> <span class="p">{</span>
+<span class="linenos">31</span>    <span class="k">try</span> <span class="p">{</span>
+<span class="linenos">32</span>        <span class="n">FileHandler</span> <span class="n">handler</span><span class="p">(</span><span class="s2">&quot;example.txt&quot;</span><span class="p">);</span> <span class="o">//</span> <span class="n">Object</span> <span class="n">created</span><span class="p">,</span> <span class="n">file</span> <span class="n">opened</span>
+<span class="linenos">33</span>
+<span class="linenos">34</span>        <span class="n">handler</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;Hello, RAII!</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">);</span> <span class="o">//</span> <span class="n">Using</span> <span class="n">the</span> <span class="n">file</span> <span class="n">resource</span>
+<span class="linenos">35</span>
+<span class="linenos">36</span>        <span class="o">//</span> <span class="n">File</span> <span class="n">automatically</span> <span class="n">closed</span> <span class="n">when</span> <span class="s1">&#39;handler&#39;</span> <span class="n">goes</span> <span class="n">out</span> <span class="n">of</span> <span class="n">scope</span> <span class="n">at</span> <span class="n">the</span> <span class="n">end</span> <span class="n">of</span> <span class="n">main</span><span class="p">()</span>
+<span class="linenos">37</span>    <span class="p">}</span> <span class="n">catch</span> <span class="p">(</span><span class="n">const</span> <span class="n">std</span><span class="p">::</span><span class="n">exception</span><span class="o">&amp;</span> <span class="n">e</span><span class="p">)</span> <span class="p">{</span>
+<span class="linenos">38</span>        <span class="n">std</span><span class="p">::</span><span class="n">cerr</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Error: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">e</span><span class="o">.</span><span class="n">what</span><span class="p">()</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">endl</span><span class="p">;</span>
+<span class="linenos">39</span>        <span class="k">return</span> <span class="mi">1</span><span class="p">;</span>
+<span class="linenos">40</span>    <span class="p">}</span>
+<span class="linenos">41</span>
+<span class="linenos">42</span>    <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+<span class="linenos">43</span><span class="p">}</span>
 </pre></div>
 </div>
 </div>

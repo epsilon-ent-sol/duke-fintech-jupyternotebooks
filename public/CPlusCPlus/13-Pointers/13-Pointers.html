@@ -516,31 +516,31 @@ document.write(`
 <p><img alt="" src="../../_images/rvm4WIV.png" /></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">pointer_1</span><span class="o">.</span><span class="n">cpp</span>
-<span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">pointer_1</span> <span class="n">pointer_1</span><span class="o">.</span><span class="n">cpp</span>
-<span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">pointer_1</span>
-<span class="c1">#include &lt;iostream&gt;</span>
-<span class="n">using</span> <span class="n">std</span><span class="p">::</span><span class="n">cout</span><span class="p">;</span>
-
-<span class="nb">int</span> <span class="n">main</span><span class="p">(</span><span class="nb">int</span> <span class="n">argc</span><span class="p">,</span> <span class="n">char</span> <span class="o">*</span><span class="n">argv</span><span class="p">[])</span> <span class="p">{</span>
-    <span class="nb">int</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1842</span><span class="p">;</span>    <span class="o">/*</span> <span class="n">define</span> <span class="n">a</span> <span class="s2">&quot;regular&quot;</span> <span class="n">variable</span> <span class="n">b</span> <span class="o">*/</span>
-    <span class="nb">int</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">1992</span><span class="p">;</span>
-    <span class="nb">int</span> <span class="o">*</span><span class="n">a</span><span class="p">;</span>           <span class="o">/*</span> <span class="n">declare</span> <span class="n">a</span> <span class="n">pointer</span> <span class="n">variable</span> <span class="n">a</span> <span class="o">*/</span>
-  
-    <span class="n">a</span> <span class="o">=</span> <span class="o">&amp;</span><span class="n">b</span><span class="p">;</span>           <span class="o">/*</span> <span class="n">store</span> <span class="n">the</span> <span class="n">address</span> <span class="n">of</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">a</span> <span class="o">*/</span>
-
-    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Value of b: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">b</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
-    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Value of a*: &quot;</span> <span class="o">&lt;&lt;</span> <span class="o">*</span><span class="n">a</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
-    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;value of a: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">a</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>     <span class="o">/*</span> <span class="n">a</span> <span class="ow">is</span> <span class="n">a</span> <span class="n">pointer</span><span class="p">,</span> <span class="ow">and</span> <span class="n">contains</span> <span class="n">the</span> <span class="n">address</span> <span class="n">of</span> <span class="n">b</span> <span class="o">*/</span>
-    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Address of b: &quot;</span> <span class="o">&lt;&lt;</span> <span class="o">&amp;</span><span class="n">b</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>  
-    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Address of a: &quot;</span> <span class="o">&lt;&lt;</span> <span class="o">&amp;</span><span class="n">a</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
-
-    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Value of c: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">c</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot; (before assignment)</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
-    <span class="n">c</span> <span class="o">=</span> <span class="o">*</span><span class="n">a</span><span class="p">;</span>  <span class="o">/*</span> <span class="n">c</span> <span class="n">now</span> <span class="n">contains</span> <span class="mi">1842</span> <span class="o">*/</span>
-    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Value of c: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">c</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot; (after assignment)</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
-
-    <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
-<span class="p">}</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">pointer_1</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 2</span><span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">pointer_1</span> <span class="n">pointer_1</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">pointer_1</span>
+<span class="linenos"> 4</span><span class="c1">#include &lt;iostream&gt;</span>
+<span class="linenos"> 5</span><span class="n">using</span> <span class="n">std</span><span class="p">::</span><span class="n">cout</span><span class="p">;</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="nb">int</span> <span class="n">main</span><span class="p">(</span><span class="nb">int</span> <span class="n">argc</span><span class="p">,</span> <span class="n">char</span> <span class="o">*</span><span class="n">argv</span><span class="p">[])</span> <span class="p">{</span>
+<span class="linenos"> 8</span>    <span class="nb">int</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1842</span><span class="p">;</span>    <span class="o">/*</span> <span class="n">define</span> <span class="n">a</span> <span class="s2">&quot;regular&quot;</span> <span class="n">variable</span> <span class="n">b</span> <span class="o">*/</span>
+<span class="linenos"> 9</span>    <span class="nb">int</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">1992</span><span class="p">;</span>
+<span class="linenos">10</span>    <span class="nb">int</span> <span class="o">*</span><span class="n">a</span><span class="p">;</span>           <span class="o">/*</span> <span class="n">declare</span> <span class="n">a</span> <span class="n">pointer</span> <span class="n">variable</span> <span class="n">a</span> <span class="o">*/</span>
+<span class="linenos">11</span>  
+<span class="linenos">12</span>    <span class="n">a</span> <span class="o">=</span> <span class="o">&amp;</span><span class="n">b</span><span class="p">;</span>           <span class="o">/*</span> <span class="n">store</span> <span class="n">the</span> <span class="n">address</span> <span class="n">of</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">a</span> <span class="o">*/</span>
+<span class="linenos">13</span>
+<span class="linenos">14</span>    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Value of b: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">b</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">15</span>    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Value of a*: &quot;</span> <span class="o">&lt;&lt;</span> <span class="o">*</span><span class="n">a</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">16</span>    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;value of a: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">a</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>     <span class="o">/*</span> <span class="n">a</span> <span class="ow">is</span> <span class="n">a</span> <span class="n">pointer</span><span class="p">,</span> <span class="ow">and</span> <span class="n">contains</span> <span class="n">the</span> <span class="n">address</span> <span class="n">of</span> <span class="n">b</span> <span class="o">*/</span>
+<span class="linenos">17</span>    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Address of b: &quot;</span> <span class="o">&lt;&lt;</span> <span class="o">&amp;</span><span class="n">b</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>  
+<span class="linenos">18</span>    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Address of a: &quot;</span> <span class="o">&lt;&lt;</span> <span class="o">&amp;</span><span class="n">a</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">19</span>
+<span class="linenos">20</span>    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Value of c: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">c</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot; (before assignment)</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">21</span>    <span class="n">c</span> <span class="o">=</span> <span class="o">*</span><span class="n">a</span><span class="p">;</span>  <span class="o">/*</span> <span class="n">c</span> <span class="n">now</span> <span class="n">contains</span> <span class="mi">1842</span> <span class="o">*/</span>
+<span class="linenos">22</span>    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Value of c: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">c</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot; (after assignment)</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">23</span>
+<span class="linenos">24</span>    <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+<span class="linenos">25</span><span class="p">}</span>
 </pre></div>
 </div>
 </div>
@@ -562,30 +562,30 @@ document.write(`
 <p>The Functions notebook contained a bad implementation for a function <code class="docutils literal notranslate"><span class="pre">swap</span></code>. By default, C++ passes parameters by value. As such, any changes made to the parameters will only be reflected within the function itself.  Once the function exits, those parameters (variables) fall out of scope and their storage is released. In a prior Docable, we demonstrated using references with swap, which is preferred.  However, due the legacy with C, we can use pointer argument(s) to implement pass-by-reference.  This scenario is technically pass-by-value, but we  pass the addresses of variables into functions and then dereference those pointers to access and manipulate those contents.  Here is an implementation through using pointers for the two parameters:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">swap_pointer</span><span class="o">.</span><span class="n">cpp</span>
-<span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">swap_pointer</span> <span class="n">swap_pointer</span><span class="o">.</span><span class="n">cpp</span>
-<span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">swap_pointer</span>
-<span class="c1">#include &lt;iostream&gt;</span>
-<span class="n">using</span> <span class="n">std</span><span class="p">::</span><span class="n">cout</span><span class="p">;</span>
-
-<span class="n">void</span> <span class="n">swap</span><span class="p">(</span><span class="nb">int</span> <span class="o">*</span><span class="n">a</span><span class="p">,</span> <span class="nb">int</span> <span class="o">*</span><span class="n">b</span><span class="p">)</span> <span class="p">{</span>
-    <span class="nb">int</span> <span class="n">temp</span> <span class="o">=</span> <span class="o">*</span><span class="n">a</span><span class="p">;</span>
-    <span class="o">*</span><span class="n">a</span> <span class="o">=</span> <span class="o">*</span><span class="n">b</span><span class="p">;</span>
-    <span class="o">*</span><span class="n">b</span> <span class="o">=</span> <span class="n">temp</span><span class="p">;</span>
-    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;in swap: a&#39;s value &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">a</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
-    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;in swap, a points to &quot;</span> <span class="o">&lt;&lt;</span> <span class="o">*</span><span class="n">a</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
-<span class="p">}</span>
-
-<span class="nb">int</span> <span class="n">main</span><span class="p">(</span><span class="nb">int</span> <span class="n">argc</span><span class="p">,</span> <span class="n">char</span> <span class="o">*</span><span class="n">argv</span><span class="p">[])</span> <span class="p">{</span>
-    <span class="nb">int</span> <span class="n">a</span> <span class="o">=</span> <span class="mi">10</span><span class="p">;</span>
-    <span class="nb">int</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">15</span><span class="p">;</span>
-    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;before swap: a address &quot;</span> <span class="o">&lt;&lt;</span> <span class="o">&amp;</span><span class="n">a</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
-    <span class="n">swap</span><span class="p">(</span><span class="o">&amp;</span><span class="n">a</span><span class="p">,</span><span class="o">&amp;</span><span class="n">b</span><span class="p">);</span>
-    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;after swap: a address &quot;</span> <span class="o">&lt;&lt;</span> <span class="o">&amp;</span><span class="n">a</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
-    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;(a,b) = (&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">a</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;,&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">b</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;)</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
-
-    <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
-<span class="p">}</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">swap_pointer</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 2</span><span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">swap_pointer</span> <span class="n">swap_pointer</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">swap_pointer</span>
+<span class="linenos"> 4</span><span class="c1">#include &lt;iostream&gt;</span>
+<span class="linenos"> 5</span><span class="n">using</span> <span class="n">std</span><span class="p">::</span><span class="n">cout</span><span class="p">;</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="n">void</span> <span class="n">swap</span><span class="p">(</span><span class="nb">int</span> <span class="o">*</span><span class="n">a</span><span class="p">,</span> <span class="nb">int</span> <span class="o">*</span><span class="n">b</span><span class="p">)</span> <span class="p">{</span>
+<span class="linenos"> 8</span>    <span class="nb">int</span> <span class="n">temp</span> <span class="o">=</span> <span class="o">*</span><span class="n">a</span><span class="p">;</span>
+<span class="linenos"> 9</span>    <span class="o">*</span><span class="n">a</span> <span class="o">=</span> <span class="o">*</span><span class="n">b</span><span class="p">;</span>
+<span class="linenos">10</span>    <span class="o">*</span><span class="n">b</span> <span class="o">=</span> <span class="n">temp</span><span class="p">;</span>
+<span class="linenos">11</span>    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;in swap: a&#39;s value &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">a</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">12</span>    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;in swap, a points to &quot;</span> <span class="o">&lt;&lt;</span> <span class="o">*</span><span class="n">a</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">13</span><span class="p">}</span>
+<span class="linenos">14</span>
+<span class="linenos">15</span><span class="nb">int</span> <span class="n">main</span><span class="p">(</span><span class="nb">int</span> <span class="n">argc</span><span class="p">,</span> <span class="n">char</span> <span class="o">*</span><span class="n">argv</span><span class="p">[])</span> <span class="p">{</span>
+<span class="linenos">16</span>    <span class="nb">int</span> <span class="n">a</span> <span class="o">=</span> <span class="mi">10</span><span class="p">;</span>
+<span class="linenos">17</span>    <span class="nb">int</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">15</span><span class="p">;</span>
+<span class="linenos">18</span>    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;before swap: a address &quot;</span> <span class="o">&lt;&lt;</span> <span class="o">&amp;</span><span class="n">a</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">19</span>    <span class="n">swap</span><span class="p">(</span><span class="o">&amp;</span><span class="n">a</span><span class="p">,</span><span class="o">&amp;</span><span class="n">b</span><span class="p">);</span>
+<span class="linenos">20</span>    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;after swap: a address &quot;</span> <span class="o">&lt;&lt;</span> <span class="o">&amp;</span><span class="n">a</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">21</span>    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;(a,b) = (&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">a</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;,&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">b</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;)</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">22</span>
+<span class="linenos">23</span>    <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+<span class="linenos">24</span><span class="p">}</span>
 </pre></div>
 </div>
 </div>
@@ -605,27 +605,27 @@ document.write(`
 <p>Note that we use the address-of operator <code class="docutils literal notranslate"><span class="pre">&amp;</span></code> to get the address of a variable and the dereferencing operator <code class="docutils literal notranslate"><span class="pre">*</span></code> to access the value at that address.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">review</span><span class="o">.</span><span class="n">cpp</span>
-<span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">review</span> <span class="n">review</span><span class="o">.</span><span class="n">cpp</span>
-<span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">review</span>
-<span class="c1">#include &lt;iostream&gt;</span>
-<span class="n">using</span> <span class="n">std</span><span class="p">::</span><span class="n">cout</span><span class="p">;</span>
-
-<span class="nb">int</span> <span class="n">main</span> <span class="p">()</span> <span class="p">{</span>
-   <span class="nb">int</span>  <span class="n">var</span> <span class="o">=</span> <span class="mi">1842</span><span class="p">;</span> 
-   <span class="nb">int</span>  <span class="o">*</span><span class="n">ip</span><span class="p">;</span>        <span class="o">/*</span> <span class="n">declare</span> <span class="n">pointer</span> <span class="n">variable</span> <span class="p">(</span><span class="n">item</span> <span class="c1">#1) */</span>
-
-   <span class="n">ip</span> <span class="o">=</span> <span class="o">&amp;</span><span class="n">var</span><span class="p">;</span>       <span class="o">/*</span> <span class="n">store</span> <span class="n">the</span> <span class="n">address</span> <span class="n">of</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">ip</span> <span class="p">(</span><span class="n">item</span> <span class="c1">#2) */</span>
-
-   <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Address of var: &quot;</span> <span class="o">&lt;&lt;</span> <span class="o">&amp;</span><span class="n">var</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
-   <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Address stored in ip:&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">ip</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
-   <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;dereferencing ip: &quot;</span> <span class="o">&lt;&lt;</span> <span class="o">*</span><span class="n">ip</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>   <span class="o">/*</span> <span class="p">(</span><span class="n">item</span> <span class="c1">#3) */</span>
-
-   <span class="o">*</span><span class="n">ip</span> <span class="o">=</span> <span class="mi">1992</span><span class="p">;</span>   <span class="o">/*</span><span class="n">changing</span> <span class="n">the</span> <span class="n">contents</span> <span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="n">stored</span> <span class="n">at</span> <span class="n">a</span> <span class="n">particular</span> <span class="n">location</span> <span class="p">(</span><span class="n">item</span> <span class="c1">#4) */</span>
-   <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Contents of var: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">var</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
-
-   <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
-<span class="p">}</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">review</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 2</span><span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">review</span> <span class="n">review</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">review</span>
+<span class="linenos"> 4</span><span class="c1">#include &lt;iostream&gt;</span>
+<span class="linenos"> 5</span><span class="n">using</span> <span class="n">std</span><span class="p">::</span><span class="n">cout</span><span class="p">;</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="nb">int</span> <span class="n">main</span> <span class="p">()</span> <span class="p">{</span>
+<span class="linenos"> 8</span>   <span class="nb">int</span>  <span class="n">var</span> <span class="o">=</span> <span class="mi">1842</span><span class="p">;</span> 
+<span class="linenos"> 9</span>   <span class="nb">int</span>  <span class="o">*</span><span class="n">ip</span><span class="p">;</span>        <span class="o">/*</span> <span class="n">declare</span> <span class="n">pointer</span> <span class="n">variable</span> <span class="p">(</span><span class="n">item</span> <span class="c1">#1) */</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span>   <span class="n">ip</span> <span class="o">=</span> <span class="o">&amp;</span><span class="n">var</span><span class="p">;</span>       <span class="o">/*</span> <span class="n">store</span> <span class="n">the</span> <span class="n">address</span> <span class="n">of</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">ip</span> <span class="p">(</span><span class="n">item</span> <span class="c1">#2) */</span>
+<span class="linenos">12</span>
+<span class="linenos">13</span>   <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Address of var: &quot;</span> <span class="o">&lt;&lt;</span> <span class="o">&amp;</span><span class="n">var</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">14</span>   <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Address stored in ip:&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">ip</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">15</span>   <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;dereferencing ip: &quot;</span> <span class="o">&lt;&lt;</span> <span class="o">*</span><span class="n">ip</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>   <span class="o">/*</span> <span class="p">(</span><span class="n">item</span> <span class="c1">#3) */</span>
+<span class="linenos">16</span>
+<span class="linenos">17</span>   <span class="o">*</span><span class="n">ip</span> <span class="o">=</span> <span class="mi">1992</span><span class="p">;</span>   <span class="o">/*</span><span class="n">changing</span> <span class="n">the</span> <span class="n">contents</span> <span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="n">stored</span> <span class="n">at</span> <span class="n">a</span> <span class="n">particular</span> <span class="n">location</span> <span class="p">(</span><span class="n">item</span> <span class="c1">#4) */</span>
+<span class="linenos">18</span>   <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;Contents of var: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">var</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">19</span>
+<span class="linenos">20</span>   <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+<span class="linenos">21</span><span class="p">}</span>
 </pre></div>
 </div>
 </div>
@@ -644,19 +644,19 @@ document.write(`
 </ol>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">null</span><span class="o">.</span><span class="n">cpp</span>
-<span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">null</span> <span class="n">null</span><span class="o">.</span><span class="n">cpp</span>
-<span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">null</span>
-<span class="c1">#include &lt;iostream&gt;</span>
-
-<span class="nb">int</span> <span class="n">main</span><span class="p">(</span><span class="nb">int</span> <span class="n">argc</span><span class="p">,</span> <span class="n">char</span> <span class="o">*</span><span class="n">argv</span><span class="p">[])</span> <span class="p">{</span>
-    <span class="nb">int</span> <span class="n">i</span>   <span class="o">=</span> <span class="mi">10</span><span class="p">;</span>
-    <span class="nb">int</span> <span class="o">*</span><span class="n">ip</span> <span class="o">=</span> <span class="n">nullptr</span><span class="p">;</span>
-
-    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;ip value: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">ip</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
-
-    <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
-<span class="p">}</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">null</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 2</span><span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">null</span> <span class="n">null</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">null</span>
+<span class="linenos"> 4</span><span class="c1">#include &lt;iostream&gt;</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="nb">int</span> <span class="n">main</span><span class="p">(</span><span class="nb">int</span> <span class="n">argc</span><span class="p">,</span> <span class="n">char</span> <span class="o">*</span><span class="n">argv</span><span class="p">[])</span> <span class="p">{</span>
+<span class="linenos"> 7</span>    <span class="nb">int</span> <span class="n">i</span>   <span class="o">=</span> <span class="mi">10</span><span class="p">;</span>
+<span class="linenos"> 8</span>    <span class="nb">int</span> <span class="o">*</span><span class="n">ip</span> <span class="o">=</span> <span class="n">nullptr</span><span class="p">;</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;ip value: &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">ip</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span>    <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+<span class="linenos">13</span><span class="p">}</span>
 </pre></div>
 </div>
 </div>
@@ -668,30 +668,30 @@ document.write(`
 <p>We can also have pointers to class and structs. However, when referencing these pointers, we need to either use parenthesis around the pointer dereferencing or use the operator <code class="docutils literal notranslate"><span class="pre">-&gt;</span></code>.   If <code class="docutils literal notranslate"><span class="pre">p</span></code> is a pointer to a a class/structure, then <code class="docutils literal notranslate"><span class="pre">p-&gt;_member-of-class/structure_</span></code> refers to the particular member.  The reason for this is that the class/structure member operator <code class="docutils literal notranslate"><span class="pre">.</span> </code>has a higher precedence than <code class="docutils literal notranslate"><span class="pre">*</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">structure</span><span class="o">.</span><span class="n">cpp</span>
-<span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">structure</span> <span class="n">structure</span><span class="o">.</span><span class="n">cpp</span>
-<span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">structure</span>
-<span class="c1">#include &lt;iostream&gt;</span>
-<span class="n">using</span> <span class="n">std</span><span class="p">::</span><span class="n">cout</span><span class="p">;</span>
-
-<span class="k">class</span> <span class="nc">point</span> <span class="p">{</span>
-    <span class="n">public</span><span class="p">:</span>
-    <span class="nb">int</span> <span class="n">x</span><span class="p">;</span>
-    <span class="nb">int</span> <span class="n">y</span><span class="p">;</span>
-<span class="p">};</span>
-
-<span class="nb">int</span> <span class="n">main</span><span class="p">(</span><span class="nb">int</span> <span class="n">argc</span><span class="p">,</span> <span class="n">char</span> <span class="o">*</span><span class="n">argv</span><span class="p">[])</span> <span class="p">{</span>
-    <span class="n">point</span> <span class="n">p</span><span class="p">;</span>
-    
-    <span class="n">p</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
-    <span class="n">p</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span>
-
-    <span class="n">point</span> <span class="o">*</span><span class="n">q</span> <span class="o">=</span> <span class="o">&amp;</span><span class="n">p</span><span class="p">;</span>
-
-    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;(x,y): (&quot;</span> <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="o">*</span><span class="n">q</span><span class="p">)</span><span class="o">.</span><span class="n">x</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;,&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">q</span><span class="o">-&gt;</span><span class="n">y</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;)</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
-
-    <span class="k">return</span> <span class="n">EXIT_SUCCESS</span><span class="p">;</span>
-<span class="p">}</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">structure</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 2</span><span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">structure</span> <span class="n">structure</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">structure</span>
+<span class="linenos"> 4</span><span class="c1">#include &lt;iostream&gt;</span>
+<span class="linenos"> 5</span><span class="n">using</span> <span class="n">std</span><span class="p">::</span><span class="n">cout</span><span class="p">;</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="k">class</span> <span class="nc">point</span> <span class="p">{</span>
+<span class="linenos"> 8</span>    <span class="n">public</span><span class="p">:</span>
+<span class="linenos"> 9</span>    <span class="nb">int</span> <span class="n">x</span><span class="p">;</span>
+<span class="linenos">10</span>    <span class="nb">int</span> <span class="n">y</span><span class="p">;</span>
+<span class="linenos">11</span><span class="p">};</span>
+<span class="linenos">12</span>
+<span class="linenos">13</span><span class="nb">int</span> <span class="n">main</span><span class="p">(</span><span class="nb">int</span> <span class="n">argc</span><span class="p">,</span> <span class="n">char</span> <span class="o">*</span><span class="n">argv</span><span class="p">[])</span> <span class="p">{</span>
+<span class="linenos">14</span>    <span class="n">point</span> <span class="n">p</span><span class="p">;</span>
+<span class="linenos">15</span>    
+<span class="linenos">16</span>    <span class="n">p</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+<span class="linenos">17</span>    <span class="n">p</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span>
+<span class="linenos">18</span>
+<span class="linenos">19</span>    <span class="n">point</span> <span class="o">*</span><span class="n">q</span> <span class="o">=</span> <span class="o">&amp;</span><span class="n">p</span><span class="p">;</span>
+<span class="linenos">20</span>
+<span class="linenos">21</span>    <span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;(x,y): (&quot;</span> <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="o">*</span><span class="n">q</span><span class="p">)</span><span class="o">.</span><span class="n">x</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;,&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">q</span><span class="o">-&gt;</span><span class="n">y</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;)</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">;</span>
+<span class="linenos">22</span>
+<span class="linenos">23</span>    <span class="k">return</span> <span class="n">EXIT_SUCCESS</span><span class="p">;</span>
+<span class="linenos">24</span><span class="p">}</span>
 </pre></div>
 </div>
 </div>
@@ -708,18 +708,18 @@ document.write(`
 <a class="reference external" href="https://xkcd.com/371/">https://xkcd.com/371/</a></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">mistakes</span><span class="o">.</span><span class="n">c</span>
-<span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">gcc</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">gnu</span><span class="o">-</span><span class="mi">99</span> <span class="o">-</span><span class="n">o</span> <span class="n">mistakes</span> <span class="n">mistakes</span><span class="o">.</span><span class="n">c</span>
-<span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">mistakes</span>
-<span class="nb">int</span> <span class="n">main</span><span class="p">(</span><span class="nb">int</span> <span class="n">argc</span><span class="p">,</span> <span class="n">char</span> <span class="o">*</span><span class="n">argv</span><span class="p">[])</span> <span class="p">{</span>
-    <span class="nb">int</span> <span class="n">i</span>   <span class="o">=</span> <span class="mi">10</span><span class="p">;</span>
-    <span class="nb">int</span> <span class="o">*</span><span class="n">ip</span> <span class="o">=</span> <span class="o">&amp;</span><span class="n">i</span><span class="p">;</span>
-
-    <span class="n">ip</span> <span class="o">=</span> <span class="n">i</span><span class="p">;</span>    <span class="o">/*</span> <span class="n">ip</span> <span class="ow">is</span> <span class="n">an</span> <span class="n">address</span><span class="p">,</span> <span class="n">but</span> <span class="n">i</span> <span class="ow">is</span> <span class="n">just</span> <span class="n">a</span> <span class="n">value</span> <span class="o">*/</span>
-    <span class="o">*</span><span class="n">ip</span> <span class="o">=</span> <span class="o">&amp;</span><span class="n">i</span><span class="p">;</span>  <span class="o">/*</span> <span class="o">&amp;</span><span class="n">i</span> <span class="ow">is</span> <span class="n">address</span> <span class="n">but</span> <span class="o">*</span><span class="n">ip</span> <span class="ow">is</span> <span class="ow">not</span> <span class="o">*/</span>
-
-    <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
-<span class="p">}</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">mistakes</span><span class="o">.</span><span class="n">c</span>
+<span class="linenos"> 2</span><span class="o">//</span><span class="n">complile</span><span class="p">:</span> <span class="n">gcc</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">gnu</span><span class="o">-</span><span class="mi">99</span> <span class="o">-</span><span class="n">o</span> <span class="n">mistakes</span> <span class="n">mistakes</span><span class="o">.</span><span class="n">c</span>
+<span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">mistakes</span>
+<span class="linenos"> 4</span><span class="nb">int</span> <span class="n">main</span><span class="p">(</span><span class="nb">int</span> <span class="n">argc</span><span class="p">,</span> <span class="n">char</span> <span class="o">*</span><span class="n">argv</span><span class="p">[])</span> <span class="p">{</span>
+<span class="linenos"> 5</span>    <span class="nb">int</span> <span class="n">i</span>   <span class="o">=</span> <span class="mi">10</span><span class="p">;</span>
+<span class="linenos"> 6</span>    <span class="nb">int</span> <span class="o">*</span><span class="n">ip</span> <span class="o">=</span> <span class="o">&amp;</span><span class="n">i</span><span class="p">;</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span>    <span class="n">ip</span> <span class="o">=</span> <span class="n">i</span><span class="p">;</span>    <span class="o">/*</span> <span class="n">ip</span> <span class="ow">is</span> <span class="n">an</span> <span class="n">address</span><span class="p">,</span> <span class="n">but</span> <span class="n">i</span> <span class="ow">is</span> <span class="n">just</span> <span class="n">a</span> <span class="n">value</span> <span class="o">*/</span>
+<span class="linenos"> 9</span>    <span class="o">*</span><span class="n">ip</span> <span class="o">=</span> <span class="o">&amp;</span><span class="n">i</span><span class="p">;</span>  <span class="o">/*</span> <span class="o">&amp;</span><span class="n">i</span> <span class="ow">is</span> <span class="n">address</span> <span class="n">but</span> <span class="o">*</span><span class="n">ip</span> <span class="ow">is</span> <span class="ow">not</span> <span class="o">*/</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span>    <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+<span class="linenos">12</span><span class="p">}</span>
 </pre></div>
 </div>
 </div>

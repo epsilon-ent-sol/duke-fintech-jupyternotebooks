@@ -496,46 +496,46 @@ document.write(`
 <p>The following code cell defines the <code class="docutils literal notranslate"><span class="pre">Employee</span></code> class, the superclass for the three other classes.  This code should be familiar based on the previous notebook. This code does create a <code class="docutils literal notranslate"><span class="pre">calculate_pay()</span></code> method, but any call to that will raise an exception. By defining a method here, we establish that any subclass must implement a <code class="docutils literal notranslate"><span class="pre">calculate_pay()</span></code> method. Similarly, the <code class="docutils literal notranslate"><span class="pre">employee_type</span></code> property produces “unknown” as we should not have any objects created as Employee.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">Employee</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Employee&quot;&quot;&quot;</span>
-    <span class="n">__id</span> <span class="o">=</span> <span class="mi">100</span>  <span class="c1"># must change name otherwise a recursive overflow error occurs</span>
-    
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">job_title</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__id</span> <span class="o">=</span> <span class="n">Employee</span><span class="o">.</span><span class="n">__id</span>
-        <span class="n">Employee</span><span class="o">.</span><span class="n">__id</span> <span class="o">+=</span> <span class="mi">1</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__name</span> <span class="o">=</span> <span class="n">name</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__job_title</span> <span class="o">=</span> <span class="n">job_title</span>
-        
-    <span class="k">def</span> <span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="s2">&quot;ID #</span><span class="si">{:d}</span><span class="s2">: </span><span class="si">{:s}</span><span class="s2">(</span><span class="si">{:s}</span><span class="s2">, </span><span class="si">{:s}</span><span class="s2">)&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">id</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">job_title</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">employee_type</span><span class="p">)</span>
-    
-    <span class="k">def</span> <span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="nb">str</span><span class="p">({</span> <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;job_title&quot;</span><span class="p">:</span><span class="bp">self</span><span class="o">.</span><span class="n">job_title</span> <span class="p">})</span>
-    
-    <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">id</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__id</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">name</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__name</span>
-    
-    <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">job_title</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__job_title</span>
-    
-    
-    <span class="nd">@job_title</span><span class="o">.</span><span class="n">setter</span>
-    <span class="k">def</span> <span class="nf">job_title</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_title</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__job_title</span> <span class="o">=</span> <span class="n">new_title</span>
-    
-    <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">employee_type</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="s2">&quot;unknown&quot;</span>
-        
-    
-    <span class="k">def</span> <span class="nf">calculate_pay</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">raise</span>  <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">&quot;Employee subclasses must implement calculate_pay()&quot;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">class</span> <span class="nc">Employee</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Employee&quot;&quot;&quot;</span>
+<span class="linenos"> 3</span>    <span class="n">__id</span> <span class="o">=</span> <span class="mi">100</span>  <span class="c1"># must change name otherwise a recursive overflow error occurs</span>
+<span class="linenos"> 4</span>    
+<span class="linenos"> 5</span>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">job_title</span><span class="p">):</span>
+<span class="linenos"> 6</span>        <span class="bp">self</span><span class="o">.</span><span class="n">__id</span> <span class="o">=</span> <span class="n">Employee</span><span class="o">.</span><span class="n">__id</span>
+<span class="linenos"> 7</span>        <span class="n">Employee</span><span class="o">.</span><span class="n">__id</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="linenos"> 8</span>        <span class="bp">self</span><span class="o">.</span><span class="n">__name</span> <span class="o">=</span> <span class="n">name</span>
+<span class="linenos"> 9</span>        <span class="bp">self</span><span class="o">.</span><span class="n">__job_title</span> <span class="o">=</span> <span class="n">job_title</span>
+<span class="linenos">10</span>        
+<span class="linenos">11</span>    <span class="k">def</span> <span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">12</span>        <span class="k">return</span> <span class="s2">&quot;ID #</span><span class="si">{:d}</span><span class="s2">: </span><span class="si">{:s}</span><span class="s2">(</span><span class="si">{:s}</span><span class="s2">, </span><span class="si">{:s}</span><span class="s2">)&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">id</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">job_title</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">employee_type</span><span class="p">)</span>
+<span class="linenos">13</span>    
+<span class="linenos">14</span>    <span class="k">def</span> <span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">15</span>        <span class="k">return</span> <span class="nb">str</span><span class="p">({</span> <span class="s2">&quot;id&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;job_title&quot;</span><span class="p">:</span><span class="bp">self</span><span class="o">.</span><span class="n">job_title</span> <span class="p">})</span>
+<span class="linenos">16</span>    
+<span class="linenos">17</span>    <span class="nd">@property</span>
+<span class="linenos">18</span>    <span class="k">def</span> <span class="nf">id</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">19</span>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__id</span>
+<span class="linenos">20</span>
+<span class="linenos">21</span>    <span class="nd">@property</span>
+<span class="linenos">22</span>    <span class="k">def</span> <span class="nf">name</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">23</span>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__name</span>
+<span class="linenos">24</span>    
+<span class="linenos">25</span>    <span class="nd">@property</span>
+<span class="linenos">26</span>    <span class="k">def</span> <span class="nf">job_title</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">27</span>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__job_title</span>
+<span class="linenos">28</span>    
+<span class="linenos">29</span>    
+<span class="linenos">30</span>    <span class="nd">@job_title</span><span class="o">.</span><span class="n">setter</span>
+<span class="linenos">31</span>    <span class="k">def</span> <span class="nf">job_title</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_title</span><span class="p">):</span>
+<span class="linenos">32</span>        <span class="bp">self</span><span class="o">.</span><span class="n">__job_title</span> <span class="o">=</span> <span class="n">new_title</span>
+<span class="linenos">33</span>    
+<span class="linenos">34</span>    <span class="nd">@property</span>
+<span class="linenos">35</span>    <span class="k">def</span> <span class="nf">employee_type</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">36</span>        <span class="k">return</span> <span class="s2">&quot;unknown&quot;</span>
+<span class="linenos">37</span>        
+<span class="linenos">38</span>    
+<span class="linenos">39</span>    <span class="k">def</span> <span class="nf">calculate_pay</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">40</span>        <span class="k">raise</span>  <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">&quot;Employee subclasses must implement calculate_pay()&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -543,10 +543,10 @@ document.write(`
 <p>Some sample code to perform ad-hoc testing that the class works.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="n">Employee</span><span class="p">(</span><span class="s2">&quot;Steve&quot;</span><span class="p">,</span><span class="s2">&quot;Programmer&quot;</span><span class="p">)</span>
-<span class="n">b</span> <span class="o">=</span> <span class="n">Employee</span><span class="p">(</span><span class="s2">&quot;Christine&quot;</span><span class="p">,</span><span class="s2">&quot;Project Manager&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
-<span class="nb">repr</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">a</span> <span class="o">=</span> <span class="n">Employee</span><span class="p">(</span><span class="s2">&quot;Steve&quot;</span><span class="p">,</span><span class="s2">&quot;Programmer&quot;</span><span class="p">)</span>
+<span class="linenos">2</span><span class="n">b</span> <span class="o">=</span> <span class="n">Employee</span><span class="p">(</span><span class="s2">&quot;Christine&quot;</span><span class="p">,</span><span class="s2">&quot;Project Manager&quot;</span><span class="p">)</span>
+<span class="linenos">3</span><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+<span class="linenos">4</span><span class="nb">repr</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -562,40 +562,40 @@ document.write(`
 <p>Now, define a more robust set of unit tests for <code class="docutils literal notranslate"><span class="pre">Employee</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">unittest</span>
-
-<span class="k">class</span> <span class="nc">TestEmployee</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
-    <span class="k">def</span> <span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">Employee</span><span class="o">.</span><span class="n">_Employee__id</span> <span class="o">=</span> <span class="mi">100</span>
-        
-    <span class="k">def</span> <span class="nf">test_create</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="kn">import</span> <span class="nn">ast</span>
-        
-        <span class="n">a</span> <span class="o">=</span> <span class="n">Employee</span><span class="p">(</span><span class="s2">&quot;Steve&quot;</span><span class="p">,</span><span class="s2">&quot;Programmer&quot;</span><span class="p">)</span>
-        <span class="n">b</span> <span class="o">=</span> <span class="n">Employee</span><span class="p">(</span><span class="s2">&quot;Christine&quot;</span><span class="p">,</span><span class="s2">&quot;Project Manager&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertNotEqual</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">id</span><span class="p">,</span><span class="n">b</span><span class="o">.</span><span class="n">id</span><span class="p">,</span><span class="s2">&quot;IDs are not unique&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">name</span><span class="p">,</span><span class="s2">&quot;Steve&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">name</span><span class="p">,</span><span class="s2">&quot;Christine&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">job_title</span><span class="p">,</span><span class="s2">&quot;Programmer&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">job_title</span><span class="p">,</span><span class="s2">&quot;Project Manager&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">a</span><span class="p">),</span><span class="s2">&quot;ID #100: Steve(Programmer, unknown)&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">ast</span><span class="o">.</span><span class="n">literal_eval</span><span class="p">(</span><span class="nb">repr</span><span class="p">(</span><span class="n">b</span><span class="p">)),{</span><span class="s1">&#39;id&#39;</span><span class="p">:</span> <span class="mi">101</span><span class="p">,</span> <span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;Christine&#39;</span><span class="p">,</span> <span class="s1">&#39;job_title&#39;</span><span class="p">:</span> <span class="s1">&#39;Project Manager&#39;</span><span class="p">})</span>
-        
-    <span class="k">def</span> <span class="nf">test_calculate_pay_not_implemented</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">a</span> <span class="o">=</span> <span class="n">Employee</span><span class="p">(</span><span class="s2">&quot;Steve&quot;</span><span class="p">,</span><span class="s2">&quot;Programmer&quot;</span><span class="p">)</span>
-        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">Exception</span><span class="p">)</span> <span class="k">as</span> <span class="n">context</span><span class="p">:</span>
-            <span class="n">a</span><span class="o">.</span><span class="n">calculate_pay</span><span class="p">()</span>
-        
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="p">)</span> <span class="o">==</span> <span class="ne">NotImplementedError</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="s2">&quot;must implement&quot;</span> <span class="ow">in</span> <span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-        
-    <span class="k">def</span> <span class="nf">test_change_job_title</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">a</span> <span class="o">=</span> <span class="n">Employee</span><span class="p">(</span><span class="s2">&quot;Steve&quot;</span><span class="p">,</span><span class="s2">&quot;Programmer&quot;</span><span class="p">)</span>
-        <span class="n">a</span><span class="o">.</span><span class="n">job_title</span> <span class="o">=</span> <span class="s1">&#39;Senior Programmer&#39;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">job_title</span><span class="p">,</span><span class="s1">&#39;Senior Programmer&#39;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">a</span><span class="p">),</span><span class="s2">&quot;ID #100: Steve(Senior Programmer, unknown)&quot;</span><span class="p">)</span>
-        
-<span class="n">unittest</span><span class="o">.</span><span class="n">main</span><span class="p">(</span><span class="n">argv</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;unittest&#39;</span><span class="p">,</span><span class="s1">&#39;TestEmployee&#39;</span><span class="p">],</span> <span class="n">verbosity</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">exit</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">import</span> <span class="nn">unittest</span>
+<span class="linenos"> 2</span>
+<span class="linenos"> 3</span><span class="k">class</span> <span class="nc">TestEmployee</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+<span class="linenos"> 4</span>    <span class="k">def</span> <span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos"> 5</span>        <span class="n">Employee</span><span class="o">.</span><span class="n">_Employee__id</span> <span class="o">=</span> <span class="mi">100</span>
+<span class="linenos"> 6</span>        
+<span class="linenos"> 7</span>    <span class="k">def</span> <span class="nf">test_create</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos"> 8</span>        <span class="kn">import</span> <span class="nn">ast</span>
+<span class="linenos"> 9</span>        
+<span class="linenos">10</span>        <span class="n">a</span> <span class="o">=</span> <span class="n">Employee</span><span class="p">(</span><span class="s2">&quot;Steve&quot;</span><span class="p">,</span><span class="s2">&quot;Programmer&quot;</span><span class="p">)</span>
+<span class="linenos">11</span>        <span class="n">b</span> <span class="o">=</span> <span class="n">Employee</span><span class="p">(</span><span class="s2">&quot;Christine&quot;</span><span class="p">,</span><span class="s2">&quot;Project Manager&quot;</span><span class="p">)</span>
+<span class="linenos">12</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertNotEqual</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">id</span><span class="p">,</span><span class="n">b</span><span class="o">.</span><span class="n">id</span><span class="p">,</span><span class="s2">&quot;IDs are not unique&quot;</span><span class="p">)</span>
+<span class="linenos">13</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">name</span><span class="p">,</span><span class="s2">&quot;Steve&quot;</span><span class="p">)</span>
+<span class="linenos">14</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">name</span><span class="p">,</span><span class="s2">&quot;Christine&quot;</span><span class="p">)</span>
+<span class="linenos">15</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">job_title</span><span class="p">,</span><span class="s2">&quot;Programmer&quot;</span><span class="p">)</span>
+<span class="linenos">16</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">job_title</span><span class="p">,</span><span class="s2">&quot;Project Manager&quot;</span><span class="p">)</span>
+<span class="linenos">17</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">a</span><span class="p">),</span><span class="s2">&quot;ID #100: Steve(Programmer, unknown)&quot;</span><span class="p">)</span>
+<span class="linenos">18</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">ast</span><span class="o">.</span><span class="n">literal_eval</span><span class="p">(</span><span class="nb">repr</span><span class="p">(</span><span class="n">b</span><span class="p">)),{</span><span class="s1">&#39;id&#39;</span><span class="p">:</span> <span class="mi">101</span><span class="p">,</span> <span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;Christine&#39;</span><span class="p">,</span> <span class="s1">&#39;job_title&#39;</span><span class="p">:</span> <span class="s1">&#39;Project Manager&#39;</span><span class="p">})</span>
+<span class="linenos">19</span>        
+<span class="linenos">20</span>    <span class="k">def</span> <span class="nf">test_calculate_pay_not_implemented</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">21</span>        <span class="n">a</span> <span class="o">=</span> <span class="n">Employee</span><span class="p">(</span><span class="s2">&quot;Steve&quot;</span><span class="p">,</span><span class="s2">&quot;Programmer&quot;</span><span class="p">)</span>
+<span class="linenos">22</span>        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">Exception</span><span class="p">)</span> <span class="k">as</span> <span class="n">context</span><span class="p">:</span>
+<span class="linenos">23</span>            <span class="n">a</span><span class="o">.</span><span class="n">calculate_pay</span><span class="p">()</span>
+<span class="linenos">24</span>        
+<span class="linenos">25</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="p">)</span> <span class="o">==</span> <span class="ne">NotImplementedError</span><span class="p">)</span>
+<span class="linenos">26</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="s2">&quot;must implement&quot;</span> <span class="ow">in</span> <span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="linenos">27</span>        
+<span class="linenos">28</span>    <span class="k">def</span> <span class="nf">test_change_job_title</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">29</span>        <span class="n">a</span> <span class="o">=</span> <span class="n">Employee</span><span class="p">(</span><span class="s2">&quot;Steve&quot;</span><span class="p">,</span><span class="s2">&quot;Programmer&quot;</span><span class="p">)</span>
+<span class="linenos">30</span>        <span class="n">a</span><span class="o">.</span><span class="n">job_title</span> <span class="o">=</span> <span class="s1">&#39;Senior Programmer&#39;</span>
+<span class="linenos">31</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">job_title</span><span class="p">,</span><span class="s1">&#39;Senior Programmer&#39;</span><span class="p">)</span>
+<span class="linenos">32</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">a</span><span class="p">),</span><span class="s2">&quot;ID #100: Steve(Senior Programmer, unknown)&quot;</span><span class="p">)</span>
+<span class="linenos">33</span>        
+<span class="linenos">34</span><span class="n">unittest</span><span class="o">.</span><span class="n">main</span><span class="p">(</span><span class="n">argv</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;unittest&#39;</span><span class="p">,</span><span class="s1">&#39;TestEmployee&#39;</span><span class="p">],</span> <span class="n">verbosity</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">exit</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -648,48 +648,48 @@ class <i>ClassName</i>(<i>ParentClassName</i>):
 </ol>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">decimal</span> <span class="kn">import</span> <span class="n">Decimal</span>
-
-<span class="k">class</span> <span class="nc">HourlyEmployee</span><span class="p">(</span><span class="n">Employee</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Hourly Employee&quot;&quot;&quot;</span>
-    
-    
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">job_title</span><span class="p">,</span><span class="n">hourly_rate</span><span class="p">):</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="n">job_title</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__hourly_rate</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">(</span><span class="n">hourly_rate</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__hours_worked</span> <span class="o">=</span> <span class="kc">None</span>        
-        
-    <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">employee_type</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="s2">&quot;hourly&quot;</span>
-        
-    <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">hourly_rate</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__hourly_rate</span>
-    
-    
-    <span class="nd">@hourly_rate</span><span class="o">.</span><span class="n">setter</span>
-    <span class="k">def</span> <span class="nf">hourly_rate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_rate</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__hourly_rate</span><span class="o">=</span> <span class="n">new_rate</span>        
-        
-
-    <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">hours_worked</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__hours_worked</span>
-    
-    
-    <span class="nd">@hours_worked</span><span class="o">.</span><span class="n">setter</span>
-    <span class="k">def</span> <span class="nf">hours_worked</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_hours</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__hours_worked</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">(</span><span class="n">new_hours</span><span class="p">)</span>               
-        
-    <span class="k">def</span> <span class="nf">calculate_pay</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">assert</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">hours_worked</span><span class="p">)</span> <span class="ow">is</span> <span class="n">Decimal</span><span class="p">,</span> <span class="s2">&quot;Hours worked not established&quot;</span>
-        <span class="n">hours</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">hours_worked</span>
-        <span class="n">overtime_hours</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">hours</span> <span class="o">&gt;</span> <span class="mi">40</span><span class="p">:</span>
-            <span class="n">overtime_hours</span> <span class="o">=</span> <span class="n">hours</span> <span class="o">-</span> <span class="n">Decimal</span><span class="p">(</span><span class="mf">40.0</span><span class="p">)</span>
-            <span class="n">hours</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">(</span><span class="mf">40.0</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">hours</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">hourly_rate</span> <span class="o">+</span> <span class="n">overtime_hours</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">hourly_rate</span><span class="o">*</span> <span class="n">Decimal</span><span class="p">(</span><span class="mf">1.5</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">from</span> <span class="nn">decimal</span> <span class="kn">import</span> <span class="n">Decimal</span>
+<span class="linenos"> 2</span>
+<span class="linenos"> 3</span><span class="k">class</span> <span class="nc">HourlyEmployee</span><span class="p">(</span><span class="n">Employee</span><span class="p">):</span>
+<span class="linenos"> 4</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Hourly Employee&quot;&quot;&quot;</span>
+<span class="linenos"> 5</span>    
+<span class="linenos"> 6</span>    
+<span class="linenos"> 7</span>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">job_title</span><span class="p">,</span><span class="n">hourly_rate</span><span class="p">):</span>
+<span class="linenos"> 8</span>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="n">job_title</span><span class="p">)</span>
+<span class="linenos"> 9</span>        <span class="bp">self</span><span class="o">.</span><span class="n">__hourly_rate</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">(</span><span class="n">hourly_rate</span><span class="p">)</span>
+<span class="linenos">10</span>        <span class="bp">self</span><span class="o">.</span><span class="n">__hours_worked</span> <span class="o">=</span> <span class="kc">None</span>        
+<span class="linenos">11</span>        
+<span class="linenos">12</span>    <span class="nd">@property</span>
+<span class="linenos">13</span>    <span class="k">def</span> <span class="nf">employee_type</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">14</span>        <span class="k">return</span> <span class="s2">&quot;hourly&quot;</span>
+<span class="linenos">15</span>        
+<span class="linenos">16</span>    <span class="nd">@property</span>
+<span class="linenos">17</span>    <span class="k">def</span> <span class="nf">hourly_rate</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">18</span>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__hourly_rate</span>
+<span class="linenos">19</span>    
+<span class="linenos">20</span>    
+<span class="linenos">21</span>    <span class="nd">@hourly_rate</span><span class="o">.</span><span class="n">setter</span>
+<span class="linenos">22</span>    <span class="k">def</span> <span class="nf">hourly_rate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_rate</span><span class="p">):</span>
+<span class="linenos">23</span>        <span class="bp">self</span><span class="o">.</span><span class="n">__hourly_rate</span><span class="o">=</span> <span class="n">new_rate</span>        
+<span class="linenos">24</span>        
+<span class="linenos">25</span>
+<span class="linenos">26</span>    <span class="nd">@property</span>
+<span class="linenos">27</span>    <span class="k">def</span> <span class="nf">hours_worked</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">28</span>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__hours_worked</span>
+<span class="linenos">29</span>    
+<span class="linenos">30</span>    
+<span class="linenos">31</span>    <span class="nd">@hours_worked</span><span class="o">.</span><span class="n">setter</span>
+<span class="linenos">32</span>    <span class="k">def</span> <span class="nf">hours_worked</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_hours</span><span class="p">):</span>
+<span class="linenos">33</span>        <span class="bp">self</span><span class="o">.</span><span class="n">__hours_worked</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">(</span><span class="n">new_hours</span><span class="p">)</span>               
+<span class="linenos">34</span>        
+<span class="linenos">35</span>    <span class="k">def</span> <span class="nf">calculate_pay</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">36</span>        <span class="k">assert</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">hours_worked</span><span class="p">)</span> <span class="ow">is</span> <span class="n">Decimal</span><span class="p">,</span> <span class="s2">&quot;Hours worked not established&quot;</span>
+<span class="linenos">37</span>        <span class="n">hours</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">hours_worked</span>
+<span class="linenos">38</span>        <span class="n">overtime_hours</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="linenos">39</span>        <span class="k">if</span> <span class="n">hours</span> <span class="o">&gt;</span> <span class="mi">40</span><span class="p">:</span>
+<span class="linenos">40</span>            <span class="n">overtime_hours</span> <span class="o">=</span> <span class="n">hours</span> <span class="o">-</span> <span class="n">Decimal</span><span class="p">(</span><span class="mf">40.0</span><span class="p">)</span>
+<span class="linenos">41</span>            <span class="n">hours</span> <span class="o">=</span> <span class="n">Decimal</span><span class="p">(</span><span class="mf">40.0</span><span class="p">)</span>
+<span class="linenos">42</span>        <span class="k">return</span> <span class="n">hours</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">hourly_rate</span> <span class="o">+</span> <span class="n">overtime_hours</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">hourly_rate</span><span class="o">*</span> <span class="n">Decimal</span><span class="p">(</span><span class="mf">1.5</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -697,11 +697,11 @@ class <i>ClassName</i>(<i>ParentClassName</i>):
 <p>Run some code to see how the <code class="docutils literal notranslate"><span class="pre">HourlyEmployee</span></code> class works.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">c</span> <span class="o">=</span> <span class="n">HourlyEmployee</span><span class="p">(</span><span class="s2">&quot;Max&quot;</span><span class="p">,</span><span class="s2">&quot;System Administrator&quot;</span><span class="p">,</span><span class="s2">&quot;54.76&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">hours_worked</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">calculate_pay</span><span class="p">())</span>   <span class="c1"># will cause an assertion error as hours_worked not set.</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">c</span> <span class="o">=</span> <span class="n">HourlyEmployee</span><span class="p">(</span><span class="s2">&quot;Max&quot;</span><span class="p">,</span><span class="s2">&quot;System Administrator&quot;</span><span class="p">,</span><span class="s2">&quot;54.76&quot;</span><span class="p">)</span>
+<span class="linenos">2</span><span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+<span class="linenos">3</span><span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+<span class="linenos">4</span><span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">hours_worked</span><span class="p">)</span>
+<span class="linenos">5</span><span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">calculate_pay</span><span class="p">())</span>   <span class="c1"># will cause an assertion error as hours_worked not set.</span>
 </pre></div>
 </div>
 </div>
@@ -733,44 +733,44 @@ None
 We also check that the <code class="docutils literal notranslate"><span class="pre">calculate_pay()</span></code> method checks that hours_worked has a valid numerical value. We also check several equivalence  classes for <code class="docutils literal notranslate"><span class="pre">hours_worked</span></code> in <code class="docutils literal notranslate"><span class="pre">compute_pay()</span></code> to cover amounts &lt; 40 hours, amounts equal to 40 hours, and amounts greater than 60 hours. Finally, we check that the employee type value is correct for the different types.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">unittest</span>
-
-<span class="k">class</span> <span class="nc">TestHourlyEmployee</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
-    <span class="k">def</span> <span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">Employee</span><span class="o">.</span><span class="n">_Employee__id</span> <span class="o">=</span> <span class="mi">100</span>
-        
-    <span class="k">def</span> <span class="nf">test_create</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">a</span> <span class="o">=</span> <span class="n">HourlyEmployee</span><span class="p">(</span><span class="s2">&quot;Max&quot;</span><span class="p">,</span><span class="s2">&quot;System Administrator&quot;</span><span class="p">,</span><span class="mf">65.0</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">name</span><span class="p">,</span><span class="s2">&quot;Max&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">job_title</span><span class="p">,</span><span class="s2">&quot;System Administrator&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">a</span><span class="p">),</span><span class="s2">&quot;ID #100: Max(System Administrator, hourly)&quot;</span><span class="p">)</span>
-
-    <span class="k">def</span> <span class="nf">test_compute_pay_no_hours</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">a</span> <span class="o">=</span> <span class="n">HourlyEmployee</span><span class="p">(</span><span class="s2">&quot;Max&quot;</span><span class="p">,</span><span class="s2">&quot;System Administrator&quot;</span><span class="p">,</span><span class="mf">65.0</span><span class="p">)</span>
-        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">Exception</span><span class="p">)</span> <span class="k">as</span> <span class="n">context</span><span class="p">:</span>
-            <span class="n">a</span><span class="o">.</span><span class="n">calculate_pay</span><span class="p">()</span>
-        
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="p">)</span> <span class="ow">in</span> <span class="p">[</span><span class="ne">TypeError</span><span class="p">,</span><span class="ne">AssertionError</span><span class="p">])</span>
-
-    <span class="k">def</span> <span class="nf">test_compute_pay</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">a</span> <span class="o">=</span> <span class="n">HourlyEmployee</span><span class="p">(</span><span class="s2">&quot;Max&quot;</span><span class="p">,</span><span class="s2">&quot;System Administrator&quot;</span><span class="p">,</span><span class="mf">65.0</span><span class="p">)</span>
-        <span class="n">a</span><span class="o">.</span><span class="n">hours_worked</span> <span class="o">=</span> <span class="mi">20</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">calculate_pay</span><span class="p">(),</span> <span class="n">Decimal</span><span class="p">(</span><span class="mf">1300.0</span><span class="p">),</span> <span class="s2">&quot;Pay not correct&quot;</span><span class="p">)</span>
-        <span class="n">a</span><span class="o">.</span><span class="n">hours_worked</span> <span class="o">=</span> <span class="mi">40</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">calculate_pay</span><span class="p">(),</span> <span class="n">Decimal</span><span class="p">(</span><span class="mf">2600.0</span><span class="p">),</span> <span class="s2">&quot;Pay not correct&quot;</span><span class="p">)</span>
-        
-    <span class="k">def</span> <span class="nf">test_compute_pay_with_overtime</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">a</span> <span class="o">=</span> <span class="n">HourlyEmployee</span><span class="p">(</span><span class="s2">&quot;Max&quot;</span><span class="p">,</span><span class="s2">&quot;System Administrator&quot;</span><span class="p">,</span><span class="mf">65.0</span><span class="p">)</span>
-        <span class="n">a</span><span class="o">.</span><span class="n">hours_worked</span> <span class="o">=</span> <span class="mi">60</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">calculate_pay</span><span class="p">(),</span> <span class="n">Decimal</span><span class="p">(</span><span class="mf">4550.0</span><span class="p">),</span> <span class="s2">&quot;Pay not correct&quot;</span><span class="p">)</span>
-        
-    <span class="k">def</span> <span class="nf">test_employee_types</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">a</span> <span class="o">=</span> <span class="n">HourlyEmployee</span><span class="p">(</span><span class="s2">&quot;Max&quot;</span><span class="p">,</span><span class="s2">&quot;System Administrator&quot;</span><span class="p">,</span><span class="mf">65.0</span><span class="p">)</span>
-        <span class="n">b</span> <span class="o">=</span> <span class="n">Employee</span><span class="p">(</span><span class="s2">&quot;Cindy&quot;</span><span class="p">,</span> <span class="s2">&quot;Sales Manager&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">employee_type</span><span class="p">,</span><span class="s2">&quot;hourly&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">assertNotEqual</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">employee_type</span><span class="p">,</span><span class="n">b</span><span class="o">.</span><span class="n">employee_type</span><span class="p">)</span>
-        
-<span class="n">unittest</span><span class="o">.</span><span class="n">main</span><span class="p">(</span><span class="n">argv</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;unittest&#39;</span><span class="p">,</span><span class="s1">&#39;TestHourlyEmployee&#39;</span><span class="p">],</span> <span class="n">verbosity</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">exit</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">import</span> <span class="nn">unittest</span>
+<span class="linenos"> 2</span>
+<span class="linenos"> 3</span><span class="k">class</span> <span class="nc">TestHourlyEmployee</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+<span class="linenos"> 4</span>    <span class="k">def</span> <span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos"> 5</span>        <span class="n">Employee</span><span class="o">.</span><span class="n">_Employee__id</span> <span class="o">=</span> <span class="mi">100</span>
+<span class="linenos"> 6</span>        
+<span class="linenos"> 7</span>    <span class="k">def</span> <span class="nf">test_create</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos"> 8</span>        <span class="n">a</span> <span class="o">=</span> <span class="n">HourlyEmployee</span><span class="p">(</span><span class="s2">&quot;Max&quot;</span><span class="p">,</span><span class="s2">&quot;System Administrator&quot;</span><span class="p">,</span><span class="mf">65.0</span><span class="p">)</span>
+<span class="linenos"> 9</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">name</span><span class="p">,</span><span class="s2">&quot;Max&quot;</span><span class="p">)</span>
+<span class="linenos">10</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">job_title</span><span class="p">,</span><span class="s2">&quot;System Administrator&quot;</span><span class="p">)</span>
+<span class="linenos">11</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">a</span><span class="p">),</span><span class="s2">&quot;ID #100: Max(System Administrator, hourly)&quot;</span><span class="p">)</span>
+<span class="linenos">12</span>
+<span class="linenos">13</span>    <span class="k">def</span> <span class="nf">test_compute_pay_no_hours</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">14</span>        <span class="n">a</span> <span class="o">=</span> <span class="n">HourlyEmployee</span><span class="p">(</span><span class="s2">&quot;Max&quot;</span><span class="p">,</span><span class="s2">&quot;System Administrator&quot;</span><span class="p">,</span><span class="mf">65.0</span><span class="p">)</span>
+<span class="linenos">15</span>        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">assertRaises</span><span class="p">(</span><span class="ne">Exception</span><span class="p">)</span> <span class="k">as</span> <span class="n">context</span><span class="p">:</span>
+<span class="linenos">16</span>            <span class="n">a</span><span class="o">.</span><span class="n">calculate_pay</span><span class="p">()</span>
+<span class="linenos">17</span>        
+<span class="linenos">18</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">context</span><span class="o">.</span><span class="n">exception</span><span class="p">)</span> <span class="ow">in</span> <span class="p">[</span><span class="ne">TypeError</span><span class="p">,</span><span class="ne">AssertionError</span><span class="p">])</span>
+<span class="linenos">19</span>
+<span class="linenos">20</span>    <span class="k">def</span> <span class="nf">test_compute_pay</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">21</span>        <span class="n">a</span> <span class="o">=</span> <span class="n">HourlyEmployee</span><span class="p">(</span><span class="s2">&quot;Max&quot;</span><span class="p">,</span><span class="s2">&quot;System Administrator&quot;</span><span class="p">,</span><span class="mf">65.0</span><span class="p">)</span>
+<span class="linenos">22</span>        <span class="n">a</span><span class="o">.</span><span class="n">hours_worked</span> <span class="o">=</span> <span class="mi">20</span>
+<span class="linenos">23</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">calculate_pay</span><span class="p">(),</span> <span class="n">Decimal</span><span class="p">(</span><span class="mf">1300.0</span><span class="p">),</span> <span class="s2">&quot;Pay not correct&quot;</span><span class="p">)</span>
+<span class="linenos">24</span>        <span class="n">a</span><span class="o">.</span><span class="n">hours_worked</span> <span class="o">=</span> <span class="mi">40</span>
+<span class="linenos">25</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">calculate_pay</span><span class="p">(),</span> <span class="n">Decimal</span><span class="p">(</span><span class="mf">2600.0</span><span class="p">),</span> <span class="s2">&quot;Pay not correct&quot;</span><span class="p">)</span>
+<span class="linenos">26</span>        
+<span class="linenos">27</span>    <span class="k">def</span> <span class="nf">test_compute_pay_with_overtime</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">28</span>        <span class="n">a</span> <span class="o">=</span> <span class="n">HourlyEmployee</span><span class="p">(</span><span class="s2">&quot;Max&quot;</span><span class="p">,</span><span class="s2">&quot;System Administrator&quot;</span><span class="p">,</span><span class="mf">65.0</span><span class="p">)</span>
+<span class="linenos">29</span>        <span class="n">a</span><span class="o">.</span><span class="n">hours_worked</span> <span class="o">=</span> <span class="mi">60</span>
+<span class="linenos">30</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">calculate_pay</span><span class="p">(),</span> <span class="n">Decimal</span><span class="p">(</span><span class="mf">4550.0</span><span class="p">),</span> <span class="s2">&quot;Pay not correct&quot;</span><span class="p">)</span>
+<span class="linenos">31</span>        
+<span class="linenos">32</span>    <span class="k">def</span> <span class="nf">test_employee_types</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">33</span>        <span class="n">a</span> <span class="o">=</span> <span class="n">HourlyEmployee</span><span class="p">(</span><span class="s2">&quot;Max&quot;</span><span class="p">,</span><span class="s2">&quot;System Administrator&quot;</span><span class="p">,</span><span class="mf">65.0</span><span class="p">)</span>
+<span class="linenos">34</span>        <span class="n">b</span> <span class="o">=</span> <span class="n">Employee</span><span class="p">(</span><span class="s2">&quot;Cindy&quot;</span><span class="p">,</span> <span class="s2">&quot;Sales Manager&quot;</span><span class="p">)</span>
+<span class="linenos">35</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">employee_type</span><span class="p">,</span><span class="s2">&quot;hourly&quot;</span><span class="p">)</span>
+<span class="linenos">36</span>        <span class="bp">self</span><span class="o">.</span><span class="n">assertNotEqual</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">employee_type</span><span class="p">,</span><span class="n">b</span><span class="o">.</span><span class="n">employee_type</span><span class="p">)</span>
+<span class="linenos">37</span>        
+<span class="linenos">38</span><span class="n">unittest</span><span class="o">.</span><span class="n">main</span><span class="p">(</span><span class="n">argv</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;unittest&#39;</span><span class="p">,</span><span class="s1">&#39;TestHourlyEmployee&#39;</span><span class="p">],</span> <span class="n">verbosity</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">exit</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -829,42 +829,42 @@ OK
 <p>For example, consider the following set of classes:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">SkilledEmployee</span><span class="p">:</span>
-    <span class="k">def</span> <span class="nf">beverage</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span> <span class="k">return</span> <span class="s2">&quot;water&quot;</span>
-    <span class="k">def</span> <span class="nf">skill</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>    <span class="k">return</span> <span class="s2">&quot;Works hard&quot;</span>
-
-<span class="k">class</span> <span class="nc">Programmer</span><span class="p">(</span><span class="n">SkilledEmployee</span><span class="p">):</span>
-    <span class="k">def</span> <span class="nf">skill</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>    <span class="k">return</span> <span class="s2">&quot;Writes Code&quot;</span>
-
-<span class="k">class</span> <span class="nc">Statistician</span><span class="p">(</span><span class="n">SkilledEmployee</span><span class="p">):</span>
-    <span class="k">def</span> <span class="nf">skill</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>    <span class="k">return</span> <span class="s2">&quot;statistical analysis&quot;</span>
-    
-<span class="k">class</span> <span class="nc">StoryTeller</span><span class="p">(</span><span class="n">SkilledEmployee</span><span class="p">):</span>
-    <span class="k">def</span> <span class="nf">beverage</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span> <span class="k">return</span> <span class="s2">&quot;beer&quot;</span>
-    <span class="k">def</span> <span class="nf">skill</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>    <span class="k">return</span> <span class="s2">&quot;tells stories&quot;</span>
-    
-<span class="k">class</span> <span class="nc">ComputationalDataScientist</span><span class="p">(</span><span class="n">Programmer</span><span class="p">,</span><span class="n">Statistician</span><span class="p">):</span>
-    <span class="k">def</span> <span class="nf">beverage</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span> <span class="k">return</span> <span class="s2">&quot;Mountain Dew&quot;</span>
-
-<span class="k">class</span> <span class="nc">StatisticalAnalyst</span><span class="p">(</span><span class="n">Statistician</span><span class="p">,</span> <span class="n">Programmer</span><span class="p">):</span>
-    <span class="k">def</span> <span class="nf">beverage</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span> <span class="k">return</span> <span class="s2">&quot;tea&quot;</span>
-
-<span class="k">class</span> <span class="nc">Presenter</span><span class="p">(</span><span class="n">StoryTeller</span><span class="p">,</span> <span class="n">Programmer</span><span class="p">,</span> <span class="n">Statistician</span><span class="p">):</span>
-    <span class="k">pass</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">class</span> <span class="nc">SkilledEmployee</span><span class="p">:</span>
+<span class="linenos"> 2</span>    <span class="k">def</span> <span class="nf">beverage</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span> <span class="k">return</span> <span class="s2">&quot;water&quot;</span>
+<span class="linenos"> 3</span>    <span class="k">def</span> <span class="nf">skill</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>    <span class="k">return</span> <span class="s2">&quot;Works hard&quot;</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span><span class="k">class</span> <span class="nc">Programmer</span><span class="p">(</span><span class="n">SkilledEmployee</span><span class="p">):</span>
+<span class="linenos"> 6</span>    <span class="k">def</span> <span class="nf">skill</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>    <span class="k">return</span> <span class="s2">&quot;Writes Code&quot;</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="k">class</span> <span class="nc">Statistician</span><span class="p">(</span><span class="n">SkilledEmployee</span><span class="p">):</span>
+<span class="linenos"> 9</span>    <span class="k">def</span> <span class="nf">skill</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>    <span class="k">return</span> <span class="s2">&quot;statistical analysis&quot;</span>
+<span class="linenos">10</span>    
+<span class="linenos">11</span><span class="k">class</span> <span class="nc">StoryTeller</span><span class="p">(</span><span class="n">SkilledEmployee</span><span class="p">):</span>
+<span class="linenos">12</span>    <span class="k">def</span> <span class="nf">beverage</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span> <span class="k">return</span> <span class="s2">&quot;beer&quot;</span>
+<span class="linenos">13</span>    <span class="k">def</span> <span class="nf">skill</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>    <span class="k">return</span> <span class="s2">&quot;tells stories&quot;</span>
+<span class="linenos">14</span>    
+<span class="linenos">15</span><span class="k">class</span> <span class="nc">ComputationalDataScientist</span><span class="p">(</span><span class="n">Programmer</span><span class="p">,</span><span class="n">Statistician</span><span class="p">):</span>
+<span class="linenos">16</span>    <span class="k">def</span> <span class="nf">beverage</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span> <span class="k">return</span> <span class="s2">&quot;Mountain Dew&quot;</span>
+<span class="linenos">17</span>
+<span class="linenos">18</span><span class="k">class</span> <span class="nc">StatisticalAnalyst</span><span class="p">(</span><span class="n">Statistician</span><span class="p">,</span> <span class="n">Programmer</span><span class="p">):</span>
+<span class="linenos">19</span>    <span class="k">def</span> <span class="nf">beverage</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span> <span class="k">return</span> <span class="s2">&quot;tea&quot;</span>
+<span class="linenos">20</span>
+<span class="linenos">21</span><span class="k">class</span> <span class="nc">Presenter</span><span class="p">(</span><span class="n">StoryTeller</span><span class="p">,</span> <span class="n">Programmer</span><span class="p">,</span> <span class="n">Statistician</span><span class="p">):</span>
+<span class="linenos">22</span>    <span class="k">pass</span>
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Skills - &quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;ComputationalDataScientist:&quot;</span><span class="p">,</span> <span class="n">ComputationalDataScientist</span><span class="p">()</span><span class="o">.</span><span class="n">skill</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;StatisticalAnalyst:&quot;</span><span class="p">,</span> <span class="n">StatisticalAnalyst</span><span class="p">()</span><span class="o">.</span><span class="n">skill</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Presenter:&quot;</span><span class="p">,</span> <span class="n">Presenter</span><span class="p">()</span><span class="o">.</span><span class="n">skill</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Beverages - &quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;ComputationalDataScientist:&quot;</span><span class="p">,</span> <span class="n">ComputationalDataScientist</span><span class="p">()</span><span class="o">.</span><span class="n">beverage</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;StatisticalAnalyst:&quot;</span><span class="p">,</span> <span class="n">StatisticalAnalyst</span><span class="p">()</span><span class="o">.</span><span class="n">beverage</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Presenter:&quot;</span><span class="p">,</span> <span class="n">Presenter</span><span class="p">()</span><span class="o">.</span><span class="n">beverage</span><span class="p">())</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Skills - &quot;</span><span class="p">)</span>
+<span class="linenos">2</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;ComputationalDataScientist:&quot;</span><span class="p">,</span> <span class="n">ComputationalDataScientist</span><span class="p">()</span><span class="o">.</span><span class="n">skill</span><span class="p">())</span>
+<span class="linenos">3</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;StatisticalAnalyst:&quot;</span><span class="p">,</span> <span class="n">StatisticalAnalyst</span><span class="p">()</span><span class="o">.</span><span class="n">skill</span><span class="p">())</span>
+<span class="linenos">4</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Presenter:&quot;</span><span class="p">,</span> <span class="n">Presenter</span><span class="p">()</span><span class="o">.</span><span class="n">skill</span><span class="p">())</span>
+<span class="linenos">5</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Beverages - &quot;</span><span class="p">)</span>
+<span class="linenos">6</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;ComputationalDataScientist:&quot;</span><span class="p">,</span> <span class="n">ComputationalDataScientist</span><span class="p">()</span><span class="o">.</span><span class="n">beverage</span><span class="p">())</span>
+<span class="linenos">7</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;StatisticalAnalyst:&quot;</span><span class="p">,</span> <span class="n">StatisticalAnalyst</span><span class="p">()</span><span class="o">.</span><span class="n">beverage</span><span class="p">())</span>
+<span class="linenos">8</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Presenter:&quot;</span><span class="p">,</span> <span class="n">Presenter</span><span class="p">()</span><span class="o">.</span><span class="n">beverage</span><span class="p">())</span>
 </pre></div>
 </div>
 </div>
@@ -885,7 +885,7 @@ Presenter: beer
 <p>Each Python class contains a method <code class="docutils literal notranslate"><span class="pre">mro()</span></code> that returns the list of classes to search to find a particular attribute or method for an object of that class.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ComputationalDataScientist</span><span class="o">.</span><span class="n">mro</span><span class="p">()</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">ComputationalDataScientist</span><span class="o">.</span><span class="n">mro</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -911,7 +911,7 @@ Presenter: beer
 <p><code class="docutils literal notranslate"><span class="pre">Presenter</span></code> shows that we could inherit from 3 parent classes.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Presenter</span><span class="o">.</span><span class="n">mro</span><span class="p">()</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">Presenter</span><span class="o">.</span><span class="n">mro</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -937,28 +937,28 @@ Presenter: beer
 <p>The following code demonstrates polymorphism and duck typing. <code class="docutils literal notranslate"><span class="pre">speak()</span></code> is called on the animal parameter in the function <code class="docutils literal notranslate"><span class="pre">animal_sound()</span></code>. We do not know from looking at the code what the <code class="docutils literal notranslate"><span class="pre">Dog.speak()</span></code> or <code class="docutils literal notranslate"><span class="pre">Duck.speak()</span></code> is called - that determination is made at runtime based upon the actual type of <code class="docutils literal notranslate"><span class="pre">animal</span></code> (polymorphism). With duck typing, if an object behaves like a certain type (meaning it has the necessary methods or attributes), it’s treated as an instance of that type, regardless of its actual class or type definition. In this example, the presence of the method <code class="docutils literal notranslate"><span class="pre">speak()</span></code> effectively becomes a type.</p>
 <div class="cell tag_raises-exception docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">Dog</span><span class="p">:</span>
-    <span class="k">def</span> <span class="nf">speak</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="s2">&quot;Woof!&quot;</span>
-
-<span class="k">class</span> <span class="nc">Duck</span><span class="p">:</span>
-    <span class="k">def</span> <span class="nf">speak</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="s2">&quot;Quack!&quot;</span>
-
-<span class="k">class</span> <span class="nc">Fox</span><span class="p">:</span>
-    <span class="k">def</span> <span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="s2">&quot;Running!&quot;</span>
-
-<span class="k">def</span> <span class="nf">animal_sound</span><span class="p">(</span><span class="n">animal</span><span class="p">):</span>
-    <span class="k">return</span> <span class="n">animal</span><span class="o">.</span><span class="n">speak</span><span class="p">()</span>
-
-<span class="n">d</span> <span class="o">=</span> <span class="n">Dog</span><span class="p">()</span>
-<span class="n">duck</span> <span class="o">=</span> <span class="n">Duck</span><span class="p">()</span>
-<span class="n">f</span> <span class="o">=</span> <span class="n">Fox</span><span class="p">()</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="n">animal_sound</span><span class="p">(</span><span class="n">d</span><span class="p">))</span>    <span class="c1"># Output: Woof!</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">animal_sound</span><span class="p">(</span><span class="n">duck</span><span class="p">))</span> <span class="c1"># Output: Quack!</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">animal_sound</span><span class="p">(</span><span class="n">f</span><span class="p">))</span>    <span class="c1"># AttributeError </span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">class</span> <span class="nc">Dog</span><span class="p">:</span>
+<span class="linenos"> 2</span>    <span class="k">def</span> <span class="nf">speak</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos"> 3</span>        <span class="k">return</span> <span class="s2">&quot;Woof!&quot;</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span><span class="k">class</span> <span class="nc">Duck</span><span class="p">:</span>
+<span class="linenos"> 6</span>    <span class="k">def</span> <span class="nf">speak</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos"> 7</span>        <span class="k">return</span> <span class="s2">&quot;Quack!&quot;</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="k">class</span> <span class="nc">Fox</span><span class="p">:</span>
+<span class="linenos">10</span>    <span class="k">def</span> <span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">11</span>        <span class="k">return</span> <span class="s2">&quot;Running!&quot;</span>
+<span class="linenos">12</span>
+<span class="linenos">13</span><span class="k">def</span> <span class="nf">animal_sound</span><span class="p">(</span><span class="n">animal</span><span class="p">):</span>
+<span class="linenos">14</span>    <span class="k">return</span> <span class="n">animal</span><span class="o">.</span><span class="n">speak</span><span class="p">()</span>
+<span class="linenos">15</span>
+<span class="linenos">16</span><span class="n">d</span> <span class="o">=</span> <span class="n">Dog</span><span class="p">()</span>
+<span class="linenos">17</span><span class="n">duck</span> <span class="o">=</span> <span class="n">Duck</span><span class="p">()</span>
+<span class="linenos">18</span><span class="n">f</span> <span class="o">=</span> <span class="n">Fox</span><span class="p">()</span>
+<span class="linenos">19</span>
+<span class="linenos">20</span><span class="nb">print</span><span class="p">(</span><span class="n">animal_sound</span><span class="p">(</span><span class="n">d</span><span class="p">))</span>    <span class="c1"># Output: Woof!</span>
+<span class="linenos">21</span><span class="nb">print</span><span class="p">(</span><span class="n">animal_sound</span><span class="p">(</span><span class="n">duck</span><span class="p">))</span> <span class="c1"># Output: Quack!</span>
+<span class="linenos">22</span><span class="nb">print</span><span class="p">(</span><span class="n">animal_sound</span><span class="p">(</span><span class="n">f</span><span class="p">))</span>    <span class="c1"># AttributeError </span>
 </pre></div>
 </div>
 </div>
@@ -992,16 +992,16 @@ Quack!
 <p>The below example creates <code class="docutils literal notranslate"><span class="pre">DumpAttributeMixin</span></code> to print an object’s attributes.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">DumpAttributeMixin</span><span class="p">:</span>
-    <span class="k">def</span> <span class="nf">dump</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="kn">import</span> <span class="nn">pprint</span>
-        <span class="n">pprint</span><span class="o">.</span><span class="n">pprint</span><span class="p">(</span><span class="nb">vars</span><span class="p">(</span><span class="bp">self</span><span class="p">))</span>
-        
-<span class="k">class</span> <span class="nc">HourlyDumpEmployee</span><span class="p">(</span><span class="n">HourlyEmployee</span><span class="p">,</span> <span class="n">DumpAttributeMixin</span><span class="p">):</span>
-    <span class="k">pass</span>
-
-<span class="n">c</span> <span class="o">=</span> <span class="n">HourlyDumpEmployee</span><span class="p">(</span><span class="s2">&quot;Max&quot;</span><span class="p">,</span><span class="s2">&quot;System Administrator&quot;</span><span class="p">,</span><span class="s2">&quot;54.76&quot;</span><span class="p">)</span>
-<span class="n">c</span><span class="o">.</span><span class="n">dump</span><span class="p">()</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">class</span> <span class="nc">DumpAttributeMixin</span><span class="p">:</span>
+<span class="linenos"> 2</span>    <span class="k">def</span> <span class="nf">dump</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos"> 3</span>        <span class="kn">import</span> <span class="nn">pprint</span>
+<span class="linenos"> 4</span>        <span class="n">pprint</span><span class="o">.</span><span class="n">pprint</span><span class="p">(</span><span class="nb">vars</span><span class="p">(</span><span class="bp">self</span><span class="p">))</span>
+<span class="linenos"> 5</span>        
+<span class="linenos"> 6</span><span class="k">class</span> <span class="nc">HourlyDumpEmployee</span><span class="p">(</span><span class="n">HourlyEmployee</span><span class="p">,</span> <span class="n">DumpAttributeMixin</span><span class="p">):</span>
+<span class="linenos"> 7</span>    <span class="k">pass</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="n">c</span> <span class="o">=</span> <span class="n">HourlyDumpEmployee</span><span class="p">(</span><span class="s2">&quot;Max&quot;</span><span class="p">,</span><span class="s2">&quot;System Administrator&quot;</span><span class="p">,</span><span class="s2">&quot;54.76&quot;</span><span class="p">)</span>
+<span class="linenos">10</span><span class="n">c</span><span class="o">.</span><span class="n">dump</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -1017,7 +1017,7 @@ Quack!
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">help</span><span class="p">(</span><span class="nb">object</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">help</span><span class="p">(</span><span class="nb">object</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1138,10 +1138,10 @@ class object
 <p>The buit-in function<code class="docutils literal notranslate"><span class="pre">isinstance()</span></code> tests if an object is an instance of a particular type.  Notice that since <code class="docutils literal notranslate"><span class="pre">StoryTeller</span></code> inherits from SkilledEmployee, that e is also a SkilledEmployee.  We are maintaining the <em>is a</em> relationship.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">e</span> <span class="o">=</span> <span class="n">StoryTeller</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;isinstance(e,StoryTeller):&quot;</span><span class="p">,</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">e</span><span class="p">,</span><span class="n">StoryTeller</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;isinstance(e,Programmer):&quot;</span><span class="p">,</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">e</span><span class="p">,</span><span class="n">Programmer</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;isinstance(e,SkilledEmployee):&quot;</span><span class="p">,</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">e</span><span class="p">,</span><span class="n">SkilledEmployee</span><span class="p">))</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">e</span> <span class="o">=</span> <span class="n">StoryTeller</span><span class="p">()</span>
+<span class="linenos">2</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;isinstance(e,StoryTeller):&quot;</span><span class="p">,</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">e</span><span class="p">,</span><span class="n">StoryTeller</span><span class="p">))</span>
+<span class="linenos">3</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;isinstance(e,Programmer):&quot;</span><span class="p">,</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">e</span><span class="p">,</span><span class="n">Programmer</span><span class="p">))</span>
+<span class="linenos">4</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;isinstance(e,SkilledEmployee):&quot;</span><span class="p">,</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">e</span><span class="p">,</span><span class="n">SkilledEmployee</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -1156,11 +1156,11 @@ isinstance(e,SkilledEmployee): True
 <p>We can also use the built-in function type(), which only checks if the object is that exact type (i.e., it does not consider inheritance).</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">e</span> <span class="o">=</span> <span class="n">StoryTeller</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Equality to StoryTeller:&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="o">==</span> <span class="n">StoryTeller</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Equality to Programmer:&quot;</span><span class="p">,</span><span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="o">==</span> <span class="n">Programmer</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Equality to SkilledEmployee:&quot;</span><span class="p">,</span><span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="o">==</span> <span class="n">SkilledEmployee</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">e</span> <span class="o">=</span> <span class="n">StoryTeller</span><span class="p">()</span>
+<span class="linenos">2</span><span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">))</span>
+<span class="linenos">3</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Equality to StoryTeller:&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="o">==</span> <span class="n">StoryTeller</span><span class="p">)</span>
+<span class="linenos">4</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Equality to Programmer:&quot;</span><span class="p">,</span><span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="o">==</span> <span class="n">Programmer</span><span class="p">)</span>
+<span class="linenos">5</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Equality to SkilledEmployee:&quot;</span><span class="p">,</span><span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="o">==</span> <span class="n">SkilledEmployee</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1176,10 +1176,10 @@ Equality to SkilledEmployee: False
 <p>The built-in function issubclass tests if the class reference is derived from another class or is the same class. The first argument must be a class</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;issubclass(Statistician,Statistician):&quot;</span><span class="p">,</span>       <span class="nb">issubclass</span><span class="p">(</span><span class="n">Statistician</span><span class="p">,</span><span class="n">Statistician</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;issubclass(Statistician,Programmer):&quot;</span><span class="p">,</span>         <span class="nb">issubclass</span><span class="p">(</span><span class="n">Statistician</span><span class="p">,</span><span class="n">Programmer</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;issubclass(Statistician,SkilledEmployee):&quot;</span><span class="p">,</span>    <span class="nb">issubclass</span><span class="p">(</span><span class="n">Statistician</span><span class="p">,</span><span class="n">SkilledEmployee</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;issubclass(Statistician,StatisticalAnalyst):&quot;</span><span class="p">,</span> <span class="nb">issubclass</span><span class="p">(</span><span class="n">Statistician</span><span class="p">,</span><span class="n">StatisticalAnalyst</span><span class="p">))</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;issubclass(Statistician,Statistician):&quot;</span><span class="p">,</span>       <span class="nb">issubclass</span><span class="p">(</span><span class="n">Statistician</span><span class="p">,</span><span class="n">Statistician</span><span class="p">))</span>
+<span class="linenos">2</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;issubclass(Statistician,Programmer):&quot;</span><span class="p">,</span>         <span class="nb">issubclass</span><span class="p">(</span><span class="n">Statistician</span><span class="p">,</span><span class="n">Programmer</span><span class="p">))</span>
+<span class="linenos">3</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;issubclass(Statistician,SkilledEmployee):&quot;</span><span class="p">,</span>    <span class="nb">issubclass</span><span class="p">(</span><span class="n">Statistician</span><span class="p">,</span><span class="n">SkilledEmployee</span><span class="p">))</span>
+<span class="linenos">4</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;issubclass(Statistician,StatisticalAnalyst):&quot;</span><span class="p">,</span> <span class="nb">issubclass</span><span class="p">(</span><span class="n">Statistician</span><span class="p">,</span><span class="n">StatisticalAnalyst</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>

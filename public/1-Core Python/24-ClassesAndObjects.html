@@ -519,9 +519,9 @@ document.write(`
 <p>A simple class:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">BankAccount</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Bank Account represents different accounts a customer may have within the system.&quot;&quot;&quot;</span>
-    <span class="k">pass</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">class</span> <span class="nc">BankAccount</span><span class="p">:</span>
+<span class="linenos">2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Bank Account represents different accounts a customer may have within the system.&quot;&quot;&quot;</span>
+<span class="linenos">3</span>    <span class="k">pass</span>
 </pre></div>
 </div>
 </div>
@@ -534,7 +534,7 @@ document.write(`
 </ul>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">EmptyAccount</span><span class="p">:</span>              <span class="c1"># Raises SyntaxError: incomplete input</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">class</span> <span class="nc">EmptyAccount</span><span class="p">:</span>              <span class="c1"># Raises SyntaxError: incomplete input</span>
 </pre></div>
 </div>
 </div>
@@ -550,7 +550,7 @@ document.write(`
 <p>We define a docstring to provide information to others (and ourselves a year later) to summarize the class purpose and behavior.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">help</span><span class="p">(</span><span class="n">BankAccount</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">help</span><span class="p">(</span><span class="n">BankAccount</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -577,7 +577,7 @@ class BankAccount(builtins.object)
 <p>We can create new objects of the class <code class="docutils literal notranslate"><span class="pre">BankAccount</span></code> with</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">account</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">()</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">account</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -585,7 +585,7 @@ class BankAccount(builtins.object)
 <p><code class="docutils literal notranslate"><span class="pre">account</span></code> is an object of the type BankAccount:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">account</span><span class="p">))</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">account</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -600,10 +600,10 @@ class BankAccount(builtins.object)
 <p>So, for example, we can add state to an object.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">account</span><span class="o">.</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;Checking Account&#39;</span>
-<span class="n">account</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="mf">1_000_000.00</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{:s}</span><span class="s2">: $</span><span class="si">{:,.2f}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">account</span><span class="o">.</span><span class="n">name</span><span class="p">,</span><span class="n">account</span><span class="o">.</span><span class="n">balance</span><span class="p">))</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">account</span><span class="o">.</span><span class="n">name</span><span class="o">=</span><span class="s1">&#39;Checking Account&#39;</span>
+<span class="linenos">2</span><span class="n">account</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="mf">1_000_000.00</span>
+<span class="linenos">3</span>
+<span class="linenos">4</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{:s}</span><span class="s2">: $</span><span class="si">{:,.2f}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">account</span><span class="o">.</span><span class="n">name</span><span class="p">,</span><span class="n">account</span><span class="o">.</span><span class="n">balance</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -616,12 +616,12 @@ class BankAccount(builtins.object)
 <p>We can also define and assign a function to the object.  However, that function can not easily access any member state variables.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">print_information</span><span class="p">():</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;some output&quot;</span><span class="p">)</span>
-    
-<span class="n">account</span><span class="o">.</span><span class="n">show_information</span> <span class="o">=</span> <span class="n">print_information</span>   <span class="c1"># Using &quot;show&quot; is intentional</span>
-
-<span class="n">account</span><span class="o">.</span><span class="n">show_information</span><span class="p">()</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span> <span class="nf">print_information</span><span class="p">():</span>
+<span class="linenos">2</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;some output&quot;</span><span class="p">)</span>
+<span class="linenos">3</span>    
+<span class="linenos">4</span><span class="n">account</span><span class="o">.</span><span class="n">show_information</span> <span class="o">=</span> <span class="n">print_information</span>   <span class="c1"># Using &quot;show&quot; is intentional</span>
+<span class="linenos">5</span>
+<span class="linenos">6</span><span class="n">account</span><span class="o">.</span><span class="n">show_information</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -635,9 +635,9 @@ class BankAccount(builtins.object)
 <p>The above code also has an issue in that we only created the state and behavior for just the object account. Therefore, if we create another object from BankAccount, the resulting object will be empty as the class definition for BankAccount is currently empty. I.e., we have a blank blueprint.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">another_account</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">another_account</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">another_account</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">another_account</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">()</span>
+<span class="linenos">2</span><span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">another_account</span><span class="p">))</span>
+<span class="linenos">3</span><span class="nb">print</span><span class="p">(</span><span class="n">another_account</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -660,17 +660,17 @@ class BankAccount(builtins.object)
 <p>As we define a class, we need to define the state and behavior that objects of that class possess.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">BankAccount</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Bank Account represents different accounts a customer may have within the system.&quot;&quot;&quot;</span>
-    <span class="n">balance</span> <span class="o">=</span> <span class="mf">0.0</span>
-    
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">account_number</span><span class="p">,</span> <span class="n">customer_id</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">account_number</span> <span class="o">=</span> <span class="n">account_number</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">customer_id</span> <span class="o">=</span> <span class="n">customer_id</span>
-        
-    <span class="k">def</span> <span class="nf">show_information</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Account #</span><span class="si">{:d}</span><span class="s2">: $</span><span class="si">{:,.2f}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">account_number</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">balance</span><span class="p">))</span>
-        
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">class</span> <span class="nc">BankAccount</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Bank Account represents different accounts a customer may have within the system.&quot;&quot;&quot;</span>
+<span class="linenos"> 3</span>    <span class="n">balance</span> <span class="o">=</span> <span class="mf">0.0</span>
+<span class="linenos"> 4</span>    
+<span class="linenos"> 5</span>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">account_number</span><span class="p">,</span> <span class="n">customer_id</span><span class="p">):</span>
+<span class="linenos"> 6</span>        <span class="bp">self</span><span class="o">.</span><span class="n">account_number</span> <span class="o">=</span> <span class="n">account_number</span>
+<span class="linenos"> 7</span>        <span class="bp">self</span><span class="o">.</span><span class="n">customer_id</span> <span class="o">=</span> <span class="n">customer_id</span>
+<span class="linenos"> 8</span>        
+<span class="linenos"> 9</span>    <span class="k">def</span> <span class="nf">show_information</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">10</span>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Account #</span><span class="si">{:d}</span><span class="s2">: $</span><span class="si">{:,.2f}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">account_number</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">balance</span><span class="p">))</span>
+<span class="linenos">11</span>        
 </pre></div>
 </div>
 </div>
@@ -678,7 +678,7 @@ class BankAccount(builtins.object)
 <p>Now, if we try to create an object of BankAccount, we will need to pass two arguments. <br>(The following code block demonstrates the error if we do not.)</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">account</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">()</span>             <span class="c1"># Raises a type error</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">account</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">()</span>             <span class="c1"># Raises a type error</span>
 </pre></div>
 </div>
 </div>
@@ -695,8 +695,8 @@ class BankAccount(builtins.object)
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">account</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">(</span><span class="mi">5345239</span><span class="p">,</span><span class="mi">1223</span><span class="p">)</span>
-<span class="n">account</span><span class="o">.</span><span class="n">show_information</span><span class="p">()</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">account</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">(</span><span class="mi">5345239</span><span class="p">,</span><span class="mi">1223</span><span class="p">)</span>
+<span class="linenos">2</span><span class="n">account</span><span class="o">.</span><span class="n">show_information</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -740,12 +740,12 @@ The Python interpreter</p>
 <p>Unfortunately, Python does not strictly enforce information hiding.  Other languages define accessibility modifiers to attributes and methods which limit what other objects can directly access those methods.  With the above definition of BankAccount, you can get and set attribute values directly:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">account</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">(</span><span class="mi">5345239</span><span class="p">,</span><span class="mi">1223</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Account Number:&quot;</span><span class="p">,</span> <span class="n">account</span><span class="o">.</span><span class="n">account_number</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Customer:&quot;</span><span class="p">,</span> <span class="n">account</span><span class="o">.</span><span class="n">customer_id</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Balance:&quot;</span><span class="p">,</span> <span class="n">account</span><span class="o">.</span><span class="n">balance</span><span class="p">)</span>
-<span class="n">account</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="o">-</span><span class="mi">10000</span>    <span class="c1">## uh, oh ..</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Balance:&quot;</span><span class="p">,</span> <span class="n">account</span><span class="o">.</span><span class="n">balance</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">account</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">(</span><span class="mi">5345239</span><span class="p">,</span><span class="mi">1223</span><span class="p">)</span>
+<span class="linenos">2</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Account Number:&quot;</span><span class="p">,</span> <span class="n">account</span><span class="o">.</span><span class="n">account_number</span><span class="p">)</span>
+<span class="linenos">3</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Customer:&quot;</span><span class="p">,</span> <span class="n">account</span><span class="o">.</span><span class="n">customer_id</span><span class="p">)</span>
+<span class="linenos">4</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Balance:&quot;</span><span class="p">,</span> <span class="n">account</span><span class="o">.</span><span class="n">balance</span><span class="p">)</span>
+<span class="linenos">5</span><span class="n">account</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="o">-</span><span class="mi">10000</span>    <span class="c1">## uh, oh ..</span>
+<span class="linenos">6</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Balance:&quot;</span><span class="p">,</span> <span class="n">account</span><span class="o">.</span><span class="n">balance</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -764,36 +764,36 @@ Balance: -10000
 <p>While programmers can use obfuscated names (e.g., adding a prefix like ‘hidden_’) to identify that other objects should not directly use an attribute, the Pythonic solution is to use properties.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">BankAccount</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Bank Account represents different accounts a customer may have within the system.&quot;&quot;&quot;</span>
-    <span class="n">hidden_balance</span> <span class="o">=</span> <span class="mf">0.0</span>  <span class="c1"># must change name otherwise a recursive overflow error occurs</span>
-    
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">account_number</span><span class="p">,</span> <span class="n">customer_id</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">hidden_account_number</span> <span class="o">=</span> <span class="n">account_number</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">hidden_customer_id</span> <span class="o">=</span> <span class="n">customer_id</span>
-        
-    <span class="k">def</span> <span class="nf">show_information</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Account #</span><span class="si">{:d}</span><span class="s2">: $</span><span class="si">{:,.2f}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">hidden_account_number</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">hidden_balance</span><span class="p">))</span>
-        
-    <span class="k">def</span> <span class="nf">get_balance</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">hidden_balance</span>
-    
-    <span class="k">def</span> <span class="nf">set_balance</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_balance</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">hidden_balance</span> <span class="o">=</span> <span class="n">new_balance</span>
-        
-    <span class="c1"># Establishes ability to directly access &quot;balance&quot; to get a value and set a new value</span>
-    <span class="n">balance</span> <span class="o">=</span> <span class="nb">property</span><span class="p">(</span><span class="n">get_balance</span><span class="p">,</span><span class="n">set_balance</span><span class="p">)</span>
-    
-    <span class="c1"># Note: not defining attributes for account_number and customer_id to save space</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">class</span> <span class="nc">BankAccount</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Bank Account represents different accounts a customer may have within the system.&quot;&quot;&quot;</span>
+<span class="linenos"> 3</span>    <span class="n">hidden_balance</span> <span class="o">=</span> <span class="mf">0.0</span>  <span class="c1"># must change name otherwise a recursive overflow error occurs</span>
+<span class="linenos"> 4</span>    
+<span class="linenos"> 5</span>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">account_number</span><span class="p">,</span> <span class="n">customer_id</span><span class="p">):</span>
+<span class="linenos"> 6</span>        <span class="bp">self</span><span class="o">.</span><span class="n">hidden_account_number</span> <span class="o">=</span> <span class="n">account_number</span>
+<span class="linenos"> 7</span>        <span class="bp">self</span><span class="o">.</span><span class="n">hidden_customer_id</span> <span class="o">=</span> <span class="n">customer_id</span>
+<span class="linenos"> 8</span>        
+<span class="linenos"> 9</span>    <span class="k">def</span> <span class="nf">show_information</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">10</span>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Account #</span><span class="si">{:d}</span><span class="s2">: $</span><span class="si">{:,.2f}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">hidden_account_number</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">hidden_balance</span><span class="p">))</span>
+<span class="linenos">11</span>        
+<span class="linenos">12</span>    <span class="k">def</span> <span class="nf">get_balance</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">13</span>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">hidden_balance</span>
+<span class="linenos">14</span>    
+<span class="linenos">15</span>    <span class="k">def</span> <span class="nf">set_balance</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_balance</span><span class="p">):</span>
+<span class="linenos">16</span>        <span class="bp">self</span><span class="o">.</span><span class="n">hidden_balance</span> <span class="o">=</span> <span class="n">new_balance</span>
+<span class="linenos">17</span>        
+<span class="linenos">18</span>    <span class="c1"># Establishes ability to directly access &quot;balance&quot; to get a value and set a new value</span>
+<span class="linenos">19</span>    <span class="n">balance</span> <span class="o">=</span> <span class="nb">property</span><span class="p">(</span><span class="n">get_balance</span><span class="p">,</span><span class="n">set_balance</span><span class="p">)</span>
+<span class="linenos">20</span>    
+<span class="linenos">21</span>    <span class="c1"># Note: not defining attributes for account_number and customer_id to save space</span>
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">b</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
-<span class="n">b</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="mf">100.0</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">balance</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">b</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
+<span class="linenos">2</span><span class="n">b</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="mf">100.0</span>
+<span class="linenos">3</span><span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">balance</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -806,33 +806,33 @@ Balance: -10000
 <p>We can also use decorators (discussed in a later notebook) rather than calling <code class="docutils literal notranslate"><span class="pre">property()</span></code> directly.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">BankAccount</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Bank Account represents different accounts a customer may have within the system.&quot;&quot;&quot;</span>
-    <span class="n">hidden_balance</span> <span class="o">=</span> <span class="mf">0.0</span>  <span class="c1"># must change name otherwise a recursive overflow error occurs</span>
-    
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">account_number</span><span class="p">,</span> <span class="n">customer_id</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">hidden_account_number</span> <span class="o">=</span> <span class="n">account_number</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">hidden_customer_id</span> <span class="o">=</span> <span class="n">customer_id</span>
-        
-    <span class="k">def</span> <span class="nf">show_information</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Account #</span><span class="si">{:d}</span><span class="s2">: $</span><span class="si">{:,.2f}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">hidden_account_number</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">hidden_balance</span><span class="p">))</span>
-    
-    <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">balance</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">hidden_balance</span>
-    
-    <span class="nd">@balance</span><span class="o">.</span><span class="n">setter</span>
-    <span class="k">def</span> <span class="nf">balance</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_balance</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">hidden_balance</span> <span class="o">=</span> <span class="n">new_balance</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">class</span> <span class="nc">BankAccount</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Bank Account represents different accounts a customer may have within the system.&quot;&quot;&quot;</span>
+<span class="linenos"> 3</span>    <span class="n">hidden_balance</span> <span class="o">=</span> <span class="mf">0.0</span>  <span class="c1"># must change name otherwise a recursive overflow error occurs</span>
+<span class="linenos"> 4</span>    
+<span class="linenos"> 5</span>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">account_number</span><span class="p">,</span> <span class="n">customer_id</span><span class="p">):</span>
+<span class="linenos"> 6</span>        <span class="bp">self</span><span class="o">.</span><span class="n">hidden_account_number</span> <span class="o">=</span> <span class="n">account_number</span>
+<span class="linenos"> 7</span>        <span class="bp">self</span><span class="o">.</span><span class="n">hidden_customer_id</span> <span class="o">=</span> <span class="n">customer_id</span>
+<span class="linenos"> 8</span>        
+<span class="linenos"> 9</span>    <span class="k">def</span> <span class="nf">show_information</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">10</span>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Account #</span><span class="si">{:d}</span><span class="s2">: $</span><span class="si">{:,.2f}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">hidden_account_number</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">hidden_balance</span><span class="p">))</span>
+<span class="linenos">11</span>    
+<span class="linenos">12</span>    <span class="nd">@property</span>
+<span class="linenos">13</span>    <span class="k">def</span> <span class="nf">balance</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">14</span>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">hidden_balance</span>
+<span class="linenos">15</span>    
+<span class="linenos">16</span>    <span class="nd">@balance</span><span class="o">.</span><span class="n">setter</span>
+<span class="linenos">17</span>    <span class="k">def</span> <span class="nf">balance</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_balance</span><span class="p">):</span>
+<span class="linenos">18</span>        <span class="bp">self</span><span class="o">.</span><span class="n">hidden_balance</span> <span class="o">=</span> <span class="n">new_balance</span>
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">b</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
-<span class="n">b</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="mf">100.0</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">balance</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">b</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
+<span class="linenos">2</span><span class="n">b</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="mf">100.0</span>
+<span class="linenos">3</span><span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">balance</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -846,38 +846,38 @@ Balance: -10000
 <p>You can also use these decorators to create properties for computed values.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">BankAccount</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Bank Account represents different accounts a customer may have within the system.&quot;&quot;&quot;</span>
-    <span class="n">hidden_balance</span> <span class="o">=</span> <span class="mf">0.0</span>  <span class="c1"># must change name otherwise a recursive overflow error occurs</span>
-    
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">account_number</span><span class="p">,</span> <span class="n">customer_id</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">hidden_account_number</span> <span class="o">=</span> <span class="n">account_number</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">hidden_customer_id</span> <span class="o">=</span> <span class="n">customer_id</span>
-        
-    <span class="k">def</span> <span class="nf">show_information</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Account #</span><span class="si">{:d}</span><span class="s2">: $</span><span class="si">{:,.2f}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">hidden_account_number</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">hidden_balance</span><span class="p">))</span>
-    
-    <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">balance</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">hidden_balance</span>
-    
-    <span class="nd">@balance</span><span class="o">.</span><span class="n">setter</span>
-    <span class="k">def</span> <span class="nf">balance</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_balance</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">hidden_balance</span> <span class="o">=</span> <span class="n">new_balance</span>
-        
-    <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">is_overdrafted</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">hidden_balance</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">;</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">class</span> <span class="nc">BankAccount</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Bank Account represents different accounts a customer may have within the system.&quot;&quot;&quot;</span>
+<span class="linenos"> 3</span>    <span class="n">hidden_balance</span> <span class="o">=</span> <span class="mf">0.0</span>  <span class="c1"># must change name otherwise a recursive overflow error occurs</span>
+<span class="linenos"> 4</span>    
+<span class="linenos"> 5</span>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">account_number</span><span class="p">,</span> <span class="n">customer_id</span><span class="p">):</span>
+<span class="linenos"> 6</span>        <span class="bp">self</span><span class="o">.</span><span class="n">hidden_account_number</span> <span class="o">=</span> <span class="n">account_number</span>
+<span class="linenos"> 7</span>        <span class="bp">self</span><span class="o">.</span><span class="n">hidden_customer_id</span> <span class="o">=</span> <span class="n">customer_id</span>
+<span class="linenos"> 8</span>        
+<span class="linenos"> 9</span>    <span class="k">def</span> <span class="nf">show_information</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">10</span>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Account #</span><span class="si">{:d}</span><span class="s2">: $</span><span class="si">{:,.2f}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">hidden_account_number</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">hidden_balance</span><span class="p">))</span>
+<span class="linenos">11</span>    
+<span class="linenos">12</span>    <span class="nd">@property</span>
+<span class="linenos">13</span>    <span class="k">def</span> <span class="nf">balance</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">14</span>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">hidden_balance</span>
+<span class="linenos">15</span>    
+<span class="linenos">16</span>    <span class="nd">@balance</span><span class="o">.</span><span class="n">setter</span>
+<span class="linenos">17</span>    <span class="k">def</span> <span class="nf">balance</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_balance</span><span class="p">):</span>
+<span class="linenos">18</span>        <span class="bp">self</span><span class="o">.</span><span class="n">hidden_balance</span> <span class="o">=</span> <span class="n">new_balance</span>
+<span class="linenos">19</span>        
+<span class="linenos">20</span>    <span class="nd">@property</span>
+<span class="linenos">21</span>    <span class="k">def</span> <span class="nf">is_overdrafted</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">22</span>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">hidden_balance</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">;</span>
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">b</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
-<span class="n">b</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="o">-</span><span class="mf">100.0</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">balance</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">is_overdrafted</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">b</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
+<span class="linenos">2</span><span class="n">b</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="o">-</span><span class="mf">100.0</span>
+<span class="linenos">3</span><span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">balance</span><span class="p">)</span>
+<span class="linenos">4</span><span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">is_overdrafted</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -896,41 +896,41 @@ True
 <p>While more of a topic for the next notebook, name mangling also reduces the risk of name clashes in subclasses. Imagine you have a base class with an attribute or method meant to be used only internally within that class. If a subclass accidentally defines an attribute or method with the same name, it would unintentionally override the one in the base class.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">BankAccount</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Bank Account represents different accounts a customer may have within the system.&quot;&quot;&quot;</span>
-    <span class="n">__balance</span> <span class="o">=</span> <span class="mf">0.0</span>  <span class="c1"># must change name otherwise a recursive overflow error occurs</span>
-    
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">account_number</span><span class="p">,</span> <span class="n">customer_id</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__account_number</span> <span class="o">=</span> <span class="n">account_number</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__customer_id</span> <span class="o">=</span> <span class="n">customer_id</span>
-        
-    <span class="k">def</span> <span class="nf">show_information</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Account #</span><span class="si">{:d}</span><span class="s2">: $</span><span class="si">{:,.2f}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__account_number</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">__balance</span><span class="p">))</span>
-    
-    <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">balance</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__balance</span>
-    
-    <span class="nd">@balance</span><span class="o">.</span><span class="n">setter</span>
-    <span class="k">def</span> <span class="nf">balance</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_balance</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__balance</span> <span class="o">=</span> <span class="n">new_balance</span>
-        
-    <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">is_overdrafted</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__balance</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">;</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">class</span> <span class="nc">BankAccount</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Bank Account represents different accounts a customer may have within the system.&quot;&quot;&quot;</span>
+<span class="linenos"> 3</span>    <span class="n">__balance</span> <span class="o">=</span> <span class="mf">0.0</span>  <span class="c1"># must change name otherwise a recursive overflow error occurs</span>
+<span class="linenos"> 4</span>    
+<span class="linenos"> 5</span>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">account_number</span><span class="p">,</span> <span class="n">customer_id</span><span class="p">):</span>
+<span class="linenos"> 6</span>        <span class="bp">self</span><span class="o">.</span><span class="n">__account_number</span> <span class="o">=</span> <span class="n">account_number</span>
+<span class="linenos"> 7</span>        <span class="bp">self</span><span class="o">.</span><span class="n">__customer_id</span> <span class="o">=</span> <span class="n">customer_id</span>
+<span class="linenos"> 8</span>        
+<span class="linenos"> 9</span>    <span class="k">def</span> <span class="nf">show_information</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">10</span>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Account #</span><span class="si">{:d}</span><span class="s2">: $</span><span class="si">{:,.2f}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__account_number</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">__balance</span><span class="p">))</span>
+<span class="linenos">11</span>    
+<span class="linenos">12</span>    <span class="nd">@property</span>
+<span class="linenos">13</span>    <span class="k">def</span> <span class="nf">balance</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">14</span>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__balance</span>
+<span class="linenos">15</span>    
+<span class="linenos">16</span>    <span class="nd">@balance</span><span class="o">.</span><span class="n">setter</span>
+<span class="linenos">17</span>    <span class="k">def</span> <span class="nf">balance</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_balance</span><span class="p">):</span>
+<span class="linenos">18</span>        <span class="bp">self</span><span class="o">.</span><span class="n">__balance</span> <span class="o">=</span> <span class="n">new_balance</span>
+<span class="linenos">19</span>        
+<span class="linenos">20</span>    <span class="nd">@property</span>
+<span class="linenos">21</span>    <span class="k">def</span> <span class="nf">is_overdrafted</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">22</span>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__balance</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">;</span>
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">b</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
-<span class="n">b</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="o">-</span><span class="mf">100.0</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">balance</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">is_overdrafted</span><span class="p">)</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">_BankAccount__balance</span><span class="p">)</span>  <span class="c1">#mangled name.  Python adds _ClassName as a prefix</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">__balance</span><span class="p">)</span>              <span class="c1">#will cause an Attribute error</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">b</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
+<span class="linenos">2</span><span class="n">b</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="o">-</span><span class="mf">100.0</span>
+<span class="linenos">3</span><span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">balance</span><span class="p">)</span>
+<span class="linenos">4</span><span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">is_overdrafted</span><span class="p">)</span>
+<span class="linenos">5</span>
+<span class="linenos">6</span><span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">_BankAccount__balance</span><span class="p">)</span>  <span class="c1">#mangled name.  Python adds _ClassName as a prefix</span>
+<span class="linenos">7</span><span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">__balance</span><span class="p">)</span>              <span class="c1">#will cause an Attribute error</span>
 </pre></div>
 </div>
 </div>
@@ -962,11 +962,11 @@ True
 <p>If a decorator (&#64;staticmethod or &#64;classmethod) does not exist, then the method is an instance method.  Every method shown so far has been of this type.  Usually, the first parameter of instance methods is named <code class="docutils literal notranslate"><span class="pre">self</span></code>. When calling the method, Python automatically passes that reference (to the object itself). While you will not receive an error message when you define a method without the “self” parameter, a runtime error will occur when you try to call the method</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">Test</span><span class="p">:</span>
-    <span class="k">def</span> <span class="nf">method</span><span class="p">():</span>
-        <span class="k">return</span> <span class="s2">&quot;test&quot;</span>
-<span class="n">a</span><span class="o">=</span><span class="n">Test</span><span class="p">()</span>
-<span class="n">a</span><span class="o">.</span><span class="n">method</span><span class="p">()</span>    <span class="c1"># causes runtime erorr.  How do you fix this?  Correct the code and re-run</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">class</span> <span class="nc">Test</span><span class="p">:</span>
+<span class="linenos">2</span>    <span class="k">def</span> <span class="nf">method</span><span class="p">():</span>
+<span class="linenos">3</span>        <span class="k">return</span> <span class="s2">&quot;test&quot;</span>
+<span class="linenos">4</span><span class="n">a</span><span class="o">=</span><span class="n">Test</span><span class="p">()</span>
+<span class="linenos">5</span><span class="n">a</span><span class="o">.</span><span class="n">method</span><span class="p">()</span>    <span class="c1"># causes runtime erorr.  How do you fix this?  Correct the code and re-run</span>
 </pre></div>
 </div>
 </div>
@@ -990,29 +990,29 @@ True
 <p>To create a class method, we must explicitly use the <code class="docutils literal notranslate"><span class="pre">&#64;classmethod</span></code> decorator; otherwise, Python will treat it as an instance method.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">Student</span><span class="p">:</span>
-    <span class="n">school_name</span> <span class="o">=</span> <span class="s2">&quot;Acme University&quot;</span>
-    
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">name</span><span class="p">,</span><span class="n">student_id</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__name</span> <span class="o">=</span> <span class="n">name</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__student_id</span> <span class="o">=</span> <span class="n">student_id</span>
-    
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">update_school</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span><span class="n">name</span><span class="p">):</span>
-        <span class="bp">cls</span><span class="o">.</span><span class="n">school_name</span> <span class="o">=</span> <span class="n">name</span>    <span class="c1"># can also use Student.school_name = name</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">class</span> <span class="nc">Student</span><span class="p">:</span>
+<span class="linenos"> 2</span>    <span class="n">school_name</span> <span class="o">=</span> <span class="s2">&quot;Acme University&quot;</span>
+<span class="linenos"> 3</span>    
+<span class="linenos"> 4</span>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">name</span><span class="p">,</span><span class="n">student_id</span><span class="p">):</span>
+<span class="linenos"> 5</span>        <span class="bp">self</span><span class="o">.</span><span class="n">__name</span> <span class="o">=</span> <span class="n">name</span>
+<span class="linenos"> 6</span>        <span class="bp">self</span><span class="o">.</span><span class="n">__student_id</span> <span class="o">=</span> <span class="n">student_id</span>
+<span class="linenos"> 7</span>    
+<span class="linenos"> 8</span>    <span class="nd">@classmethod</span>
+<span class="linenos"> 9</span>    <span class="k">def</span> <span class="nf">update_school</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span><span class="n">name</span><span class="p">):</span>
+<span class="linenos">10</span>        <span class="bp">cls</span><span class="o">.</span><span class="n">school_name</span> <span class="o">=</span> <span class="n">name</span>    <span class="c1"># can also use Student.school_name = name</span>
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="n">Student</span><span class="p">(</span><span class="s1">&#39;John&#39;</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">school_name</span><span class="p">)</span>
-<span class="n">b</span> <span class="o">=</span> <span class="n">Student</span><span class="p">(</span><span class="s1">&#39;Steve&#39;</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
-<span class="n">b</span><span class="o">.</span><span class="n">school_name</span> <span class="o">=</span> <span class="s1">&#39;Greeks R Us&#39;</span>
-<span class="n">Student</span><span class="o">.</span><span class="n">update_school</span><span class="p">(</span><span class="s1">&#39;The University of Acme&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">school_name</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">school_name</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">a</span> <span class="o">=</span> <span class="n">Student</span><span class="p">(</span><span class="s1">&#39;John&#39;</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+<span class="linenos">2</span><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">school_name</span><span class="p">)</span>
+<span class="linenos">3</span><span class="n">b</span> <span class="o">=</span> <span class="n">Student</span><span class="p">(</span><span class="s1">&#39;Steve&#39;</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
+<span class="linenos">4</span><span class="n">b</span><span class="o">.</span><span class="n">school_name</span> <span class="o">=</span> <span class="s1">&#39;Greeks R Us&#39;</span>
+<span class="linenos">5</span><span class="n">Student</span><span class="o">.</span><span class="n">update_school</span><span class="p">(</span><span class="s1">&#39;The University of Acme&#39;</span><span class="p">)</span>
+<span class="linenos">6</span><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">school_name</span><span class="p">)</span>
+<span class="linenos">7</span><span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">school_name</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1027,21 +1027,21 @@ Greeks R Us
 <p>Notice that the class attribute change in line 5 affected ‘a’ but not ‘b’. So changing the class value will not be seen in objects where we have already changed that attribute.  The following code block demonstrates this as well.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">A</span><span class="p">:</span>
-    <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">A</span><span class="o">.</span><span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">show_count</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Created </span><span class="si">{:d}</span><span class="s2"> objects of this type&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">count</span><span class="p">))</span>
-<span class="n">x</span> <span class="o">=</span> <span class="n">A</span><span class="p">()</span>
-<span class="n">y</span> <span class="o">=</span> <span class="n">A</span><span class="p">()</span>
-<span class="n">y</span><span class="o">.</span><span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="n">z</span> <span class="o">=</span> <span class="n">A</span><span class="p">()</span>
-<span class="n">A</span><span class="o">.</span><span class="n">show_count</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;x:&quot;</span><span class="p">,</span><span class="n">x</span><span class="o">.</span><span class="n">count</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;y:&quot;</span><span class="p">,</span><span class="n">y</span><span class="o">.</span><span class="n">count</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;z:&quot;</span><span class="p">,</span><span class="n">z</span><span class="o">.</span><span class="n">count</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">class</span> <span class="nc">A</span><span class="p">:</span>
+<span class="linenos"> 2</span>    <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos"> 3</span>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos"> 4</span>        <span class="n">A</span><span class="o">.</span><span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="linenos"> 5</span>    <span class="nd">@classmethod</span>
+<span class="linenos"> 6</span>    <span class="k">def</span> <span class="nf">show_count</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+<span class="linenos"> 7</span>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Created </span><span class="si">{:d}</span><span class="s2"> objects of this type&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">count</span><span class="p">))</span>
+<span class="linenos"> 8</span><span class="n">x</span> <span class="o">=</span> <span class="n">A</span><span class="p">()</span>
+<span class="linenos"> 9</span><span class="n">y</span> <span class="o">=</span> <span class="n">A</span><span class="p">()</span>
+<span class="linenos">10</span><span class="n">y</span><span class="o">.</span><span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos">11</span><span class="n">z</span> <span class="o">=</span> <span class="n">A</span><span class="p">()</span>
+<span class="linenos">12</span><span class="n">A</span><span class="o">.</span><span class="n">show_count</span><span class="p">()</span>
+<span class="linenos">13</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;x:&quot;</span><span class="p">,</span><span class="n">x</span><span class="o">.</span><span class="n">count</span><span class="p">)</span>
+<span class="linenos">14</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;y:&quot;</span><span class="p">,</span><span class="n">y</span><span class="o">.</span><span class="n">count</span><span class="p">)</span>
+<span class="linenos">15</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;z:&quot;</span><span class="p">,</span><span class="n">z</span><span class="o">.</span><span class="n">count</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1060,11 +1060,11 @@ z: 3
 <p>Static methods are commonly utility methods that perform a related task to the class but do not access class or instance attributes. i.e., Static methods perform their work in isolation. To declare a static method, use the <code class="docutils literal notranslate"><span class="pre">&#64;staticmethod</span></code> decorator without any <code class="docutils literal notranslate"><span class="pre">self</span></code> or <code class="docutils literal notranslate"><span class="pre">cls</span></code> parameter.  If we need to reference one of those parameters, we should define an instance or a class method.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">School</span><span class="p">:</span>
-    <span class="nd">@staticmethod</span>
-    <span class="k">def</span> <span class="nf">show_tagline</span><span class="p">():</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Acme University is where your dreams come true...&quot;</span><span class="p">)</span>
-<span class="n">School</span><span class="o">.</span><span class="n">show_tagline</span><span class="p">()</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">class</span> <span class="nc">School</span><span class="p">:</span>
+<span class="linenos">2</span>    <span class="nd">@staticmethod</span>
+<span class="linenos">3</span>    <span class="k">def</span> <span class="nf">show_tagline</span><span class="p">():</span>
+<span class="linenos">4</span>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Acme University is where your dreams come true...&quot;</span><span class="p">)</span>
+<span class="linenos">5</span><span class="n">School</span><span class="o">.</span><span class="n">show_tagline</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -1103,55 +1103,55 @@ z: 3
 <p>The <code class="docutils literal notranslate"><span class="pre">BankAccount</span></code> class with these three methods defined: (<code class="docutils literal notranslate"><span class="pre">show_information</span></code> removed as <code class="docutils literal notranslate"><span class="pre">__str__</span></code> provides the same functionality.)</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">BankAccount</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Bank Account represents different accounts a customer may have within the system.&quot;&quot;&quot;</span>
-    <span class="n">__balance</span> <span class="o">=</span> <span class="mf">0.0</span>  <span class="c1"># must change name otherwise a recursive overflow error occurs</span>
-    
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">account_number</span><span class="p">,</span> <span class="n">customer_id</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__account_number</span> <span class="o">=</span> <span class="n">account_number</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__customer_id</span> <span class="o">=</span> <span class="n">customer_id</span>
-        
-    <span class="k">def</span> <span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="s2">&quot;Bank Account #</span><span class="si">{:d}</span><span class="s2">, Customer: </span><span class="si">{:d}</span><span class="s2">, $</span><span class="si">{:,.2f}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__account_number</span><span class="p">,</span> 
-                                                                     <span class="bp">self</span><span class="o">.</span><span class="n">__customer_id</span><span class="p">,</span>
-                                                                     <span class="bp">self</span><span class="o">.</span><span class="n">__balance</span><span class="p">)</span>
-    
-    <span class="k">def</span> <span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">)</span>
-
-    <span class="k">def</span> <span class="fm">__eq__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span><span class="n">BankAccount</span><span class="p">):</span>
-            <span class="k">return</span> <span class="bp">NotImplemented</span>    <span class="c1"># Notice this return value, discussed below</span>
-
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__account_number</span> <span class="o">==</span> <span class="n">other</span><span class="o">.</span><span class="n">__account_number</span> <span class="ow">and</span> \
-               <span class="bp">self</span><span class="o">.</span><span class="n">__customer_id</span> <span class="o">==</span> <span class="n">other</span><span class="o">.</span><span class="n">__customer_id</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">balance</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__balance</span>
-    
-    <span class="nd">@balance</span><span class="o">.</span><span class="n">setter</span>
-    <span class="k">def</span> <span class="nf">balance</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_balance</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__balance</span> <span class="o">=</span> <span class="n">new_balance</span>
-        
-    <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">is_overdrafted</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__balance</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">;</span>    
-    
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">class</span> <span class="nc">BankAccount</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Bank Account represents different accounts a customer may have within the system.&quot;&quot;&quot;</span>
+<span class="linenos"> 3</span>    <span class="n">__balance</span> <span class="o">=</span> <span class="mf">0.0</span>  <span class="c1"># must change name otherwise a recursive overflow error occurs</span>
+<span class="linenos"> 4</span>    
+<span class="linenos"> 5</span>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">account_number</span><span class="p">,</span> <span class="n">customer_id</span><span class="p">):</span>
+<span class="linenos"> 6</span>        <span class="bp">self</span><span class="o">.</span><span class="n">__account_number</span> <span class="o">=</span> <span class="n">account_number</span>
+<span class="linenos"> 7</span>        <span class="bp">self</span><span class="o">.</span><span class="n">__customer_id</span> <span class="o">=</span> <span class="n">customer_id</span>
+<span class="linenos"> 8</span>        
+<span class="linenos"> 9</span>    <span class="k">def</span> <span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">10</span>        <span class="k">return</span> <span class="s2">&quot;Bank Account #</span><span class="si">{:d}</span><span class="s2">, Customer: </span><span class="si">{:d}</span><span class="s2">, $</span><span class="si">{:,.2f}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__account_number</span><span class="p">,</span> 
+<span class="linenos">11</span>                                                                     <span class="bp">self</span><span class="o">.</span><span class="n">__customer_id</span><span class="p">,</span>
+<span class="linenos">12</span>                                                                     <span class="bp">self</span><span class="o">.</span><span class="n">__balance</span><span class="p">)</span>
+<span class="linenos">13</span>    
+<span class="linenos">14</span>    <span class="k">def</span> <span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">15</span>        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">)</span>
+<span class="linenos">16</span>
+<span class="linenos">17</span>    <span class="k">def</span> <span class="fm">__eq__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
+<span class="linenos">18</span>        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span><span class="n">BankAccount</span><span class="p">):</span>
+<span class="linenos">19</span>            <span class="k">return</span> <span class="bp">NotImplemented</span>    <span class="c1"># Notice this return value, discussed below</span>
+<span class="linenos">20</span>
+<span class="linenos">21</span>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__account_number</span> <span class="o">==</span> <span class="n">other</span><span class="o">.</span><span class="n">__account_number</span> <span class="ow">and</span> \
+<span class="linenos">22</span>               <span class="bp">self</span><span class="o">.</span><span class="n">__customer_id</span> <span class="o">==</span> <span class="n">other</span><span class="o">.</span><span class="n">__customer_id</span>
+<span class="linenos">23</span>
+<span class="linenos">24</span>    <span class="nd">@property</span>
+<span class="linenos">25</span>    <span class="k">def</span> <span class="nf">balance</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">26</span>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__balance</span>
+<span class="linenos">27</span>    
+<span class="linenos">28</span>    <span class="nd">@balance</span><span class="o">.</span><span class="n">setter</span>
+<span class="linenos">29</span>    <span class="k">def</span> <span class="nf">balance</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_balance</span><span class="p">):</span>
+<span class="linenos">30</span>        <span class="bp">self</span><span class="o">.</span><span class="n">__balance</span> <span class="o">=</span> <span class="n">new_balance</span>
+<span class="linenos">31</span>        
+<span class="linenos">32</span>    <span class="nd">@property</span>
+<span class="linenos">33</span>    <span class="k">def</span> <span class="nf">is_overdrafted</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">34</span>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__balance</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">;</span>    
+<span class="linenos">35</span>    
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">account</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">(</span><span class="mi">99874</span><span class="p">,</span><span class="mi">223</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">account</span><span class="p">)</span>      <span class="c1"># __str__ is implicitly called </span>
-<span class="n">account</span>             <span class="c1"># the jupyter environment returns the __repr__ value here</span>
-
-<span class="n">account2</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">(</span><span class="mi">123455</span><span class="p">,</span> <span class="mi">223</span><span class="p">)</span>
-<span class="n">account3</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">(</span><span class="mi">99874</span><span class="p">,</span><span class="mi">223</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Equality between account and acount2:&quot;</span><span class="p">,</span> <span class="n">account</span> <span class="o">==</span> <span class="n">account2</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Equality between account and acount3:&quot;</span><span class="p">,</span> <span class="n">account</span> <span class="o">==</span> <span class="n">account3</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">account</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">(</span><span class="mi">99874</span><span class="p">,</span><span class="mi">223</span><span class="p">)</span>
+<span class="linenos">2</span><span class="nb">print</span><span class="p">(</span><span class="n">account</span><span class="p">)</span>      <span class="c1"># __str__ is implicitly called </span>
+<span class="linenos">3</span><span class="n">account</span>             <span class="c1"># the jupyter environment returns the __repr__ value here</span>
+<span class="linenos">4</span>
+<span class="linenos">5</span><span class="n">account2</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">(</span><span class="mi">123455</span><span class="p">,</span> <span class="mi">223</span><span class="p">)</span>
+<span class="linenos">6</span><span class="n">account3</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">(</span><span class="mi">99874</span><span class="p">,</span><span class="mi">223</span><span class="p">)</span>
+<span class="linenos">7</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Equality between account and acount2:&quot;</span><span class="p">,</span> <span class="n">account</span> <span class="o">==</span> <span class="n">account2</span><span class="p">)</span>
+<span class="linenos">8</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Equality between account and acount3:&quot;</span><span class="p">,</span> <span class="n">account</span> <span class="o">==</span> <span class="n">account3</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1182,11 +1182,11 @@ Equality between account and acount3: True
 <p>As with attribute names, method names can also be mangled to indicate to other programmers that they are meant for internal use within the class.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">MangledDemo</span><span class="p">:</span>
-    <span class="k">def</span> <span class="nf">__mangle</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="s2">&quot;mangled!&quot;</span>
-<span class="n">a</span><span class="o">=</span><span class="n">MangledDemo</span><span class="p">()</span>
-<span class="n">a</span><span class="o">.</span><span class="n">_MangledDemo__mangle</span><span class="p">()</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">class</span> <span class="nc">MangledDemo</span><span class="p">:</span>
+<span class="linenos">2</span>    <span class="k">def</span> <span class="nf">__mangle</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">3</span>        <span class="k">return</span> <span class="s2">&quot;mangled!&quot;</span>
+<span class="linenos">4</span><span class="n">a</span><span class="o">=</span><span class="n">MangledDemo</span><span class="p">()</span>
+<span class="linenos">5</span><span class="n">a</span><span class="o">.</span><span class="n">_MangledDemo__mangle</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -1235,15 +1235,15 @@ Equality between account and acount3: True
 <p>For example:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">Circle</span><span class="p">:</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">radius</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">radius</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Radius cannot be a negative number&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__radius</span> <span class="o">=</span> <span class="n">radius</span>
-    
-    <span class="k">def</span> <span class="nf">compute_circumference</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">__radius</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;Discovered negative radius&quot;</span>
-        <span class="k">return</span> <span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">__radius</span> <span class="o">*</span> <span class="mf">3.14159</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">class</span> <span class="nc">Circle</span><span class="p">:</span>
+<span class="linenos">2</span>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">radius</span><span class="p">):</span>
+<span class="linenos">3</span>        <span class="k">if</span> <span class="n">radius</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">4</span>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Radius cannot be a negative number&quot;</span><span class="p">)</span>
+<span class="linenos">5</span>        <span class="bp">self</span><span class="o">.</span><span class="n">__radius</span> <span class="o">=</span> <span class="n">radius</span>
+<span class="linenos">6</span>    
+<span class="linenos">7</span>    <span class="k">def</span> <span class="nf">compute_circumference</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">8</span>        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">__radius</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;Discovered negative radius&quot;</span>
+<span class="linenos">9</span>        <span class="k">return</span> <span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">__radius</span> <span class="o">*</span> <span class="mf">3.14159</span>
 </pre></div>
 </div>
 </div>
@@ -1251,9 +1251,9 @@ Equality between account and acount3: True
 <p>At first glance, the assert in compute_circumference does not seem necessary. However, a programmer could have manually changed a circle’s radius after the circle’s construction.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="n">Circle</span><span class="p">(</span><span class="mf">2.5</span><span class="p">)</span>
-<span class="n">a</span><span class="o">.</span><span class="n">_Circle__radius</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.0</span>
-<span class="n">a</span><span class="o">.</span><span class="n">compute_circumference</span><span class="p">()</span>  <span class="c1"># causes an AssertionError</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">a</span> <span class="o">=</span> <span class="n">Circle</span><span class="p">(</span><span class="mf">2.5</span><span class="p">)</span>
+<span class="linenos">2</span><span class="n">a</span><span class="o">.</span><span class="n">_Circle__radius</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.0</span>
+<span class="linenos">3</span><span class="n">a</span><span class="o">.</span><span class="n">compute_circumference</span><span class="p">()</span>  <span class="c1"># causes an AssertionError</span>
 </pre></div>
 </div>
 </div>
@@ -1278,27 +1278,27 @@ Equality between account and acount3: True
 <p>Or, in another situation, suppose a coworker changed the Circle class to add a method that allows a correction percentage that would modify a radius. That correction percentage could be positive or negative. The initial implementation could have been -</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">Circle</span><span class="p">:</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">radius</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">radius</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Radius cannot be a negative number&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__radius</span> <span class="o">=</span> <span class="n">radius</span>
-    
-    <span class="k">def</span> <span class="nf">compute_circumference</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">__radius</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;Discovered negative radius&quot;</span>
-        <span class="k">return</span> <span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">__radius</span> <span class="o">*</span> <span class="mf">3.14159</span>
-    
-    <span class="k">def</span> <span class="nf">apply_correction</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">percent_change</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__radius</span> <span class="o">*=</span> <span class="n">percent_change</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">class</span> <span class="nc">Circle</span><span class="p">:</span>
+<span class="linenos"> 2</span>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">radius</span><span class="p">):</span>
+<span class="linenos"> 3</span>        <span class="k">if</span> <span class="n">radius</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos"> 4</span>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Radius cannot be a negative number&quot;</span><span class="p">)</span>
+<span class="linenos"> 5</span>        <span class="bp">self</span><span class="o">.</span><span class="n">__radius</span> <span class="o">=</span> <span class="n">radius</span>
+<span class="linenos"> 6</span>    
+<span class="linenos"> 7</span>    <span class="k">def</span> <span class="nf">compute_circumference</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos"> 8</span>        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">__radius</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;Discovered negative radius&quot;</span>
+<span class="linenos"> 9</span>        <span class="k">return</span> <span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">__radius</span> <span class="o">*</span> <span class="mf">3.14159</span>
+<span class="linenos">10</span>    
+<span class="linenos">11</span>    <span class="k">def</span> <span class="nf">apply_correction</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">percent_change</span><span class="p">):</span>
+<span class="linenos">12</span>        <span class="bp">self</span><span class="o">.</span><span class="n">__radius</span> <span class="o">*=</span> <span class="n">percent_change</span>
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="n">Circle</span><span class="p">(</span><span class="mf">2.5</span><span class="p">)</span>
-<span class="n">a</span><span class="o">.</span><span class="n">apply_correction</span><span class="p">(</span><span class="o">-</span><span class="mf">.01</span><span class="p">)</span>
-<span class="n">a</span><span class="o">.</span><span class="n">compute_circumference</span><span class="p">()</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">a</span> <span class="o">=</span> <span class="n">Circle</span><span class="p">(</span><span class="mf">2.5</span><span class="p">)</span>
+<span class="linenos">2</span><span class="n">a</span><span class="o">.</span><span class="n">apply_correction</span><span class="p">(</span><span class="o">-</span><span class="mf">.01</span><span class="p">)</span>
+<span class="linenos">3</span><span class="n">a</span><span class="o">.</span><span class="n">compute_circumference</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -1324,33 +1324,33 @@ Equality between account and acount3: True
 <p>In looking at the <code class="docutils literal notranslate"><span class="pre">Circle</span></code> class, we applied name mangling to highlight that developers should not directly change the values. However, we can create a more robust situation by validating the radius whenever it is changed. In this solution, we establish a getter and setter property for radius. The radius setter always validates that its value is nonnegative. Notice that in the following code, <code class="docutils literal notranslate"><span class="pre">__init__</span></code> calls the radius setter to perform validation.  If <code class="docutils literal notranslate"><span class="pre">__init__</span></code> simply tried to assign directly to <code class="docutils literal notranslate"><span class="pre">self.__radius</span></code>, the validation would be skipped. Notice, that the input validation occurs before assigning the value to an object’s state - we do not want to put an object into an invalid state.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">Circle</span><span class="p">:</span>
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">radius</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">radius</span> <span class="o">=</span> <span class="n">radius</span>
-    
-    <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">radius</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__radius</span>
-    
-    <span class="nd">@radius</span><span class="o">.</span><span class="n">setter</span>
-    <span class="k">def</span> <span class="nf">radius</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">radius</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">radius</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Radius cannot be a negative number&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__radius</span> <span class="o">=</span> <span class="n">radius</span>
-    
-    <span class="k">def</span> <span class="nf">compute_circumference</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">radius</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;Discovered negative radius&quot;</span>
-        <span class="k">return</span> <span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">radius</span> <span class="o">*</span> <span class="mf">3.14159</span>
-    
-    <span class="k">def</span> <span class="nf">apply_correction</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">percent_change</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">radius</span> <span class="o">*=</span> <span class="n">percent_change</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">class</span> <span class="nc">Circle</span><span class="p">:</span>
+<span class="linenos"> 2</span>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">radius</span><span class="p">):</span>
+<span class="linenos"> 3</span>        <span class="bp">self</span><span class="o">.</span><span class="n">radius</span> <span class="o">=</span> <span class="n">radius</span>
+<span class="linenos"> 4</span>    
+<span class="linenos"> 5</span>    <span class="nd">@property</span>
+<span class="linenos"> 6</span>    <span class="k">def</span> <span class="nf">radius</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos"> 7</span>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__radius</span>
+<span class="linenos"> 8</span>    
+<span class="linenos"> 9</span>    <span class="nd">@radius</span><span class="o">.</span><span class="n">setter</span>
+<span class="linenos">10</span>    <span class="k">def</span> <span class="nf">radius</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">radius</span><span class="p">):</span>
+<span class="linenos">11</span>        <span class="k">if</span> <span class="n">radius</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">12</span>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Radius cannot be a negative number&quot;</span><span class="p">)</span>
+<span class="linenos">13</span>        <span class="bp">self</span><span class="o">.</span><span class="n">__radius</span> <span class="o">=</span> <span class="n">radius</span>
+<span class="linenos">14</span>    
+<span class="linenos">15</span>    <span class="k">def</span> <span class="nf">compute_circumference</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">16</span>        <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">radius</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;Discovered negative radius&quot;</span>
+<span class="linenos">17</span>        <span class="k">return</span> <span class="mi">2</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">radius</span> <span class="o">*</span> <span class="mf">3.14159</span>
+<span class="linenos">18</span>    
+<span class="linenos">19</span>    <span class="k">def</span> <span class="nf">apply_correction</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">percent_change</span><span class="p">):</span>
+<span class="linenos">20</span>        <span class="bp">self</span><span class="o">.</span><span class="n">radius</span> <span class="o">*=</span> <span class="n">percent_change</span>
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="n">Circle</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">)</span>                <span class="c1"># raises a ValueError</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">a</span> <span class="o">=</span> <span class="n">Circle</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">)</span>                <span class="c1"># raises a ValueError</span>
 </pre></div>
 </div>
 </div>
@@ -1378,8 +1378,8 @@ Equality between account and acount3: True
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">b</span> <span class="o">=</span> <span class="n">Circle</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
-<span class="n">b</span><span class="o">.</span><span class="n">apply_correction</span> <span class="p">(</span><span class="o">-</span><span class="mf">1.01</span><span class="p">)</span>    <span class="c1"># raises a ValueError</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">b</span> <span class="o">=</span> <span class="n">Circle</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="linenos">2</span><span class="n">b</span><span class="o">.</span><span class="n">apply_correction</span> <span class="p">(</span><span class="o">-</span><span class="mf">1.01</span><span class="p">)</span>    <span class="c1"># raises a ValueError</span>
 </pre></div>
 </div>
 </div>
@@ -1415,100 +1415,100 @@ Equality between account and acount3: True
 <p>In this example, we demonstrate an object-oriented principle called <em>aggregation</em> in which one object contains (possesses) one or more instances of another type of object.  In <em>aggregation</em>, the different types of objects can exist independently. While it may not be true in a system, in this example, we allow a <code class="docutils literal notranslate"><span class="pre">Transaction</span></code> to exist independent of a <code class="docutils literal notranslate"><span class="pre">BankAccount</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">datetime</span> <span class="k">as</span> <span class="nn">dt</span>
-
-<span class="k">class</span> <span class="nc">Transaction</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Simple transaction method track a change to an account&quot;&quot;&quot;</span>
-    <span class="n">__id</span> <span class="o">=</span> <span class="mi">100</span> 
-    
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">description</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__id</span> <span class="o">=</span> <span class="n">Transaction</span><span class="o">.</span><span class="n">__id</span>
-        <span class="n">Transaction</span><span class="o">.</span><span class="n">__id</span> <span class="o">+=</span> <span class="mi">1</span>
-        
-        <span class="bp">self</span><span class="o">.</span><span class="n">__description</span> <span class="o">=</span> <span class="n">description</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__amount</span> <span class="o">=</span> <span class="n">amount</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__timestamp</span> <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">dt</span><span class="o">.</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span>
-        
-    <span class="k">def</span> <span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="s2">&quot;Transaction #</span><span class="si">{:d}</span><span class="s2"> - </span><span class="si">{:s}</span><span class="s2"> - </span><span class="si">{:s}</span><span class="s2">, $</span><span class="si">{:,.2f}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__id</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">__timestamp</span><span class="o">.</span><span class="n">isoformat</span><span class="p">()[</span><span class="mi">0</span><span class="p">:</span><span class="mi">19</span><span class="p">],</span>
-                                                                <span class="bp">self</span><span class="o">.</span><span class="n">__description</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">__amount</span><span class="p">)</span>
-    
-    <span class="k">def</span> <span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">)</span>
-    
-    <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">id</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__id</span>
-    
-    <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">description</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__description</span>
-        
-    <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">amount</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__amount</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">timestamp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__timestamp</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">import</span> <span class="nn">datetime</span> <span class="k">as</span> <span class="nn">dt</span>
+<span class="linenos"> 2</span>
+<span class="linenos"> 3</span><span class="k">class</span> <span class="nc">Transaction</span><span class="p">:</span>
+<span class="linenos"> 4</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Simple transaction method track a change to an account&quot;&quot;&quot;</span>
+<span class="linenos"> 5</span>    <span class="n">__id</span> <span class="o">=</span> <span class="mi">100</span> 
+<span class="linenos"> 6</span>    
+<span class="linenos"> 7</span>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">description</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+<span class="linenos"> 8</span>        <span class="bp">self</span><span class="o">.</span><span class="n">__id</span> <span class="o">=</span> <span class="n">Transaction</span><span class="o">.</span><span class="n">__id</span>
+<span class="linenos"> 9</span>        <span class="n">Transaction</span><span class="o">.</span><span class="n">__id</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="linenos">10</span>        
+<span class="linenos">11</span>        <span class="bp">self</span><span class="o">.</span><span class="n">__description</span> <span class="o">=</span> <span class="n">description</span>
+<span class="linenos">12</span>        <span class="bp">self</span><span class="o">.</span><span class="n">__amount</span> <span class="o">=</span> <span class="n">amount</span>
+<span class="linenos">13</span>        <span class="bp">self</span><span class="o">.</span><span class="n">__timestamp</span> <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">dt</span><span class="o">.</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span>
+<span class="linenos">14</span>        
+<span class="linenos">15</span>    <span class="k">def</span> <span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">16</span>        <span class="k">return</span> <span class="s2">&quot;Transaction #</span><span class="si">{:d}</span><span class="s2"> - </span><span class="si">{:s}</span><span class="s2"> - </span><span class="si">{:s}</span><span class="s2">, $</span><span class="si">{:,.2f}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__id</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">__timestamp</span><span class="o">.</span><span class="n">isoformat</span><span class="p">()[</span><span class="mi">0</span><span class="p">:</span><span class="mi">19</span><span class="p">],</span>
+<span class="linenos">17</span>                                                                <span class="bp">self</span><span class="o">.</span><span class="n">__description</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">__amount</span><span class="p">)</span>
+<span class="linenos">18</span>    
+<span class="linenos">19</span>    <span class="k">def</span> <span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">20</span>        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">)</span>
+<span class="linenos">21</span>    
+<span class="linenos">22</span>    <span class="nd">@property</span>
+<span class="linenos">23</span>    <span class="k">def</span> <span class="nf">id</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">24</span>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__id</span>
+<span class="linenos">25</span>    
+<span class="linenos">26</span>    <span class="nd">@property</span>
+<span class="linenos">27</span>    <span class="k">def</span> <span class="nf">description</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">28</span>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__description</span>
+<span class="linenos">29</span>        
+<span class="linenos">30</span>    <span class="nd">@property</span>
+<span class="linenos">31</span>    <span class="k">def</span> <span class="nf">amount</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">32</span>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__amount</span>
+<span class="linenos">33</span>
+<span class="linenos">34</span>    <span class="nd">@property</span>
+<span class="linenos">35</span>    <span class="k">def</span> <span class="nf">timestamp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">36</span>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__timestamp</span>
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">BankAccount</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Bank Account represents different accounts a customer may have within the system.&quot;&quot;&quot;</span>
-    <span class="n">__balance</span> <span class="o">=</span> <span class="mf">0.0</span>  <span class="c1"># must change name otherwise a recursive overflow error occurs</span>
-    
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">account_number</span><span class="p">,</span> <span class="n">customer_id</span><span class="p">,</span> <span class="n">balance</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__account_number</span> <span class="o">=</span> <span class="n">account_number</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__customer_id</span> <span class="o">=</span> <span class="n">customer_id</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__transactions</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__balance</span> <span class="o">=</span> <span class="n">balance</span>
-        
-    <span class="k">def</span> <span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="s2">&quot;Bank Account #</span><span class="si">{:d}</span><span class="s2">, Customer: </span><span class="si">{:d}</span><span class="s2">, $</span><span class="si">{:,.2f}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__account_number</span><span class="p">,</span> 
-                                                                     <span class="bp">self</span><span class="o">.</span><span class="n">__customer_id</span><span class="p">,</span>
-                                                                     <span class="bp">self</span><span class="o">.</span><span class="n">__balance</span><span class="p">)</span>
-    
-    <span class="k">def</span> <span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">)</span>
-    
-    <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">balance</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__balance</span>
-        
-    <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">is_overdrafted</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__balance</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">;</span> 
-    
-    <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">transactions</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__transactions</span><span class="p">)</span>
-    
-    <span class="k">def</span> <span class="nf">process_transaction</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">trans</span><span class="p">):</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">trans</span><span class="p">,</span><span class="n">Transaction</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;not a Transaction object&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__balance</span> <span class="o">+=</span> <span class="n">trans</span><span class="o">.</span><span class="n">amount</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">__transactions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">trans</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">class</span> <span class="nc">BankAccount</span><span class="p">:</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Bank Account represents different accounts a customer may have within the system.&quot;&quot;&quot;</span>
+<span class="linenos"> 3</span>    <span class="n">__balance</span> <span class="o">=</span> <span class="mf">0.0</span>  <span class="c1"># must change name otherwise a recursive overflow error occurs</span>
+<span class="linenos"> 4</span>    
+<span class="linenos"> 5</span>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">account_number</span><span class="p">,</span> <span class="n">customer_id</span><span class="p">,</span> <span class="n">balance</span><span class="p">):</span>
+<span class="linenos"> 6</span>        <span class="bp">self</span><span class="o">.</span><span class="n">__account_number</span> <span class="o">=</span> <span class="n">account_number</span>
+<span class="linenos"> 7</span>        <span class="bp">self</span><span class="o">.</span><span class="n">__customer_id</span> <span class="o">=</span> <span class="n">customer_id</span>
+<span class="linenos"> 8</span>        <span class="bp">self</span><span class="o">.</span><span class="n">__transactions</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="linenos"> 9</span>        <span class="bp">self</span><span class="o">.</span><span class="n">__balance</span> <span class="o">=</span> <span class="n">balance</span>
+<span class="linenos">10</span>        
+<span class="linenos">11</span>    <span class="k">def</span> <span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">12</span>        <span class="k">return</span> <span class="s2">&quot;Bank Account #</span><span class="si">{:d}</span><span class="s2">, Customer: </span><span class="si">{:d}</span><span class="s2">, $</span><span class="si">{:,.2f}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__account_number</span><span class="p">,</span> 
+<span class="linenos">13</span>                                                                     <span class="bp">self</span><span class="o">.</span><span class="n">__customer_id</span><span class="p">,</span>
+<span class="linenos">14</span>                                                                     <span class="bp">self</span><span class="o">.</span><span class="n">__balance</span><span class="p">)</span>
+<span class="linenos">15</span>    
+<span class="linenos">16</span>    <span class="k">def</span> <span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">17</span>        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">)</span>
+<span class="linenos">18</span>    
+<span class="linenos">19</span>    <span class="nd">@property</span>
+<span class="linenos">20</span>    <span class="k">def</span> <span class="nf">balance</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">21</span>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__balance</span>
+<span class="linenos">22</span>        
+<span class="linenos">23</span>    <span class="nd">@property</span>
+<span class="linenos">24</span>    <span class="k">def</span> <span class="nf">is_overdrafted</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">25</span>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__balance</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">;</span> 
+<span class="linenos">26</span>    
+<span class="linenos">27</span>    <span class="nd">@property</span>
+<span class="linenos">28</span>    <span class="k">def</span> <span class="nf">transactions</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">29</span>        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__transactions</span><span class="p">)</span>
+<span class="linenos">30</span>    
+<span class="linenos">31</span>    <span class="k">def</span> <span class="nf">process_transaction</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">trans</span><span class="p">):</span>
+<span class="linenos">32</span>        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">trans</span><span class="p">,</span><span class="n">Transaction</span><span class="p">):</span>
+<span class="linenos">33</span>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;not a Transaction object&quot;</span><span class="p">)</span>
+<span class="linenos">34</span>        <span class="bp">self</span><span class="o">.</span><span class="n">__balance</span> <span class="o">+=</span> <span class="n">trans</span><span class="o">.</span><span class="n">amount</span>
+<span class="linenos">35</span>        <span class="bp">self</span><span class="o">.</span><span class="n">__transactions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">trans</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">my_account</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">(</span><span class="mi">45223</span><span class="p">,</span><span class="mi">124232</span><span class="p">,</span><span class="mi">10000</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">my_account</span><span class="p">)</span>
-<span class="n">bb</span> <span class="o">=</span> <span class="n">Transaction</span><span class="p">(</span><span class="s2">&quot;Best Buy&quot;</span><span class="p">,</span> <span class="o">-</span><span class="mf">245.34</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">bb</span><span class="p">)</span>
-<span class="n">my_account</span><span class="o">.</span><span class="n">process_transaction</span><span class="p">(</span><span class="n">bb</span><span class="p">)</span>
-<span class="n">my_account</span><span class="o">.</span><span class="n">process_transaction</span><span class="p">(</span><span class="n">Transaction</span><span class="p">(</span><span class="s2">&quot;Food World&quot;</span><span class="p">,</span> <span class="o">-</span><span class="mf">145.96</span><span class="p">))</span>
-<span class="n">my_account</span><span class="o">.</span><span class="n">process_transaction</span><span class="p">(</span><span class="n">Transaction</span><span class="p">(</span><span class="s2">&quot;University Paycheck&quot;</span><span class="p">,</span> <span class="mf">1204.50</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">my_account</span><span class="p">)</span>
-<span class="n">transactions</span> <span class="o">=</span> <span class="n">my_account</span><span class="o">.</span><span class="n">transactions</span>
-<span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">transactions</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="n">my_account</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">(</span><span class="mi">45223</span><span class="p">,</span><span class="mi">124232</span><span class="p">,</span><span class="mi">10000</span><span class="p">)</span>
+<span class="linenos"> 2</span><span class="nb">print</span><span class="p">(</span><span class="n">my_account</span><span class="p">)</span>
+<span class="linenos"> 3</span><span class="n">bb</span> <span class="o">=</span> <span class="n">Transaction</span><span class="p">(</span><span class="s2">&quot;Best Buy&quot;</span><span class="p">,</span> <span class="o">-</span><span class="mf">245.34</span><span class="p">)</span>
+<span class="linenos"> 4</span><span class="nb">print</span><span class="p">(</span><span class="n">bb</span><span class="p">)</span>
+<span class="linenos"> 5</span><span class="n">my_account</span><span class="o">.</span><span class="n">process_transaction</span><span class="p">(</span><span class="n">bb</span><span class="p">)</span>
+<span class="linenos"> 6</span><span class="n">my_account</span><span class="o">.</span><span class="n">process_transaction</span><span class="p">(</span><span class="n">Transaction</span><span class="p">(</span><span class="s2">&quot;Food World&quot;</span><span class="p">,</span> <span class="o">-</span><span class="mf">145.96</span><span class="p">))</span>
+<span class="linenos"> 7</span><span class="n">my_account</span><span class="o">.</span><span class="n">process_transaction</span><span class="p">(</span><span class="n">Transaction</span><span class="p">(</span><span class="s2">&quot;University Paycheck&quot;</span><span class="p">,</span> <span class="mf">1204.50</span><span class="p">))</span>
+<span class="linenos"> 8</span><span class="nb">print</span><span class="p">(</span><span class="n">my_account</span><span class="p">)</span>
+<span class="linenos"> 9</span><span class="n">transactions</span> <span class="o">=</span> <span class="n">my_account</span><span class="o">.</span><span class="n">transactions</span>
+<span class="linenos">10</span><span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">transactions</span><span class="p">:</span>
+<span class="linenos">11</span>    <span class="nb">print</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>

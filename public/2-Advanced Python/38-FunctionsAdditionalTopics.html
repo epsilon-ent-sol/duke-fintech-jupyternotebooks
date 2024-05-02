@@ -498,12 +498,12 @@ document.write(`
 <p>When defining a function, use *args to pack all positional arguments into a tuple. This is useful when you don’t know how many arguments will be passed to your function.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">pack_args</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Number of arguments:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="p">))</span>
-    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">item</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">args</span><span class="p">):</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{}</span><span class="s2">: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">index</span><span class="p">,</span><span class="n">item</span><span class="p">))</span>
-
-<span class="n">pack_args</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>  <span class="c1"># Output: (1, 2, 3, 4)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span> <span class="nf">pack_args</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
+<span class="linenos">2</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Number of arguments:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="p">))</span>
+<span class="linenos">3</span>    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">item</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">args</span><span class="p">):</span>
+<span class="linenos">4</span>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{}</span><span class="s2">: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">index</span><span class="p">,</span><span class="n">item</span><span class="p">))</span>
+<span class="linenos">5</span>
+<span class="linenos">6</span><span class="n">pack_args</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>  <span class="c1"># Output: (1, 2, 3, 4)</span>
 </pre></div>
 </div>
 </div>
@@ -520,11 +520,11 @@ document.write(`
 <p>You can mix regular arguments with *args in function definitions. Regular arguments are assigned first, and the rest are captured by *args.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">mixed_arguments</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;First argument:&quot;</span><span class="p">,</span> <span class="n">first</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Other arguments:&quot;</span><span class="p">,</span> <span class="n">args</span><span class="p">)</span>
-
-<span class="n">mixed_arguments</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>  
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span> <span class="nf">mixed_arguments</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">):</span>
+<span class="linenos">2</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;First argument:&quot;</span><span class="p">,</span> <span class="n">first</span><span class="p">)</span>
+<span class="linenos">3</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Other arguments:&quot;</span><span class="p">,</span> <span class="n">args</span><span class="p">)</span>
+<span class="linenos">4</span>
+<span class="linenos">5</span><span class="n">mixed_arguments</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>  
 </pre></div>
 </div>
 </div>
@@ -541,11 +541,11 @@ Other arguments: (2, 3, 4)
 <p>While <code class="docutils literal notranslate"><span class="pre">*args</span></code> packs positional arguments, <code class="docutils literal notranslate"><span class="pre">**kwargs</span></code> packs keyword arguments, which are placed into a dictionary.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">greet_all</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{}</span><span class="s2">: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">key</span><span class="p">,</span><span class="n">value</span><span class="p">))</span>
-
-<span class="n">greet_all</span><span class="p">(</span><span class="n">John</span><span class="o">=</span><span class="s2">&quot;Hello&quot;</span><span class="p">,</span> <span class="n">Alice</span><span class="o">=</span><span class="s2">&quot;Hi&quot;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span> <span class="nf">greet_all</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="linenos">2</span>    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<span class="linenos">3</span>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{}</span><span class="s2">: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">key</span><span class="p">,</span><span class="n">value</span><span class="p">))</span>
+<span class="linenos">4</span>
+<span class="linenos">5</span><span class="n">greet_all</span><span class="p">(</span><span class="n">John</span><span class="o">=</span><span class="s2">&quot;Hello&quot;</span><span class="p">,</span> <span class="n">Alice</span><span class="o">=</span><span class="s2">&quot;Hi&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -562,13 +562,13 @@ Alice: Hi
 <p>Outside of a function definition, we can use <code class="docutils literal notranslate"><span class="pre">*</span></code> and <code class="docutils literal notranslate"><span class="pre">**</span></code> to unpack (explode) arguments to be sent to a function.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">greet</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">last</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Hello </span><span class="si">{}</span><span class="s2"> </span><span class="si">{}</span><span class="s2">!&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">first</span><span class="p">,</span><span class="n">last</span><span class="p">))</span>
-
-<span class="n">alist</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Condoleezza&#39;</span><span class="p">,</span><span class="s1">&#39;Rice&#39;</span><span class="p">]</span>
-<span class="n">adict</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;first&#39;</span><span class="p">:</span> <span class="s1">&#39;Edward&#39;</span><span class="p">,</span> <span class="s1">&#39;last&#39;</span><span class="p">:</span> <span class="s1">&#39;Sorin&#39;</span> <span class="p">}</span>
-<span class="n">greet</span><span class="p">(</span><span class="o">*</span><span class="n">alist</span><span class="p">)</span>
-<span class="n">greet</span><span class="p">(</span><span class="o">**</span><span class="n">adict</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span> <span class="nf">greet</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">last</span><span class="p">):</span>
+<span class="linenos">2</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Hello </span><span class="si">{}</span><span class="s2"> </span><span class="si">{}</span><span class="s2">!&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">first</span><span class="p">,</span><span class="n">last</span><span class="p">))</span>
+<span class="linenos">3</span>
+<span class="linenos">4</span><span class="n">alist</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Condoleezza&#39;</span><span class="p">,</span><span class="s1">&#39;Rice&#39;</span><span class="p">]</span>
+<span class="linenos">5</span><span class="n">adict</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;first&#39;</span><span class="p">:</span> <span class="s1">&#39;Edward&#39;</span><span class="p">,</span> <span class="s1">&#39;last&#39;</span><span class="p">:</span> <span class="s1">&#39;Sorin&#39;</span> <span class="p">}</span>
+<span class="linenos">6</span><span class="n">greet</span><span class="p">(</span><span class="o">*</span><span class="n">alist</span><span class="p">)</span>
+<span class="linenos">7</span><span class="n">greet</span><span class="p">(</span><span class="o">**</span><span class="n">adict</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -590,11 +590,11 @@ Hello Edward Sorin!
 <p>Since everything in Python is an object, functions are also objects. Primarily, this means we can assign functions to varables.  In turn, this allows us to store them in functions, pass them as arguments, and return them from functions.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span> <span class="k">def</span> <span class="nf">greet</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
-    <span class="k">return</span> <span class="s2">&quot;Hello, </span><span class="si">{}</span><span class="s2">!&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
-
-<span class="n">greet_function</span> <span class="o">=</span> <span class="n">greet</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">greet_function</span><span class="p">(</span><span class="s2">&quot;Alice&quot;</span><span class="p">))</span> 
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span> <span class="k">def</span> <span class="nf">greet</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+<span class="linenos">2</span>    <span class="k">return</span> <span class="s2">&quot;Hello, </span><span class="si">{}</span><span class="s2">!&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+<span class="linenos">3</span>
+<span class="linenos">4</span><span class="n">greet_function</span> <span class="o">=</span> <span class="n">greet</span>
+<span class="linenos">5</span><span class="nb">print</span><span class="p">(</span><span class="n">greet_function</span><span class="p">(</span><span class="s2">&quot;Alice&quot;</span><span class="p">))</span> 
 </pre></div>
 </div>
 </div>
@@ -606,17 +606,17 @@ Hello Edward Sorin!
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">shout</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
-    <span class="k">return</span> <span class="n">text</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
-
-<span class="k">def</span> <span class="nf">whisper</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
-    <span class="k">return</span> <span class="n">text</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
-
-<span class="k">def</span> <span class="nf">greet</span><span class="p">(</span><span class="n">style</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
-    <span class="k">return</span> <span class="n">style</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="n">greet</span><span class="p">(</span><span class="n">shout</span><span class="p">,</span> <span class="s2">&quot;Hello&quot;</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">greet</span><span class="p">(</span><span class="n">whisper</span><span class="p">,</span> <span class="s2">&quot;Hello&quot;</span><span class="p">))</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span> <span class="nf">shout</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+<span class="linenos"> 2</span>    <span class="k">return</span> <span class="n">text</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="k">def</span> <span class="nf">whisper</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+<span class="linenos"> 5</span>    <span class="k">return</span> <span class="n">text</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="k">def</span> <span class="nf">greet</span><span class="p">(</span><span class="n">style</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+<span class="linenos"> 8</span>    <span class="k">return</span> <span class="n">style</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="nb">print</span><span class="p">(</span><span class="n">greet</span><span class="p">(</span><span class="n">shout</span><span class="p">,</span> <span class="s2">&quot;Hello&quot;</span><span class="p">))</span>
+<span class="linenos">11</span><span class="nb">print</span><span class="p">(</span><span class="n">greet</span><span class="p">(</span><span class="n">whisper</span><span class="p">,</span> <span class="s2">&quot;Hello&quot;</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -633,18 +633,18 @@ hello
 <p>As we saw in the Recursion notebook with wrapper functions, we can define a function within another function. These functions are often used for organization, encapsulation, or to create closures.  In a future notebook, We’ll also see how they are used to create decorators.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">outer_function</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
-    <span class="c1"># This is the outer enclosing function</span>
-
-    <span class="k">def</span> <span class="nf">inner_function</span><span class="p">():</span>
-        <span class="c1"># This is the nested inner function</span>
-        <span class="k">return</span> <span class="n">text</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
-
-    <span class="c1"># The outer function returns the result of the inner function</span>
-    <span class="k">return</span> <span class="n">inner_function</span><span class="p">()</span>
-
-<span class="n">result</span> <span class="o">=</span> <span class="n">outer_function</span><span class="p">(</span><span class="s2">&quot;hello&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span> 
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span> <span class="nf">outer_function</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+<span class="linenos"> 2</span>    <span class="c1"># This is the outer enclosing function</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span>    <span class="k">def</span> <span class="nf">inner_function</span><span class="p">():</span>
+<span class="linenos"> 5</span>        <span class="c1"># This is the nested inner function</span>
+<span class="linenos"> 6</span>        <span class="k">return</span> <span class="n">text</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span>    <span class="c1"># The outer function returns the result of the inner function</span>
+<span class="linenos"> 9</span>    <span class="k">return</span> <span class="n">inner_function</span><span class="p">()</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="n">result</span> <span class="o">=</span> <span class="n">outer_function</span><span class="p">(</span><span class="s2">&quot;hello&quot;</span><span class="p">)</span>
+<span class="linenos">12</span><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span> 
 </pre></div>
 </div>
 </div>
@@ -664,16 +664,16 @@ hello
 </ol>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">outer_function</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
-    
-    <span class="k">def</span> <span class="nf">inner_function</span><span class="p">():</span>
-        <span class="k">return</span> <span class="n">text</span>
-
-    <span class="k">return</span> <span class="n">inner_function</span>
-
-<span class="c1"># Create a closure</span>
-<span class="n">my_closure</span> <span class="o">=</span> <span class="n">outer_function</span><span class="p">(</span><span class="s2">&quot;Hello, world!&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">my_closure</span><span class="p">())</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span> <span class="nf">outer_function</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+<span class="linenos"> 2</span>    
+<span class="linenos"> 3</span>    <span class="k">def</span> <span class="nf">inner_function</span><span class="p">():</span>
+<span class="linenos"> 4</span>        <span class="k">return</span> <span class="n">text</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span>    <span class="k">return</span> <span class="n">inner_function</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="c1"># Create a closure</span>
+<span class="linenos"> 9</span><span class="n">my_closure</span> <span class="o">=</span> <span class="n">outer_function</span><span class="p">(</span><span class="s2">&quot;Hello, world!&quot;</span><span class="p">)</span>
+<span class="linenos">10</span><span class="nb">print</span><span class="p">(</span><span class="n">my_closure</span><span class="p">())</span>
 </pre></div>
 </div>
 </div>
@@ -700,16 +700,16 @@ hello
 <p>Suppose we want to create a function that multiplies a number by a specific factor. We can use a closure to create a factory for such functions:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">multiplier_factory</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
-    <span class="k">def</span> <span class="nf">multiplier</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">x</span> <span class="o">*</span> <span class="n">n</span>
-    <span class="k">return</span> <span class="n">multiplier</span>
-
-<span class="n">double</span> <span class="o">=</span> <span class="n">multiplier_factory</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
-<span class="n">triple</span> <span class="o">=</span> <span class="n">multiplier_factory</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="n">double</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span> 
-<span class="nb">print</span><span class="p">(</span><span class="n">triple</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span> 
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span> <span class="nf">multiplier_factory</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="linenos"> 2</span>    <span class="k">def</span> <span class="nf">multiplier</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<span class="linenos"> 3</span>        <span class="k">return</span> <span class="n">x</span> <span class="o">*</span> <span class="n">n</span>
+<span class="linenos"> 4</span>    <span class="k">return</span> <span class="n">multiplier</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="n">double</span> <span class="o">=</span> <span class="n">multiplier_factory</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="linenos"> 7</span><span class="n">triple</span> <span class="o">=</span> <span class="n">multiplier_factory</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="nb">print</span><span class="p">(</span><span class="n">double</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span> 
+<span class="linenos">10</span><span class="nb">print</span><span class="p">(</span><span class="n">triple</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span> 
 </pre></div>
 </div>
 </div>

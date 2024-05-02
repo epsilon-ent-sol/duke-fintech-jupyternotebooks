@@ -583,11 +583,11 @@ Finally, call <code class="docutils literal notranslate"><span class="pre">close
 <p>The following code block opens a file called “text.txt” in the current directory for writing text.  The code block shows two different ways of putting a string into the file. Finally, the last line closes the file.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;test.txt&quot;</span><span class="p">,</span> <span class="s2">&quot;wt&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;String message, print built-function, but specify the file&#39;</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">f</span><span class="p">)</span>
-<span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;Another message, uses the write method of the file object&#39;</span><span class="p">)</span>
-<span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;test&quot;</span><span class="p">)</span>
-<span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;test.txt&quot;</span><span class="p">,</span> <span class="s2">&quot;wt&quot;</span><span class="p">)</span>
+<span class="linenos">2</span><span class="nb">print</span><span class="p">(</span><span class="s1">&#39;String message, print built-function, but specify the file&#39;</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">f</span><span class="p">)</span>
+<span class="linenos">3</span><span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;Another message, uses the write method of the file object&#39;</span><span class="p">)</span>
+<span class="linenos">4</span><span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;test&quot;</span><span class="p">)</span>
+<span class="linenos">5</span><span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -612,10 +612,10 @@ Finally, call <code class="docutils literal notranslate"><span class="pre">close
 <p><code class="docutils literal notranslate"><span class="pre">read()</span></code> with no arguments will read the entire contents of the file into a string.  As such, be careful with large files as you may exhaust the available memory in the computer.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;test.txt&quot;</span><span class="p">,</span> <span class="s2">&quot;rt&quot;</span><span class="p">)</span>
-<span class="n">contents</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
-<span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">contents</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;test.txt&quot;</span><span class="p">,</span> <span class="s2">&quot;rt&quot;</span><span class="p">)</span>
+<span class="linenos">2</span><span class="n">contents</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+<span class="linenos">3</span><span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<span class="linenos">4</span><span class="nb">print</span><span class="p">(</span><span class="n">contents</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -629,18 +629,18 @@ Another message, uses the write method of the file objecttest
 <p>To limit the number of characters read from the file in one method call, you can specify the maximum number of characters to read at a time.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;test.txt&quot;</span><span class="p">,</span> <span class="s2">&quot;rt&quot;</span><span class="p">)</span>
-<span class="n">numCharacters</span> <span class="o">=</span> <span class="mi">20</span>
-<span class="n">message</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
-<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
-    <span class="n">text</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">numCharacters</span><span class="p">)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">text</span><span class="p">:</span>    <span class="c1">#string is empty, nothing else to read in the file</span>
-        <span class="k">break</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">,</span><span class="n">end</span><span class="o">=</span><span class="s2">&quot;###&quot;</span><span class="p">)</span>
-    <span class="n">message</span> <span class="o">+=</span> <span class="n">text</span>
-<span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n\n</span><span class="s2">Now, dispay the message:&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;test.txt&quot;</span><span class="p">,</span> <span class="s2">&quot;rt&quot;</span><span class="p">)</span>
+<span class="linenos"> 2</span><span class="n">numCharacters</span> <span class="o">=</span> <span class="mi">20</span>
+<span class="linenos"> 3</span><span class="n">message</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+<span class="linenos"> 4</span><span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+<span class="linenos"> 5</span>    <span class="n">text</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">numCharacters</span><span class="p">)</span>
+<span class="linenos"> 6</span>    <span class="k">if</span> <span class="ow">not</span> <span class="n">text</span><span class="p">:</span>    <span class="c1">#string is empty, nothing else to read in the file</span>
+<span class="linenos"> 7</span>        <span class="k">break</span>
+<span class="linenos"> 8</span>    <span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">,</span><span class="n">end</span><span class="o">=</span><span class="s2">&quot;###&quot;</span><span class="p">)</span>
+<span class="linenos"> 9</span>    <span class="n">message</span> <span class="o">+=</span> <span class="n">text</span>
+<span class="linenos">10</span><span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<span class="linenos">11</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n\n</span><span class="s2">Now, dispay the message:&quot;</span><span class="p">)</span>
+<span class="linenos">12</span><span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -658,13 +658,13 @@ Another message, uses the write method of the file objecttest
 <p><code class="docutils literal notranslate"><span class="pre">readline()</span></code> will read one line at a time, returning the contents in a string. Any newline characters at the end remain in the returned string. When the end of the file arises, <code class="docutils literal notranslate"><span class="pre">readline()</span></code> returns an empty string. If a blank line exists, <code class="docutils literal notranslate"><span class="pre">readline()</span></code> returns a string with a newline character. This behavior allows a string variable to perform as a boolean in a condition check. If the string is non-empty (even just a newline), the string evaluates to <code class="docutils literal notranslate"><span class="pre">True</span></code>. If the string is empty, the string evaluates to <code class="docutils literal notranslate"><span class="pre">False</span></code> in a condition check.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;test.txt&quot;</span><span class="p">,</span> <span class="s2">&quot;rt&quot;</span><span class="p">)</span>
-<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
-    <span class="n">line</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">line</span><span class="p">:</span>    <span class="c1">#string is empty, nothing else to read in the file</span>
-        <span class="k">break</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
-<span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;test.txt&quot;</span><span class="p">,</span> <span class="s2">&quot;rt&quot;</span><span class="p">)</span>
+<span class="linenos">2</span><span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+<span class="linenos">3</span>    <span class="n">line</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span>
+<span class="linenos">4</span>    <span class="k">if</span> <span class="ow">not</span> <span class="n">line</span><span class="p">:</span>    <span class="c1">#string is empty, nothing else to read in the file</span>
+<span class="linenos">5</span>        <span class="k">break</span>
+<span class="linenos">6</span>    <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+<span class="linenos">7</span><span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -680,11 +680,11 @@ Another message, uses the write method of the file objecttest
 <p><code class="docutils literal notranslate"><span class="pre">readlines()</span></code> will read the entire file contents at once, returning a list where each element is a line from the file. As with <code class="docutils literal notranslate"><span class="pre">readline()</span></code>, newline characters remain in the result.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;test.txt&quot;</span><span class="p">,</span> <span class="s2">&quot;rt&quot;</span><span class="p">)</span>
-<span class="n">lines</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
-<span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
-<span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>    <span class="c1"># stripe the newline character from the end of string </span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;test.txt&quot;</span><span class="p">,</span> <span class="s2">&quot;rt&quot;</span><span class="p">)</span>
+<span class="linenos">2</span><span class="n">lines</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
+<span class="linenos">3</span><span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<span class="linenos">4</span><span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">:</span>
+<span class="linenos">5</span>    <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>    <span class="c1"># stripe the newline character from the end of string </span>
 </pre></div>
 </div>
 </div>
@@ -698,10 +698,10 @@ Another message, uses the write method of the file objecttest
 <p>Probably the most conventional way to read a text file in Python is to use an iterator:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;test.txt&quot;</span><span class="p">,</span> <span class="s2">&quot;rt&quot;</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
-<span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;test.txt&quot;</span><span class="p">,</span> <span class="s2">&quot;rt&quot;</span><span class="p">)</span>
+<span class="linenos">2</span><span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+<span class="linenos">3</span>    <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+<span class="linenos">4</span><span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -731,9 +731,9 @@ with <i>expression</i> as <i>variable</i>:
 </pre>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;test.txt&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
-    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;test.txt&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<span class="linenos">2</span>    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+<span class="linenos">3</span>        <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
 </pre></div>
 </div>
 </div>
@@ -747,11 +747,11 @@ Another message, uses the write method of the file objecttest
 <p>Behind the scenes, Python uses this equivalent code sequence:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;test.txt&quot;</span><span class="p">)</span>
-<span class="n">f</span><span class="o">.</span><span class="fm">__enter__</span><span class="p">()</span>
-<span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
-<span class="n">f</span><span class="o">.</span><span class="fm">__exit__</span><span class="p">()</span>             <span class="c1"># closes the file</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;test.txt&quot;</span><span class="p">)</span>
+<span class="linenos">2</span><span class="n">f</span><span class="o">.</span><span class="fm">__enter__</span><span class="p">()</span>
+<span class="linenos">3</span><span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+<span class="linenos">4</span>    <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+<span class="linenos">5</span><span class="n">f</span><span class="o">.</span><span class="fm">__exit__</span><span class="p">()</span>             <span class="c1"># closes the file</span>
 </pre></div>
 </div>
 </div>
@@ -774,13 +774,13 @@ Another message, uses the write method of the file objecttest
 <p>When displaying byte string literals, Python will display an ASCII value if a number converts to a printable ASCII character. Otherwise, it shows the number as a hexadecimal value. Recall that in one of the earlier notebooks, we presented the built-in function <code class="docutils literal notranslate"><span class="pre">chr()</span></code> to convert a number to the corresponding Unicode character. (ASCII characters are the same as the first 127 characters of Unicode.)</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">socket</span>
-<span class="n">addr</span> <span class="o">=</span> <span class="n">socket</span><span class="o">.</span><span class="n">gethostbyname</span><span class="p">(</span><span class="s1">&#39;wsj.com&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">addr</span><span class="p">)</span>
-<span class="n">ba</span> <span class="o">=</span> <span class="n">socket</span><span class="o">.</span><span class="n">inet_aton</span><span class="p">(</span><span class="n">addr</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">ba</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">ba</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="nb">chr</span><span class="p">(</span><span class="n">ba</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">chr</span><span class="p">(</span><span class="n">ba</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="nb">chr</span><span class="p">(</span><span class="n">ba</span><span class="p">[</span><span class="mi">2</span><span class="p">]),</span> <span class="nb">chr</span><span class="p">(</span><span class="n">ba</span><span class="p">[</span><span class="mi">3</span><span class="p">]))</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="kn">import</span> <span class="nn">socket</span>
+<span class="linenos">2</span><span class="n">addr</span> <span class="o">=</span> <span class="n">socket</span><span class="o">.</span><span class="n">gethostbyname</span><span class="p">(</span><span class="s1">&#39;wsj.com&#39;</span><span class="p">)</span>
+<span class="linenos">3</span><span class="nb">print</span><span class="p">(</span><span class="n">addr</span><span class="p">)</span>
+<span class="linenos">4</span><span class="n">ba</span> <span class="o">=</span> <span class="n">socket</span><span class="o">.</span><span class="n">inet_aton</span><span class="p">(</span><span class="n">addr</span><span class="p">)</span>
+<span class="linenos">5</span><span class="nb">print</span><span class="p">(</span><span class="n">ba</span><span class="p">)</span>
+<span class="linenos">6</span><span class="nb">print</span><span class="p">(</span><span class="n">ba</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="linenos">7</span><span class="nb">print</span><span class="p">(</span><span class="nb">chr</span><span class="p">(</span><span class="n">ba</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">chr</span><span class="p">(</span><span class="n">ba</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="nb">chr</span><span class="p">(</span><span class="n">ba</span><span class="p">[</span><span class="mi">2</span><span class="p">]),</span> <span class="nb">chr</span><span class="p">(</span><span class="n">ba</span><span class="p">[</span><span class="mi">3</span><span class="p">]))</span>
 </pre></div>
 </div>
 </div>
@@ -798,8 +798,8 @@ b&#39;\x12\x9b\xad|&#39;
 <h3><span class="section-number">20.4.2. </span>Writing to a Binary File<a class="headerlink" href="#writing-to-a-binary-file" title="Link to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;test_binary.dat&quot;</span><span class="p">,</span> <span class="s1">&#39;wb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
-    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">ba</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;test_binary.dat&quot;</span><span class="p">,</span> <span class="s1">&#39;wb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<span class="linenos">2</span>    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">ba</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -809,11 +809,11 @@ b&#39;\x12\x9b\xad|&#39;
 <h3><span class="section-number">20.4.3. </span>Reading from a Binary File<a class="headerlink" href="#reading-from-a-binary-file" title="Link to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;test_binary.dat&quot;</span><span class="p">,</span> <span class="s1">&#39;rb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
-    <span class="n">ip_address</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">ip_address</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">ip_address</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">socket</span><span class="o">.</span><span class="n">inet_ntoa</span><span class="p">(</span><span class="n">ip_address</span><span class="p">))</span>    <span class="c1"># convert the byte array to a string representation</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;test_binary.dat&quot;</span><span class="p">,</span> <span class="s1">&#39;rb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<span class="linenos">2</span>    <span class="n">ip_address</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+<span class="linenos">3</span><span class="nb">print</span><span class="p">(</span><span class="n">ip_address</span><span class="p">)</span>
+<span class="linenos">4</span><span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">ip_address</span><span class="p">))</span>
+<span class="linenos">5</span><span class="nb">print</span><span class="p">(</span><span class="n">socket</span><span class="o">.</span><span class="n">inet_ntoa</span><span class="p">(</span><span class="n">ip_address</span><span class="p">))</span>    <span class="c1"># convert the byte array to a string representation</span>
 </pre></div>
 </div>
 </div>
@@ -840,9 +840,9 @@ b&#39;\x12\x9b\xad|&#39;
 <p>Frequently, individuals can create text files with different encodings to store text for special characters (i.e., any characters that are not ASCII). By default, Python uses UTF-8 to encode files. However, you may run across files stored in a different encoding (yes, Windows strikes again). You will need to figure out the correct encoding and then open the file by specifying the encoding argument to open() with the correct value.</p>
 <div class="cell tag_hide-output tag_raises-exception docutils container">
 <div class="cell_input above-output-prompt docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;data/PakistanSuicideAttacks.csv&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
-    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;data/PakistanSuicideAttacks.csv&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<span class="linenos">2</span>    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+<span class="linenos">3</span>        <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
 </pre></div>
 </div>
 </div>
@@ -913,7 +913,7 @@ Hospital &quot;,17.745,63.941
 <p>We can use the <code class="docutils literal notranslate"><span class="pre">chardet</span></code> module to detect the type.  (Installing this if necessary)</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="k">pip</span> install chardet
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="o">%</span><span class="k">pip</span> install chardet
 </pre></div>
 </div>
 </div>
@@ -926,10 +926,10 @@ Note: you may need to restart the kernel to use updated packages.
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">chardet</span>
-<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;data/PakistanSuicideAttacks.csv&quot;</span><span class="p">,</span> <span class="s1">&#39;rb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">rawdata</span><span class="p">:</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="n">chardet</span><span class="o">.</span><span class="n">detect</span><span class="p">(</span><span class="n">rawdata</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">100000</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="kn">import</span> <span class="nn">chardet</span>
+<span class="linenos">2</span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;data/PakistanSuicideAttacks.csv&quot;</span><span class="p">,</span> <span class="s1">&#39;rb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">rawdata</span><span class="p">:</span>
+<span class="linenos">3</span>    <span class="n">result</span> <span class="o">=</span> <span class="n">chardet</span><span class="o">.</span><span class="n">detect</span><span class="p">(</span><span class="n">rawdata</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">100000</span><span class="p">))</span>
+<span class="linenos">4</span><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -941,9 +941,9 @@ Note: you may need to restart the kernel to use updated packages.
 </div>
 <div class="cell tag_hide-output docutils container">
 <div class="cell_input above-output-prompt docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;data/PakistanSuicideAttacks.csv&quot;</span><span class="p">,</span><span class="n">encoding</span><span class="o">=</span><span class="s1">&#39;Windows-1252&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
-    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;data/PakistanSuicideAttacks.csv&quot;</span><span class="p">,</span><span class="n">encoding</span><span class="o">=</span><span class="s1">&#39;Windows-1252&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<span class="linenos">2</span>    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+<span class="linenos">3</span>        <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
 </pre></div>
 </div>
 </div>
@@ -1550,8 +1550,8 @@ Agent office &quot;,Government,High,Closed,,Government Official,None,40,50,60,10
 <p>To see the preferred encoding for our current platform / operating system, we can use the <code class="docutils literal notranslate"><span class="pre">locale</span></code> module and <code class="docutils literal notranslate"><span class="pre">getprefferredencoding()</span></code></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">locale</span>
-<span class="n">locale</span><span class="o">.</span><span class="n">getpreferredencoding</span><span class="p">()</span> 
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="kn">import</span> <span class="nn">locale</span>
+<span class="linenos">2</span><span class="n">locale</span><span class="o">.</span><span class="n">getpreferredencoding</span><span class="p">()</span> 
 </pre></div>
 </div>
 </div>
@@ -1575,8 +1575,8 @@ Agent office &quot;,Government,High,Closed,,Government Official,None,40,50,60,10
 </ul>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">name</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter your name: &quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Hello,&quot;</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">name</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter your name: &quot;</span><span class="p">)</span>
+<span class="linenos">2</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Hello,&quot;</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1596,7 +1596,7 @@ Agent office &quot;,Government,High,Closed,,Government Official,None,40,50,60,10
 </ul>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Hello, World!&quot;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Hello, World!&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1617,9 +1617,9 @@ Agent office &quot;,Government,High,Closed,,Government Official,None,40,50,60,10
 </ul>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">sys</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Info: now starting transfer&quot;</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="kn">import</span> <span class="nn">sys</span>
+<span class="linenos">2</span>
+<span class="linenos">3</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Info: now starting transfer&quot;</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1683,14 +1683,14 @@ Year,Return
 <h3><span class="section-number">20.7.1. </span>Read and Parse the File<a class="headerlink" href="#read-and-parse-the-file" title="Link to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">returns</span> <span class="o">=</span> <span class="p">[]</span>
-<span class="n">years</span>   <span class="o">=</span> <span class="p">[]</span>
-<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;data/djia_returns_1886_2022.csv&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
-    <span class="n">headerline</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span>
-    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
-        <span class="n">split_line</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">)</span>
-        <span class="n">years</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">split_line</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
-        <span class="n">returns</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">split_line</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">returns</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="linenos">2</span><span class="n">years</span>   <span class="o">=</span> <span class="p">[]</span>
+<span class="linenos">3</span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;data/djia_returns_1886_2022.csv&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<span class="linenos">4</span>    <span class="n">headerline</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span>
+<span class="linenos">5</span>    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+<span class="linenos">6</span>        <span class="n">split_line</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">)</span>
+<span class="linenos">7</span>        <span class="n">years</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">split_line</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+<span class="linenos">8</span>        <span class="n">returns</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">split_line</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
 </pre></div>
 </div>
 </div>
@@ -1700,15 +1700,15 @@ Year,Return
 <h3><span class="section-number">20.7.2. </span>Computing Descriptive Statistics<a class="headerlink" href="#computing-descriptive-statistics" title="Link to this heading">#</a></h3>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">returns_sorted</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">returns</span><span class="p">)</span>
-<span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">returns</span><span class="p">)</span>
-<span class="n">mean</span>  <span class="o">=</span> <span class="n">total</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">returns</span><span class="p">)</span>
-<span class="n">median</span> <span class="o">=</span> <span class="n">returns_sorted</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">returns</span><span class="p">)</span><span class="o">//</span><span class="mi">2</span><span class="p">]</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">returns_sorted</span><span class="p">)</span><span class="o">%</span><span class="k">2</span> == 1 else (returns_sorted[len(returns)//2 -1 ] + returns_sorted[len(returns)//2])/2
-<span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;Mean(average):&quot;</span><span class="p">,</span><span class="n">mean</span><span class="p">)</span>
-<span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;Median:&quot;</span><span class="p">,</span><span class="n">median</span><span class="p">)</span>
-<span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;Min:&quot;</span><span class="p">,</span> <span class="n">returns_sorted</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-<span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;Max:&quot;</span><span class="p">,</span> <span class="n">returns_sorted</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
-<span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;Range:&quot;</span><span class="p">,</span> <span class="n">returns_sorted</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">returns_sorted</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">returns_sorted</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">returns</span><span class="p">)</span>
+<span class="linenos">2</span><span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">returns</span><span class="p">)</span>
+<span class="linenos">3</span><span class="n">mean</span>  <span class="o">=</span> <span class="n">total</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">returns</span><span class="p">)</span>
+<span class="linenos">4</span><span class="n">median</span> <span class="o">=</span> <span class="n">returns_sorted</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">returns</span><span class="p">)</span><span class="o">//</span><span class="mi">2</span><span class="p">]</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">returns_sorted</span><span class="p">)</span><span class="o">%</span><span class="k">2</span> == 1 else (returns_sorted[len(returns)//2 -1 ] + returns_sorted[len(returns)//2])/2
+<span class="linenos">5</span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;Mean(average):&quot;</span><span class="p">,</span><span class="n">mean</span><span class="p">)</span>
+<span class="linenos">6</span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;Median:&quot;</span><span class="p">,</span><span class="n">median</span><span class="p">)</span>
+<span class="linenos">7</span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;Min:&quot;</span><span class="p">,</span> <span class="n">returns_sorted</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="linenos">8</span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;Max:&quot;</span><span class="p">,</span> <span class="n">returns_sorted</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="linenos">9</span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;Range:&quot;</span><span class="p">,</span> <span class="n">returns_sorted</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">returns_sorted</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1724,13 +1724,13 @@ Range: 134.32999999999998
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dif</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">returns</span><span class="p">:</span>
-    <span class="n">dif</span> <span class="o">+=</span> <span class="p">(</span><span class="n">mean</span><span class="o">-</span><span class="n">x</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
-<span class="n">population_variance</span> <span class="o">=</span> <span class="n">dif</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">returns</span><span class="p">)</span>
-<span class="n">std_dev</span> <span class="o">=</span> <span class="n">population_variance</span><span class="o">**</span><span class="mf">.5</span>
-<span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;Population Variance:&quot;</span><span class="p">,</span> <span class="n">population_variance</span><span class="p">)</span>
-<span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;Population Standard Deviation:&quot;</span><span class="p">,</span><span class="n">std_dev</span><span class="p">)</span> 
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">dif</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos">2</span><span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">returns</span><span class="p">:</span>
+<span class="linenos">3</span>    <span class="n">dif</span> <span class="o">+=</span> <span class="p">(</span><span class="n">mean</span><span class="o">-</span><span class="n">x</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
+<span class="linenos">4</span><span class="n">population_variance</span> <span class="o">=</span> <span class="n">dif</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">returns</span><span class="p">)</span>
+<span class="linenos">5</span><span class="n">std_dev</span> <span class="o">=</span> <span class="n">population_variance</span><span class="o">**</span><span class="mf">.5</span>
+<span class="linenos">6</span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;Population Variance:&quot;</span><span class="p">,</span> <span class="n">population_variance</span><span class="p">)</span>
+<span class="linenos">7</span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;Population Standard Deviation:&quot;</span><span class="p">,</span><span class="n">std_dev</span><span class="p">)</span> 
 </pre></div>
 </div>
 </div>
@@ -1747,9 +1747,9 @@ Population Standard Deviation: 20.236514506382793
 <p>There are many questions we can ask about this data.  For instance, when did the DJIA have its best return?  Worst return?</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">max_year_index</span> <span class="o">=</span> <span class="n">returns</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">returns_sorted</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Best year:&quot;</span><span class="p">,</span> <span class="n">years</span><span class="p">[</span><span class="n">max_year_index</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Worst year:&quot;</span><span class="p">,</span> <span class="n">years</span><span class="p">[</span><span class="n">returns</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">returns_sorted</span><span class="p">[</span><span class="mi">0</span><span class="p">])])</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">max_year_index</span> <span class="o">=</span> <span class="n">returns</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">returns_sorted</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="linenos">2</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Best year:&quot;</span><span class="p">,</span> <span class="n">years</span><span class="p">[</span><span class="n">max_year_index</span><span class="p">])</span>
+<span class="linenos">3</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Worst year:&quot;</span><span class="p">,</span> <span class="n">years</span><span class="p">[</span><span class="n">returns</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">returns_sorted</span><span class="p">[</span><span class="mi">0</span><span class="p">])])</span>
 </pre></div>
 </div>
 </div>
@@ -1766,10 +1766,10 @@ Worst year: 1931
 <p>Here we use a visualization library, <a class="reference external" href="https://seaborn.pydata.org/">seaborn</a>, to see the distribution of returns using a histogram.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">seaborn</span> <span class="k">as</span> <span class="nn">sns</span>
-<span class="n">axes</span> <span class="o">=</span> <span class="n">sns</span><span class="o">.</span><span class="n">histplot</span><span class="p">(</span><span class="n">returns</span><span class="p">,</span><span class="n">bins</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
-<span class="n">axes</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;Distribution of the DJIA Annual Returns: 1886-2022&quot;</span><span class="p">)</span>
-<span class="n">axes</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s1">&#39;Percentage Return&#39;</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s1">&#39;Count&#39;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="kn">import</span> <span class="nn">seaborn</span> <span class="k">as</span> <span class="nn">sns</span>
+<span class="linenos">2</span><span class="n">axes</span> <span class="o">=</span> <span class="n">sns</span><span class="o">.</span><span class="n">histplot</span><span class="p">(</span><span class="n">returns</span><span class="p">,</span><span class="n">bins</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<span class="linenos">3</span><span class="n">axes</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;Distribution of the DJIA Annual Returns: 1886-2022&quot;</span><span class="p">)</span>
+<span class="linenos">4</span><span class="n">axes</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s1">&#39;Percentage Return&#39;</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s1">&#39;Count&#39;</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>

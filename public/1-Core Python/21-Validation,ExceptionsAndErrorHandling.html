@@ -555,20 +555,20 @@ As we detect errors, we also need to determine who is responsible for recovering
 <p>In this below code snippet from the <a class="reference internal" href="#11-Iteration.ipynb"><span class="xref myst">Iteration Notebook</span></a>, the user enters grades until they are complete, which they signify by entering a negative number. We had already added some error checking to see if the user entered at least one grade before calculating the average - this prevented a division by zero. However, what occurs if they enter a value that’s not an integer? Let’s try -</p>
 <div class="cell tag_raises-exception docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="n">num_entries</span> <span class="o">=</span> <span class="mi">0</span>
-
-<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
-    <span class="n">grade</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter a grade: &quot;</span><span class="p">))</span>
-    <span class="k">if</span> <span class="n">grade</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">break</span>
-    <span class="n">total</span> <span class="o">+=</span> <span class="n">grade</span>
-    <span class="n">num_entries</span> <span class="o">+=</span> <span class="mi">1</span>
-
-<span class="k">if</span> <span class="n">num_entries</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Average:&quot;</span><span class="p">,</span><span class="n">total</span><span class="o">/</span><span class="n">num_entries</span><span class="p">)</span>
-<span class="k">else</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;no grades entered&quot;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos"> 2</span><span class="n">num_entries</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+<span class="linenos"> 5</span>    <span class="n">grade</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter a grade: &quot;</span><span class="p">))</span>
+<span class="linenos"> 6</span>    <span class="k">if</span> <span class="n">grade</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos"> 7</span>        <span class="k">break</span>
+<span class="linenos"> 8</span>    <span class="n">total</span> <span class="o">+=</span> <span class="n">grade</span>
+<span class="linenos"> 9</span>    <span class="n">num_entries</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="k">if</span> <span class="n">num_entries</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">12</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Average:&quot;</span><span class="p">,</span><span class="n">total</span><span class="o">/</span><span class="n">num_entries</span><span class="p">)</span>
+<span class="linenos">13</span><span class="k">else</span><span class="p">:</span>
+<span class="linenos">14</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;no grades entered&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -595,9 +595,9 @@ As we detect errors, we also need to determine who is responsible for recovering
 <p><code class="docutils literal notranslate"><span class="pre">isdecimal()</span></code> returns true as long as the string is composed of any character in the <a class="reference external" href="https://www.fileformat.info/info/unicode/category/Nd/list.htm">‘Unicode General Category ND’ </a>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">test_strings</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;65536&#39;</span><span class="p">,</span><span class="s1">&#39;00123&#39;</span><span class="p">,</span><span class="s1">&#39;-2&#39;</span><span class="p">,</span><span class="s1">&#39;0.124&#39;</span><span class="p">,</span><span class="s1">&#39;life42&#39;</span><span class="p">,</span><span class="s1">&#39;42life&#39;</span><span class="p">,</span><span class="s1">&#39;</span><span class="se">\u00BD</span><span class="s1">&#39;</span><span class="p">,</span><span class="s1">&#39;</span><span class="se">\u1C43</span><span class="s1">&#39;</span><span class="p">,</span><span class="s1">&#39;</span><span class="se">\u2460</span><span class="s1">&#39;</span><span class="p">]</span>
-<span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">test_strings</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{:&gt;10}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="n">s</span><span class="o">.</span><span class="n">isdecimal</span><span class="p">())</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">test_strings</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;65536&#39;</span><span class="p">,</span><span class="s1">&#39;00123&#39;</span><span class="p">,</span><span class="s1">&#39;-2&#39;</span><span class="p">,</span><span class="s1">&#39;0.124&#39;</span><span class="p">,</span><span class="s1">&#39;life42&#39;</span><span class="p">,</span><span class="s1">&#39;42life&#39;</span><span class="p">,</span><span class="s1">&#39;</span><span class="se">\u00BD</span><span class="s1">&#39;</span><span class="p">,</span><span class="s1">&#39;</span><span class="se">\u1C43</span><span class="s1">&#39;</span><span class="p">,</span><span class="s1">&#39;</span><span class="se">\u2460</span><span class="s1">&#39;</span><span class="p">]</span>
+<span class="linenos">2</span><span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">test_strings</span><span class="p">:</span>
+<span class="linenos">3</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{:&gt;10}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="n">s</span><span class="o">.</span><span class="n">isdecimal</span><span class="p">())</span>
 </pre></div>
 </div>
 </div>
@@ -619,8 +619,8 @@ As we detect errors, we also need to determine who is responsible for recovering
 <p><code class="docutils literal notranslate"><span class="pre">isdigit()</span></code> still does not handle negative numbers.  It also accepts numbers that are not base 10, such as ①.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">test_strings</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{:&gt;10}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="n">s</span><span class="o">.</span><span class="n">isdigit</span><span class="p">())</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">test_strings</span><span class="p">:</span>
+<span class="linenos">2</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{:&gt;10}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="n">s</span><span class="o">.</span><span class="n">isdigit</span><span class="p">())</span>
 </pre></div>
 </div>
 </div>
@@ -640,7 +640,7 @@ As we detect errors, we also need to determine who is responsible for recovering
 </div>
 <div class="cell tag_raises-exception docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">int</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\u2460</span><span class="s1">&#39;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="nb">int</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\u2460</span><span class="s1">&#39;</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -658,8 +658,8 @@ As we detect errors, we also need to determine who is responsible for recovering
 <p><code class="docutils literal notranslate"><span class="pre">isnumeric()</span></code> is even further away from the right solution. The function accepts anything that can represent a number - including fractions.  And, no, it does not handle negative numbers.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">test_strings</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{:&gt;10}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="n">s</span><span class="o">.</span><span class="n">isnumeric</span><span class="p">())</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">test_strings</span><span class="p">:</span>
+<span class="linenos">2</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{:&gt;10}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="n">s</span><span class="o">.</span><span class="n">isnumeric</span><span class="p">())</span>
 </pre></div>
 </div>
 </div>
@@ -690,9 +690,9 @@ As we detect errors, we also need to determine who is responsible for recovering
 <p>From this regular expression, we can see that when we convert a string to an integer, we can have an arbitrary number of leading zeros. However, as demonstrated earlier, the <code class="docutils literal notranslate"><span class="pre">int()</span></code> function can parse leading zeros while the Python interpreter cannot parse integer literals (values embedded in the program) with leading zeros.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">re</span>
-<span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">test_strings</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{:&gt;10}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="nb">bool</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;^[-+]?[\d]+$&quot;</span><span class="p">,</span><span class="n">s</span><span class="p">)))</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="kn">import</span> <span class="nn">re</span>
+<span class="linenos">2</span><span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">test_strings</span><span class="p">:</span>
+<span class="linenos">3</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{:&gt;10}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="nb">bool</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;^[-+]?[\d]+$&quot;</span><span class="p">,</span><span class="n">s</span><span class="p">)))</span>
 </pre></div>
 </div>
 </div>
@@ -721,8 +721,8 @@ As we detect errors, we also need to determine who is responsible for recovering
 <p>Python provides the <code class="docutils literal notranslate"><span class="pre">try</span> <span class="pre">except</span></code> statement to handle errors.  The <code class="docutils literal notranslate"><span class="pre">try</span></code> block contains code in which an error may occur.  The <code class="docutils literal notranslate"><span class="pre">except</span></code> block provides the necessary error handling. However, you may still need more code outside the except block to recover from the error appropriately.</p>
 <div class="cell tag_raises-exception docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">s</span> <span class="o">=</span> <span class="s2">&quot;hello&quot;</span>
-<span class="n">i</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">s</span> <span class="o">=</span> <span class="s2">&quot;hello&quot;</span>
+<span class="linenos">2</span><span class="n">i</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -740,11 +740,11 @@ As we detect errors, we also need to determine who is responsible for recovering
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
-    <span class="n">s</span> <span class="o">=</span> <span class="s2">&quot;hello&quot;</span>
-    <span class="n">i</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
-<span class="k">except</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;&#39;</span><span class="si">{:s}</span><span class="s2">&#39; is not a valid number.&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">s</span><span class="p">))</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">try</span><span class="p">:</span>
+<span class="linenos">2</span>    <span class="n">s</span> <span class="o">=</span> <span class="s2">&quot;hello&quot;</span>
+<span class="linenos">3</span>    <span class="n">i</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+<span class="linenos">4</span><span class="k">except</span><span class="p">:</span>
+<span class="linenos">5</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;&#39;</span><span class="si">{:s}</span><span class="s2">&#39; is not a valid number.&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">s</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -785,24 +785,24 @@ As we detect errors, we also need to determine who is responsible for recovering
 <p>Now, convert the pseudocode to Python code.  Since we are changing our logic, rather than relying upon a negative integer for the sentinel, let’s use the string “q”.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="n">num_entries</span> <span class="o">=</span> <span class="mi">0</span>
-
-<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
-    <span class="n">grade</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter a grade(&#39;q&#39; to quit): &quot;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">grade</span> <span class="o">==</span> <span class="s1">&#39;q&#39;</span><span class="p">:</span>
-        <span class="k">break</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="n">grade</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">grade</span><span class="p">)</span>
-        <span class="n">total</span> <span class="o">+=</span> <span class="n">grade</span>
-        <span class="n">num_entries</span> <span class="o">+=</span> <span class="mi">1</span>
-    <span class="k">except</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Invalid grade entered: &quot;</span><span class="p">,</span><span class="n">grade</span><span class="p">)</span>
-
-<span class="k">if</span> <span class="n">num_entries</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Average:&quot;</span><span class="p">,</span><span class="n">total</span><span class="o">/</span><span class="n">num_entries</span><span class="p">)</span>
-<span class="k">else</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;no grades entered&quot;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos"> 2</span><span class="n">num_entries</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+<span class="linenos"> 5</span>    <span class="n">grade</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter a grade(&#39;q&#39; to quit): &quot;</span><span class="p">)</span>
+<span class="linenos"> 6</span>    <span class="k">if</span> <span class="n">grade</span> <span class="o">==</span> <span class="s1">&#39;q&#39;</span><span class="p">:</span>
+<span class="linenos"> 7</span>        <span class="k">break</span>
+<span class="linenos"> 8</span>    <span class="k">try</span><span class="p">:</span>
+<span class="linenos"> 9</span>        <span class="n">grade</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">grade</span><span class="p">)</span>
+<span class="linenos">10</span>        <span class="n">total</span> <span class="o">+=</span> <span class="n">grade</span>
+<span class="linenos">11</span>        <span class="n">num_entries</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="linenos">12</span>    <span class="k">except</span><span class="p">:</span>
+<span class="linenos">13</span>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Invalid grade entered: &quot;</span><span class="p">,</span><span class="n">grade</span><span class="p">)</span>
+<span class="linenos">14</span>
+<span class="linenos">15</span><span class="k">if</span> <span class="n">num_entries</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">16</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Average:&quot;</span><span class="p">,</span><span class="n">total</span><span class="o">/</span><span class="n">num_entries</span><span class="p">)</span>
+<span class="linenos">17</span><span class="k">else</span><span class="p">:</span>
+<span class="linenos">18</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;no grades entered&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -839,29 +839,29 @@ with open("test.txt") as f:
 <p>The following code block contains several errors.  While the comments provide the corrections, you should run the code first.  Then fix the associated error. Repeat until the average is printed.   Finally, remove the inner most try/except handling to see how the code reacts.  What occurred?</p>
 <div class="cell tag_raises-exception docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">filename</span> <span class="o">=</span> <span class="s2">&quot;data/grade.txt&quot;</span>       <span class="c1"># Correct filename is data/grades.txt</span>
-<span class="k">try</span><span class="p">:</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_name</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>    <span class="c1"># Variable name has not been defined</span>
-        <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
-        <span class="n">num_entries</span> <span class="o">=</span> <span class="mi">0</span>
-        <span class="n">line_count</span> <span class="o">=</span> <span class="mi">0</span>
-        <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
-            <span class="n">line_count</span> <span class="o">+=</span> <span class="mi">1</span>
-            <span class="k">try</span><span class="p">:</span>
-                <span class="n">total</span> <span class="o">+=</span> <span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
-                <span class="n">num_entries</span> <span class="o">+=</span> <span class="mi">1</span>
-            <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bad integer value on line </span><span class="si">{:d}</span><span class="s2">: </span><span class="si">{:s}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">line_count</span><span class="p">,</span><span class="n">line</span><span class="p">))</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Average: </span><span class="si">{:.2f}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">total</span><span class="o">/</span><span class="n">num_entries</span><span class="p">))</span>
-<span class="k">except</span> <span class="ne">FileNotFoundError</span> <span class="k">as</span> <span class="n">file_error</span><span class="p">:</span>
-    <span class="c1"># show additional attributes for &quot;FileNotFoundError&quot;</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">file_error</span><span class="o">.</span><span class="n">filename</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">file_error</span><span class="o">.</span><span class="n">errno</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">file_error</span><span class="o">.</span><span class="n">strerror</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Unable to find:&quot;</span><span class="p">,</span> <span class="n">filename</span><span class="p">)</span>
-<span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Unknown error:&quot;</span><span class="p">,</span> <span class="n">err</span><span class="p">)</span>    <span class="c1"># this prints the excpetion&#39;s default error message</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Error Type:&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">err</span><span class="p">))</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="n">filename</span> <span class="o">=</span> <span class="s2">&quot;data/grade.txt&quot;</span>       <span class="c1"># Correct filename is data/grades.txt</span>
+<span class="linenos"> 2</span><span class="k">try</span><span class="p">:</span>
+<span class="linenos"> 3</span>    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_name</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>    <span class="c1"># Variable name has not been defined</span>
+<span class="linenos"> 4</span>        <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos"> 5</span>        <span class="n">num_entries</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos"> 6</span>        <span class="n">line_count</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos"> 7</span>        <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+<span class="linenos"> 8</span>            <span class="n">line_count</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="linenos"> 9</span>            <span class="k">try</span><span class="p">:</span>
+<span class="linenos">10</span>                <span class="n">total</span> <span class="o">+=</span> <span class="nb">int</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+<span class="linenos">11</span>                <span class="n">num_entries</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="linenos">12</span>            <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+<span class="linenos">13</span>                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bad integer value on line </span><span class="si">{:d}</span><span class="s2">: </span><span class="si">{:s}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">line_count</span><span class="p">,</span><span class="n">line</span><span class="p">))</span>
+<span class="linenos">14</span>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Average: </span><span class="si">{:.2f}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">total</span><span class="o">/</span><span class="n">num_entries</span><span class="p">))</span>
+<span class="linenos">15</span><span class="k">except</span> <span class="ne">FileNotFoundError</span> <span class="k">as</span> <span class="n">file_error</span><span class="p">:</span>
+<span class="linenos">16</span>    <span class="c1"># show additional attributes for &quot;FileNotFoundError&quot;</span>
+<span class="linenos">17</span>    <span class="nb">print</span><span class="p">(</span><span class="n">file_error</span><span class="o">.</span><span class="n">filename</span><span class="p">)</span>
+<span class="linenos">18</span>    <span class="nb">print</span><span class="p">(</span><span class="n">file_error</span><span class="o">.</span><span class="n">errno</span><span class="p">)</span>
+<span class="linenos">19</span>    <span class="nb">print</span><span class="p">(</span><span class="n">file_error</span><span class="o">.</span><span class="n">strerror</span><span class="p">)</span>
+<span class="linenos">20</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Unable to find:&quot;</span><span class="p">,</span> <span class="n">filename</span><span class="p">)</span>
+<span class="linenos">21</span><span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+<span class="linenos">22</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Unknown error:&quot;</span><span class="p">,</span> <span class="n">err</span><span class="p">)</span>    <span class="c1"># this prints the excpetion&#39;s default error message</span>
+<span class="linenos">23</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Error Type:&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">err</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -909,7 +909,7 @@ finally:
 <p>With Python, we can force a specified exception to occur through the <code class="docutils literal notranslate"><span class="pre">raise</span></code> statement:</p>
 <div class="cell tag_raises-exception docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">raise</span> <span class="ne">NameError</span><span class="p">(</span><span class="s2">&quot;code initiated exception&quot;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">raise</span> <span class="ne">NameError</span><span class="p">(</span><span class="s2">&quot;code initiated exception&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -927,11 +927,11 @@ finally:
 <p>We can catch these exception ourselves as well as re-raise them (any type of an exception can be re-raised). By re-raising an exception, we can perform some initial error handling and then delegate the rest of the error handling to the caller.</p>
 <div class="cell tag_raises-exception docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
-    <span class="k">raise</span> <span class="ne">NameError</span><span class="p">(</span><span class="s2">&quot;code initiated exception&quot;</span><span class="p">)</span>
-<span class="k">except</span> <span class="ne">NameError</span> <span class="k">as</span> <span class="n">ne</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Our raised exception:&quot;</span><span class="p">,</span><span class="n">ne</span><span class="p">)</span>
-    <span class="k">raise</span> <span class="n">ne</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">try</span><span class="p">:</span>
+<span class="linenos">2</span>    <span class="k">raise</span> <span class="ne">NameError</span><span class="p">(</span><span class="s2">&quot;code initiated exception&quot;</span><span class="p">)</span>
+<span class="linenos">3</span><span class="k">except</span> <span class="ne">NameError</span> <span class="k">as</span> <span class="n">ne</span><span class="p">:</span>
+<span class="linenos">4</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Our raised exception:&quot;</span><span class="p">,</span><span class="n">ne</span><span class="p">)</span>
+<span class="linenos">5</span>    <span class="k">raise</span> <span class="n">ne</span>
 </pre></div>
 </div>
 </div>
@@ -965,8 +965,8 @@ finally:
 <p>The following code block creates a new exception type called <code class="docutils literal notranslate"><span class="pre">MyException</span></code>.  The <code class="docutils literal notranslate"><span class="pre">pass</span></code> statement implies that the class is empty and will use the state and behavior of the parent class (<code class="docutils literal notranslate"><span class="pre">Exception</span></code>).</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">MyException</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
-    <span class="k">pass</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">class</span> <span class="nc">MyException</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<span class="linenos">2</span>    <span class="k">pass</span>
 </pre></div>
 </div>
 </div>
@@ -975,10 +975,10 @@ finally:
 <p>Note: The code does not have to catch the exception immediately.  This example catches <code class="docutils literal notranslate"><span class="pre">MyException</span></code> immediately to demonstrate the capability.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
-    <span class="k">raise</span> <span class="n">MyException</span><span class="p">(</span><span class="s1">&#39;panic&#39;</span><span class="p">)</span>
-<span class="k">except</span> <span class="n">MyException</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">exc</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">try</span><span class="p">:</span>
+<span class="linenos">2</span>    <span class="k">raise</span> <span class="n">MyException</span><span class="p">(</span><span class="s1">&#39;panic&#39;</span><span class="p">)</span>
+<span class="linenos">3</span><span class="k">except</span> <span class="n">MyException</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+<span class="linenos">4</span>    <span class="nb">print</span><span class="p">(</span><span class="n">exc</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1136,8 +1136,8 @@ Not helpful to say the least.
 <p>For example, what issues may occur in the following method to compute the average of a list of values?</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">compute_average</span><span class="p">(</span><span class="n">l</span><span class="p">):</span>
-    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">l</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span> <span class="nf">compute_average</span><span class="p">(</span><span class="n">l</span><span class="p">):</span>
+<span class="linenos">2</span>    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">l</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1145,7 +1145,7 @@ Not helpful to say the least.
 <p>What happens if the data is not numeric?  What happens if we pass an empty list?</p>
 <div class="cell tag_raises-exception docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">compute_average</span><span class="p">([</span><span class="mi">100</span><span class="p">,</span><span class="mi">90</span><span class="p">,</span><span class="mi">80</span><span class="p">,</span><span class="s2">&quot;c&quot;</span><span class="p">])</span>     <span class="c1"># raises type error, can not use &#39;+&#39; on numbers and strings</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">compute_average</span><span class="p">([</span><span class="mi">100</span><span class="p">,</span><span class="mi">90</span><span class="p">,</span><span class="mi">80</span><span class="p">,</span><span class="s2">&quot;c&quot;</span><span class="p">])</span>     <span class="c1"># raises type error, can not use &#39;+&#39; on numbers and strings</span>
 </pre></div>
 </div>
 </div>
@@ -1166,7 +1166,7 @@ Not helpful to say the least.
 </div>
 <div class="cell tag_raises-exception docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">compute_average</span><span class="p">([])</span>          <span class="c1"># raises division by zero error</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">compute_average</span><span class="p">([])</span>          <span class="c1"># raises division by zero error</span>
 </pre></div>
 </div>
 </div>
@@ -1211,17 +1211,17 @@ def compute_charge(num_shares, price_per_share, commission_charge, bonus_offer):
 <p>However, what happens if <code class="docutils literal notranslate"><span class="pre">bonus_offer</span> <span class="pre">&gt;</span> <span class="pre">num_shares</span> <span class="pre">*</span> <span class="pre">price_per_share</span> <span class="pre">+</span> <span class="pre">commission_charge</span></code>? Do we owe the client money due to the client buying stocks?  In this situation, we need an assertion that the amount is positive.  We could also add another assertion that the <code class="docutils literal notranslate"><span class="pre">amount</span></code> is less than or equal to the <code>num_shares * price_per_share + commission_charge</code>. (This covers negative values passed in <code class="docutils literal notranslate"><span class="pre">bonus_offer</span></code>.)</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">compute_charge</span><span class="p">(</span><span class="n">num_shares</span><span class="p">,</span> <span class="n">price_per_share</span><span class="p">,</span> <span class="n">commission_charge</span><span class="p">,</span> <span class="n">bonus_offer</span><span class="p">):</span>
-    <span class="n">amount</span> <span class="o">=</span> <span class="n">num_shares</span> <span class="o">*</span> <span class="n">price_per_share</span> <span class="o">+</span> <span class="n">commission_charge</span> <span class="o">-</span> <span class="n">bonus_offer</span>
-    <span class="k">assert</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">amount</span> <span class="o">&lt;=</span> <span class="n">num_shares</span> <span class="o">*</span> <span class="n">price_per_share</span> <span class="o">+</span> <span class="n">commission_charge</span>
-    <span class="k">return</span> <span class="n">amount</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span> <span class="nf">compute_charge</span><span class="p">(</span><span class="n">num_shares</span><span class="p">,</span> <span class="n">price_per_share</span><span class="p">,</span> <span class="n">commission_charge</span><span class="p">,</span> <span class="n">bonus_offer</span><span class="p">):</span>
+<span class="linenos">2</span>    <span class="n">amount</span> <span class="o">=</span> <span class="n">num_shares</span> <span class="o">*</span> <span class="n">price_per_share</span> <span class="o">+</span> <span class="n">commission_charge</span> <span class="o">-</span> <span class="n">bonus_offer</span>
+<span class="linenos">3</span>    <span class="k">assert</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">amount</span> <span class="o">&lt;=</span> <span class="n">num_shares</span> <span class="o">*</span> <span class="n">price_per_share</span> <span class="o">+</span> <span class="n">commission_charge</span>
+<span class="linenos">4</span>    <span class="k">return</span> <span class="n">amount</span>
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">compute_charge</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mf">10.00</span><span class="p">,</span> <span class="mf">7.95</span><span class="p">,</span> <span class="mf">200.00</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">compute_charge</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mf">10.00</span><span class="p">,</span> <span class="mf">7.95</span><span class="p">,</span> <span class="mf">200.00</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1233,7 +1233,7 @@ def compute_charge(num_shares, price_per_share, commission_charge, bonus_offer):
 </div>
 <div class="cell tag_raises-exception docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">compute_charge</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mf">10.00</span><span class="p">,</span> <span class="mf">7.95</span><span class="p">,</span> <span class="o">-</span><span class="mf">200.00</span><span class="p">)</span>  <span class="c1"># Will raise an AssertionError as the bonus offer is negative</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">compute_charge</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mf">10.00</span><span class="p">,</span> <span class="mf">7.95</span><span class="p">,</span> <span class="o">-</span><span class="mf">200.00</span><span class="p">)</span>  <span class="c1"># Will raise an AssertionError as the bonus offer is negative</span>
 </pre></div>
 </div>
 </div>
@@ -1256,7 +1256,7 @@ def compute_charge(num_shares, price_per_share, commission_charge, bonus_offer):
 </div>
 <div class="cell tag_raises-exception docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">compute_charge</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mf">10.00</span><span class="p">,</span> <span class="mf">7.95</span><span class="p">,</span> <span class="mf">1500.00</span><span class="p">)</span>  <span class="c1"># raises an assertion error as amount &lt; 0</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">compute_charge</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mf">10.00</span><span class="p">,</span> <span class="mf">7.95</span><span class="p">,</span> <span class="mf">1500.00</span><span class="p">)</span>  <span class="c1"># raises an assertion error as amount &lt; 0</span>
 </pre></div>
 </div>
 </div>
@@ -1280,21 +1280,21 @@ def compute_charge(num_shares, price_per_share, commission_charge, bonus_offer):
 <p>Fixing the last condition requires a check to be added to compute_charge that prevents a negative. For a negative bonus offer, we could choose among several different possibilities. We could add validation for each of the function’s parameters. We could also simply not choose to perform any validation as the call came from within our program.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">compute_charge</span><span class="p">(</span><span class="n">num_shares</span><span class="p">,</span> <span class="n">price_per_share</span><span class="p">,</span> <span class="n">commission_charge</span><span class="p">,</span> <span class="n">bonus_offer</span><span class="p">):</span>
-    <span class="k">if</span> <span class="n">bonus_offer</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;bonus_offer cannot be negative&quot;</span><span class="p">)</span>
-    <span class="n">amount</span> <span class="o">=</span> <span class="n">num_shares</span> <span class="o">*</span> <span class="n">price_per_share</span> <span class="o">+</span> <span class="n">commission_charge</span> <span class="o">-</span> <span class="n">bonus_offer</span>
-    <span class="k">if</span> <span class="n">amount</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="n">amount</span> <span class="o">=</span> <span class="mi">0</span>
-    <span class="k">assert</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">amount</span> <span class="o">&lt;=</span> <span class="n">num_shares</span> <span class="o">*</span> <span class="n">price_per_share</span> <span class="o">+</span> <span class="n">commission_charge</span>
-    <span class="k">return</span> <span class="n">amount</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span> <span class="nf">compute_charge</span><span class="p">(</span><span class="n">num_shares</span><span class="p">,</span> <span class="n">price_per_share</span><span class="p">,</span> <span class="n">commission_charge</span><span class="p">,</span> <span class="n">bonus_offer</span><span class="p">):</span>
+<span class="linenos">2</span>    <span class="k">if</span> <span class="n">bonus_offer</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">3</span>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;bonus_offer cannot be negative&quot;</span><span class="p">)</span>
+<span class="linenos">4</span>    <span class="n">amount</span> <span class="o">=</span> <span class="n">num_shares</span> <span class="o">*</span> <span class="n">price_per_share</span> <span class="o">+</span> <span class="n">commission_charge</span> <span class="o">-</span> <span class="n">bonus_offer</span>
+<span class="linenos">5</span>    <span class="k">if</span> <span class="n">amount</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">6</span>        <span class="n">amount</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos">7</span>    <span class="k">assert</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">amount</span> <span class="o">&lt;=</span> <span class="n">num_shares</span> <span class="o">*</span> <span class="n">price_per_share</span> <span class="o">+</span> <span class="n">commission_charge</span>
+<span class="linenos">8</span>    <span class="k">return</span> <span class="n">amount</span>
 </pre></div>
 </div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">compute_charge</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mf">10.00</span><span class="p">,</span> <span class="mf">7.95</span><span class="p">,</span> <span class="mf">1500.00</span><span class="p">)</span> 
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">compute_charge</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mf">10.00</span><span class="p">,</span> <span class="mf">7.95</span><span class="p">,</span> <span class="mf">1500.00</span><span class="p">)</span> 
 </pre></div>
 </div>
 </div>
