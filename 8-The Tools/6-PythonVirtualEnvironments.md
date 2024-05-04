@@ -17,7 +17,7 @@ functionality for creating isolated environments without unnecessary complexity.
 ## Creating a Virtual Environment
 To create a virtual environment using `venv`, open a terminal or command prompt and navigate to your project directory. Then, execute the following command:
 ```
-python3.12 -m venv <env_name>
+python3 -m venv <env_name>
 ```
 Replace `<env_name>` with the desired name for your virtual environment. While you can choose your own name, we 
 recommend using "venv". The official docs.python.org's tutorial on venv suggests using .venv as the name
@@ -25,7 +25,7 @@ within the rationale that the name keeps the directory typically hidden in your 
 the visibility of seeing the folder with default directory listings is an advantage.
 
 ```{note}
-Replace python3.12 with the appropriate version of Python installed as part of this guide's preliminaries.  You may also need
+Replace python3 with the appropriate version of Python installed as part of this guide's preliminaries.  You may also need
 to change this in other commands on this page.
 ```
 
