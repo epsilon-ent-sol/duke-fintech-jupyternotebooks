@@ -1,6 +1,11 @@
 # Builds the static version of the notebooks and markdown pages for the Programming Guide for Financial Technology
 .PHONY: clean preview book
 
+BROWSER_OPEN=open
+ifeq ($(shell uname),Linux)
+BROWSER_OPEN=./open.sh
+endif
+
 preview: book
 	open -a "Google Chrome.app" public/index.html
 
@@ -17,4 +22,4 @@ clean:
 	rm -rf public/*
 
 show:
-	open -a "Google Chrome.app" public/index.html
+	$(BROWSER_OPEN) -a "Google Chrome.app" public/index.html
