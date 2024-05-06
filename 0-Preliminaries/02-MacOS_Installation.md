@@ -190,7 +190,19 @@ To stop Jupyter Lab, you can use either of these methods:
           <img src="macos_media/image10.png" width="600" alt=""></img>
       </p>
 
-    e.  Install these extensions: Python, Python Extension Pack, Jupyter, C/C++, and Remote Development
+    e. Install these extensions:
+       <ul>
+         <li>Python
+         <li>Python Extension Pack
+         <li>Jupyter
+         <li>C/C++
+         <li>Remote Development
+       </ul>
+       You can search for the extensions by typing the extension name in the text field below
+       "Extensions: Marketplace". Then click on the corresponding "Install" button.
+       <p align="center">
+          <img src="macos_media/vscode_extensions.png" width="600" alt=""></img>
+       </p>
 
 3.  In a new terminal window, execute
     ```
