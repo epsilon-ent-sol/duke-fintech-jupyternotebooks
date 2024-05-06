@@ -12,7 +12,7 @@ The MacOS command-line tools provide a number of utilities and compilers for sof
 1.  Open a terminal shell window. Click on the Launchpad and then search
     for "terminal" if you do not already have an icon for this.
 
-2.  In the terminal window, type "xcode-select ---install" and hit
+2.  In the terminal window, type "xcode-select --install" and hit
     "return".
 <p align="center">
 <img src="macos_media/image1.png" width="400" alt="xcode-select install ask"></img>
@@ -84,6 +84,7 @@ This section explains cloning the gitlab repository that contains the book and t
     mkdir fintech
     cd fintech
     git clone https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks.git guide
+    cd guide
     ```
 
     ```{attention} 
@@ -97,6 +98,9 @@ This section explains cloning the gitlab repository that contains the book and t
     git config --global user.email "your_email_address@duke.edu"
     git config --global credential.helper store
     ```
+
+    If you receive the message "fatal: not in a git directory", execute `cd ~/fintech/guide`
+
 3. Create a Python virtual environment for the guide.  Using a specific environment for each project provides several advantages:
    - self-contained
    - reproducible
@@ -164,11 +168,11 @@ To stop Jupyter Lab, you can use either of these methods:
 
 1.  Follow the instructions at <https://code.visualstudio.com/docs/setup/mac>
     
-    This will download an executable that you will need to move to yourApplications folder.
+    This will download an executable that you will need to move to your Applications folder in Finder.
 
 2. Next, we need to start VSCode, configure MacOS so VSCode can start from the command line, and install several extensions.
 
-   a. Open VSCode from the Applications folder.  You may want to drag the VSCode icon unto the Dock to make it more convenient to start VSCode.
+   a. Open VSCode from the Applications folder or the Launchpad.  You may want to drag the VSCode icon onto the Dock to make it more convenient to start VSCode.
 
    b. In VSCode, open the Command Pallete from the View menu or press 
       <span class="keys">
@@ -187,15 +191,17 @@ To stop Jupyter Lab, you can use either of these methods:
           <img src="macos_media/image10.png" width="600" alt=""></img>
       </p>
 
-    e.  Install these extensions: Python, Python Extension Pack, Jupyter, and Remote Development
+    e.  Install these extensions: Python, Python Extension Pack, Jupyter, C/C++, and Remote Development
 
 3.  In a new terminal window, execute
     ```
     cd ~/fintech/guide
+    source venv/bin/activate
     code .
     ```
+    You'll need to make sure you've activated the virtual environment so that VSCode will automatically locate it.
 
-    Now, navigate to one of the Jupyter notebooks for the guide and open that file:
+    Now, navigate to one of the Jupyter notebooks for the guide and open that file: (open 1-Core Python/07-Functions.ipynb)
     <p align="center">
           <img src="macos_media/functionNotebookOpened.png" width="600" alt=""></img>
     </p>
@@ -207,7 +213,7 @@ To stop Jupyter Lab, you can use either of these methods:
     <p align="center">
           <img src="macos_media/selectKernel.png" width="600" alt=""></img>
     </p>
-    Click on "Python Environments..." and then select the virtual environment previously created:
+    Click on "Python Environments..." and then select the virtual environment previously created:  (This should be named "venv" and have the version of Python that was just installed.)
     <p align="center">
           <img src="macos_media/chooseVenv.png" width="600" alt=""></img>
     </p>
@@ -261,12 +267,11 @@ chmod 755 ~/Desktop/PythonGuide
 
 To start VSCode for a specific folder from your desktop, we can create a minimal MacOS app:
 ```
-mkdir -p ~/Desktop/VSCodeGuide.app
-cat > ~/Desktop/VSCodeGuide.app/VSCodeGuide << EOF
+cat > ~/Desktop/VSCodeGuide << EOF
 #!/bin/zsh
 /usr/local/bin/code ~/fintech/guide
 EOF
-chmod 755 ~/Desktop/VSCodeGuide.app/VSCodeGuide
+chmod 755 ~/Desktop/VSCodeGuide
 ```
 
 

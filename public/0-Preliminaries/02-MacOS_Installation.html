@@ -499,7 +499,7 @@ document.write(`
 <ol class="arabic simple">
 <li><p>Open a terminal shell window. Click on the Launchpad and then search
 for “terminal” if you do not already have an icon for this.</p></li>
-<li><p>In the terminal window, type “xcode-select —install” and hit
+<li><p>In the terminal window, type “xcode-select –install” and hit
 “return”.</p></li>
 </ol>
 <p align="center">
@@ -570,6 +570,7 @@ terminal windows. Close the installer window as well.</p>
 <span class="n">mkdir</span> <span class="n">fintech</span>
 <span class="n">cd</span> <span class="n">fintech</span>
 <span class="n">git</span> <span class="n">clone</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">gitlab</span><span class="o">.</span><span class="n">oit</span><span class="o">.</span><span class="n">duke</span><span class="o">.</span><span class="n">edu</span><span class="o">/</span><span class="n">fintechpython</span><span class="o">/</span><span class="n">jupyternotebooks</span><span class="o">.</span><span class="n">git</span> <span class="n">guide</span>
+<span class="n">cd</span> <span class="n">guide</span>
 </pre></div>
 </div>
 <div class="admonition attention">
@@ -583,6 +584,7 @@ terminal windows. Close the installer window as well.</p>
 <span class="n">git</span> <span class="n">config</span> <span class="o">--</span><span class="k">global</span> <span class="n">credential</span><span class="o">.</span><span class="n">helper</span> <span class="n">store</span>
 </pre></div>
 </div>
+<p>If you receive the message “fatal: not in a git directory”, execute <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">~/fintech/guide</span></code></p>
 </li>
 <li><p>Create a Python virtual environment for the guide.  Using a specific environment for each project provides several advantages:</p>
 <ul class="simple">
@@ -653,10 +655,10 @@ set the open directory to the one used previously.</p>
 <h2>VSCode<a class="headerlink" href="#vscode" title="Link to this heading">#</a></h2>
 <ol class="arabic">
 <li><p>Follow the instructions at <a class="reference external" href="https://code.visualstudio.com/docs/setup/mac">https://code.visualstudio.com/docs/setup/mac</a></p>
-<p>This will download an executable that you will need to move to yourApplications folder.</p>
+<p>This will download an executable that you will need to move to your Applications folder in Finder.</p>
 </li>
 <li><p>Next, we need to start VSCode, configure MacOS so VSCode can start from the command line, and install several extensions.</p>
-<p>a. Open VSCode from the Applications folder.  You may want to drag the VSCode icon unto the Dock to make it more convenient to start VSCode.</p>
+<p>a. Open VSCode from the Applications folder or the Launchpad.  You may want to drag the VSCode icon onto the Dock to make it more convenient to start VSCode.</p>
 <p>b. In VSCode, open the Command Pallete from the View menu or press
 <span class="keys">
 <kbd class="key-shift">Command(⌘)</kbd> +
@@ -671,14 +673,16 @@ set the open directory to the one used previously.</p>
    <p align="center">
        <img src="macos_media/image10.png" width="600" alt=""></img>
    </p>
-<p>e.  Install these extensions: Python, Python Extension Pack, Jupyter, and Remote Development</p>
+<p>e.  Install these extensions: Python, Python Extension Pack, Jupyter, C/C++, and Remote Development</p>
 </li>
 <li><p>In a new terminal window, execute</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="o">~/</span><span class="n">fintech</span><span class="o">/</span><span class="n">guide</span>
+<span class="n">source</span> <span class="n">venv</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">activate</span>
 <span class="n">code</span> <span class="o">.</span>
 </pre></div>
 </div>
-<p>Now, navigate to one of the Jupyter notebooks for the guide and open that file:</p>
+<p>You’ll need to make sure you’ve activated the virtual environment so that VSCode will automatically locate it.</p>
+<p>Now, navigate to one of the Jupyter notebooks for the guide and open that file: (open 1-Core Python/07-Functions.ipynb)</p>
 <p align="center">
       <img src="macos_media/functionNotebookOpened.png" width="600" alt=""></img>
 </p>
@@ -690,7 +694,7 @@ Click on the run icon to the left of the text box. If the cell does not execute,
 <p align="center">
       <img src="macos_media/selectKernel.png" width="600" alt=""></img>
 </p>
-Click on "Python Environments..." and then select the virtual environment previously created:
+Click on "Python Environments..." and then select the virtual environment previously created:  (This should be named "venv" and have the version of Python that was just installed.)
 <p align="center">
       <img src="macos_media/chooseVenv.png" width="600" alt=""></img>
 </p>
@@ -743,12 +747,11 @@ should look similar to -</p>
 </pre></div>
 </div>
 <p>To start VSCode for a specific folder from your desktop, we can create a minimal MacOS app:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mkdir</span> <span class="o">-</span><span class="n">p</span> <span class="o">~/</span><span class="n">Desktop</span><span class="o">/</span><span class="n">VSCodeGuide</span><span class="o">.</span><span class="n">app</span>
-<span class="n">cat</span> <span class="o">&gt;</span> <span class="o">~/</span><span class="n">Desktop</span><span class="o">/</span><span class="n">VSCodeGuide</span><span class="o">.</span><span class="n">app</span><span class="o">/</span><span class="n">VSCodeGuide</span> <span class="o">&lt;&lt;</span> <span class="n">EOF</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cat</span> <span class="o">&gt;</span> <span class="o">~/</span><span class="n">Desktop</span><span class="o">/</span><span class="n">VSCodeGuide</span> <span class="o">&lt;&lt;</span> <span class="n">EOF</span>
 <span class="c1">#!/bin/zsh</span>
 <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">local</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">code</span> <span class="o">~/</span><span class="n">fintech</span><span class="o">/</span><span class="n">guide</span>
 <span class="n">EOF</span>
-<span class="n">chmod</span> <span class="mi">755</span> <span class="o">~/</span><span class="n">Desktop</span><span class="o">/</span><span class="n">VSCodeGuide</span><span class="o">.</span><span class="n">app</span><span class="o">/</span><span class="n">VSCodeGuide</span>
+<span class="n">chmod</span> <span class="mi">755</span> <span class="o">~/</span><span class="n">Desktop</span><span class="o">/</span><span class="n">VSCodeGuide</span>
 </pre></div>
 </div>
 </section>
