@@ -61,7 +61,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = '1-Core Python/18-FileOperations';</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="22. Recursion" href="20-Recursion.html" />
+    <link rel="next" title="22. Software and Errors" href="19-Errors.html" />
     <link rel="prev" title="20. Files" href="17-Files.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -208,16 +208,17 @@
 <li class="toctree-l1"><a class="reference internal" href="16-Miscellaneous.html">19. Miscellaneous Topics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="17-Files.html">20. Files</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">21. File Operations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="20-Recursion.html">22. Recursion</a></li>
-<li class="toctree-l1"><a class="reference internal" href="21-Modules.html">23. Modules</a></li>
-<li class="toctree-l1"><a class="reference internal" href="22-Validation%2CExceptionsAndErrorHandling.html">24. Validation, Exceptions, and Error Handling</a></li>
-<li class="toctree-l1"><a class="reference internal" href="23-Testing.html">25. Testing</a></li>
-<li class="toctree-l1"><a class="reference internal" href="24-Debugging.html">26. Debugging</a></li>
-<li class="toctree-l1"><a class="reference internal" href="25-ClassesAndObjects.html">27. Classes and Objects</a></li>
-<li class="toctree-l1"><a class="reference internal" href="26-ClassesAndObjects-Inheritance.html">28. Classes: Inheritance</a></li>
-<li class="toctree-l1"><a class="reference internal" href="27-Comprehensions.html">29. Comprehensions</a></li>
-<li class="toctree-l1"><a class="reference internal" href="28-DateTime.html">30. Dates and Times</a></li>
-<li class="toctree-l1"><a class="reference internal" href="29-RegularExpressions.html">31. Finite Automata and Regular Expressions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="19-Errors.html">22. Software and Errors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="20-Recursion.html">23. Recursion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="21-Modules.html">24. Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="22-Validation%2CExceptionsAndErrorHandling.html">25. Validation, Exceptions, and Error Handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="23-Testing.html">26. Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="24-Debugging.html">27. Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="25-ClassesAndObjects.html">28. Classes and Objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="26-ClassesAndObjects-Inheritance.html">29. Classes: Inheritance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="27-Comprehensions.html">30. Comprehensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="28-DateTime.html">31. Dates and Times</a></li>
+<li class="toctree-l1"><a class="reference internal" href="29-RegularExpressions.html">32. Finite Automata and Regular Expressions</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced Python</span></p>
 <ul class="nav bd-sidenav">
@@ -576,7 +577,7 @@ isdir: test_binary.dat False
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>os.stat_result(st_mode=16877, st_ino=118616, st_dev=2064, st_nlink=6, st_uid=1000, st_gid=1000, st_size=4096, st_atime=1714875065, st_mtime=1714875065, st_ctime=1714875065)
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>os.stat_result(st_mode=16877, st_ino=2271486, st_dev=16777230, st_nlink=41, st_uid=503, st_gid=20, st_size=1312, st_atime=1714354953, st_mtime=1714354953, st_ctime=1714354953)
 </pre></div>
 </div>
 </div>
@@ -608,10 +609,10 @@ isdir: test_binary.dat False
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2024-05-05T02:11:05.833367+00:00
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2024-04-29T01:42:33.797208+00:00
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/tmp/ipykernel_2306/3581680587.py:2: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/f0/69wncpqd02s3j1r_z5sfddd00000gq/T/ipykernel_24914/3581680587.py:2: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
   accessed_dt = datetime.datetime.utcfromtimestamp(stat_obj.st_atime).replace(tzinfo=datetime.timezone.utc)
 </pre></div>
 </div>
@@ -630,6 +631,16 @@ isdir: test_binary.dat False
 </pre></div>
 </div>
 </div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">FileExistsError</span><span class="g g-Whitespace">                           </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">7</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">os</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="s1">&#39;newDir&#39;</span><span class="p">)</span>
+
+<span class="ne">FileExistsError</span>: [Errno 17] File exists: &#39;newDir&#39;
+</pre></div>
+</div>
+</div>
 </div>
 </section>
 <section id="list-directory-contents">
@@ -642,7 +653,7 @@ isdir: test_binary.dat False
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[]
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[&#39;newSubDir&#39;]
 </pre></div>
 </div>
 </div>
@@ -654,43 +665,45 @@ isdir: test_binary.dat False
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[&#39;25-ClassesAndObjects.ipynb&#39;,
- &#39;data&#39;,
- &#39;08-Strings.ipynb&#39;,
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[&#39;02-ProblemSolvingByProgramming.ipynb&#39;,
  &#39;09.b-FormattingStrings-fStrings.ipynb&#39;,
+ &#39;26-Comprehensions.ipynb&#39;,
  &#39;13-Iteration.ipynb&#39;,
- &#39;04-Boolean,Numbers,Operations.ipynb&#39;,
- &#39;20-Modules.ipynb&#39;,
- &#39;15-Sets.ipynb&#39;,
- &#39;03-Types,Values,Variables,Names.ipynb&#39;,
- &#39;09-FormattingStrings.ipynb&#39;,
- &#39;README.md&#39;,
- &#39;16-Miscellaneous.ipynb&#39;,
+ &#39;27-DateTime.ipynb&#39;,
  &#39;answers&#39;,
- &#39;newDir&#39;,
- &#39;08.a-Strings-OtherFunctions.ipynb&#39;,
- &#39;10-Lists.ipynb&#39;,
- &#39;21-Recursion.ipynb&#39;,
- &#39;28-DateTime.ipynb&#39;,
- &#39;18-FileOperations.ipynb&#39;,
- &#39;23-Testing.ipynb&#39;,
- &#39;29-RegularExpressions.ipynb&#39;,
- &#39;07-Functions.ipynb&#39;,
- &#39;12-RandomNumbers.ipynb&#39;,
- &#39;11-Tuples.ipynb&#39;,
- &#39;26-ClassesAndObjects-Inheritance.ipynb&#39;,
- &#39;22-Validation,ExceptionsAndErrorHandling.ipynb&#39;,
- &#39;27-Comprehensions.ipynb&#39;,
- &#39;14-Dictionaries.ipynb&#39;,
- &#39;resources&#39;,
- &#39;09.a-FormattingStrings-OldStyle.ipynb&#39;,
- &#39;01-Introduction.ipynb&#39;,
- &#39;06-Control.ipynb&#39;,
- &#39;02-ProblemSolvingByProgramming.ipynb&#39;,
+ &#39;25-ClassesAndObjects-Inheritance.ipynb&#39;,
  &#39;images&#39;,
- &#39;05-BasicInputAndOutput.ipynb&#39;,
+ &#39;19-Recursion.ipynb&#39;,
+ &#39;22-Testing.ipynb&#39;,
+ &#39;14-Dictionaries.ipynb&#39;,
+ &#39;09-FormattingStrings.ipynb&#39;,
+ &#39;resources&#39;,
  &#39;17-Files.ipynb&#39;,
- &#39;24-Debugging.ipynb&#39;]
+ &#39;07-Functions.ipynb&#39;,
+ &#39;10-Lists.ipynb&#39;,
+ &#39;21-Validation,ExceptionsAndErrorHandling.ipynb&#39;,
+ &#39;03-Types,Values,Variables,Names.ipynb&#39;,
+ &#39;08.a-Strings-OtherFunctions.ipynb&#39;,
+ &#39;newDir&#39;,
+ &#39;README.md&#39;,
+ &#39;24-ClassesAndObjects.ipynb&#39;,
+ &#39;04-Boolean,Numbers,Operations.ipynb&#39;,
+ &#39;12-RandomNumbers.ipynb&#39;,
+ &#39;06-Control.ipynb&#39;,
+ &#39;18-FileOperations.ipynb&#39;,
+ &#39;28-RegularExpressions.ipynb&#39;,
+ &#39;20-Modules.ipynb&#39;,
+ &#39;16-Miscellaneous.ipynb&#39;,
+ &#39;01-Introduction.ipynb&#39;,
+ &#39;11-Tuples.ipynb&#39;,
+ &#39;test.txt&#39;,
+ &#39;.ipynb_checkpoints&#39;,
+ &#39;23-Debugging.ipynb&#39;,
+ &#39;15-Sets.ipynb&#39;,
+ &#39;data&#39;,
+ &#39;05-BasicInputAndOutput.ipynb&#39;,
+ &#39;09.a-FormattingStrings-OldStyle.ipynb&#39;,
+ &#39;08-Strings.ipynb&#39;]
 </pre></div>
 </div>
 </div>
@@ -704,7 +717,14 @@ isdir: test_binary.dat False
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[&#39;newSubDir&#39;]
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">FileExistsError</span><span class="g g-Whitespace">                           </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">10</span><span class="p">],</span> <span class="n">line</span> <span class="mi">2</span>
+<span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="c1"># now, make a subdirectory in newDir</span>
+<span class="ne">----&gt; </span><span class="mi">2</span> <span class="n">os</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="s1">&#39;newDir/newSubDir&#39;</span><span class="p">)</span>
+<span class="g g-Whitespace">      </span><span class="mi">3</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="s1">&#39;newDir&#39;</span><span class="p">)</span>
+
+<span class="ne">FileExistsError</span>: [Errno 17] File exists: &#39;newDir/newSubDir&#39;
 </pre></div>
 </div>
 </div>
@@ -742,12 +762,12 @@ isdir: test_binary.dat False
 </div>
 <div class="cell_output docutils container">
 <div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
-<span class="ne">IsADirectoryError</span><span class="g g-Whitespace">                         </span>Traceback (most recent call last)
+<span class="ne">PermissionError</span><span class="g g-Whitespace">                           </span>Traceback (most recent call last)
 <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">13</span><span class="p">],</span> <span class="n">line</span> <span class="mi">2</span>
 <span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="c1"># this will cause an error as remove can&#39;t be used on directory</span>
 <span class="ne">----&gt; </span><span class="mi">2</span> <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="s1">&#39;newDir/newSubDir&#39;</span><span class="p">)</span>
 
-<span class="ne">IsADirectoryError</span>: [Errno 21] Is a directory: &#39;newDir/newSubDir&#39;
+<span class="ne">PermissionError</span>: [Errno 1] Operation not permitted: &#39;newDir/newSubDir&#39;
 </pre></div>
 </div>
 </div>
@@ -766,7 +786,7 @@ isdir: test_binary.dat False
 <span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="c1"># this will cause an error as the directory is not empty</span>
 <span class="ne">----&gt; </span><span class="mi">2</span> <span class="n">os</span><span class="o">.</span><span class="n">rmdir</span><span class="p">(</span><span class="s1">&#39;newDir/newSubDir&#39;</span><span class="p">)</span>
 
-<span class="ne">OSError</span>: [Errno 39] Directory not empty: &#39;newDir/newSubDir&#39;
+<span class="ne">OSError</span>: [Errno 66] Directory not empty: &#39;newDir/newSubDir&#39;
 </pre></div>
 </div>
 </div>
@@ -792,7 +812,7 @@ isdir: test_binary.dat False
 <span class="ne">----&gt; </span><span class="mi">4</span> <span class="n">os</span><span class="o">.</span><span class="n">rmdir</span><span class="p">(</span><span class="s1">&#39;newDir/newSubDir&#39;</span><span class="p">)</span>
 <span class="g g-Whitespace">      </span><span class="mi">5</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="s1">&#39;newDir/newSubDir&#39;</span><span class="p">)</span>
 
-<span class="ne">OSError</span>: [Errno 39] Directory not empty: &#39;newDir/newSubDir&#39;
+<span class="ne">OSError</span>: [Errno 66] Directory not empty: &#39;newDir/newSubDir&#39;
 </pre></div>
 </div>
 </div>
@@ -829,7 +849,7 @@ isdir: test_binary.dat False
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&#39;/home/jbs108/jupyternotebooks/1-Core Python&#39;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&#39;/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core Python&#39;
 </pre></div>
 </div>
 </div>
@@ -842,7 +862,7 @@ isdir: test_binary.dat False
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/home/jbs108/jupyternotebooks/1-Core Python
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core Python
 </pre></div>
 </div>
 </div>
@@ -859,7 +879,7 @@ isdir: test_binary.dat False
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&#39;/home/jbs108/jupyternotebooks/1-Core Python&#39;
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&#39;/Users/jbslanka/Documents/GitHub/jupyternotebooks/1-Core Python&#39;
 </pre></div>
 </div>
 </div>
@@ -938,11 +958,11 @@ Directory size: XXXX
       </div>
     </a>
     <a class="right-next"
-       href="20-Recursion.html"
+       href="19-Errors.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">22. </span>Recursion</p>
+        <p class="prev-next-title"><span class="section-number">22. </span>Software and Errors</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
