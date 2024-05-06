@@ -13,7 +13,7 @@ The MacOS command-line tools provide a number of utilities and compilers for sof
     for "terminal" if you do not already have an icon for this.
 
 2.  In the terminal window, type "xcode-select --install" and hit
-    "return".
+    "return". (Note: there are two dashes, not just one.)
 <p align="center">
 <img src="macos_media/image1.png" width="400" alt="xcode-select install ask"></img>
 </p>
@@ -99,7 +99,7 @@ This section explains cloning the gitlab repository that contains the book and t
     git config --global credential.helper store
     ```
 
-    If you receive the message "fatal: not in a git directory", execute `cd ~/fintech/guide`
+    If you receive the message "fatal: not in a git directory", execute `cd ~/fintech/guide` and then repeat the failed command.
 
 3. Create a Python virtual environment for the guide.  Using a specific environment for each project provides several advantages:
    - self-contained

@@ -164,14 +164,7 @@ jbs108@DESKTOP-1T48COB:~$
     sudo apt install build-essential -y
     ```
 
-12. Configure your git installation. Change the values appropriately
-    ```
-    git config --global user.name "Enter Your Name"
-    git config --global user.email "your_email_address@duke.edu"
-    git config --global credential.helper store
-    ```
-
-13. Clone this guide locally
+12. Clone this guide locally
     ```
     cd
     mkdir fintech
@@ -183,6 +176,14 @@ jbs108@DESKTOP-1T48COB:~$
     - several files exist to help build the static version of the book
     - the static version of the book is in the "public" directory
     - requirements.txt contains the dependencies to execute the notebooks locally as well as to generate the book.
+
+13. Configure your git installation. Change the values appropriately
+    ```
+    cd ~/fintech/guide
+    git config --global user.name "Enter Your Name"
+    git config --global user.email "your_email_address@duke.edu"
+    git config --global credential.helper store
+    ```
 
 14.  Next, we need to install the Python environment for the guide. Using a specific environment for each project provides several advantages:
         - self-contained
