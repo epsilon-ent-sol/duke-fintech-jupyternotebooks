@@ -12,7 +12,7 @@ The MacOS command-line tools provide a number of utilities and compilers for sof
 1.  Open a terminal shell window. Click on the Launchpad and then search
     for "terminal" if you do not already have an icon for this.
 
-2.  In the terminal window, type "xcode-select ---install" and hit
+2.  In the terminal window, type "xcode-select --install" and hit
     "return".
 <p align="center">
 <img src="macos_media/image1.png" width="400" alt="xcode-select install ask"></img>
