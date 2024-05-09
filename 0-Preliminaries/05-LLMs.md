@@ -24,7 +24,7 @@ In terms of immediate advice, providing relevant context is essential to using L
 
 Specify precise instructions for what you ask the LLM to produce.  This includes an overall instruction such as write, summarize, extract, etc.  These instructions should also include specific numbers if you are asking for a list of items.  You can specific tags or specific formats (e.g., [JSON](https://en.wikipedia.org/wiki/JSON)) for the output. You can also ask the LLM to provide a justification for its answer. Tell the LLM what to do, not what not to do - otherwise this can lead to confusion.
 
-## Sample Tasks for LLMS to Help You Learn to Code
+## Sample LLM Prompts to Help You Learn to Code
 The following are some possibilities on how you can start to use an LLM to learn how to program:
 * Provide 5 pieces of advice to give to a novice on how to learn to program
 * I'm trying to write a program to read stock data from a CSV file and compute the daily average returns, but I'm not sure how to get started. Please give me some hints and advice without telling me the solution.

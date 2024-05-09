@@ -7,9 +7,10 @@ Ultimately, learning really takes places when we apply knowledge in the context 
 At the end of each notebook, we will include several prompts that may be helpful for you to use as samples and a starting point for you to develop your own prompts. Within the Software Engineering course, we will discuss many ways to utilize these tools throughout the software development process.
 
 ## General Pitfalls of Large Language Models
-While, large language models (LLMs) can generate content that appears correct with a seemlingly confident tone, you do need to analyze the responses to verify that they are in fact, correct.  You may also wish to utilize a service such as [Perplexity](https://www.perplexity.ai/) that provide sources from which the responses were developed. Incorrect results in which an LLM appears to 
+While, large language models (LLMs) can generate content that appears correct with a seemingly confident tone, you do need to analyze the responses to verify that they are in fact, correct.  You may also wish to utilize a service such as [Perplexity](https://www.perplexity.ai/) that provide sources from which the responses were developed. Incorrect results in which an LLM appears to 
 
-As LLMs generate content based upon their training data, existing biases within those datasets may appear in the results.  Search "bias in word embeddings" as starting point to see how such biases can arise.
+As LLMs generate content based upon their training data, existing biases within those datasets may appear in the results.
+[Search "bias in word embeddings"](https://www.google.com/search?q=bias+in+word+embeddings) as a starting point to see how such biases can arise.
 
 Additionally, LLMs often struggle in common problems such as mathematics and logic.  Here, you need to make sure you are using the appropriate tool such as [Wolfram Alpha](https://www.wolframalpha.com/) for computational logic.
 
@@ -23,13 +24,13 @@ In terms of immediate advice, providing relevant context is essential to using L
 
 Specify precise instructions for what you ask the LLM to produce.  This includes an overall instruction such as write, summarize, extract, etc.  These instructions should also include specific numbers if you are asking for a list of items.  You can specific tags or specific formats (e.g., [JSON](https://en.wikipedia.org/wiki/JSON)) for the output. You can also ask the LLM to provide a justification for its answer. Tell the LLM what to do, not what not to do - otherwise this can lead to confusion.
 
-## Sample Tasks for LLMS to Help You Learn to Code
+## Sample LLM Prompts to Help You Learn to Code
 The following are some possibilities on how you can start to use an LLM to learn how to program:
 * Provide 5 pieces of advice to give to a novice on how to learn to program
 * I'm trying to write a program to read stock data from a CSV file and compute the daily average returns, but I'm not sure how to get started. Please give me some hints and advice without telling me the solution.
 * Explain the following code block: *add code*
 * You can also build upon the explanation approach to ask the LLM to use an analogy for a given circumstance:
-  Explain the following code block to me using an analogy as if I was a high school student: *add code* 
+  Explain the following code block to me using an analogy as if I were a high school student: *add code* 
 * Provide five use cases in the financial domain for using Python lists.
 * Why does the following code block not work when trying to do *x*? *add code*
-* While we have provided answers to the review questions, you can also put these questions into a LLM.
+* While we have provided answers to the review questions, you can also put these questions into an LLM.
