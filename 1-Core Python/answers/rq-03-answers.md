@@ -1,4 +1,4 @@
-## Core Python / Data: Types, Values, Variables, and Names
+# Core Python / Data: Types, Values, Variables, and Names
 
 1. *For each of the following literal values, what is the corresponding type?*
    <ol type="a">
