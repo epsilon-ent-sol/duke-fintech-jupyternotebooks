@@ -272,6 +272,7 @@
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-03-answers.html">Core Python / Data: Types, Values, Variables, and Names</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-04-answers.html">Core Python / Booleans, Numbers, and Operations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-05-answers.html">Core Python / Basic Input and Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-10-answers.html">Core Python / Lists</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-11-answers.html">Core Python / Tuples</a></li>
 </ul>
 
@@ -481,7 +482,10 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing">13.8. Comparing</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#converting">13.9. Converting</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nested-lists">13.10. Nested Lists</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">13.11. Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-llm-prompts">13.11. Suggested LLM Prompts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">13.12. Review Questions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#drill">13.13. Drill</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">13.14. Exercises</a></li>
 </ul>
             </nav>
         </div>
@@ -1139,21 +1143,65 @@ bottom middle: O
 <p>The <em>Iteration</em> notebook will demonstrate how to create this data structure.</p>
 <p>View list of lists on <a class="reference external" href="https://pythontutor.com/render.html#code=board%20%3D%20%5B%20%5B1,2,3,4,5%5D,%5B11,12,13,14,15%5D%5D%0Afor%20row%20in%20board%3A%0A%20%20%20%20print%28row%29%0A%20%20%20%20%0Afor%20row%20in%20range%28len%28board%29%29%3A%0A%20%20%20%20for%20col%20in%20range%28len%28board%5B0%5D%29%29%3A%0A%20%20%20%20%20%20%20%20print%28board%5Brow%5D%5Bcol%5D%29&amp;amp;cumulative=false&amp;amp;curInstr=0&amp;amp;heapPrimitives=nevernest&amp;amp;mode=display&amp;amp;origin=opt-frontend.js&amp;amp;py=3&amp;amp;rawInputLstJSON=%5B%5D&amp;amp;textReferences=false">PythonTutor.com</a></p>
 </section>
-<section id="exercises">
-<h2><span class="section-number">13.11. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
-<p>For exercises 1 - 7, use the following list.  Write code using Python functions and methods to answer the questions.
-<code class="docutils literal notranslate"><span class="pre">grades</span>&#160; <span class="pre">=</span> <span class="pre">[87.6,</span> <span class="pre">92.3,</span> <span class="pre">84.5,</span> <span class="pre">90.0,</span> <span class="pre">86.0,</span> <span class="pre">98.6]</span></code></p>
+<section id="suggested-llm-prompts">
+<h2><span class="section-number">13.11. </span>Suggested LLM Prompts<a class="headerlink" href="#suggested-llm-prompts" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Provide 10 use cases of Python lists for financially related tasks.</p></li>
+<li><p>Explain how indexing and slicing work in Python lists. Provide examples demonstrating
+how to access individual elements by index and how to extract sublists using slicing notation.
+Make sure to include explanations on zero-based indexing and the inclusive-exclusive nature of slicing.</p></li>
+<li><p>Discuss nested lists as a way to represent two-dimensional arrays in Python. Provide examples of
+creating and accessing elements in nested lists, as well as performing operations like matrix
+traversal and element manipulation. Include an example of creating an n by m matrix with iteration.</p></li>
+<li><p>Explain possible dangers using list multiplication when creating nested lists.</p></li>
+<li><p>Explore the concept of mutability in Python lists and its implications. Provide explanations
+on how modifying a list in place affects its identity versus creating a new list. Discuss
+the advantages and disadvantages onfmutable versus immutable data types and their usage.</p></li>
+</ul>
+</section>
+<section id="review-questions">
+<h2><span class="section-number">13.12. </span>Review Questions<a class="headerlink" href="#review-questions" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
+<li><p>What is a list in Python, and how does it differ from arrays in other programming languages?</p></li>
+<li><p>What is list slicing, and how is it performed in Python?</p></li>
+<li><p>How does list access operations compare to those from strings?</p></li>
+<li><p>What happens when you pass a list to the <code class="docutils literal notranslate"><span class="pre">append()</span></code> method? To the <code class="docutils literal notranslate"><span class="pre">extend()</span></code> method?</p></li>
+<li><p>How do you insert an item at a specific index in a list?</p></li>
+<li><p>Discuss the difference between the pop() and remove() methods in Python lists.</p></li>
+<li><p>How do you sort a list in Python, and what is the default sorting order?</p></li>
+<li><p>Compare the sort() method with the sorted() function in Python lists.</p></li>
+<li><p>Explain deep vs shallow copying including possible tradeoffs.</p></li>
+<li><p>What are the performance implications of removing an element from the middle of a list versus the end?</p></li>
+</ol>
+<p><a class="reference internal" href="answers/rq-10-answers.html"><span class="std std-doc">answers</span></a></p>
+</section>
+<section id="drill">
+<h2><span class="section-number">13.13. </span>Drill<a class="headerlink" href="#drill" title="Link to this heading">#</a></h2>
+<p>In a terminal window, open a python interpreter shell (i.e., execute <code class="docutils literal notranslate"><span class="pre">python3</span></code> or <code class="docutils literal notranslate"><span class="pre">python</span></code>).  Then perform the following operations:</p>
+<ol class="arabic">
+<li><p>Create a list called grades:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">grades</span>  <span class="o">=</span> <span class="p">[</span><span class="mf">87.6</span><span class="p">,</span> <span class="mf">92.3</span><span class="p">,</span> <span class="mf">84.5</span><span class="p">,</span> <span class="mf">90.0</span><span class="p">,</span> <span class="mf">86.0</span><span class="p">,</span> <span class="mf">98.6</span><span class="p">]</span>
+</pre></div>
+</div>
+</li>
 <li><p>How many elements are in the list?</p></li>
 <li><p>Provide two ways of getting the first element in the list.</p></li>
 <li><p>Provide two ways of getting the last element in the list</p></li>
 <li><p>Remove the first element from the list and return the value.</p></li>
-<li><p>Remove the last element from the list and return the value</p></li>
+<li><p>Remove the last element from the list and return the value.</p></li>
 <li><p>Concatenate this list to grades:  <code class="docutils literal notranslate"><span class="pre">[76.4,</span> <span class="pre">99.2,</span> <span class="pre">88.8]</span></code></p></li>
+<li><p>Remove the third to the last element from the list.</p></li>
 <li><p>Sort the list</p></li>
+</ol>
+</section>
+<section id="exercises">
+<h2><span class="section-number">13.14. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
 <li><p>Write a short program that reads in a sentence from a user.  Then create a list of words (punctuation can be included as part of the words) by separating the words/characters by whitespace.  Then reverse the list. Finally, combine the list into a single string with words separated by a colon and print the resulting string.</p></li>
 <li><p>Write a function, ascending, that returns true if each of the elements in list is greater than the previous element.</p></li>
 <li><p>Write a function, count_odds, that counts the number of odd numbers in a list.</p></li>
+<li><p>Write a function, iterate_lists, that iterates through two lists at the same time, print the content of an element from the first list, followed by printing
+an element from the second list.  If one list is longer than the others, then all of those elements should be printed.</p></li>
 </ol>
 </section>
 </section>
@@ -1235,7 +1283,10 @@ bottom middle: O
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing">13.8. Comparing</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#converting">13.9. Converting</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nested-lists">13.10. Nested Lists</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">13.11. Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-llm-prompts">13.11. Suggested LLM Prompts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">13.12. Review Questions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#drill">13.13. Drill</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">13.14. Exercises</a></li>
 </ul>
   </nav></div>
 
