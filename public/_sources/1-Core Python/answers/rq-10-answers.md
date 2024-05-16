@@ -10,7 +10,7 @@
    List slicing in Python is a way to create a new list by extracting a subset of elements from an existing list. 
    Slicing is performed using a colon `:` and optional start, stop, and step indices within square brackets `[]`.
 
-3. *How does list access operations compare to those from strings?*
+3. *How do list access operations compare to those from strings?*
 
    Virtually identical. The key difference is that strings are immutable and only contain characters.
 
@@ -32,7 +32,7 @@
 
 5. *How do you insert an item at a specific index in a list?*
 
-   Use the `insert(pos,element)` function on lists. Continuing the previous example - 
+   Use the `insert(pos, element)` function on lists. Continuing the previous example - 
    ```python
    >>> x.insert(1,"Blue Devils")
    >>> x
@@ -73,7 +73,7 @@
 7. *How do you sort a list in Python, and what is the default sorting order?*
 
    Python provides two ways to sort lists:
-   1. Using the `sort()` method: This method sorts the original list in-place, meaning it modifies the order of the elements within the same list.
+   1. Using the `sort()` method: This method sorts the original list in place, meaning it modifies the order of the elements within the same list.
    2. Using the `sorted()` function: This function creates a new sorted list based on the original list.  The original list remains unchanged.
 
    Both sort() and sorted() methods sort elements by their natural ordering by default. This means:
