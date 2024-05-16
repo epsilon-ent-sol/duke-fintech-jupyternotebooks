@@ -58,6 +58,8 @@
     <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '1-Core Python/06-Control';</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -272,6 +274,7 @@
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-03-answers.html">Core Python / Data: Types, Values, Variables, and Names</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-04-answers.html">Core Python / Booleans, Numbers, and Operations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-05-answers.html">Core Python / Basic Input and Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-06-answers.html">Core Python / Control Statements</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-10-answers.html">Core Python / Lists</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-11-answers.html">Core Python / Tuples</a></li>
 </ul>
@@ -484,7 +487,9 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#footnote">6.8. Footnote</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variables-revisited">6.9. Variables Revisited</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#float-equality">6.10. Float Equality</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">6.11. Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-llm-prompts">6.11. Suggested LLM Prompts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">6.12. Review Questions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">6.13. Exercises</a></li>
 </ul>
             </nav>
         </div>
@@ -855,7 +860,7 @@ You will need to wait until you are 16.
 <p>Python offers three Boolean (logical) operators.</p>
 <section id="and">
 <h3><span class="section-number">6.6.1. </span>And<a class="headerlink" href="#and" title="Link to this heading">#</a></h3>
-<p>The <code class="docutils literal notranslate"><span class="pre">and</span></code> operator joins two conditional expressions and ensures that both are <code class="docutils literal notranslate"><span class="pre">True</span></code> for the “true block” to execute. If either of the conditions is <code class="docutils literal notranslate"><span class="pre">False</span></code>, then the entire <code class="docutils literal notranslate"><span class="pre">and</span></code> expression evaluates to <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">and</span></code> operator joins two conditional expressions and ensures that both are <code class="docutils literal notranslate"><span class="pre">True</span></code> for the “true block” to execute. If either of the conditions is <code class="docutils literal notranslate"><span class="pre">False</span></code>, then the entire <code class="docutils literal notranslate"><span class="pre">and</span></code> expression evaluates to <code class="docutils literal notranslate"><span class="pre">False</span></code>. Note that for “true”, the actual value returned is the last “true” value.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">age</span> <span class="o">=</span> <span class="mi">21</span>
@@ -877,7 +882,7 @@ You will need to wait until you are 16.
 </section>
 <section id="or">
 <h3><span class="section-number">6.6.2. </span>Or<a class="headerlink" href="#or" title="Link to this heading">#</a></h3>
-<p>The <code class="docutils literal notranslate"><span class="pre">or</span></code> operator also joins two conditional expressions. If at least one of the expressions evaluates to <code class="docutils literal notranslate"><span class="pre">True</span></code>, then it evaluates to <code class="docutils literal notranslate"><span class="pre">True</span></code>. Only if both expressions are <code class="docutils literal notranslate"><span class="pre">False</span></code> will the expression evaluate to <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">or</span></code> operator also joins two conditional expressions. If at least one of the expressions evaluates to <code class="docutils literal notranslate"><span class="pre">True</span></code>, then it evaluates to <code class="docutils literal notranslate"><span class="pre">True</span></code>. Only if both expressions are <code class="docutils literal notranslate"><span class="pre">False</span></code> will the expression evaluate to <code class="docutils literal notranslate"><span class="pre">False</span></code>.  Note that for “true”, the actual value returned is the first “true” value.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">outlook</span> <span class="o">=</span> <span class="s2">&quot;overcast&quot;</span>
@@ -1080,16 +1085,47 @@ a = 45 * 10
 </div>
 </div>
 </div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1">## Suggested LLM Prompts</span>
+</section>
+<section id="suggested-llm-prompts">
+<h2><span class="section-number">6.11. </span>Suggested LLM Prompts<a class="headerlink" href="#suggested-llm-prompts" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Explain the purpose and syntax of if statements in Python, providing examples of different
+scenarios where they can be used, such as decision-making, flow control, and conditional
+execution of code blocks. Use a financial example.</p></li>
+<li><p>Discuss the concept of relational operators in Python (e.g., ==, !=, &gt;, &lt;, &gt;=, &lt;=) and their
+role in evaluating boolean expressions within if statements. Include examples demonstrating
+their usage and how they can be combined using logical operators (and, or, not).</p></li>
+<li><p>Create a financial scenario where nested if statements are necessary, and walk through the process
+of writing and understanding nested if-elif-else structures. Discuss best practices for managing
+complexity and readability when dealing with deeply nested conditions.</p></li>
+<li><p>Present a real-world coding challenge or problem in finance that requires the use of if statements,
+relational operators, and potentially elif and else clauses. Guide the programmer through the
+process of analyzing the problem, identifying the necessary conditions, and implementing an
+appropriate solution using the concepts covered in the previous prompts.</p></li>
+<li><p>Explore the concept of short-circuiting in Python’s logical operators (and, or) and how this
+behavior can be leveraged to write more efficient and concise conditional expressions.</p></li>
+</ul>
+</section>
+<section id="review-questions">
+<h2><span class="section-number">6.12. </span>Review Questions<a class="headerlink" href="#review-questions" title="Link to this heading">#</a></h2>
+<ol class="arabic">
+<li><p>What is the type and value of x?</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">b</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">b</span> <span class="ow">or</span> <span class="n">a</span>
 </pre></div>
 </div>
-</div>
-</div>
+</li>
+<li><p>Why is the order of <code class="docutils literal notranslate"><span class="pre">if</span></code> and <code class="docutils literal notranslate"><span class="pre">elif</span></code> clauses important?</p></li>
+<li><p>Explain short-circuit evaluation for <code class="docutils literal notranslate"><span class="pre">and</span></code> and <code class="docutils literal notranslate"><span class="pre">or</span></code> clauses.</p></li>
+<li><p>How are code blocks identified in Python?</p></li>
+<li><p>What is the difference between <code class="docutils literal notranslate"><span class="pre">if/elif</span></code> statement(s) and a series of <code class="docutils literal notranslate"><span class="pre">if</span></code> statements?</p></li>
+<li><p>Why is testing for equality with float numbers problematic?  How do we work around such situations?</p></li>
+</ol>
+<p><a class="reference internal" href="answers/rq-06-answers.html"><span class="std std-doc">answers</span></a></p>
 </section>
 <section id="exercises">
-<h2><span class="section-number">6.11. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">6.13. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
 <li><p>Paycheck<br>
 Write a program that computes a simple weekly paycheck for an individual. Prompt the user to enter the number of hours worked and the pay rate. If an individual works over 40 hours, then the individual is paid at 1.5 times the hourly rate for the hours worked over 40. Print the initial total. Of course, the government taxes the individualʼs pay. Assume the tax rate is 20%. Print the amount withheld for taxes. Then print the net amount to be paid to the individual.</p></li>
@@ -1100,7 +1136,60 @@ Write a program that allows the user to enter two successive closing prices for 
 If the gain was negative, print the message “The stock price decreased by” and the percentage decrease.
 Otherwise, print “No change to the stock price.”</p></li>
 </ol>
-<ol class="arabic simple" start="3">
+<ol class="arabic" start="3">
+<li><p>Body Mass Index(BMI) Caclulator<br>
+<a class="reference external" href="https://en.wikipedia.org/wiki/Body_mass_index">BMI</a> is a crude measurement calculated from
+the weight and height of a person. The medical field uses the value as a potential risk factor
+for several health issues as its quickly obtainable. For this exercise, you will prompt the
+user for the necessary values, calculate the BMI, and display the BMI with its associated category.</p>
+<p><span class="math notranslate nohighlight">\( BMI = \frac{mass}{height^2}  \)</span>
+where the mass is specified in kilograms and the height in meters.</p>
+<table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Category</p></th>
+<th class="head"><p>BMI</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>underweight</p></td>
+<td><p>&lt; 18.5</p></td>
+</tr>
+<tr class="row-odd"><td><p>normal weight</p></td>
+<td><p>18.5 - 24.9</p></td>
+</tr>
+<tr class="row-even"><td><p>overweight</p></td>
+<td><p>25.0 - 29.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>obese</p></td>
+<td><p>&gt;= 30.0</p></td>
+</tr>
+</tbody>
+</table>
+<p>First, prompt the user the if they want to use imperial or metric units:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Enter</span> <span class="n">values</span> <span class="ow">in</span> <span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="n">mperial</span> <span class="ow">or</span> <span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="n">etric</span> <span class="n">units</span><span class="p">:</span> 
+</pre></div>
+</div>
+<p>The user will need to enter ‘i’ or ‘m’. If the user does not enter an appropriate value, use the built-in function, <code class="docutils literal notranslate"><span class="pre">exit()</span></code> to immediately stop the program.
+Use <code class="docutils literal notranslate"><span class="pre">1</span></code> as an argument value to the function. (While it will be discussed later, return values from programs/processes are used to tell the calling program or
+environment whether or not an error has occured. 0 signifies success, a non-zero integer values indicate some sort of an error.)</p>
+<p>Next if they select imperial, use these prompts:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Enter the individual&#39;s weight in pounds:
+Enter the individual&#39;s height in inches:
+</pre></div>
+</div>
+<p>For metric, use these prompts</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Enter the individual&#39;s weight in kilograms:
+Enter the individual&#39;s height in meters:
+</pre></div>
+</div>
+<p>Calculate the BMI. To convert from poounds to kilograms, multiply by 0.453592. To convert from inches to meters, multiply by 0.0254.
+Display the BMI with the associated category in parenthesis. Do not trim or round the values.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>22.91 (normal weight)
+</pre></div>
+</div>
+</li>
+</ol>
+<ol class="arabic simple" start="4">
 <li><p>Failed short-circuit evaluation?<br>
 In the following code block, why does it appear that the rules for the short-circuit evaluation are not followed? And the result is <code class="docutils literal notranslate"><span class="pre">True</span></code>?</p></li>
 </ol>
@@ -1204,7 +1293,9 @@ True
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#footnote">6.8. Footnote</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variables-revisited">6.9. Variables Revisited</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#float-equality">6.10. Float Equality</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">6.11. Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-llm-prompts">6.11. Suggested LLM Prompts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">6.12. Review Questions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">6.13. Exercises</a></li>
 </ul>
   </nav></div>
 
