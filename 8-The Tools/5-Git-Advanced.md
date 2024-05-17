@@ -4,9 +4,7 @@
 >
 > --- Terry Pratchett
 
-Two of Git's advanced features let us to do much more than just track our work.
-\gref{Branches}{git_branch} let us work on multiple things simultaneously in a single repository;
-\gref{pull requests}{pull_request} (PRs) let us submit our work for review,
+Two of Git's advanced features let us to do much more than just track our work. Branches let us work on multiple things simultaneously in a single repository; pull requests) let us submit our work for review,
 get feedback,
 and make updates.
 Used together,
@@ -39,13 +37,11 @@ zipf/
     └── moby_dick.csv
 ```
 
-\newpage
-
 All of these files should also be tracked in your version history.
 We'll use them and some additional analyses to explore Zipf's Law
 using Git's advanced features.
 
-## What's a Branch? {#git-advanced-branch-what}
+## What's a Branch?
 
 So far we have only used a sequential timeline with Git:
 each change builds on the one before,
@@ -53,12 +49,12 @@ and *only* on the one before.
 However,
 there are times when we want to try things out
 without disrupting our main work.
-To do this, we can use \gref{branches}{git_branch} to work on separate tasks in parallel.\index{branch (in Git)}\index{Git!branch}
+To do this, we can use branches to work on separate tasks in parallel.
 Each branch is a parallel timeline;
 changes made on the branch only affect that branch
 unless and until we explicitly combine them with work done in another branch.
 
-We can see what branches exist in a repository using this command:\index{Git commands!branch}
+We can see what branches exist in a repository using this command:
 
 ```bash
 $ git branch
@@ -69,12 +65,12 @@ $ git branch
 ```
 
 When we initialize a repository,
-Git automatically creates a branch called `master`.\index{Git!master branch}
+Git automatically creates a branch called `master`.
 It is often considered the "official" version of the repository.
 The asterisk `*` indicates that it is currently active,
 i.e.,
 that all changes we make will take place in this branch by default.
-(The active branch is like the \gref{current working directory}{current_working_directory} in the shell.)
+(The active branch is like the current working directory in the shell.)
 
 > **Default Branches**
 > 
@@ -148,7 +144,7 @@ we will do our work in a separate branch.
 Once we have successfully added curve fitting to `plotcounts.py`,
 we can decide if we want to merge our changes back into the `master` branch.
 
-## Creating a Branch {#git-advanced-branch-how}
+## Creating a Branch
 
 To create a new branch called `fit`,
 we run:
@@ -184,8 +180,8 @@ On branch master
 nothing to commit, working directory clean
 ```
 
-To switch to our new branch we can use the `checkout` command\index{Git commands!checkout}
-that we first saw in Chapter \@ref(git-cmdline):
+To switch to our new branch we can use the `checkout` command
+that we first saw in previous chapter:
 
 ```bash
 $ git checkout fit
@@ -209,7 +205,7 @@ Commands like `ls` and `git log` therefore show that the files and history haven
 
 > **Where Are Branches Saved?**
 >
-> Git saves every version of every file in the `.git` directory\index{Git!.git directory}
+> Git saves every version of every file in the `.git` directory
 > that it creates in the project's root directory.
 > When we switch from one branch to another,
 > it replaces the files we see with
@@ -217,7 +213,7 @@ Commands like `ls` and `git log` therefore show that the files and history haven
 > It also rearranges directories as needed
 > so that those files are in the right places.
 
-## What Curve Should We Fit? {#git-advanced-theory}
+## What Curve Should We Fit?
 
 Before we make any changes to our new branch,
 we need to figure out how to fit a line to the word count data.
@@ -228,72 +224,62 @@ Zipf's Law says:
 > the third most common appears a third as often, and so on.
 
 In other words
-the frequency of a word \(f\) is proportional to its inverse rank \(r\):
+the frequency of a word $f$ is proportional to its inverse rank \(r\): $ \frac{1}{r^\alpha} $
 
-\[
-f \propto \frac{1}{r^\alpha}
-\]
-
-with a value of \(\alpha\) close to one.
-The reason \(\alpha\) must be close to one for Zipf's Law to hold
+with a value of $\alpha$ close to one.
+The reason $\alpha$ must be close to one for Zipf's Law to hold
 becomes clear if we include it in a modified version of the earlier definition:
 
-> The most frequent word will occur approximately \(2^\alpha\) times
+> The most frequent word will occur approximately $2^\alpha$ times
 > as often as the second most frequent word,
-> \(3^\alpha\) times as often as the third most frequent word, and so on.
+> $3^\alpha$ times as often as the third most frequent word, and so on.
 
-This mathematical expression for Zipf's Law is an example of a \gref{power law}{power_law}.\index{power law}
-In general, when two variables \(x\) and \(y\)
-are related through a power law, so that \[
-y = ax^b
-\]
+This mathematical expression for Zipf's Law is an example of a power law.
+
+In general, when two variables $x$ and $y$
+are related through a power law, so that $y = ax^b$
+
 taking logarithms of both sides yields a linear relationship:
-
-\[
-\log(y) = \log(a) + b\log(x)
-\]
+$log(y) = \log(a) + b\log(x)$
 
 Hence,
 plotting the variables on a log-log scale reveals this linear relationship.
 If Zipf's Law holds,
 we should have
 
-\[
+$
 r = cf^{\frac{-1}{\alpha}}
-\]
+$
 
-where \(c\) is a constant of proportionality.
+where $c$ is a constant of proportionality.
 The linear relationship between the log word frequency and
 log rank is then
 
-\[
+$
 \log(r) = \log(c) - \frac{1}{\alpha}\log(f)
-\]
+$
 
 This suggests that the points on our log-log plot should fall on a straight line
-with a slope of \(- \tfrac{1}{\alpha}\)
-and intercept \(\log(c)\).
-To fit a line to our word count data we therefore need to estimate the value of \(\alpha\);
-we'll see later that \(c\) is completely defined.
+with a slope of $- \tfrac{1}{\alpha}$
+and intercept $\log(c)$.
+To fit a line to our word count data we therefore need to estimate the value of $\alpha$;
+we'll see later that $c$ is completely defined.
 
-In order to determine the best method for estimating \(\alpha\), we turn to @More2016,
-which suggests using a method called \gref{maximum likelihood estimation}{maximum_likelihood_estimation}.\index{maximum likelihood estimation}
+In order to determine the best method for estimating $\alpha$, we turn to @More2016 [TODO - FIX REFERENCE],
+which suggests using a method called {maximum likelihood estimation.
 The likelihood function is the probability of our observed data
 as a function of the parameters in the statistical model that we assume generated it.
 We estimate the parameters in the model by choosing them to maximize this likelihood;
 computationally,
 it is often easier to minimize the negative log likelihood function.
-@More2016 define the likelihood using a parameter \(\beta\),
-which is related to the \(\alpha\) parameter in our definition of Zipf's Law
-through \(\alpha = \tfrac{1}{\beta-1}\).
+@More2016 [TODO - FIX REFERENCE], define the likelihood using a parameter $\beta$,
+which is related to the $\alpha$ parameter in our definition of Zipf's Law
+through $\alpha = \tfrac{1}{\beta-1}$.
 Under their model,
 the value of $c$ is the total number of unique words,
 or equivalently the largest value of the rank.
 
-\newpage
-
-Expressed as a Python function,
-the negative log likelihood function is:
+Expressed as a Python function, the negative log likelihood function is:
 
 ```python
 import numpy as np
@@ -306,11 +292,11 @@ def nlog_likelihood(beta, counts):
     return likelihood
 ```
 
-Obtaining an estimate of \(\beta\) (and thus \(\alpha\))
+Obtaining an estimate of $\beta$ (and thus $\alpha$
 then becomes a numerical optimization problem,
-for which we can use the [`scipy.optimize`][scipy-optimize] library.
-Again following @More2016,
-we use Brent's Method with \(1 < \beta \leq 4\).
+for which we can use the [`scipy.optimize`][scipy-optimize] library. [TODO Fix REFERNCE]
+Again following @More2016 [TODO - Fix reference],
+we use Brent's Method with $1 < \beta \leq 4$.
 
 ```python
 from scipy.optimize import minimize_scalar
@@ -353,13 +339,13 @@ def plot_fit(curve_xmin, curve_xmax, max_rank, alpha, ax):
     ax.loglog(xvals, yvals, color='grey')
 ```
 
-where the maximum word frequency rank corresponds to \(c\),
-and \(-1 / \alpha\) the exponent in the power law.
-We have followed the [`numpydoc`][numpydoc] format for the detailed docstring
+where the maximum word frequency rank corresponds to $c$,
+and $-1 / \alpha$ the exponent in the power law.
+We have followed the [`numpydoc`][numpydoc] [TODO - fix references] format for the detailed docstring
 in `plot_fit`---see Appendix \@ref(documentation) for more information
-about docstring formats.
+about docstring formats.  [TODO - replace with link to google style guide from functions]
 
-## Verifying Zipf's Law {#git-advanced-zipf-verify}
+## Verifying Zipf's Law
 
 Now that we can fit a curve to our word count plots,
 we can update `plotcounts.py` so the entire script reads as follows:
@@ -458,7 +444,7 @@ if __name__ == '__main__':
     main(args)
 ```
 
-We can then run the script to obtain the \(\alpha\) value for *Dracula*
+We can then run the script to obtain the $\alpha$ value for *Dracula*
 and a new plot with a line fitted.
 
 ```bash
@@ -471,9 +457,9 @@ alpha: 1.0866646252515038
 ```
 
 So according to our fit,
-the most frequent word will occur approximately \(2^{1.1}=2.1\) times
+the most frequent word will occur approximately $2^{1.1}=2.1$ times
 as often as the second most frequent word,
-\(3^{1.1}=3.3\) times as often as the third most frequent word, and so on.
+$3^{1.1}=3.3$ times as often as the third most frequent word, and so on.
 Figure \@ref(fig:git-advanced-dracula-fit) shows the plot.
 
 ```{r git-advanced-dracula-fit, echo=FALSE, fig.cap="Word frequency distribution for Dracula."}
@@ -553,7 +539,7 @@ If we make another change and commit it,
 that change will also go into the `fit` branch.
 For instance,
 we could add some additional information to one of our docstrings
-to make it clear what equations were used in estimating \(\alpha\).
+to make it clear what equations were used in estimating $\alpha$.
 
 ```python
 def get_power_law_params(word_counts):
@@ -707,17 +693,17 @@ differ
 > create the plot,
 > and switch back in complete safety.
 
-## Merging {#git-advanced-merge}
+## Merging
 
 We could proceed in three ways at this point:
 
 1.  Add our changes to `plotcounts.py` once again in the `master` branch.
 2.  Stop working in `master` and start using the `fit` branch for future development.
-3.  \gref{Merge}{git_merge} the `fit` and `master` branches.
+3.  Merge the `fit` and `master` branches.
 
 The first option is tedious and error-prone;
 the second will lead to a bewildering proliferation of branches,
-but the third option is simple, fast, and reliable.\index{Git commands!merge}\index{merge (in Git)}
+but the third option is simple, fast, and reliable.
 To start,
 let's make sure we're in the `master` branch:
 
@@ -785,14 +771,14 @@ Deleted branch fit (was 1577404).
 >
 > We have been creating, merging, and deleting branches on the command line,
 > but we can do all of these things using [GitKraken][gitkraken],
-> [the RStudio IDE][rstudio-ide],
+> [the RStudio IDE][rstudio-ide],   [TODO: fix references]
 > and other GUIs.
 > The operations stay the same;
 > all that changes is how we tell the computer what we want to do.
 
-## Handling Conflicts {#git-advanced-conflict}
+## Handling Conflicts
 
-A \gref{conflict}{git_conflict} occurs\index{Git!conflict}\index{conflict!in Git}
+A conflict occurs
 when a line has been changed in different ways in two separate branches
 or when a file has been deleted in one branch but edited in the other.
 Merging `fit` into `master` went smoothly
@@ -968,11 +954,12 @@ while the lines from there to `>>>>>>> docs` show what was in `docs`.
 If there were several conflicting regions in the same file,
 Git would mark each one this way.
 
-We have to decide what to do next:\index{Git!resolve conflict}\index{resolve conflict (in Git)}
-keep the `master` changes,
-keep those from `docs`,
-edit this part of the file to combine them,
-or write something new.
+We have to decide what to do next: 
+- keep the `master` changes,
+- keep those from `docs`,
+- edit this part of the file to combine them,
+- or write something new.
+
 Whatever we do,
 we must remove the `>>>`, `===`, and `<<<` markers.
 Let's combine the two sets of changes
@@ -1058,13 +1045,11 @@ once the documentation is updated.
 > to keep your version on GitHub up to date
 > with your local version.
 
-## A Branch-Based Workflow {#git-advanced-workflow}
+## A Branch-Based Workflow
 
 What is the best way to incorporate branching into our regular coding practice?
 If we are working on our own computer,
 this workflow will help us keep track of what we are doing:
-
-\newpage
 
 1.  `git checkout master` to make sure we are in the `master` branch.
 
@@ -1097,8 +1082,7 @@ this workflow will help us keep track of what we are doing:
     We should not have any conflicts,
     and all of our tests should pass.
 
-Most experienced developers use this
-\gref{branch-per-feature workflow}{branch_per_feature_workflow},\index{branch-per-feature workflow (in Git)}\index{Git!branch-per-feature workflow}
+Most experienced developers use this branch-per-feature workflow, 
 but what exactly is a "feature"?
 These rules make sense for small projects:
 
@@ -1130,7 +1114,7 @@ where dozens of people might be committing,
 even the smallest and most innocuous change needs to be in its own branch
 so that it can be reviewed (which we discuss below).
 
-## Using Other People's Work {#git-advanced-fork}
+## Using Other People's Work
 
 So far we have used Git to manage individual work,
 but it really comes into its own when we are working with other people.
@@ -1140,7 +1124,7 @@ We can do this in two ways:
 
 2.  Everyone can read from the project's main repository,
     but only a few people can commit changes to it.
-    The project's other contributors \gref{fork}{git_fork} the main repository\index{Git!fork a repository}\index{fork (in Git)}
+    The project's other contributors fork the main repository
     to create one that they own,
     do their work in that,
     and then submit their changes to the main repository.
@@ -1151,8 +1135,9 @@ but if the project is larger,
 or if contributors are worried that they might make a mess in the `master` branch,
 the second approach is safer.
 
+[TODO - Fix the references below]
 Git itself doesn't have any notion of a "main repository",
-but \gref{forges}{forge} like [GitHub][github],
+but forges like [GitHub][github],
 [GitLab][gitlab],
 and [BitBucket][bitbucket] all encourage people
 to use Git in ways that effectively create one.
@@ -1179,14 +1164,12 @@ they see that it contains all of the changes Amira made.
 knitr::include_graphics("figures/git-advanced/after-fork.png")
 ```
 
-A copy of a repository is called a \gref{clone}{git_clone}.\index{Git!clone a repository}\index{clone (in Git)}
+A copy of a repository is called a clone.
 In order to start working on the project,
 Sami needs a clone of *their* repository (not Amira's) on their own computer.
 We will modify Sami's prompt to include their desktop user ID (`sami`)
 and working directory (initially `~`)
 to make it easier to follow what's happening:\index{Git commands!clone}
-
-\newpage
 
 ```bash
 sami:~ $ git clone https://github.com/sami-virtanen/zipf.git
@@ -1228,7 +1211,7 @@ a0b88e5 Added repository overview
 232b564 Initial commit of README file
 ```
 
-Sami also sees that Git has automatically created a \gref{remote}{git_remote} for their repository\index{Git!remote}\index{remote (in Git)}
+Sami also sees that Git has automatically created a remote for their repository
 that points back at their repository on GitHub:
 
 ```bash
@@ -1257,7 +1240,7 @@ upstream    https://github.com/amira-khan/zipf.git (push)
 ```
 
 Sami has called their new remote `upstream` because it points at the repository
-from which theirs is derived.\index{Git!upstream repository}\index{upstream repository (in Git)}
+from which theirs is derived.
 They could use any name,
 but `upstream` is a nearly universal convention.
 
@@ -1340,7 +1323,7 @@ we have to specify both a remote and a branch:
 in this case,
 `upstream` and `master`.
 
-## Pull Requests {#git-advanced-pull-requests}
+## Pull Requests
 
 Sami can now get Amira's work,
 but how can Amira get Sami's?
@@ -1349,9 +1332,9 @@ and periodically pull in Sami's changes,
 but that would lead to chaos,
 since we could never be sure that everyone's work was in any one place at the same time.
 Instead,
-almost everyone uses \gref{pull requests}{pull_request}.\index{pull request (in Git)}\index{Git!pull request}
+almost everyone uses pull requests.
 They aren't part of Git itself,
-but are supported by all major online \gref{forges}{forge}.
+but are supported by all major online forges.
 
 A pull request is essentially a note saying,
 "Someone would like to merge branch A of repository B into branch X of repository Y."
@@ -1463,8 +1446,6 @@ Sami can see a summary of the changes that will be in the pull request
 knitr::include_graphics("figures/git-advanced/open-pull-request-detail.png")
 ```
 
-\newpage
-
 The top (title) box is autofilled with the previous commit message,
 so Sami adds an extended explanation to provide additional context
 before clicking on "Create Pull Request"
@@ -1570,8 +1551,6 @@ knitr::include_graphics("figures/git-advanced/pr-successful-merge.png")
 To get those changes from GitHub to her desktop repository,
 Amira uses `git pull`:
 
-\newpage
-
 ```bash
 amira:~/zipf $ git pull origin master
 ```
@@ -1630,7 +1609,7 @@ To https://github.com/sami-virtanen/zipf.git
 
 All four repositories are now synchronized.
 
-## Handling Conflicts in Pull Requests {#git-advanced-pr-conflict}
+## Handling Conflicts in Pull Requests
 
 Finally,
 suppose that Amira and Sami have decided to collaborate more extensively on this project.
@@ -1639,7 +1618,7 @@ Now Sami can make contributions directly to the repository,
 rather than via a pull request from a forked repository.
 
 Sami makes a change to `README.md` in the `master` branch on GitHub.
-Meanwhile, Amira is making a conflicting change to the same file in a different branch.\index{Git!pull request!conflict}
+Meanwhile, Amira is making a conflicting change to the same file in a different branch.
 When Amira creates her pull request,
 GitHub will detect the conflict and report that the PR cannot be merged automatically
 (Figure \@ref(fig:git-advanced-pr-conflict)).
@@ -1679,7 +1658,7 @@ If two or more people are constantly making incompatible changes to the same fil
 they should discuss who's supposed to be doing what,
 or rearrange the project's contents so that they aren't stepping on each other's toes.
 
-## Summary {#git-advanced-summary}
+## Summary
 
 Branches and pull requests seem complicated at first,
 but they quickly become second nature.
@@ -1691,19 +1670,19 @@ As we discuss in Section \@ref(style-review),
 doing reviews doesn't just prevent errors from creeping in:
 it is also an effective way to spread understanding and skills.
 
-## Exercises {#git-advanced-exercises}
+## Exercises
 
-### Explaining options {#git-advanced-ex-explain-options}
+### Explaining options
 
 1.  What do the `--oneline` and `-n` options for `git log` do?
 2.  What other options does `git log` have that you would find useful?
 
-### Modifying prompt {#git-advanced-ex-modify-prompt}
+### Modifying prompt
 
 Modify your shell prompt so that it shows the branch you are on
 when you are in a repository.
 
-### Ignoring files {#git-advanced-ex-ignoring-files}
+### Ignoring files
 
 GitHub maintains [a collection of `.gitignore` files][github-gitignore]
 for projects of various kinds.
@@ -1711,7 +1690,7 @@ Look at the sample `.gitignore` file for Python:
 how many of the ignored files do you recognize?
 Where could you look for more information about them?
 
-### Creating the same file twice {#git-advanced-ex-create-twice}
+### Creating the same file twice
 
 Create a branch called `same`.
 In it, create a file called `same.txt` that contains your name and the date.
@@ -1726,7 +1705,7 @@ then create the same file with exactly the same contents.
 2.  What will `git merge same master` do?
     (Try to answer the question *before* running the command.)
 
-### Deleting a branch without merging {#git-advanced-ex-delete-unmerged}
+### Deleting a branch without merging
 
 Create a branch called `experiment`.
 In it, create a file called `experiment.txt` that contains your name and the date,
@@ -1740,7 +1719,7 @@ then switch back to `master`.
 
 3.  What do you think will happen if you try to delete the branch you are currently on using this flag?
 
-### Tracing changes {#git-advanced-ex-trace-changes}
+### Tracing changes
 
 Chartreuse and Fuchsia are collaborating on a project.
 Describe what is in each of the four repositories involved after each of the steps below.
@@ -1766,10 +1745,11 @@ Describe what is in each of the four repositories involved after each of the ste
 8.  Chartreuse merges Fuchsia's pull request.
 9.  Chartreuse runs `git pull origin master` on the desktop.
 
-## Key Points {#git-advanced-keypoints}
+## Key Points 
 
 ```{r, child="keypoints/git-advanced.md"}
 ```
+[TODO - copy in keypoints]
 
 ## Acknowledgments and License
 This section has largely been taken from

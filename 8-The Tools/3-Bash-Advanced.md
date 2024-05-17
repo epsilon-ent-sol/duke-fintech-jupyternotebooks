@@ -131,7 +131,7 @@ $ bash book_summary.sh | wc -l
 
 What if we want our script to print the name of the book's author?
 The command `grep` ([man page](https://www.linux.org/docs/man1/grep.html)) finds and prints lines that match a pattern.
-We'll learn more about `grep` in the section [Finding Things in Files](3-Bash-Advanced#finding-things-in-files),
+We'll learn more about `grep` in the section [Finding Things in Files](3-Bash-Advanced.md#finding-things-in-files),
 but for now we can edit the script:
 
 ```bash
