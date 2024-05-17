@@ -274,6 +274,8 @@
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-05-answers.html">Core Python / Basic Input and Output</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-06-answers.html">Core Python / Control Statements</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-07-answers.html">Core Python / Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-08-answers.html">Core Python / Strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-09-answers.html">Core Python / String Formatting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-10-answers.html">Core Python / Lists</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-11-answers.html">Core Python / Tuples</a></li>
 </ul>
@@ -481,9 +483,11 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#search-and-replace">8.8. Search and Replace</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#striping-characters">8.9. Striping Characters</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#string-comparisons">8.10. String comparisons</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#llm-prompts">8.11. LLM Prompts</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">8.12. Review Questions</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">8.13. Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#notes">8.11. Notes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-llm-prompts">8.12. Suggested LLM Prompts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">8.13. Review Questions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#drill">8.14. Drill</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">8.15. Exercises</a></li>
 </ul>
             </nav>
         </div>
@@ -991,18 +995,23 @@ twste
 <section id="splitting-strings">
 <h2><span class="section-number">8.6. </span>Splitting Strings<a class="headerlink" href="#splitting-strings" title="Link to this heading">#</a></h2>
 <p>To split a string into multiple strings based upon some separator within that string, you can call the method <code class="docutils literal notranslate"><span class="pre">split()</span></code>.  (Notice, we called <code class="docutils literal notranslate"><span class="pre">split()</span></code> a method rather than a function as it belongs to an object of type string.)  As shown in the below example, <code class="docutils literal notranslate"><span class="pre">split('</span> <span class="pre">')</span></code> creates a list of the character sequences separated by a space.</p>
+<p><code class="docutils literal notranslate"><span class="pre">split()</span></code> returns a list of each one of those strings. This guide discusses lists in a <a class="reference internal" href="10-Lists.html"><span class="std std-doc">later page</span></a>. For now, you can get the length of the resulting list with <code class="docutils literal notranslate"><span class="pre">len()</span></code> and access an element a given using the <code class="docutils literal notranslate"><span class="pre">[]</span></code> operator.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">opening_line</span> <span class="o">=</span> <span class="s2">&quot;It was the best of times.&quot;</span>
 <span class="linenos">2</span><span class="n">word_list</span> <span class="o">=</span> <span class="n">opening_line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39; &#39;</span><span class="p">)</span>
 <span class="linenos">3</span><span class="nb">print</span><span class="p">(</span><span class="n">word_list</span><span class="p">)</span>
 <span class="linenos">4</span><span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">word_list</span><span class="p">))</span>
+<span class="linenos">5</span><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">word_list</span><span class="p">))</span>
+<span class="linenos">6</span><span class="nb">print</span><span class="p">(</span><span class="n">word_list</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[&#39;It&#39;, &#39;was&#39;, &#39;the&#39;, &#39;best&#39;, &#39;of&#39;, &#39;times.&#39;]
 &lt;class &#39;list&#39;&gt;
+6
+best
 </pre></div>
 </div>
 </div>
@@ -1166,9 +1175,9 @@ index(...) method of builtins.str instance
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>4461628080
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>4606314480
 hello - how are you?
-4461636528
+4606321648
 </pre></div>
 </div>
 </div>
@@ -1298,16 +1307,26 @@ a &gt;  c False
 </div>
 </div>
 </section>
-<section id="llm-prompts">
-<h2><span class="section-number">8.11. </span>LLM Prompts<a class="headerlink" href="#llm-prompts" title="Link to this heading">#</a></h2>
-<ol class="arabic simple">
+<section id="notes">
+<h2><span class="section-number">8.11. </span>Notes<a class="headerlink" href="#notes" title="Link to this heading">#</a></h2>
+<p>Do not focus on trying to memorize all of the different functions available for strings - or, for that matter, many of the other objects that will presented.
+Rather, you should be familar with the general functionality available for strings and other object types. Then, use web searches, help, or LLMs to find the exact function and the associated arguments.</p>
+<p>Become comfortable, though, with using <code class="docutils literal notranslate"><span class="pre">[]</span></code> to access a particular character and using slicing to access parts of string. Both of these concepts will appear as we look at other sequence types (e.g., lists and tuples) in upcoming pages.</p>
+</section>
+<section id="suggested-llm-prompts">
+<h2><span class="section-number">8.12. </span>Suggested LLM Prompts<a class="headerlink" href="#suggested-llm-prompts" title="Link to this heading">#</a></h2>
+<ul class="simple">
 <li><p>Compare and constrast ASCII versus Unicode representations.</p></li>
 <li><p>Explain slicing in Python using string examples.</p></li>
 <li><p>Explain raw strings in Python.</p></li>
-</ol>
+<li><p>Explain the immutable nature of strings in Python and its implications. Discuss how to create new strings
+based on existing ones and how to concatenate or modify strings efficiently.</p></li>
+<li><p>Provide a set of Python-based exercises or coding challenges that involve various string manipulation tasks,
+such as reversing a string, checking for palindromes, removing duplicate characters, and counting the occurrences of specific substrings.</p></li>
+</ul>
 </section>
 <section id="review-questions">
-<h2><span class="section-number">8.12. </span>Review Questions<a class="headerlink" href="#review-questions" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">8.13. </span>Review Questions<a class="headerlink" href="#review-questions" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
 <li><p>How are strings represented in Python?</p></li>
 <li><p>Compare and constrast ASCII versus Unicode representations. Does Python 3 offer a choice of which representation can be used?</p></li>
@@ -1315,10 +1334,36 @@ a &gt;  c False
 <li><p>How are strings indexed in Python? Provide examples for a single character, starting from the start, middle, and end of a string.</p></li>
 <li><p>What advantages does negative indexing provide? Provide an example.</p></li>
 <li><p>What function returns the length of the string?</p></li>
+<li><p>How would you remove leading and trailing whitespace from a string representing a company’s address?</p></li>
+<li><p>Given a string representing a company’s financial report, how would you replace all occurrences of the word “profit” with “revenue”?</p></li>
 </ol>
+<p><a class="reference internal" href="answers/rq-08-answers.html"><span class="std std-doc">answers</span></a></p>
+</section>
+<section id="drill">
+<h2><span class="section-number">8.14. </span>Drill<a class="headerlink" href="#drill" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Create variable named <code class="docutils literal notranslate"><span class="pre">u</span></code> with the value “Duke University”.</p></li>
+<li><p>Get length of <code class="docutils literal notranslate"><span class="pre">u</span></code>.</p></li>
+<li><p>Get the string “Duke” using string slicing.</p></li>
+<li><p>Find the position of “U” in the string.</p></li>
+<li><p>Get the string “University” using string slicing and positive indice(s).</p></li>
+<li><p>Get the string “University” using string slicing and negative indice(s).</p></li>
+<li><p>Get the string “e U” using string slicing.</p></li>
+<li><p>Get the string “v” from the string.</p></li>
+<li><p>Test if the string “fintech” is in <code class="docutils literal notranslate"><span class="pre">u</span></code>.</p></li>
+<li><p>Create a variable named <code class="docutils literal notranslate"><span class="pre">x</span></code> with the value “  finance  “.</p></li>
+<li><p>Strip the whitespace characters from <code class="docutils literal notranslate"><span class="pre">x</span></code>.</p></li>
+<li><p>Strip the whitespace characters from the left side of <code class="docutils literal notranslate"><span class="pre">x</span></code>.</p></li>
+<li><p>Replace all of the spaces in <code class="docutils literal notranslate"><span class="pre">x</span></code> with a ‘-‘.</p></li>
+<li><p>Convert <code class="docutils literal notranslate"><span class="pre">u</span></code> to all uppercase letters.</p></li>
+<li><p>Find the last occurence of “e” in <code class="docutils literal notranslate"><span class="pre">u</span></code>.</p></li>
+<li><p>Combine (concatenate) <code class="docutils literal notranslate"><span class="pre">u</span></code> and <code class="docutils literal notranslate"><span class="pre">x</span></code>.</p></li>
+<li><p>Create a string of every other character from <code class="docutils literal notranslate"><span class="pre">u</span></code>.</p></li>
+</ol>
+<p><a class="reference internal" href="answers/rq-08-answers.html"><span class="std std-doc">answers</span></a></p>
 </section>
 <section id="exercises">
-<h2><span class="section-number">8.13. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">8.15. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
 <ol class="arabic">
 <li><p>How would you get more information about the <code class="docutils literal notranslate"><span class="pre">ord()</span></code> built-in function?</p></li>
 <li><p>How would you get more information about the <code class="docutils literal notranslate"><span class="pre">center()</span></code> method that belongs to the <code class="docutils literal notranslate"><span class="pre">str</span></code> class</p></li>
@@ -1433,9 +1478,11 @@ with the firstCharacter moved to the end of the string.</p></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#search-and-replace">8.8. Search and Replace</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#striping-characters">8.9. Striping Characters</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#string-comparisons">8.10. String comparisons</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#llm-prompts">8.11. LLM Prompts</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">8.12. Review Questions</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">8.13. Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#notes">8.11. Notes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-llm-prompts">8.12. Suggested LLM Prompts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">8.13. Review Questions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#drill">8.14. Drill</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">8.15. Exercises</a></li>
 </ul>
   </nav></div>
 
