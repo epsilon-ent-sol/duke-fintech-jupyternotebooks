@@ -65,4 +65,5 @@ x.replace(" ","X")
 u.upper()
 u.rfind("e")
 u+x
-u[::2]```
+u[::2]
+```

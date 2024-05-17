@@ -8,6 +8,7 @@
 2. *Compare and constrast ASCII versus Unicode representations. Does Python 3 offer a choice of which representation can be used?*
 
 
+   No. Python 3 only uses Unicode.  (discuss raw and byte? strings)
 
 3. *Can strings be changed once they are created? What advantages and disadvantages does this have?*
 
@@ -64,4 +65,5 @@ x.replace(" ","X")
 u.upper()
 u.rfind("e")
 u+x
-u[::2]```
+u[::2]
+```
