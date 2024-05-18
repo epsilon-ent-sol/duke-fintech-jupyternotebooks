@@ -3,20 +3,21 @@
 ## Review Questions
 1. *How are strings represented in Python?*
 
-   Strings are order sequences of Unicode characters in Python.
+   Strings are ordered sequences of Unicode characters in Python.
 
-2. *Compare and constrast ASCII versus Unicode representations. Does Python 3 offer a choice of which representation can be used?*
+2. *Compare and contrast ASCII versus Unicode representations. Does Python 3 offer a choice of which representation can be used?*
 
 
    No. Python 3 only uses Unicode.  (discuss raw and byte? strings)
 
 3. *Can strings be changed once they are created? What advantages and disadvantages does this have?*
 
-   No, strings are immutable. Anytime a change appears to be made to a string, a new string is actually created
+   No, strings are immutable. Anytime a change appears to be made to a string, the interpreter creates a new string.
 
-   This increases safet
+   Immutability ensures that once a string is created, its value cannot be changed. This prevents unintended modifications to strings, leading to more predictable behavior in programs. In multi-threaded programs, immutable strings are inherently thread-safe because they cannot be modified after creation. This eliminates the need for synchronization mechanisms like locks, simplifying concurrency management. Immutability allows Python to optimize memory usage by reusing existing string objects. Since strings cannot change, Python can safely reuse existing strings without creating unnecessary copies. Immutable objects like strings can be used as keys in dictionaries and elements in sets because their values cannot change.
 
-   disadvantage speed.
+   For disadvantages, When concatenating strings, Python creates new string objects for each intermediate result, leading to increased memory usage.
+   Additionally, certain string operations, such as slicing or concatenation, may involve creating new string objects, leading to performance overhead, especially for large strings or frequent operations. Mutable string buffers can perform such operations more efficiently.
 
 4. *How are strings indexed in Python? Provide examples for a single character, starting from the start, middle, and end of a string.*
 
@@ -34,6 +35,10 @@
    ```
 
 5. *What advantages does negative indexing provide? Provide an example.*
+
+   Negative indexing in Python strings allows you to access characters from the end of the string, counting backward from -1. This can be particularly useful when you want to manipulate or access characters at the end of a string without knowing or calculating the exact length of the string.
+
+   As an example, negative indexing can be particularly useful when working with strings that represent file paths or URLs, where you might want to extract the file extension or the domain name without having to parse the entire string explicitly.
 
 6. *What function returns the length of the string?*
 

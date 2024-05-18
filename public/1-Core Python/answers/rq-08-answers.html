@@ -496,15 +496,16 @@ document.write(`
 <h2>Review Questions<a class="headerlink" href="#review-questions" title="Link to this heading">#</a></h2>
 <ol class="arabic">
 <li><p><em>How are strings represented in Python?</em></p>
-<p>Strings are order sequences of Unicode characters in Python.</p>
+<p>Strings are ordered sequences of Unicode characters in Python.</p>
 </li>
-<li><p><em>Compare and constrast ASCII versus Unicode representations. Does Python 3 offer a choice of which representation can be used?</em></p>
+<li><p><em>Compare and contrast ASCII versus Unicode representations. Does Python 3 offer a choice of which representation can be used?</em></p>
 <p>No. Python 3 only uses Unicode.  (discuss raw and byte? strings)</p>
 </li>
 <li><p><em>Can strings be changed once they are created? What advantages and disadvantages does this have?</em></p>
-<p>No, strings are immutable. Anytime a change appears to be made to a string, a new string is actually created</p>
-<p>This increases safet</p>
-<p>disadvantage speed.</p>
+<p>No, strings are immutable. Anytime a change appears to be made to a string, the interpreter creates a new string.</p>
+<p>Immutability ensures that once a string is created, its value cannot be changed. This prevents unintended modifications to strings, leading to more predictable behavior in programs. In multi-threaded programs, immutable strings are inherently thread-safe because they cannot be modified after creation. This eliminates the need for synchronization mechanisms like locks, simplifying concurrency management. Immutability allows Python to optimize memory usage by reusing existing string objects. Since strings cannot change, Python can safely reuse existing strings without creating unnecessary copies. Immutable objects like strings can be used as keys in dictionaries and elements in sets because their values cannot change.</p>
+<p>For disadvantages, When concatenating strings, Python creates new string objects for each intermediate result, leading to increased memory usage.
+Additionally, certain string operations, such as slicing or concatenation, may involve creating new string objects, leading to performance overhead, especially for large strings or frequent operations. Mutable string buffers can perform such operations more efficiently.</p>
 </li>
 <li><p><em>How are strings indexed in Python? Provide examples for a single character, starting from the start, middle, and end of a string.</em></p>
 <p>Strings are indexed using the square brackets operator <code class="docutils literal notranslate"><span class="pre">[]</span></code>. With that operator, we can extract a single character (which is just
@@ -519,7 +520,10 @@ a string in Python) or another substring. Positions start at zero.</p>
 </pre></div>
 </div>
 </li>
-<li><p><em>What advantages does negative indexing provide? Provide an example.</em></p></li>
+<li><p><em>What advantages does negative indexing provide? Provide an example.</em></p>
+<p>Negative indexing in Python strings allows you to access characters from the end of the string, counting backward from -1. This can be particularly useful when you want to manipulate or access characters at the end of a string without knowing or calculating the exact length of the string.</p>
+<p>As an example, negative indexing can be particularly useful when working with strings that represent file paths or URLs, where you might want to extract the file extension or the domain name without having to parse the entire string explicitly.</p>
+</li>
 <li><p><em>What function returns the length of the string?</em></p>
 <p><code class="docutils literal notranslate"><span class="pre">len()</span></code></p>
 </li>
