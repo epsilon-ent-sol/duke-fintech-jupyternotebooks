@@ -283,6 +283,7 @@
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-12-answers.html">Core Python / Random Numbers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-13-answers.html">Core Python / Iteration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-14-answers.html">Core Python / Dictionaries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-20-answers.html">Core Python / Recursion</a></li>
 </ul>
 
     </div>
@@ -483,7 +484,9 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mixins">29.3. Mixins</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#determining-object-types">29.4. Determining Object Types</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#note">29.5. Note</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">29.6. Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-llm-prompts">29.6. Suggested LLM Prompts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">29.7. Review Questions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">29.8. Exercises</a></li>
 </ul>
             </nav>
         </div>
@@ -1211,8 +1214,82 @@ issubclass(Statistician,StatisticalAnalyst): False
 <h2><span class="section-number">29.5. </span>Note<a class="headerlink" href="#note" title="Link to this heading">#</a></h2>
 <p>In Python, all objects implicitly inherit from the class <code class="docutils literal notranslate"><span class="pre">object</span></code> if a parent class is not explicitly  defined. This implicit inheritance is <code class="docutils literal notranslate"><span class="pre">object</span></code> appears as the last item in the <code class="docutils literal notranslate"><span class="pre">mro()</span></code> calls above. This inheritance hierarchy allows for shared behavior defined among all created objects in Python - such as the ability to get the string representation.</p>
 </section>
+<section id="suggested-llm-prompts">
+<h2><span class="section-number">29.6. </span>Suggested LLM Prompts<a class="headerlink" href="#suggested-llm-prompts" title="Link to this heading">#</a></h2>
+</section>
+<section id="review-questions">
+<h2><span class="section-number">29.7. </span>Review Questions<a class="headerlink" href="#review-questions" title="Link to this heading">#</a></h2>
+<ol class="arabic">
+<li><p>Which of these is a common tool that software engineers use to describe the design of their classes?
+A. XML inheritance trees.
+B. HTML class refinements.
+C. CDML hierarchies.
+D. UML diagrams.</p></li>
+<li><p>What will be the output of the following Python code?
+class Test:
+def <strong>init</strong>(self):
+self.x = 0
+class Derived_Test(Test):
+def <strong>init</strong>(self):
+Test.<strong>init</strong>(self)
+self.y = 1</p>
+<p>b = Derived_Test()
+print(b.x,b.y)</p>
+<p>A. Syntax error in the code
+B. The program runs fine but nothing is printed
+C. 1 0
+D. 0 1</p>
+</li>
+<li><p>What will be the output of the following Python code?
+class A:
+def one(self):
+return self.two()</p>
+<p>def two(self):
+return ‘A’</p>
+<p>class B(A):
+def two(self):
+return ‘B’</p>
+<p>obj1=A()
+obj2=B()
+print(obj1.two(),obj2.two())</p>
+<p>A. A A
+B. A B
+C. B B
+D. An exception occurs</p>
+</li>
+<li><p>In an inheritance relationship, the ______ is the specialized class.
+A. superclass
+B. subclass
+C. worker class
+D. abstract class</p></li>
+<li><p>(True/False) Polymorphism allows us to send the same message (call a method) without knowing the exact type of the receiving object.
+A. True
+B. False</p></li>
+<li><p>(True/False) Within an initializer methods (<code class="docutils literal notranslate"><span class="pre">__init__</span></code>), it is not  necessary to call the parent’s initializer method as Python implicitly makes this call.
+A. True
+B. False</p></li>
+<li><p>Which of the following statements is not true about inheritance?
+A. Inheritance represents an “is a” relationship
+B. Classes can inherit from multiple parent classes in Python.
+C. Inheritance allows us to inherit attributes from a child class.
+D. Inheritance provides another mechanism for code reuse.</p></li>
+<li><p>____ ensures a class always appears before its parent and in the case of multiple parents, the order occurs left to right when determining which definition to use for a particular method.
+A. Multilevel resolution order
+B. Method resolution order
+C. Multiple resolution order
+D. Multiple resolution operator</p></li>
+<li><p>Mixins represent an “is a” relationship between classes.
+A. True
+B. False</p></li>
+<li><p>Which of the following class definitions is correct
+A. class Employee extends Person:
+B. class Employee inherits from Person:
+C. class Employee (Person):
+D. class Employee uses Person:</p></li>
+</ol>
+</section>
 <section id="exercises">
-<h2><span class="section-number">29.6. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">29.8. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
 <li><p>Complete the Salaried and Commissioned Employee classes. Commissioned employees earn 5% of their sales. Salary should be set when constructing the classes.</p></li>
 </ol>
@@ -1288,7 +1365,9 @@ issubclass(Statistician,StatisticalAnalyst): False
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mixins">29.3. Mixins</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#determining-object-types">29.4. Determining Object Types</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#note">29.5. Note</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">29.6. Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-llm-prompts">29.6. Suggested LLM Prompts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">29.7. Review Questions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">29.8. Exercises</a></li>
 </ul>
   </nav></div>
 

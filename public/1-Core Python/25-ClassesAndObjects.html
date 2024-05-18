@@ -281,6 +281,7 @@
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-12-answers.html">Core Python / Random Numbers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-13-answers.html">Core Python / Iteration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-14-answers.html">Core Python / Dictionaries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-20-answers.html">Core Python / Recursion</a></li>
 </ul>
 
     </div>
@@ -505,8 +506,10 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#class-invariants">28.8. Class Invariants</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bank-account-and-transactions">28.9. Bank Account and Transactions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#discussion">28.10. Discussion</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">28.11. Exercises</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#notes">28.12. Notes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-llm-prompts">28.11. Suggested LLM Prompts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">28.12. Review Questions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">28.13. Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#notes">28.14. Notes</a></li>
 </ul>
             </nav>
         </div>
@@ -1542,8 +1545,87 @@ Transaction #102 - 2024-04-29T01:45:44 - University Paycheck, $1,204.50
 <p>So why do I need objects when I have lists, dictionaries, and functions? Technically, you do not. But how do you prevent yourself or others from making mistakes? What if you were tracking stocks, and somehow the price became negative? Is someone giving away shares? Using an initializer or property setter can help prevent such mistakes.</p>
 <p>A future notebook will cover object-oriented principles and design approaches in more detail.</p>
 </section>
+<section id="suggested-llm-prompts">
+<h2><span class="section-number">28.11. </span>Suggested LLM Prompts<a class="headerlink" href="#suggested-llm-prompts" title="Link to this heading">#</a></h2>
+</section>
+<section id="review-questions">
+<h2><span class="section-number">28.12. </span>Review Questions<a class="headerlink" href="#review-questions" title="Link to this heading">#</a></h2>
+<ol class="arabic">
+<li><p>_____ represents an entity in the real world with its identity and behavior.
+A. A method
+B. An object
+C. A class
+D. An operator</p></li>
+<li><p>What is &#64;property used for?
+A. To define a method to access an attribute of an object
+B. To delete an attribute
+C. To check if an attribute exists or not
+D. To define a method to change an attribute of an object</p></li>
+<li><p>(True/False) By putting __ in front of an attribute, we prevent code from outside the class definition directly accessing the attribute.
+A. True
+B. False</p></li>
+<li><p>Which function overloads the == operator?
+A. <strong>eq</strong>()
+B. <strong>equ</strong>()
+C. <strong>isequal</strong>()
+D. none of the mentioned</p></li>
+<li><p>What will be the output of the following Python code:
+class test:
+def <strong>init</strong>(self,a=”Hello World”):
+self.a=a</p>
+<p>def display():
+print(self.a)
+obj=test()
+obj.display()</p>
+<p>A. The program has an error because constructor can’t have default arguments
+B. Nothing is displayed
+C. “Hello World” is displayed
+D. The program contains an error and a stack trace appears</p>
+</li>
+<li><p>What does built-in function type do in context of classes?
+A. Returns the object name of any value
+B. Returns the class name of any value
+C. Prints the class description of any value
+D. Determines the filename where the type is defined</p></li>
+<li><p>Which of the following creates an empty class?
+A.
+class A:
+return</p>
+<p>B.
+class A:
+pass</p>
+</li>
+</ol>
+<p>C.
+class A:
+“”” “””</p>
+<p>D. Empty classes cannot be defined in Python</p>
+<ol class="arabic" start="8">
+<li><p>What are the methods which begin and end with two underscore characters called?
+A. Magic methods
+B. Built-in methods
+C. User-defined methods
+D. Additional methods</p></li>
+<li><p>What is the output of the following code?
+class demo():
+def <strong>repr</strong>(self):
+return ‘<strong>repr</strong> built-in function called’
+def <strong>str</strong>(self):
+return ‘<strong>str</strong> built-in function called’</p>
+<p>s=demo()
+print(s)</p>
+<p>A. <strong>str</strong> built-in function called
+B. <strong>repr</strong> built-in function called
+C. An exception occurs as demo does not have an <em>init</em>_ method
+D. Nothing is printed.</p>
+</li>
+<li><p>(True/False) the <strong>del</strong> method is used to destroy instances of a class and is automatically called at some point when there are no longer any references to that instance (object).
+A. True
+B. False</p></li>
+</ol>
+</section>
 <section id="exercises">
-<h2><span class="section-number">28.11. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">28.13. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
 <ol class="arabic">
 <li><p>Implement a class to model a book in this exercise.  The class <code class="docutils literal notranslate"><span class="pre">Book</span></code> has the properties: name, authors, publisher, list_price, num_units_sold, and total_sales</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">fowler_book</span> <span class="o">=</span> <span class="n">Book</span><span class="p">(</span><span class="s2">&quot;Refactoring: Improving the Design of Existing Code&quot;</span><span class="p">,[</span><span class="s2">&quot;Martin Fowler&quot;</span><span class="p">],</span> <span class="s2">&quot;Addison Wesley&quot;</span><span class="p">,</span> <span class="mf">39.95</span><span class="p">,</span> <span class="mi">4_023_342</span><span class="p">,</span> <span class="mf">120_000_000.00</span><span class="p">)</span>
@@ -1580,7 +1662,7 @@ Transaction #102 - 2024-04-29T01:45:44 - University Paycheck, $1,204.50
 </ol>
 </section>
 <section id="notes">
-<h2><span class="section-number">28.12. </span>Notes<a class="headerlink" href="#notes" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">28.14. </span>Notes<a class="headerlink" href="#notes" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
 <li><p>This is another example of Python expecting programmers to play nice together/be “fully grown adults”. For example, we can add a new class attribute to BankAcount to track sign-up bonuses.  Any new objects instantiated from BankAccount will now have this attribute, while existing objects will not.</p></li>
 </ol>
@@ -1704,8 +1786,10 @@ print("account", account.signup_bonus)
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#class-invariants">28.8. Class Invariants</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bank-account-and-transactions">28.9. Bank Account and Transactions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#discussion">28.10. Discussion</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">28.11. Exercises</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#notes">28.12. Notes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-llm-prompts">28.11. Suggested LLM Prompts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">28.12. Review Questions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">28.13. Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#notes">28.14. Notes</a></li>
 </ul>
   </nav></div>
 

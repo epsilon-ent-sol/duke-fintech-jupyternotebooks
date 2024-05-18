@@ -283,6 +283,7 @@
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-12-answers.html">Core Python / Random Numbers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-13-answers.html">Core Python / Iteration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-14-answers.html">Core Python / Dictionaries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-20-answers.html">Core Python / Recursion</a></li>
 </ul>
 
     </div>
@@ -482,11 +483,17 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#defensive-programming">23.2. Defensive Programming</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-summing-a-list">23.3. Example: Summing a List</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#case-study-recursive-directory-listings">23.4. Case Study: Recursive Directory Listings</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recursion-notes">23.5. Recursion Notes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recursion-notes">23.5. Recursion Notes</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#head-and-tail-recursion">23.5.1. Head and Tail Recursion</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#wrapper-functions">23.5.2. Wrapper Functions</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verifying-correctness">23.6. Verifying Correctness</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-recursive-issues">23.7. Common Recursive Issues</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reentrancy">23.8. Reentrancy</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">23.9. Exercises:</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-llm-prompts">23.9. Suggested LLM Prompts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">23.10. Review Questions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">23.11. Exercises:</a></li>
 </ul>
             </nav>
         </div>
@@ -7043,9 +7050,17 @@ AAPL.csv
 </section>
 <section id="recursion-notes">
 <h2><span class="section-number">23.5. </span>Recursion Notes<a class="headerlink" href="#recursion-notes" title="Link to this heading">#</a></h2>
+<section id="head-and-tail-recursion">
+<h3><span class="section-number">23.5.1. </span>Head and Tail Recursion<a class="headerlink" href="#head-and-tail-recursion" title="Link to this heading">#</a></h3>
 <p>Two types of recursive functions exist - <em>head recursion</em> and <em>tail recursion</em>.</p>
 <p>For <em>head recursion</em>, the recursive call comes first, then any other processing in the function. <code class="docutils literal notranslate"><span class="pre">say_hello_increasing()</span></code> is an example of head recursion.  Note that we had the base condition check executed first. If the recursive call had occurred first, then a stack overflow error would have happened as the condition for calling the function never changed.</p>
-<p>In <em>tail recursion</em>, the function’s processing comes first, followed by the recursive call.  <code class="docutils literal notranslate"><span class="pre">walk_directory()</span></code> is an example of tail recursion.</p>
+<p>In <em>tail recursion</em>, the function’s processing comes first, followed by the recursive call.  <code class="docutils literal notranslate"><span class="pre">walk_directory()</span></code> is an example of tail recursion.
+Tail recursion enables an optimization technique known as tail call optimization (TCO). In a tail-recursive function, the final action of the function is a call to itself, potentially allowing the compiler or interpreter to optimize the recursion by reusing the current function’s stack frame instead of creating a new one. This optimization can transform the recursive process into an iterative one, effectively making the recursive function as efficient as a loop. From a memory standpoint, each recursive call would add a new frame to the call stack, potentially leading to a stack overflow if the recursion depth is too large. Tail recursion helps to mitigate this risk by ensuring that no additional stack space is needed for each recursive call when TCO is applied, thus allowing recursion to be used even in cases with deep recursion levels without running out of stack space.</p>
+<p>Python does not implement TCO while many C++ compilers do implement this optimization. This <a class="reference external" href="https://inventwithpython.com/recursion/chapter8.html">chapter</a> from <em><a class="reference external" href="https://inventwithpython.com/recursion/">The Recursive Book of Recursion</a></em> discuss reasoning behind the choice not to implement as well as
+an argument as to why not to worry about the concept.  Worry about writing correct code that is understandable.</p>
+</section>
+<section id="wrapper-functions">
+<h3><span class="section-number">23.5.2. </span>Wrapper Functions<a class="headerlink" href="#wrapper-functions" title="Link to this heading">#</a></h3>
 <p>Often, we may want to initiate a recursive algorithm but initially perform one or more of the following items as part of that process:</p>
 <ul class="simple">
 <li><p>validate parameters</p></li>
@@ -7121,6 +7136,7 @@ hello
 </div>
 </div>
 </section>
+</section>
 <section id="verifying-correctness">
 <h2><span class="section-number">23.6. </span>Verifying Correctness<a class="headerlink" href="#verifying-correctness" title="Link to this heading">#</a></h2>
 <p>To verify a recursive algorithm is correct, we need to show that both a base case and a recursive case exist within the algorithm.</p>
@@ -7156,7 +7172,7 @@ hello
 </section>
 <section id="reentrancy">
 <h2><span class="section-number">23.8. </span>Reentrancy<a class="headerlink" href="#reentrancy" title="Link to this heading">#</a></h2>
-<p>The last issue brings up a concept within computing termed [“reentrancy”](<a class="reference external" href="https://en.wikipedia.org/wiki/Reentrancy_(computing)">https://en.wikipedia.org/wiki/Reentrancy_(computing)</a>. Functions are considered reentrant if multiple invocations can be safely executed concurrently.  Such concurrency exists on multi-processor system or when a procedure is temporarily interrupted (paused) to allow another thread/process to execute the function as well. This situation frequently occurs within web applications.  Typically, a function exists that serves as a route (an endpoint) for a particular URL. As many clients can request that URL simultaneously, the code that handles the request must allow for reentrancy.  While the Wikipedia page provides several rules functions should follow to be reentrant, the follow conditions suffice:</p>
+<p>The last issue brings up a concept within computing termed <a class="reference external" href="https://en.wikipedia.org/wiki/Reentrancy_(computing)">“reentrancy”</a>. Functions are considered reentrant if multiple invocations can be safely executed concurrently.  Such concurrency exists on multi-processor system or when a procedure is temporarily interrupted (paused) to allow another thread/process to execute the function as well. This situation frequently occurs within web applications.  Typically, a function exists that serves as a route (an endpoint) for a particular URL. As many clients can request that URL simultaneously, the code that handles the request must allow for reentrancy.  While the Wikipedia page provides several rules functions should follow to be reentrant, the follow conditions suffice:</p>
 <ul class="simple">
 <li><p>State needs to be maintained within parameters and local variables</p></li>
 <li><p>Access to static variables (discussed in classes) and global variables must be read only.  This also requires that other code does not modify those variables. If those variables can be modified, the access to the variables must be synchronized. This is an advanced topic covered elsewhere.</p></li>
@@ -7167,8 +7183,37 @@ hello
 <br>
 <small>Credit: <a class="reference external" href="https://thomaspark.co/2017/01/relevant-xkcd/">https://thomaspark.co/2017/01/relevant-xkcd/</a></small></p>
 </section>
+<section id="suggested-llm-prompts">
+<h2><span class="section-number">23.9. </span>Suggested LLM Prompts<a class="headerlink" href="#suggested-llm-prompts" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Explain the concept of recursion and its importance in programming. Describe the key components of a recursive function, such as the base case and the recursive case. Provide a simple example of a recursive function in Python, like calculating the factorial of a number.</p></li>
+<li><p>Compare and contrast recursion with iterative approaches. Discuss the advantages and disadvantages of each approach, and provide examples of problems that are better suited for recursion or iteration. Explain when recursion might be a more elegant or efficient solution.</p></li>
+<li><p>Explain how to visualize the execution of a recursive function using a call stack or a recursion tree. Provide a step-by-step example of how a recursive function is executed, showing the state of the call stack or recursion tree at each step.</p></li>
+<li><p>Explain the concept of tail recursion and its significance in Python. Discuss how tail recursion can be optimized by the compiler or interpreter and how it can improve the efficiency of recursive functions. Provide examples of tail-recursive functions in Python.</p></li>
+<li><p>Introduce common recursive algorithms, such as the merge sort algorithm, quicksort, and the Fibonacci sequence calculation. Explain the recursive approach used in these algorithms and provide Python implementations.</p></li>
+<li><p>Discuss the concept of memoization and how it can be used to optimize recursive functions by caching previously computed results. Provide examples of recursive functions that can benefit from memoization and show how to implement memoization in Python.</p></li>
+<li><p>Compare and contrast structural versus numerical recursion.</p></li>
+<li><p>Discuss strategies for debugging and testing recursive functions, which can be challenging due to the nested function calls and changing state. Provide tips and best practices for writing testable and maintainable recursive code in Python. (Note: while this guide has to spend a detailed overview of debugging and testing, we urge you to return to this prompt afte you have read those pages.)</p></li>
+</ul>
+</section>
+<section id="review-questions">
+<h2><span class="section-number">23.10. </span>Review Questions<a class="headerlink" href="#review-questions" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>What is recursion, and how does it differ from iteration?</p></li>
+<li><p>What are the two essential components of a recursive function?</p></li>
+<li><p>Explain the concept of a base case in a recursive function.</p></li>
+<li><p>What is the role of the recursive case in a recursive function?</p></li>
+<li><p>How would you go about showing that your recursive algorithm always terminates?</p></li>
+<li><p>Explain indirect recursion.</p></li>
+<li><p>What is the purpose of a wrapper function?</p></li>
+<li><p>Explain the difference between head and tail recursion.</p></li>
+<li><p>Explain the difference between numerical and structural recursion. Provide an example of each.</p></li>
+<li><p>Explain three possible risks or disadvantages of recursion.</p></li>
+</ol>
+<p><a class="reference internal" href="answers/rq-20-answers.html"><span class="std std-doc">answers</span></a></p>
+</section>
 <section id="exercises">
-<h2><span class="section-number">23.9. </span>Exercises:<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">23.11. </span>Exercises:<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
 <li><p>Write a recursive function to compute the nth <a class="reference external" href="https://en.wikipedia.org/wiki/Fibonacci_number">Fibonacci number</a>.  This function should have the signature <code class="docutils literal notranslate"><span class="pre">fibonacci(n)</span></code>  Computing Fiboannic numbers is the other standard example often used for recursion.  Again, we leave it as an exercise for the reader.</p></li>
 <li><p>Sum a list. However, an element may be a number, a list, or a string. Ignore <a class="reference external" href="http://strings.To">strings.To</a> test if a variable is a string, use <code class="docutils literal notranslate"><span class="pre">type(variable_name)</span> <span class="pre">is</span> <span class="pre">str</span></code>; to test if a variable is a list, use <code class="docutils literal notranslate"><span class="pre">type(variable_name)</span> <span class="pre">is</span> <span class="pre">list</span></code>.</p></li>
@@ -7262,11 +7307,17 @@ hello
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#defensive-programming">23.2. Defensive Programming</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-summing-a-list">23.3. Example: Summing a List</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#case-study-recursive-directory-listings">23.4. Case Study: Recursive Directory Listings</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recursion-notes">23.5. Recursion Notes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recursion-notes">23.5. Recursion Notes</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#head-and-tail-recursion">23.5.1. Head and Tail Recursion</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#wrapper-functions">23.5.2. Wrapper Functions</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verifying-correctness">23.6. Verifying Correctness</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-recursive-issues">23.7. Common Recursive Issues</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reentrancy">23.8. Reentrancy</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">23.9. Exercises:</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-llm-prompts">23.9. Suggested LLM Prompts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">23.10. Review Questions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">23.11. Exercises:</a></li>
 </ul>
   </nav></div>
 
