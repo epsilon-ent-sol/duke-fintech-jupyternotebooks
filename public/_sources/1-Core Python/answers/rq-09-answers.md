@@ -14,8 +14,19 @@
 2. *What is the difference between using positional arguments and keyword arguments in string formatting?*
 
    Immediately after the left curly brace `{`, an optional positional or name argument may be specified.
-   We can then use that position or name to map to variables (exressions) specified in the arguments to `format()`.
+   We can then use that position or name to map to variables (expressions) specified in the arguments to `format()`.
 
+3. *How do you insert a value into a string using the format() method?* 
+
+   To insert a value into a string using the format() method, you use replacement fields within the string, denoted by curly braces {}. The values to be inserted are provided as arguments to the format() method.
+
+   ```python
+   name = "Alice"
+   age = 25
+
+   formatted_string = "My name is {} and I'm {} years old.".format(name, age)
+   print(formatted_string)
+   ```
 
 ## Drill Steps
 ```python
