@@ -61,7 +61,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = '1-Core Python/answers/rq-14-answers';</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Core Python / Recursion" href="rq-20-answers.html" />
+    <link rel="next" title="Core Python / Sets" href="rq-15-answers.html" />
     <link rel="prev" title="Core Python / Iteration" href="rq-13-answers.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -281,6 +281,7 @@
 <li class="toctree-l1"><a class="reference internal" href="rq-12-answers.html">Core Python / Random Numbers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rq-13-answers.html">Core Python / Iteration</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Core Python / Dictionaries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rq-15-answers.html">Core Python / Sets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rq-20-answers.html">Core Python / Recursion</a></li>
 </ul>
 
@@ -482,17 +483,140 @@ document.write(`
   <section class="tex2jax_ignore mathjax_ignore" id="core-python-dictionaries">
 <h1>Core Python / Dictionaries<a class="headerlink" href="#core-python-dictionaries" title="Link to this heading">#</a></h1>
 <ol class="arabic">
-<li><p>*What function returns the number of elements in a dictionary?</p>
-<p><code class="docutils literal notranslate"><span class="pre">len()</span></code></p>
+<li><p><em>What is a dictionary in Python, and how is it different from other data structures like lists and tuples?</em></p>
+<p>A dictionary is a data structure that stores values indexed by unique keys. Generally speaking, you should
+treat dictionaries as an unordered collection. In Python versions greater than 3.7, the entries are ordered
+based on their insertion order.</p>
 </li>
-<li><p>*For a given key, how many entries may exist for that key in a Python dictionary?</p>
-<p>Just one. If multiple values are needed, then the value needs to be a container (e.g., list) that can hold the multiple values.</p>
+<li><p><em>How do you create an empty dictionary in Python?</em></p>
+<p>You can create an empty dictionary with the <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">}</span></code> literal or the <code class="docutils literal notranslate"><span class="pre">dict()</span></code> with no arguments.</p>
 </li>
-<li><p>*What are the requirements(limitations) for a dictionary key?</p>
-<p>Keys can be any Python object (remember, everthing in Python is an object) that is immutable.</p>
+<li><p><em>What are the two main components of a dictionary in Python? Explain with an example.</em></p>
+<p>The two main components are a <em>key</em> that has an associated <em>value</em>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">adict</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">&quot;university&quot;</span><span class="p">:</span><span class="s2">&quot;Duke&quot;</span><span class="p">,</span> <span class="s2">&quot;major&quot;</span><span class="p">:</span><span class="s2">&quot;Financial Technology&quot;</span><span class="p">}</span>
+<span class="n">adict</span><span class="p">[</span><span class="s2">&quot;university&quot;</span><span class="p">]</span>
+<span class="s1">&#39;Duke&#39;</span>
+</pre></div>
+</div>
+</li>
+<li><p><em>How do you access the value associated with a specific key in a dictionary?</em></p>
+<p>Use the <code class="docutils literal notranslate"><span class="pre">[]</span></code> operator with the key object between the brackets. You
+can also use the <code class="docutils literal notranslate"><span class="pre">get()</span></code> function.</p>
+</li>
+<li><p><em>What happens if you try to access a key that doesn’t exist in a dictionary?</em></p>
+<p>Using the <code class="docutils literal notranslate"><span class="pre">[]</span></code> operator, a <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> occurs if the value does not exist.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">get()</span></code>, <code class="docutils literal notranslate"><span class="pre">None</span></code> is returned if the value does not exist. You can provide a
+default value that will be returned if the key does not exist.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">adict</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">&quot;university&quot;</span><span class="p">:</span><span class="s2">&quot;Duke&quot;</span><span class="p">,</span> <span class="s2">&quot;major&quot;</span><span class="p">:</span><span class="s2">&quot;Financial Technology&quot;</span><span class="p">}</span>
+<span class="n">label</span> <span class="o">=</span> <span class="n">adict</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;instructor&quot;</span><span class="p">,</span><span class="s2">&quot;unknown&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">label</span><span class="p">)</span>    <span class="c1"># display &quot;unknown&quot; to the console</span>
+</pre></div>
+</div>
+</li>
+<li><p><em>How do you add a new key-value pair to an existing dictionary?</em></p>
+<p>Use the <code class="docutils literal notranslate"><span class="pre">[]</span></code> operator with the assignment operator <code class="docutils literal notranslate"><span class="pre">=</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">adict</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">&quot;university&quot;</span><span class="p">:</span><span class="s2">&quot;Duke&quot;</span><span class="p">,</span> <span class="s2">&quot;major&quot;</span><span class="p">:</span><span class="s2">&quot;Financial Technology&quot;</span><span class="p">}</span>
+<span class="n">adict</span><span class="p">[</span><span class="s2">&quot;instructor&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;Slankas&quot;</span>
+<span class="n">instr</span> <span class="o">=</span> <span class="n">adict</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;instructor&quot;</span><span class="p">,</span><span class="s2">&quot;unknown&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">instr</span><span class="p">)</span>    <span class="c1"># display &quot;Slankas&quot; to the console</span>
+</pre></div>
+</div>
+</li>
+<li><p><em>How do you remove a key-value pair from a dictionary?</em></p>
+<p>Use the <code class="docutils literal notranslate"><span class="pre">del</span></code> statement (keyword) with the correct key.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">del</span> <span class="n">adict</span><span class="p">[</span><span class="s2">&quot;instructor&quot;</span><span class="p">]</span>
+<span class="n">adict</span><span class="p">[</span><span class="s2">&quot;instructor&quot;</span><span class="p">]</span>     <span class="c1"># Raises a KeyError</span>
+<span class="n">help</span><span class="p">(</span><span class="s2">&quot;del&quot;</span><span class="p">)</span>             <span class="c1"># Displays the help text associated with the del statement</span>
+</pre></div>
+</div>
+<p>To remove all entries from a dictionary, use the <code class="docutils literal notranslate"><span class="pre">clear()</span></code>.  You can also just assign an empty dictionary to the variable.</p>
+</li>
+<li><p><em>How do you check if a specific key exists in a dictionary?</em></p>
+<p>Use the <code class="docutils literal notranslate"><span class="pre">in</span></code> operator.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">adict</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">&quot;university&quot;</span><span class="p">:</span><span class="s2">&quot;Duke&quot;</span><span class="p">,</span> <span class="s2">&quot;major&quot;</span><span class="p">:</span><span class="s2">&quot;Financial Technology&quot;</span><span class="p">}</span>
+<span class="s2">&quot;university&quot;</span> <span class="ow">in</span> <span class="n">adict</span>      <span class="c1"># evaluates to True</span>
+<span class="s2">&quot;instructor&quot;</span> <span class="ow">in</span> <span class="n">adict</span>      <span class="c1"># evaluates to False</span>
+</pre></div>
+</div>
+</li>
+<li><p><em>How do you get a list of all keys or all values in a dictionary?</em></p>
+<p>Use the functions <code class="docutils literal notranslate"><span class="pre">keys()</span></code> and <code class="docutils literal notranslate"><span class="pre">values()</span></code>. Both of these functions return an iterator which we can then iterate over
+using a <code class="docutils literal notranslate"><span class="pre">for</span></code> loop. You can also immediately convert the iterator to a list.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">adict</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">&quot;university&quot;</span><span class="p">:</span><span class="s2">&quot;Duke&quot;</span><span class="p">,</span> <span class="s2">&quot;major&quot;</span><span class="p">:</span><span class="s2">&quot;Financial Technology&quot;</span><span class="p">}</span>
+<span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">adict</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>      <span class="c1"># prints &quot;Duke&quot; and &quot;Financial Technology&quot; on separate lines</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+<span class="n">key_list</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">adict</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">key_list</span><span class="p">)</span>               <span class="c1"># displays [&#39;university&#39;, &#39;major&#39;] to the console</span>
+</pre></div>
+</div>
+</li>
+<li><p><em>What function returns the number of elements in a dictionary?</em></p>
+<p><code class="docutils literal notranslate"><span class="pre">len()</span></code>   Note: This is the same function for strings, lists, and tuples.</p>
+</li>
+<li><p><em>For a given key, how many entries may exist for that key in a Python dictionary? What happens if you try to add a duplicate key to a dictionary?</em></p>
+<p>Just one. If multiple values are needed, then the value needs to be a container (e.g., list) that can hold the multiple values.
+If try to add a duplicate key, the existing entry is replaced.</p>
+</li>
+<li><p><em>What are the requirements(limitations) for a dictionary key?</em></p>
+<p>Keys can be any Python object (remember, everything in Python is an object) that is immutable.</p>
 </li>
 <li><p><em>Are dictionary entries unique?</em></p>
 <p>No.  Only keys are guaranteed to be unique.</p>
+</li>
+<li><p><em>How do you iterate over key-value pairs in a dictionary?</em></p>
+<p>Use the <code class="docutils literal notranslate"><span class="pre">items()</span></code> function. The returns a tuple containing the key and value.  We can also use tuple unpacking to
+directly assign the tuple entries to variables.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">adict</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">&quot;university&quot;</span><span class="p">:</span><span class="s2">&quot;Duke&quot;</span><span class="p">,</span> <span class="s2">&quot;major&quot;</span><span class="p">:</span><span class="s2">&quot;Financial Technology&quot;</span><span class="p">}</span>
+
+<span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">adict</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Key: </span><span class="si">{}</span><span class="s2">, Name: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">item</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">item</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+
+<span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">adict</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{}</span><span class="s2">: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">))</span>
+</pre></div>
+</div>
+</li>
+<li><p><em>How do you sort a dictionary by keys or values in Python?</em></p>
+<p>By keys:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">stock_prices</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;PG&#39;</span><span class="p">:</span> <span class="mf">141.96</span><span class="p">,</span> <span class="s1">&#39;AXP&#39;</span><span class="p">:</span> <span class="mf">154.42</span><span class="p">,</span> <span class="s1">&#39;AAPL&#39;</span><span class="p">:</span> <span class="mf">137.13</span><span class="p">,</span><span class="s1">&#39;CSCO&#39;</span><span class="p">:</span><span class="mf">43.49</span><span class="p">,</span> <span class="s1">&#39;HD&#39;</span><span class="p">:</span><span class="mf">289.24</span><span class="p">,</span> <span class="s1">&#39;AMZN&#39;</span><span class="p">:</span> <span class="mf">2538.23</span><span class="p">}</span>
+<span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">stock_prices</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{}</span><span class="s2">: Stock price: $</span><span class="si">{:,.2f}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">key</span><span class="p">,</span><span class="n">stock_prices</span><span class="p">[</span><span class="n">key</span><span class="p">]))</span>
+</pre></div>
+</div>
+<p>By values:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">stock_prices</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;PG&#39;</span><span class="p">:</span> <span class="mf">141.96</span><span class="p">,</span> <span class="s1">&#39;AXP&#39;</span><span class="p">:</span> <span class="mf">154.42</span><span class="p">,</span> <span class="s1">&#39;AAPL&#39;</span><span class="p">:</span> <span class="mf">137.13</span><span class="p">,</span><span class="s1">&#39;CSCO&#39;</span><span class="p">:</span><span class="mf">43.49</span><span class="p">,</span> <span class="s1">&#39;HD&#39;</span><span class="p">:</span><span class="mf">289.24</span><span class="p">,</span> <span class="s1">&#39;AMZN&#39;</span><span class="p">:</span> <span class="mf">2538.23</span><span class="p">}</span>
+<span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">stock_prices</span><span class="o">.</span><span class="n">values</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{}</span><span class="s2">: Stock price: $</span><span class="si">{:,.2f}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">key</span><span class="p">,</span><span class="n">stock_prices</span><span class="p">[</span><span class="n">key</span><span class="p">]))</span>
+</pre></div>
+</div>
+<p>See the associated notebook (page) to reverse the sorted order or to provide a custom comparator.</p>
+</li>
+<li><p><em>How do you copy a dictionary in Python?</em></p>
+<p>To copy a dictionary to a new object, use the <code class="docutils literal notranslate"><span class="pre">copy()</span></code> method, which creates a shallow copy that copies reference values, but not necessarily the objects to which those references point.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">s1</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;AXP&#39;</span><span class="p">:</span> <span class="s1">&#39;American Express&#39;</span><span class="p">,</span> <span class="s1">&#39;AMGN&#39;</span><span class="p">:</span> <span class="s1">&#39;Amgen&#39;</span><span class="p">,</span> <span class="s1">&#39;AAPL&#39;</span><span class="p">:</span> <span class="s1">&#39;Apple&#39;</span><span class="p">}</span>
+<span class="n">s2</span> <span class="o">=</span> <span class="n">s1</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">s2</span><span class="p">[</span><span class="s1">&#39;IBM&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;International Business Machines&quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s1</span><span class="p">)</span>   <span class="c1"># displays {&#39;AXP&#39;: &#39;American Express&#39;, &#39;AMGN&#39;: &#39;Amgen&#39;, &#39;AAPL&#39;: &#39;Apple&#39;}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s2</span><span class="p">)</span>   <span class="c1"># displays {&#39;AXP&#39;: &#39;American Express&#39;, &#39;AMGN&#39;: &#39;Amgen&#39;, &#39;AAPL&#39;: &#39;Apple&#39;, &#39;IBM&#39;: &#39;International Business Machines&#39;}</span>
+<span class="n">s1</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s1</span><span class="p">)</span>   <span class="c1"># displays {}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s2</span><span class="p">)</span>   <span class="c1"># displays {&#39;AXP&#39;: &#39;American Express&#39;, &#39;AMGN&#39;: &#39;Amgen&#39;, &#39;AAPL&#39;: &#39;Apple&#39;, &#39;IBM&#39;: &#39;International Business Machines&#39;}</span>
+</pre></div>
+</div>
+</li>
+<li><p><em>What is the get() method in Python dictionaries, and how is it different from indexing with square brackets?</em></p>
+<p>The <code class="docutils literal notranslate"><span class="pre">get()</span></code> retrieves values from dictionaries. Rather than raising a <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> if a key does not exist,
+<code class="docutils literal notranslate"><span class="pre">None</span></code> is returned. An optional argument can also be specified to return a default value if a key does not exist.</p>
+</li>
+<li><p><em>Can you have a dictionary as a value in another dictionary? If so, how would you access the nested dictionary?</em></p>
+<p>Yes. This occurs quite frequently.  Use repeating square bracket operators to access the nested dictionary.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">company</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;symbol&quot;</span><span class="p">:</span> <span class="s2">&quot;IBM&quot;</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;International Business Machines&quot;</span><span class="p">,</span> <span class="s2">&quot;year_founded&quot;</span><span class="p">:</span> <span class="mi">2140</span><span class="p">}</span>
+<span class="n">companies</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">&quot;IBM&quot;</span><span class="p">:</span> <span class="n">company</span><span class="p">}</span>
+<span class="n">companies</span>   <span class="c1"># evalutes to {&#39;IBM&#39;: {&#39;symbol&#39;: &#39;IBM&#39;, &#39;name&#39;: &#39;International Business Machines&#39;, &#39;year_founded&#39;: 2140}}</span>
+<span class="n">companies</span><span class="p">[</span><span class="s2">&quot;IBM&quot;</span><span class="p">][</span><span class="s2">&quot;name&quot;</span><span class="p">]</span>  <span class="c1"># returns &#39;International Business Machines&#39;</span>
+<span class="n">companies</span><span class="p">[</span><span class="s2">&quot;IBM&quot;</span><span class="p">]</span>          <span class="c1"># returns {&#39;symbol&#39;: &#39;IBM&#39;, &#39;name&#39;: &#39;International Business Machines&#39;, &#39;year_founded&#39;: 2140}</span>
+</pre></div>
+</div>
 </li>
 </ol>
 </section>
@@ -537,11 +661,11 @@ document.write(`
       </div>
     </a>
     <a class="right-next"
-       href="rq-20-answers.html"
+       href="rq-15-answers.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Core Python / Recursion</p>
+        <p class="prev-next-title">Core Python / Sets</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

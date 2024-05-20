@@ -283,6 +283,7 @@
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-12-answers.html">Core Python / Random Numbers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-13-answers.html">Core Python / Iteration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-14-answers.html">Core Python / Dictionaries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-15-answers.html">Core Python / Sets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-20-answers.html">Core Python / Recursion</a></li>
 </ul>
 
@@ -510,7 +511,7 @@ document.write(`
   <div class="pagebreak"></div>
 <section class="tex2jax_ignore mathjax_ignore" id="sets">
 <h1><span class="section-number">18. </span>Sets<a class="headerlink" href="#sets" title="Link to this heading">#</a></h1>
-<p>A set is an unordered collection of objects with no duplicates.</p>
+<p>A set is an unordered collection of objects with no duplicates. Objects must be immutable to be placed into a set, similar to keys in a dictionary.</p>
 <p>Sets support many of the same operations that lists and tuples have, but set objects also support mathematical operations such as union, intersection, and difference.  Since sets are unordered, index operations to retrieve and insert elements at specific points in the collection do not make sense and have no implementation.</p>
 <p>Another way to think about sets is to equate them to a dictionary with its keys but no values corresponding to those keys.</p>
 <p><a class="reference external" href="https://en.wikipedia.org/wiki/Set_theory">Set theory</a> plays a pivotal role in many computer science applications - most significantly relational databases, but programmers use sets for various purposes. For example, we can create a unique collection (no repeated elements) from a list by converting it to a set.</p>
@@ -749,7 +750,7 @@ red
 </section>
 <section id="difference">
 <h3><span class="section-number">18.6.3. </span>Difference<a class="headerlink" href="#difference" title="Link to this heading">#</a></h3>
-<p>Returns a new set with the elements in the first set that are not in the other set. (Difference removes any elements in the second set from the first set.)  Use <code class="docutils literal notranslate"><span class="pre">difference()</span></code> or <code class="docutils literal notranslate"><span class="pre">-</span></code></p>
+<p>Returns a new set with the elements in the first set that are not in the other set.  Use <code class="docutils literal notranslate"><span class="pre">difference()</span></code> or <code class="docutils literal notranslate"><span class="pre">-</span></code></p>
 <p>Yes, you can chain these operators. The operations evaluate left to right.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -912,18 +913,85 @@ us_flag_colors &gt; switzerland_flag_colors: True
 </section>
 <section id="suggested-llm-prompts">
 <h2><span class="section-number">18.8. </span>Suggested LLM Prompts<a class="headerlink" href="#suggested-llm-prompts" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Explain what a set is in Python, its mathematical definition, and how it differs from other data structures like lists and dictionaries. Discuss the key properties of sets, such as uniqueness, unorderedness, and their use cases in various programming scenarios.</p></li>
+<li><p>Provide financial examples of creating sets using different methods, such as the set() constructor and set literal ({}). Demonstrate how to create sets from other iterables like lists and strings.</p></li>
+<li><p>Explore the basic set operations, including union (|), intersection (&amp;), difference (-), and symmetric difference (^). Explain their functionalities and use cases, and demonstrate their implementation with code examples.</p></li>
+<li><p>Dive into the various built-in methods available for sets, such as add(), remove(), discard(), pop(), clear(), copy(), isdisjoint(), issubset(), and issuperset(). Explain their functionalities and use cases, and demonstrate their implementation with code examples.</p></li>
+<li><p>Discuss the importance of membership testing in sets using the in and not in operators. Provide examples of how to check for the existence of elements in a set and explain the time complexity of these operations.</p></li>
+<li><p>Explain the concept of frozen sets, which are immutable versions of regular sets. Discuss their use cases, such as serving as keys in dictionaries or elements in other sets, and demonstrate how to create and work with frozen sets.</p></li>
+<li><p>Discuss the performance considerations of sets in Python. Explain how sets are implemented under the hood (hash tables), and discuss the time complexities of various set operations. Provide guidelines for optimizing set usage in performance-critical applications.</p></li>
+</ol>
 </section>
 <section id="review-questions">
 <h2><span class="section-number">18.9. </span>Review Questions<a class="headerlink" href="#review-questions" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>What is a set in Python, and how is it different from other data structures like lists and dictionaries?</p></li>
+<li><p>How do you create a set from a list or a string in Python?</p></li>
+<li><p>What is the union operation on sets, and how do you perform it in Python?</p></li>
+<li><p>What is the intersection operation on sets, and how do you perform it in Python?</p></li>
+<li><p>How do you find the difference between two sets in Python?</p></li>
+<li><p>How do you add a new element to an existing set in Python?</p></li>
+<li><p>How do you remove an element from a set in Python? What happens if the value does not exist?</p></li>
+<li><p>How do you copy a set in Python?</p></li>
+</ol>
+<p><a class="reference internal" href="answers/rq-15-answers.html"><span class="std std-doc">answers</span></a></p>
 </section>
 <section id="exercises">
 <h2><span class="section-number">18.10. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
-<p>TODO
-Thought  create two lists of strings  (common household stuff - book, cup , glass, knife, fork, …)</p>
-<ul class="simple">
-<li><p>create sets</p></li>
-<li><p>perform various operations</p></li>
-</ul>
+<ol class="arabic">
+<li><p>Investment Portfolio Diversification: Suppose you are a financial advisor, and one of your clients wants to
+diversify their investment portfolio. They have provided you with two lists: one containing the stocks they
+currently hold, and another containing the stocks they are interested in buying. Your task is to write a
+Python program that uses sets to:</p>
+<ol type="a">
+    <li> Identify the stocks that are common between the two lists (i.e., the intersection).
+    <li> Identify the stocks that are unique to each list (i.e., the differences).
+    <li> Suggest a new portfolio that includes all the unique stocks from both lists (i.e., the union).
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">portfolio</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;WFC&quot;</span><span class="p">,</span> <span class="s2">&quot;IBM&quot;</span><span class="p">,</span> <span class="s2">&quot;APPL&quot;</span><span class="p">,</span> <span class="s2">&quot;T&quot;</span><span class="p">,</span> <span class="s2">&quot;CAT&quot;</span><span class="p">,</span> <span class="s2">&quot;CVX&quot;</span> <span class="p">}</span>
+<span class="n">interest</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;T&quot;</span><span class="p">,</span><span class="s2">&quot;F&quot;</span><span class="p">,</span><span class="s2">&quot;TSLA&quot;</span><span class="p">,</span><span class="s2">&quot;CVX&quot;</span><span class="p">,</span><span class="s2">&quot;CSCO&quot;</span><span class="p">,</span><span class="s2">&quot;KO&quot;</span><span class="p">}</span>
+</pre></div>
+</div>
+</li>
+<li><p>Expense Tracking: Develop a Python program that helps track monthly expenses. The program should allow
+the user to input their expenses (e.g., rent, utilities, groceries, entertainment) for each day of the
+month. At the end of the month, the program should use sets to:</p>
+<ol type="a">
+    <li> Identify the unique expense categories for the month.
+    <li> Calculate the total amount spent for each expense category.
+    <li> Determine the most frequently occurring expense category.
+</ol>
+<p>Use a dictionary called <code class="docutils literal notranslate"><span class="pre">expenses</span></code> to track the data as it is being entered. Use <em>category</em>_daynumber as the
+dictionary key.</p>
+</li>
+<li><p>Bank Account Reconciliation: You are a bank teller, and you need to reconcile a customer’s account transactions.
+The customer has provided you with a list of transactions they believe they have made, and you have a list of
+transactions recorded by the bank. Write a Python program that uses sets to:</p>
+<ol type="a">
+    <li> Identify the transactions that are common between the customer's list and the bank's list.
+    <li> Identify the transactions that are unique to each list.
+    <li> Flag any discrepancies between the two lists for further investigation.
+</ol>
+You should also sum up the totals for each category from the unionized group of transactions.
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">customer</span> <span class="o">=</span> <span class="p">[</span>
+   <span class="p">{</span><span class="s1">&#39;id&#39;</span><span class="p">:</span> <span class="s1">&#39;1012&#39;</span><span class="p">,</span> <span class="s1">&#39;date&#39;</span><span class="p">:</span> <span class="s1">&#39;20240502&#39;</span><span class="p">,</span> <span class="s1">&#39;memo&#39;</span><span class="p">:</span> <span class="s1">&#39;salary deposit&#39;</span><span class="p">,</span> <span class="s1">&#39;amount&#39;</span><span class="p">:</span> <span class="mf">5051.25</span><span class="p">,</span> <span class="s1">&#39;category&#39;</span><span class="p">:</span> <span class="s1">&#39;income&#39;</span><span class="p">},</span>
+   <span class="p">{</span><span class="s1">&#39;id&#39;</span><span class="p">:</span> <span class="s1">&#39;1013&#39;</span><span class="p">,</span> <span class="s1">&#39;date&#39;</span><span class="p">:</span> <span class="s1">&#39;20240504&#39;</span><span class="p">,</span> <span class="s1">&#39;memo&#39;</span><span class="p">:</span> <span class="s1">&#39;supermarket&#39;</span><span class="p">,</span> <span class="s1">&#39;amount&#39;</span><span class="p">:</span> <span class="mf">110.25</span><span class="p">,</span> <span class="s1">&#39;category&#39;</span><span class="p">:</span> <span class="s1">&#39;expense:food&#39;</span><span class="p">},</span>
+   <span class="p">{</span><span class="s1">&#39;id&#39;</span><span class="p">:</span> <span class="s1">&#39;1014&#39;</span><span class="p">,</span> <span class="s1">&#39;date&#39;</span><span class="p">:</span> <span class="s1">&#39;20240505&#39;</span><span class="p">,</span> <span class="s1">&#39;memo&#39;</span><span class="p">:</span> <span class="s1">&#39;headphones&#39;</span><span class="p">,</span> <span class="s1">&#39;amount&#39;</span><span class="p">:</span> <span class="mf">71.95</span><span class="p">,</span> <span class="s1">&#39;category&#39;</span><span class="p">:</span> <span class="s1">&#39;expense:household&#39;</span><span class="p">},</span>
+   <span class="p">{</span><span class="s1">&#39;id&#39;</span><span class="p">:</span> <span class="s1">&#39;1015&#39;</span><span class="p">,</span> <span class="s1">&#39;date&#39;</span><span class="p">:</span> <span class="s1">&#39;20240506&#39;</span><span class="p">,</span> <span class="s1">&#39;memo&#39;</span><span class="p">:</span> <span class="s1">&#39;airfare&#39;</span><span class="p">,</span> <span class="s1">&#39;amount&#39;</span><span class="p">:</span> <span class="mf">551.35</span><span class="p">,</span> <span class="s1">&#39;category&#39;</span><span class="p">:</span> <span class="s1">&#39;expense:travel&#39;</span><span class="p">},</span>
+   <span class="p">{</span><span class="s1">&#39;id&#39;</span><span class="p">:</span> <span class="s1">&#39;1016&#39;</span><span class="p">,</span> <span class="s1">&#39;date&#39;</span><span class="p">:</span> <span class="s1">&#39;20240508&#39;</span><span class="p">,</span> <span class="s1">&#39;memo&#39;</span><span class="p">:</span> <span class="s1">&#39;rental car&#39;</span><span class="p">,</span> <span class="s1">&#39;amount&#39;</span><span class="p">:</span> <span class="mf">176.34</span><span class="p">,</span> <span class="s1">&#39;category&#39;</span><span class="p">:</span> <span class="s1">&#39;expense:travel&#39;</span><span class="p">}</span>
+<span class="p">]</span>
+<span class="n">bank</span> <span class="o">=</span> <span class="p">[</span>
+   <span class="p">{</span><span class="s1">&#39;id&#39;</span><span class="p">:</span> <span class="s1">&#39;1012&#39;</span><span class="p">,</span> <span class="s1">&#39;date&#39;</span><span class="p">:</span> <span class="s1">&#39;20240502&#39;</span><span class="p">,</span> <span class="s1">&#39;memo&#39;</span><span class="p">:</span> <span class="s1">&#39;salary deposit&#39;</span><span class="p">,</span> <span class="s1">&#39;amount&#39;</span><span class="p">:</span> <span class="mf">5051.25</span><span class="p">,</span> <span class="s1">&#39;category&#39;</span><span class="p">:</span> <span class="s1">&#39;income&#39;</span><span class="p">},</span>
+   <span class="p">{</span><span class="s1">&#39;id&#39;</span><span class="p">:</span> <span class="s1">&#39;1014&#39;</span><span class="p">,</span> <span class="s1">&#39;date&#39;</span><span class="p">:</span> <span class="s1">&#39;20240505&#39;</span><span class="p">,</span> <span class="s1">&#39;memo&#39;</span><span class="p">:</span> <span class="s1">&#39;headphones&#39;</span><span class="p">,</span> <span class="s1">&#39;amount&#39;</span><span class="p">:</span> <span class="mf">74.95</span><span class="p">,</span> <span class="s1">&#39;category&#39;</span><span class="p">:</span> <span class="s1">&#39;expense:household&#39;</span><span class="p">},</span>
+   <span class="p">{</span><span class="s1">&#39;id&#39;</span><span class="p">:</span> <span class="s1">&#39;1015&#39;</span><span class="p">,</span> <span class="s1">&#39;date&#39;</span><span class="p">:</span> <span class="s1">&#39;20240506&#39;</span><span class="p">,</span> <span class="s1">&#39;memo&#39;</span><span class="p">:</span> <span class="s1">&#39;airfare&#39;</span><span class="p">,</span> <span class="s1">&#39;amount&#39;</span><span class="p">:</span> <span class="mf">551.35</span><span class="p">,</span> <span class="s1">&#39;category&#39;</span><span class="p">:</span> <span class="s1">&#39;expense:travel&#39;</span><span class="p">},</span>
+   <span class="p">{</span><span class="s1">&#39;id&#39;</span><span class="p">:</span> <span class="s1">&#39;1016&#39;</span><span class="p">,</span> <span class="s1">&#39;date&#39;</span><span class="p">:</span> <span class="s1">&#39;20240508&#39;</span><span class="p">,</span> <span class="s1">&#39;memo&#39;</span><span class="p">:</span> <span class="s1">&#39;rental car&#39;</span><span class="p">,</span> <span class="s1">&#39;amount&#39;</span><span class="p">:</span> <span class="mf">176.34</span><span class="p">,</span> <span class="s1">&#39;category&#39;</span><span class="p">:</span> <span class="s1">&#39;expense:travel&#39;</span><span class="p">}</span>
+   <span class="p">{</span><span class="s1">&#39;id&#39;</span><span class="p">:</span> <span class="s1">&#39;1017&#39;</span><span class="p">,</span> <span class="s1">&#39;date&#39;</span><span class="p">:</span> <span class="s1">&#39;20240509&#39;</span><span class="p">,</span> <span class="s1">&#39;memo&#39;</span><span class="p">:</span> <span class="s1">&#39;Wikipedia donation&#39;</span><span class="p">,</span> <span class="s1">&#39;amount&#39;</span><span class="p">:</span> <span class="mf">25.00</span><span class="p">,</span> <span class="s1">&#39;category&#39;</span><span class="p">:</span> <span class="s1">&#39;expense:charity&#39;</span><span class="p">}</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+</li>
+</ol>
 </section>
 </section>
 

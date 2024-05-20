@@ -281,6 +281,7 @@
 <li class="toctree-l1"><a class="reference internal" href="rq-12-answers.html">Core Python / Random Numbers</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Core Python / Iteration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rq-14-answers.html">Core Python / Dictionaries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rq-15-answers.html">Core Python / Sets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rq-20-answers.html">Core Python / Recursion</a></li>
 </ul>
 
@@ -481,10 +482,39 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="core-python-iteration">
 <h1>Core Python / Iteration<a class="headerlink" href="#core-python-iteration" title="Link to this heading">#</a></h1>
-<ol class="arabic simple">
-<li><p><em>Explain the differences between while and for loops. Which typically executes for an indeterminate nuber of times?</em></p></li>
-<li><p><em>What is the purpose of a <code class="docutils literal notranslate"><span class="pre">break</span></code> statement?</em></p></li>
-<li><p><em>What is the significance of a <em>sentinel</em> value? How would such a value be used in a loop?</em></p></li>
+<ol class="arabic">
+<li><p><em>What is iteration, and why is it important in programming?</em></p>
+<p>With iteration, we repeatedly execute parts of a program. Many tasks require this repetition.  For example, if need to calculate the
+returns for a stock portfolio, we need to iterate over each entry in the portfolio, comparing the current stock price to the purchase price.</p>
+</li>
+<li><p><em>Explain the differences between while and for loops. Which typically executes for an indeterminate number of times?</em></p>
+<p>The <code class="docutils literal notranslate"><span class="pre">while</span></code> allows us to execute(repeat) a code block an indeterminate number of times as long as a given condition is met.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">for</span></code> loop is used to iterate a fixed number of times (e.g., over the entries in a list, over a sequence of numbers, etc.)</p>
+</li>
+<li><p><em>How do you iterate over a list in Python using a for loop?</em></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tickers</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;TLSA&#39;</span><span class="p">,</span><span class="s1">&#39;APPL&#39;</span><span class="p">,</span><span class="s1">&#39;T&#39;</span><span class="p">,</span><span class="s1">&#39;F&#39;</span><span class="p">,</span><span class="s1">&#39;IBM&#39;</span><span class="p">,</span><span class="s1">&#39;WFC&#39;</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">symbol</span> <span class="ow">in</span> <span class="n">tickers</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">symbol</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p><em>What is the purpose of a <code class="docutils literal notranslate"><span class="pre">break</span></code> statement?</em></p>
+<p>The <code class="docutils literal notranslate"><span class="pre">break</span></code> statements move processing to immediately after the loop once a condition is found that no longer requires
+any further processing in the code block or no longer needs to evaluate any further loop iterations.</p>
+</li>
+<li><p><em>How do you create an infinite loop in Python using a while loop? Provide an example of when such a construct is used.</em></p>
+<p>Use a <code class="docutils literal notranslate"><span class="pre">while</span></code> loop with a condition that allows evaluates to <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">while</span><span class="p">(</span><span class="kc">True</span><span class="p">):</span>
+    <span class="c1"># perform some evalation</span>
+</pre></div>
+</div>
+<p>Web servers continually process requests. The server waits for a request to come, processes that request, and generates
+the response to send back to the client.  This loop repeats until the server shuts down.</p>
+</li>
+<li><p><em>What is the significance of a <em>sentinel</em> value? How would such a value be used in a loop?</em></p>
+<p>A <em>sentinel</em> value is a special value, typical of the same type of the current item, that is used to signify a specific event, such
+as the end of input. When this value is reached, a <code class="docutils literal notranslate"><span class="pre">break</span></code> statement may be used to exit the loop.</p>
+</li>
 </ol>
 </section>
 
