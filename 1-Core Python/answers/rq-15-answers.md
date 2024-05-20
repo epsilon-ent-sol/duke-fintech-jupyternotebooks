@@ -3,7 +3,7 @@
 1. *What is a set in Python, and how is it different from other data structures like lists and dictionaries?*
 
    A set is an unordered collection of immutable objects with no duplicates. Sets are mutable similar to sets and dictionaries.
-   Tuples and lists are ordered and can contain duplicate entries. Dictionaries are order by their insertion order. Sets and 
+   Tuples and lists are ordered and can contain duplicate entries. Dictionaries are ordered by their insertion order. Sets and 
    dictionaries can be considered to be the same if you ignore the values in the dictionary.
 
    You can create a set with the `{}` or the `set()` built-in function.
@@ -14,7 +14,7 @@
 
 3. *What is the union operation on sets, and how do you perform it in Python?*
 
-   The union operation creates a new set from the combination of two sets where the member of the new set in either set or both sets.
+   The union operation creates a new set from the combination of two sets where the member of the new set is in either set or both sets.
 
    You can either use the `|` operator or call the `union()` function on one of the sets.
 
