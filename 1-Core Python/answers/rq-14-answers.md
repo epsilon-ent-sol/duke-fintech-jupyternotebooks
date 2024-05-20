@@ -2,9 +2,9 @@
 
 1. *What is a dictionary in Python, and how is it different from other data structures like lists and tuples?*
 
-   Dictionary is a data structure that stores values indexed by unique keys. Generally speaking, you should
-   treat dictionaires as an unordered collection. In Python versions greater than 3.9, the entries are ordered
-   based upon their insertion order.
+   A dictionary is a data structure that stores values indexed by unique keys. Generally speaking, you should
+   treat dictionaries as an unordered collection. In Python versions greater than 3.7, the entries are ordered
+   based on their insertion order.
 
 2. *How do you create an empty dictionary in Python?*
 
@@ -70,8 +70,8 @@
 
 9. *How do you get a list of all keys or all values in a dictionary?*
 
-   Use the functions `keys()` and `values()`. Both of these functions return an iterator which we can the iterate over
-   use a `for` loop. You can also immediately convert the iterator to a list. 
+   Use the functions `keys()` and `values()`. Both of these functions return an iterator which we can then iterate over
+   using a `for` loop. You can also immediately convert the iterator to a list. 
 
    ```python
    adict = { "university":"Duke", "major":"Financial Technology"}
@@ -92,7 +92,7 @@
 
 12. *What are the requirements(limitations) for a dictionary key?*
 
-    Keys can be any Python object (remember, everthing in Python is an object) that is immutable.
+    Keys can be any Python object (remember, everything in Python is an object) that is immutable.
 
 13. *Are dictionary entries unique?*
 
@@ -129,7 +129,7 @@
         print("{}: Stock price: ${:,.2f}".format(key,stock_prices[key]))
     ```
 
-    See the associated notebook for to reverse the sorted order or to provide a custom comparator.
+    See the associated notebook (page) to reverse the sorted order or to provide a custom comparator.
 
 16. *How do you copy a dictionary in Python?*
 
@@ -147,8 +147,8 @@
 
 17. *What is the get() method in Python dictionaries, and how is it different from indexing with square brackets?*
 
-    The `get()` retreives values from dictionaries. Rather than raising a `KeyError` if a key does not exist,
-    `None` is return. An optional argument can also be specified to return a default value if key does not exist.
+    The `get()` retrieves values from dictionaries. Rather than raising a `KeyError` if a key does not exist,
+    `None` is returned. An optional argument can also be specified to return a default value if a key does not exist.
 
 18. *Can you have a dictionary as a value in another dictionary? If so, how would you access the nested dictionary?*
 
