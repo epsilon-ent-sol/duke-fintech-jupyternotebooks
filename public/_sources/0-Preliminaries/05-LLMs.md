@@ -7,7 +7,7 @@ Ultimately, learning takes place when we apply knowledge in the context of a spe
 At the end of each notebook, we will include several prompts that may be helpful for you to use as samples and a starting point for you to develop your own prompts. Within the Software Engineering course, we will discuss many ways to utilize these tools throughout the software development process.
 
 ## General Pitfalls of Large Language Models
-While large language models (LLMs) can generate content that appears correct with a seemingly confident tone, you do need to analyze the responses to verify that they are in fact, correct.  You may also wish to utilize a service such as [Perplexity](https://www.perplexity.ai/) that provides sources from which the responses were developed.
+While large language models (LLMs) can generate content that appears correct with a seemingly confident tone, you do need to analyze the responses to verify that they are in fact, correct.  You may also wish to utilize a service such as [Perplexity](https://www.perplexity.ai/) that provides sources from which the responses were derived.
 
 As LLMs generate content based on their training data, existing biases within those datasets may appear in the results.
 [Search "bias in word embeddings"](https://www.google.com/search?q=bias+in+word+embeddings) as a starting point to see how such biases can arise.
