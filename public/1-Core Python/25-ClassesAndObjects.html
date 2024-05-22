@@ -283,6 +283,8 @@
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-14-answers.html">Core Python / Dictionaries</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-15-answers.html">Core Python / Sets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-20-answers.html">Core Python / Recursion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-25-answers.html">Core Python / Classes and Objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-26-answers.html">Core Python / Inheritance</a></li>
 </ul>
 
     </div>
@@ -1548,81 +1550,91 @@ Transaction #102 - 2024-04-29T01:45:44 - University Paycheck, $1,204.50
 </section>
 <section id="suggested-llm-prompts">
 <h2><span class="section-number">28.11. </span>Suggested LLM Prompts<a class="headerlink" href="#suggested-llm-prompts" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Explain the core concepts of object-oriented programming (OOP), including objects, classes, encapsulation, inheritance,
+and polymorphism. Define what a class is in Python and how it serves as a blueprint for creating objects. Demonstrate
+creating a simple class and instantiating an object from it.</p></li>
+<li><p>Explain how attributes represent the state of an object, and methods represent its behavior. Demonstrate how to define
+class attributes and instance attributes, and how to create methods that access and modify these attributes. Include
+examples of both instance methods and class methods.</p></li>
+<li><p>Explain the purpose of the <code class="docutils literal notranslate"><span class="pre">__init__</span></code> method in Python classes, which is the constructor used for initializing objects.
+Demonstrate how to define the <code class="docutils literal notranslate"><span class="pre">__init__</span></code> method and how to pass arguments to it when creating an object. Show examples of
+initializing object attributes with different data types.</p></li>
+<li><p>Explain the concept of encapsulation in OOP, which is the bundling of data and methods into a single unit. While Python
+does not have access modifiers similar to other languages such as C++ and Java, demonstrate the common conventions used
+in Python to control the visibility and accessibility of object members. Show examples of how to access and modify private
+attributes using &#64;property and &#64;settter decorators</p></li>
+<li><p>Explain the difference between instance methods, class methods, and static methods in Python. Demonstrate how to define
+and use class methods and static methods, and provide examples of when each type of method would be appropriate.</p></li>
+<li><p>Explain the concepts of composition and aggregation in OOP, which are ways of combining objects or classes. Demonstrate
+how to create objects that are composed of or aggregated from other objects. Show examples of how composition and
+aggregation can be used to build more complex systems.</p></li>
+<li><p>Introduce some common design patterns in OOP, such as the Singleton pattern, Factory pattern, or Observer pattern.
+Explain how these patterns can be implemented in Python using classes and objects. Discuss best practices for writing clean,
+maintainable, and extensible code using OOP principles.</p></li>
+</ul>
 </section>
 <section id="review-questions">
 <h2><span class="section-number">28.12. </span>Review Questions<a class="headerlink" href="#review-questions" title="Link to this heading">#</a></h2>
 <ol class="arabic">
-<li><p>_____ represents an entity in the real world with its identity and behavior.
-A. A method
-B. An object
-C. A class
-D. An operator</p></li>
-<li><p>What is &#64;property used for?
-A. To define a method to access an attribute of an object
-B. To delete an attribute
-C. To check if an attribute exists or not
-D. To define a method to change an attribute of an object</p></li>
-<li><p>(True/False) By putting __ in front of an attribute, we prevent code from outside the class definition directly accessing the attribute.
-A. True
-B. False</p></li>
-<li><p>Which function overloads the == operator?
-A. <strong>eq</strong>()
-B. <strong>equ</strong>()
-C. <strong>isequal</strong>()
-D. none of the mentioned</p></li>
-<li><p>What will be the output of the following Python code:
-class test:
-def <strong>init</strong>(self,a=”Hello World”):
-self.a=a</p>
-<p>def display():
-print(self.a)
-obj=test()
-obj.display()</p>
-<p>A. The program has an error because constructor can’t have default arguments
-B. Nothing is displayed
-C. “Hello World” is displayed
-D. The program contains an error and a stack trace appears</p>
+<li><p>What is a class in Python, and what is its purpose?</p></li>
+<li><p>How do you define a class in Python?</p></li>
+<li><p>What is an object in Python, and how is it related to a class? Explain how an object has state, behavior, and an identity.</p></li>
+<li><p>How do you create an instance of a class (an object)?</p></li>
+<li><p>What is the purpose of the <code class="docutils literal notranslate"><span class="pre">__init__</span></code> method in a Python class?</p></li>
+<li><p>How do you define instance attributes in a class?</p></li>
+<li><p>What is the difference between instance attributes and class attributes?</p></li>
+<li><p>How do you define methods in a Python class? What is the purpose of the self parameter in Python class methods?</p></li>
+<li><p>How do you access and modify instance attributes from within a class method?</p></li>
+<li><p>What are class methods in Python, and how do they differ from instance methods?</p></li>
+<li><p>What are static methods in Python, and when would you use them?</p></li>
+<li><p>What is encapsulation in object-oriented programming, and how is it achieved in Python?</p></li>
+<li><p>How do you define and use getters and setters in Python classes? Focus on the appropriate decorators.</p></li>
+<li><p>Explain how it is not possible in Python to prevent code outside the class definition from directly accessing attributes. How do programmers signify
+to avoid doing this, though?</p></li>
+<li><p>What name pattern is used in Python to override various operators such as <code class="docutils literal notranslate"><span class="pre">==</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;</span></code>? What are these methods called?</p></li>
+<li><p>What will be the output of the following Python code:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">test</span><span class="p">:</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">a</span><span class="o">=</span><span class="s2">&quot;Hello World&quot;</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">a</span><span class="o">=</span><span class="n">a</span>
+
+    <span class="k">def</span> <span class="nf">display</span><span class="p">():</span>
+        <span class="nb">print</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">a</span><span class="p">)</span>
+
+<span class="n">obj</span><span class="o">=</span><span class="n">test</span><span class="p">()</span>
+<span class="n">obj</span><span class="o">.</span><span class="n">display</span><span class="p">()</span>
+
+<span class="o">&lt;</span><span class="n">ol</span> <span class="nb">type</span><span class="o">=</span><span class="s2">&quot;a&quot;</span><span class="o">&gt;</span>
+  <span class="o">&lt;</span><span class="n">li</span><span class="o">&gt;</span> <span class="n">The</span> <span class="n">program</span> <span class="n">has</span> <span class="n">an</span> <span class="n">error</span> <span class="n">because</span> <span class="n">constructor</span> <span class="n">can</span><span class="err">’</span><span class="n">t</span> <span class="n">have</span> <span class="n">default</span> <span class="n">arguments</span>
+  <span class="o">&lt;</span><span class="n">li</span><span class="o">&gt;</span> <span class="n">Nothing</span> <span class="ow">is</span> <span class="n">displayed</span>
+  <span class="o">&lt;</span><span class="n">li</span><span class="o">&gt;</span> <span class="err">“</span><span class="n">Hello</span> <span class="n">World</span><span class="err">”</span> <span class="ow">is</span> <span class="n">displayed</span>
+  <span class="o">&lt;</span><span class="n">li</span><span class="o">&gt;</span> <span class="n">The</span> <span class="n">program</span> <span class="n">contains</span> <span class="n">an</span> <span class="n">error</span> <span class="ow">and</span> <span class="n">a</span> <span class="n">stack</span> <span class="n">trace</span> <span class="n">appears</span>
+<span class="o">&lt;/</span><span class="n">ol</span><span class="o">&gt;</span>
+
+</pre></div>
+</div>
 </li>
-<li><p>What does built-in function type do in context of classes?
-A. Returns the object name of any value
-B. Returns the class name of any value
-C. Prints the class description of any value
-D. Determines the filename where the type is defined</p></li>
-<li><p>Which of the following creates an empty class?
-A.
-class A:
-return</p>
-<p>B.
-class A:
-pass</p>
-</li>
+<li><p>What does built-in function type do in context of classes?</p></li>
+<li><p>How do you create an empty class in Python? Why is creating an empty class useful?</p></li>
+<li><p>What is the output of the following code?</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">demo</span><span class="p">():</span>
+    <span class="k">def</span> <span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+       <span class="k">return</span> <span class="s1">&#39;__repr__ built-in function called&#39;</span>
+    <span class="k">def</span> <span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+       <span class="k">return</span> <span class="s1">&#39;__str__ built-in function called&#39;</span>
+  
+<span class="n">s</span><span class="o">=</span><span class="n">demo</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+</pre></div>
+</div>
+<ol type="a">
+  <li> __str__ built-in function called
+  <li> __repr__ built-in function called
+  <li> An exception occurs as demo does not have an __init__ method
+  <li> Nothing is printed.
 </ol>
-<p>C.
-class A:
-“”” “””</p>
-<p>D. Empty classes cannot be defined in Python</p>
-<ol class="arabic" start="8">
-<li><p>What are the methods which begin and end with two underscore characters called?
-A. Magic methods
-B. Built-in methods
-C. User-defined methods
-D. Additional methods</p></li>
-<li><p>What is the output of the following code?
-class demo():
-def <strong>repr</strong>(self):
-return ‘<strong>repr</strong> built-in function called’
-def <strong>str</strong>(self):
-return ‘<strong>str</strong> built-in function called’</p>
-<p>s=demo()
-print(s)</p>
-<p>A. <strong>str</strong> built-in function called
-B. <strong>repr</strong> built-in function called
-C. An exception occurs as demo does not have an <em>init</em>_ method
-D. Nothing is printed.</p>
 </li>
-<li><p>(True/False) the <strong>del</strong> method is used to destroy instances of a class and is automatically called at some point when there are no longer any references to that instance (object).
-A. True
-B. False</p></li>
+<li><p>What is the <code class="docutils literal notranslate"><span class="pre">__del__</span></code> method used for in Python? Explain when it is invoked? Can programmers rely upon it being invoked?</p></li>
 </ol>
 </section>
 <section id="exercises">
