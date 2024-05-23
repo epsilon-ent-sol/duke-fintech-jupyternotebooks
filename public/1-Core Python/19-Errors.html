@@ -282,7 +282,11 @@
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-13-answers.html">Core Python / Iteration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-14-answers.html">Core Python / Dictionaries</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-15-answers.html">Core Python / Sets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-16-answers.html">Core Python / Misc. Topics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-17-answers.html">Core Python / Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-19-answers.html">Core Python / Errors</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-20-answers.html">Core Python / Recursion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-24-answers.html">Core Python / Debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-25-answers.html">Core Python / Classes and Objects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-26-answers.html">Core Python / Inheritance</a></li>
 </ul>
@@ -490,7 +494,7 @@ document.write(`
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#types-of-errors">22.2. Types of Errors</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#minimizing-errors">22.3. Minimizing Errors</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#llm-prompts">22.4. LLM Prompts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-llm-prompts">22.4. Suggested LLM Prompts</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">22.5. Review Questions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">22.6. References</a></li>
 </ul>
@@ -603,23 +607,64 @@ Within Computer Science, <a class="reference external" href="https://en.wikipedi
 <p>While the above quote is often <a class="reference external" href="https://quoteinvestigator.com/2011/05/13/einstein-simple/#google_vignette">attributed to Albert Einstein</a>, the actual source is unknown.
 What’s important, though, is how this relates to software development.  We must avoid unnecessary complexity and functions; needlessly complicating software often leads to more errors.</p>
 </section>
-<section id="llm-prompts">
-<h2><span class="section-number">22.4. </span>LLM Prompts<a class="headerlink" href="#llm-prompts" title="Link to this heading">#</a></h2>
-<ol class="arabic simple">
+<section id="suggested-llm-prompts">
+<h2><span class="section-number">22.4. </span>Suggested LLM Prompts<a class="headerlink" href="#suggested-llm-prompts" title="Link to this heading">#</a></h2>
+<ul class="simple">
 <li><p>Is proving the absence of software defects an unsolvable(intractable) problem in computer science?  How does this relate to the halting problem?</p></li>
 <li><p>Why is a developer the worst person to test his or her own code?</p></li>
 <li><p>Provide a Python example using financial technology as the domain to show how separation of concerns can reduce software errors.</p></li>
-</ol>
+<li><p>Explain the importance of effective error reporting and logging in software development.
+Discuss best practices for logging errors, such as using appropriate log levels, providing
+contextual information, and separating log files for different components or environments.
+Introduce techniques for aggregating and analyzing log data to identify and resolve errors more effectively.</p></li>
+</ul>
+<p>The following prompts explore different types of errors that may arise in programs. Many of these prompts introduce techniques that will be
+covered in future notebooks:</p>
+<ul class="simple">
+<li><p><em>Syntax Errors</em>: Explain what syntax errors are and provide examples of common syntax errors in
+programming languages like Python. Discuss how to read and interpret syntax
+error messages, and how to fix them by correcting the code structure or syntax.</p></li>
+<li><p><em>Runtime Errors and Exceptions</em>: Introduce the concept of runtime errors and exceptions. Explain the
+difference between syntax errors and runtime errors. Provide examples of common runtime errors, such as
+TypeError, ValueError, IndexError, and ZeroDivisionError. Discuss how to handle exceptions using
+try-except blocks and how to raise custom exceptions.</p></li>
+<li><p><em>Logical Errors</em>: Explain what logical errors are and how they differ from syntax and runtime errors.
+Provide examples of logical errors, such as infinite loops, incorrect conditions, or incorrect algorithm
+implementations. Discuss techniques for debugging and identifying logical errors, such as adding
+print statements, using a debugger, or writing unit tests.</p></li>
+<li><p><em>Resource Handling Errors</em>: Introduce errors related to resource handling, such as file I/O errors,
+network errors, or database errors. Explain common error scenarios, such as attempting to read from
+a non-existent file, losing network connectivity, or accessing a locked database record. Discuss
+error handling strategies, such as checking for file existence, retrying network operations, or implementing locking mechanisms.</p></li>
+<li><p><em>Numerical Errors</em>: Discuss numerical errors, such as overflow, underflow, and precision loss. Provide
+examples of how these errors can occur when working with floating-point numbers or large integers.
+Explain techniques for mitigating numerical errors, such as using appropriate data types,
+checking for boundary conditions, and implementing error handling.</p></li>
+<li><p><em>Memory Management Errors</em>: Explain memory management errors, such as null pointer dereferences, dangling pointers,
+and memory leaks. Provide examples of these errors in languages like C or C++, and discuss how they can lead to
+crashes or unstable behavior. Introduce strategies for avoiding memory management errors, such as using
+smart pointers, automatic memory management (e.g., garbage collection), or manual memory allocation and deallocation.</p></li>
+<li><p><em>Security Errors</em>: Introduce security-related errors, such as injection attacks (e.g., SQL injection,
+command injection), cross-site scripting (XSS), and cross-site request forgery (CSRF). Explain how these
+errors can occur and their potential consequences. Discuss best practices for preventing security errors,
+such as input validation, sanitization, and following secure coding principles.</p></li>
+<li><p><em>Performance and Scalability Errors</em>: Introduce errors related to performance and scalability, such as
+inefficient algorithms, excessive memory usage, or poor resource utilization. Provide examples of how
+these errors can impact application performance and scalability. Discuss techniques for identifying and
+addressing performance issues, such as profiling, optimizing algorithms, and implementing caching or load balancing strategies.</p></li>
+</ul>
 </section>
 <section id="review-questions">
 <h2><span class="section-number">22.5. </span>Review Questions<a class="headerlink" href="#review-questions" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
-<li><p>Early in this notebook, it was stated that your programs “Do not need to handle errors arising from issues in the environment (e.g., operating system, hardware, or other systems)”.</p></li>
+<li><p>Early in this notebook, it was stated that your programs “Do not need to handle errors arising from
+issues in the environment (e.g., operating system, hardware, or other systems)”. Why is this the case for classwork?</p></li>
 <li><p>From an industrial perspective, discuss why we should handle such errors.  Provide an example of what could occur if such errors were
 not appropriately handled.  It may help to look at
 <a class="reference external" href="https://en.wikipedia.org/wiki/Cyber%E2%80%93physical_system">cyber-physical systems</a>.</p></li>
 <li><p>Revisit some of your recent programs.  How can the program be restructured into more functions?  Does this make your program easier to understand?</p></li>
 </ol>
+<p><a class="reference internal" href="answers/rq-19-answers.html"><span class="std std-doc">answers</span></a></p>
 </section>
 <section id="references">
 <h2><span class="section-number">22.6. </span>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
@@ -703,7 +748,7 @@ not appropriately handled.  It may help to look at
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#types-of-errors">22.2. Types of Errors</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#minimizing-errors">22.3. Minimizing Errors</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#llm-prompts">22.4. LLM Prompts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-llm-prompts">22.4. Suggested LLM Prompts</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">22.5. Review Questions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">22.6. References</a></li>
 </ul>

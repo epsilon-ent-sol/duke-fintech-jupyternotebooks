@@ -282,7 +282,11 @@
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-13-answers.html">Core Python / Iteration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-14-answers.html">Core Python / Dictionaries</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-15-answers.html">Core Python / Sets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-16-answers.html">Core Python / Misc. Topics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-17-answers.html">Core Python / Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-19-answers.html">Core Python / Errors</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-20-answers.html">Core Python / Recursion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-24-answers.html">Core Python / Debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-25-answers.html">Core Python / Classes and Objects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-26-answers.html">Core Python / Inheritance</a></li>
 </ul>
@@ -488,9 +492,9 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-scientific-method">27.2.1. Exercise: Scientific Method</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#study-the-data">27.3. 1. Study the data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-study-the-data">27.3. Step 1. Study the data</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-reading-a-stack-trace">27.4. Exercise: Reading a stack trace</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hypothesize">27.5. 2. Hypothesize</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-hypothesize">27.5. Step 2. Hypothesize</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#slicing">27.5.1. Slicing</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-slicing-1">27.5.1.1. Exercise Slicing - 1</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-slicing-2">27.5.1.2. Exercise Slicing - 2</a></li>
@@ -503,7 +507,7 @@ document.write(`
 </li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#experiment">27.6. 3. Experiment</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-experiment">27.6. Step 3. Experiment</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#probe-exercise">27.6.1. Probe Exercise</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#debugger-exercise">27.6.2. Debugger Exercise</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#swap-components">27.6.3. Swap Components</a></li>
@@ -514,7 +518,7 @@ document.write(`
 </li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#repeat">27.7. 4. Repeat</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-repeat">27.7. Step 4. Repeat</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#keep-an-audit-trail">27.7.1. Keep an audit trail</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#check-the-plug">27.7.2. Check the plug</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#if-you-didnt-fix-it-it-isnt-really-fixed">27.7.3. If YOU didn’t fix it, it isn’t really fixed</a></li>
@@ -683,8 +687,8 @@ document.write(`
 </ol>
 </section>
 </section>
-<section id="study-the-data">
-<h2><span class="section-number">27.3. </span>1. Study the data<a class="headerlink" href="#study-the-data" title="Link to this heading">#</a></h2>
+<section id="step-1-study-the-data">
+<h2><span class="section-number">27.3. </span>Step 1. Study the data<a class="headerlink" href="#step-1-study-the-data" title="Link to this heading">#</a></h2>
 <p>With “Study the data”, we look at the test input that causes the bug, and examine the incorrect results, failed assertions, and stack traces that result from it.  Also, we track what occurred as we reproduced the issue. As part of this reproduction, we can gather information about the state of the programming by placing print statements or stepping through the code with a debugger.</p>
 <p>One important form of data is the stack trace from an exception. Practice reading the stack traces that you get, because they will give you enormous amounts of information about where and what the bug might be.</p>
 <p>In a Python stack trace (traceback), the oldest call is on top, and the latest call is on the bottom. (Other languages may have a different ordering.) But the calls at the top or bottom of the stack may be library code that you did not write. Your own code - where the bug is most likely to be - is often somewhere in the middle. Do not let that dissuade you. Scan through the stack trace until you see something familiar, and then find it in your code.</p>
@@ -727,8 +731,8 @@ FileNotFoundError: [Errno 2] No such file or directory: &#39;test.txt&#39;
 </ol>
 <p>As you can see, we can gather quite a bit of information from stack traces.</p>
 </section>
-<section id="hypothesize">
-<h2><span class="section-number">27.5. </span>2. Hypothesize<a class="headerlink" href="#hypothesize" title="Link to this heading">#</a></h2>
+<section id="step-2-hypothesize">
+<h2><span class="section-number">27.5. </span>Step 2. Hypothesize<a class="headerlink" href="#step-2-hypothesize" title="Link to this heading">#</a></h2>
 <p>The point where the program actually failed, by throwing an exception or producing a wrong answer, is not necessarily where the bug is. The buggy code may have propagated some bad values through good parts of the program before it eventually failed. So your hypotheses should be about where the bug actually is (or is not), and what might have caused it.</p>
 <p>It can help to think about your program as a flow of data, or steps in an algorithm, and try to rule out whole sections of the program at once. Let’s think about this in the context of the <code class="docutils literal notranslate"><span class="pre">mostCommonWord()</span></code> example, fleshed out a little more with three helper methods:</p>
 <div class="cell docutils container">
@@ -954,8 +958,8 @@ FileNotFoundError: [Errno 2] No such file or directory: &#39;test.txt&#39;
 </section>
 </section>
 </section>
-<section id="experiment">
-<h2><span class="section-number">27.6. </span>3. Experiment<a class="headerlink" href="#experiment" title="Link to this heading">#</a></h2>
+<section id="step-3-experiment">
+<h2><span class="section-number">27.6. </span>Step 3. Experiment<a class="headerlink" href="#step-3-experiment" title="Link to this heading">#</a></h2>
 <p>Your hypothesis should lead to a prediction, such as “I think variable x has a bad value at this point” or even “I think this code is never executed.” Your experiment should be chosen to test the prediction. The best experiment is a probe, a gentle observation of the system that disturbs it as little as possible.</p>
 <p>One familiar probe is a <strong>print statement</strong>. Print debugging has the advantage that it works for virtually every programming language. It has the disadvantage that it makes a change to the program, which you have to remember to revert. It’s too easy to end up with a program littered with print statements after a long debugging session. It’s also wise to be a little thoughtful when you write a debugging print statement. Rather than printing the same hi! in fifteen different places to trace how the program is executing, and losing track of which is which, print something clear and descriptive like <code class="docutils literal notranslate"><span class="pre">start</span> <span class="pre">of</span> <span class="pre">calculateTotalBonus</span></code>.</p>
 <p>A more elaborate kind of print debugging is logging, which keeps informative print statements permanently in the code and turns them on or off with a global setting or a method call.
@@ -1140,8 +1144,8 @@ hailstoneSequence(5)= [5, 16, 8.0, 4.0, 2.0, 1.0]
 </section>
 </section>
 </section>
-<section id="repeat">
-<h2><span class="section-number">27.7. </span>4. Repeat<a class="headerlink" href="#repeat" title="Link to this heading">#</a></h2>
+<section id="step-4-repeat">
+<h2><span class="section-number">27.7. </span>Step 4. Repeat<a class="headerlink" href="#step-4-repeat" title="Link to this heading">#</a></h2>
 <p>After the experiment, reflect on the results and modify your hypothesis. If what you observed disagreed with what the hypothesis predicted, then reject that hypothesis and make a new one. If the observation agreed with the prediction, then refine the hypothesis to narrow down the location and cause of the bug. Then repeat the process with this fresh hypothesis.</p>
 <section id="keep-an-audit-trail">
 <h3><span class="section-number">27.7.1. </span>Keep an audit trail<a class="headerlink" href="#keep-an-audit-trail" title="Link to this heading">#</a></h3>
@@ -1189,54 +1193,53 @@ hailstoneSequence(5)= [5, 16, 8.0, 4.0, 2.0, 1.0]
 </section>
 <section id="suggested-llm-prompts">
 <h2><span class="section-number">27.10. </span>Suggested LLM Prompts<a class="headerlink" href="#suggested-llm-prompts" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Explain the concept of rubber duck debugging, where you explain your code line-by-line to an
+inanimate object or person. Describe how this strategy can help identify logical errors and
+improve code understanding.</p></li>
+<li><p>Discuss the importance of reproducing the bug consistently. Provide examples of techniques to
+isolate and reproduce bugs, such as creating a minimal test case or writing a script to simulate
+the problematic scenario.</p></li>
+<li><p>Describe the process of binary search debugging, where you systematically divide the code into
+smaller parts and test each part to identify the cause of the bug. Provide an example scenario
+and walk through the steps of this strategy.</p></li>
+<li><p>Explain the use of printf/logging statements as a debugging strategy. Discuss how to effectively
+place these statements in the code to track variable values and program flow.</p></li>
+<li><p>Discuss the importance of getting a stack trace and reading error messages carefully. Provide
+examples of how to interpret and understand different types of error messages and stack traces.</p></li>
+<li><p>Describe the use of a debugger tool and its features, such as setting breakpoints, stepping through code,
+and inspecting variables. Explain how to effectively use a debugger to effectively understand
+a program’s state including variables and the code being executed.</p></li>
+<li><p>Explain the strategy of time travel debugging, where you record the program’s execution and can step
+backwards or forwards through the execution to identify the root cause of the bug. Discuss the tools
+and techniques involved in this strategy.</p></li>
+<li><p>Describe the strategy of code review or pair programming for debugging. Explain how having a second set
+of eyes on the code can help identify bugs and improve code quality. (From Julia Evans’ manifesto)</p></li>
+<li><p>Discuss the importance of taking breaks and stepping away from the problem when stuck on a bug.
+Explain how this can help refresh your perspective and potentially lead to new insights or solutions.</p></li>
+<li><p>What are David Agan’s nine rules for debugging? Provide an overview of the 9 nine rules including a short title and description.  Then provide details with examples for each of the 9 nine rules.  Use Python code when possible</p></li>
+</ul>
 </section>
 <section id="review-questions">
 <h2><span class="section-number">27.11. </span>Review Questions<a class="headerlink" href="#review-questions" title="Link to this heading">#</a></h2>
-<ol class="arabic simple" start="2">
-<li><p>What is the goal of debugging?
-A. To show that a program has no errors (“bugs”) in it.
-B. To fix problems that have been identified with a program.
-C. To identify errors in a program.
-D. None of the above.</p></li>
-<li><p>How should you approach debugging?
-A. Guess and check.
-B. Mutate and validate.
-C. Apply the scientific method.
-D. None of the above.</p></li>
-<li><p>How does the number of paths through a control flow graph grow?
-A. Logarithmically with the number of conditionals.
-B. Linearly with the number of conditionals.
-C. Quadratically with the number of conditionals.
-D. Exponentially with the number of conditionals.</p></li>
-<li><p>How does a “debugger” fit into the debugging process?
-A. It automatically identifies the most common problems.
-B. It contains reference material on compiler errors.
-C. It helps you to gather information and test hypotheses.
-D. It generates hypotheses for you from the information at hand.</p></li>
-<li><p>What is a breakpoint?
-A. A debugger construct which causes execution to stop on a particular line
-B. A debugger construct which causes execution to stop when a particular location changes.
-C. A debugger construct which causes execution to stop when the program would otherwise crash.
-D. A debugger construct which causes execution to stop when a particular line of output is generated.</p></li>
-<li><p>What is a watchpoint?
-A. A debugger construct which causes execution to stop on a particular line
-B. A debugger construct which causes execution to stop when a particular variable or memory location changes.
-C. A debugger construct which causes execution to stop when the program would otherwise crash.
-D. A debugger construct which causes execution to stop when a particular line of output is generated.</p></li>
-<li><p>What does an “assert” statement do?
-A. Checks that you have obtained statement coverage with your test cases.
-B. Prints a message that its argument is true at that point in the program.
-C. Informs the debugger of a logical property of the program.
-D. Causes the program to raise an AssertionError if the condition is false</p></li>
-<li><p>What is required for a hypothesis to be testable?
-A. It must analyze a finite class of input conditions.
-B. It must make specific predictions about the program’s behavior on some category of inputs.
-C. It must describe the behavior of error and non-error inputs.
-D. It must be formed from careful analysis of all paths through the control flow graph.</p></li>
-<li><p>(True/False) Equivalence classes help us reduce the number of possible inputs we must write tests using.
-A. True
-B. False</p></li>
+<ol class="arabic simple">
+<li><p>What is the goal of debugging?</p></li>
+<li><p>Describe a systematic debugging process. Why should such a process be used over just guessing?</p></li>
+<li><p>Why is it important to find a small, repeatable test case that causes the failure?</p></li>
+<li><p>What technique involves comparing successful runs to failing runs to isolate bug causes?</p></li>
+<li><p>Which parts of a system are generally more trustworthy and less likely to contain bugs?</p></li>
+<li><p>Describe three examples of probes.</p></li>
+<li><p>What does “slicing” refer to when debugging?</p></li>
+<li><p>How can design choices like immutability and minimal scope help slicing?</p></li>
+<li><p>What is the main downside of using print statements for debugging?</p></li>
+<li><p>What does “swapping components” refer to when debugging? Why is this generally not preferred?</p></li>
+<li><p>What is “rubber duck debugging”?</p></li>
+<li><p>How does a “debugger” fit into the debugging process?</p></li>
+<li><p>Explain the difference between a breakpoint and a watchpoint for a debugger.</p></li>
+<li><p>What does an <code class="docutils literal notranslate"><span class="pre">assert</span></code> statement do?</p></li>
+<li><p>What is required for a hypothesis to be testable?</p></li>
 </ol>
+<p><a class="reference internal" href="answers/rq-24-answers.html"><span class="std std-doc">answers</span></a></p>
 </section>
 <section id="summary">
 <h2><span class="section-number">27.12. </span>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
@@ -1477,9 +1480,9 @@ Original license comments: Collaboratively authored by Rob Miller and Max Goldma
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-scientific-method">27.2.1. Exercise: Scientific Method</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#study-the-data">27.3. 1. Study the data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-study-the-data">27.3. Step 1. Study the data</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-reading-a-stack-trace">27.4. Exercise: Reading a stack trace</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hypothesize">27.5. 2. Hypothesize</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-hypothesize">27.5. Step 2. Hypothesize</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#slicing">27.5.1. Slicing</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-slicing-1">27.5.1.1. Exercise Slicing - 1</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-slicing-2">27.5.1.2. Exercise Slicing - 2</a></li>
@@ -1492,7 +1495,7 @@ Original license comments: Collaboratively authored by Rob Miller and Max Goldma
 </li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#experiment">27.6. 3. Experiment</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-experiment">27.6. Step 3. Experiment</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#probe-exercise">27.6.1. Probe Exercise</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#debugger-exercise">27.6.2. Debugger Exercise</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#swap-components">27.6.3. Swap Components</a></li>
@@ -1503,7 +1506,7 @@ Original license comments: Collaboratively authored by Rob Miller and Max Goldma
 </li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#repeat">27.7. 4. Repeat</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-repeat">27.7. Step 4. Repeat</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#keep-an-audit-trail">27.7.1. Keep an audit trail</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#check-the-plug">27.7.2. Check the plug</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#if-you-didnt-fix-it-it-isnt-really-fixed">27.7.3. If YOU didn’t fix it, it isn’t really fixed</a></li>
