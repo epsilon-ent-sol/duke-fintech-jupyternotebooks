@@ -488,17 +488,182 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="core-python-files">
 <h1>Core Python / Files<a class="headerlink" href="#core-python-files" title="Link to this heading">#</a></h1>
-<ol class="arabic simple">
-<li><p>What is the purpose of the open() function in Python, and what are the different modes you can use to open a file? What is the default mode?</p></li>
-<li><p>What is the difference between the read(), readline(), and readlines() methods when reading a file?</p></li>
-<li><p>Explain how to use the file as an iterator to read data from a text file.</p></li>
-<li><p>Which reading method(s) should be used to read large files?</p></li>
-<li><p>How do you write data to a file in Python? Explain the steps.</p></li>
-<li><p>What is the purpose of the <code class="docutils literal notranslate"><span class="pre">with</span></code> statement when working with files, and how does it help with resource management?</p></li>
-<li><p>Should resources be left open to optimize execution speed? Discuss possible tradeoffs.</p></li>
-<li><p>How do you open a file in append mode, and what does it allow you to do?</p></li>
-<li><p>Compare and contrast the <code class="docutils literal notranslate"><span class="pre">print()</span></code> and <code class="docutils literal notranslate"><span class="pre">write()</span></code> functions.</p></li>
-<li><p>How do you read and write binary data to a file in Python?</p></li>
+<ol class="arabic">
+<li><p><em>What is the purpose of the <code class="docutils literal notranslate"><span class="pre">open()</span></code> function in Python, and what are the different modes you can use with that function? What is the default mode?</em></p>
+<p>The <code class="docutils literal notranslate"><span class="pre">open()</span></code> function is used to open a file. The function provides a way to interact with
+files on the file system, allowing you to read from or write to them.</p>
+<p>The open() function takes two arguments:</p>
+<ul class="simple">
+<li><p><em>file_path</em>: This is a string representing the path to the file you want to open. It can be a relative path
+(e.g., ‘data.txt’) or an absolute path (e.g., ‘/path/to/data.txt’).</p></li>
+<li><p>mode (optional): This is a string that specifies the mode in which the file should be opened.
+If not provided, the default mode is ‘rt’ (read text file).</p></li>
+</ul>
+<p>The different modes you can use with the open() function are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">'r'</span></code> (read mode): This mode is used to read the contents of a file. It is the default mode.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'w'</span></code> (write mode): This mode is used to write to a file. If the file already exists,
+its contents will be truncated (i.e., removed). If the file does not exist, a new file will be created.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'a'</span></code> (append mode): This mode is used to append data to the end of an existing file. If the file does not exist, a new file will be created.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'x'</span></code> (exclusive creation mode): This mode is used to create a new file but raises a FileExistsError if the file already exists.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'b'</span></code> (binary mode): This mode is used for reading or writing binary data (such as images or executable files).
+It can be combined with other modes (e.g., ‘rb’ for reading binary data, ‘wb’ for writing binary data).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'t'</span></code> (text mode): This mode is used for reading or writing text data (such as plain text files or
+Python source code files). It is the default mode and can be omitted.</p></li>
+</ul>
+<p>You can also combine read and write:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">'r+’</span></code> (read and write mode): This mode is used to read from and write to a file. It doesn’t truncate the file, preserving its existing contents.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'w+'</span></code> (write and read mode): This mode is similar to ‘r+’, but truncates the file, removing existing contents.</p></li>
+</ul>
+</li>
+<li><p><em>What is the difference between the read(), readline(), and readlines() methods when reading a file?</em></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">read()</span></code> reads the entire file as a single string.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">readline()</span></code> reads one line at a time, retaining the newline character.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">readlines()</span></code> reads all lines and returns them as a list of strings, where each string
+represents a line from the file, including the newline character.</p></li>
+</ul>
+</li>
+<li><p><em>Explain how to use the file object as an iterator to read data from a text file.</em></p>
+<p>You can use the file object as an iterator to read data from a text file line by line.
+This can be particularly useful when dealing with large files, as it allows you to process
+the data in smaller chunks rather than loading the entire file into memory at once.</p>
+<ol class="arabic">
+<li><p>Open the file: First, open the file using the open() function in read mode (‘r’).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">codefile</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;file.txt&#39;</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p>Iterate over the file object: Once the file is open, you can iterate over the file object directly
+using a <code class="docutils literal notranslate"><span class="pre">for</span></code> loop. Each iteration will yield the next line of the file (including the newline character <code class="docutils literal notranslate"><span class="pre">\n</span></code>).</p>
+<div class="highlight-pthon notranslate"><div class="highlight"><pre><span></span>for line in codefile:
+    print(line)
+</pre></div>
+</div>
+</li>
+<li><p>Close the file: After you’ve finished reading from the file, it’s important to close the file to free up system resources.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">codefile</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</pre></div>
+</div>
+</li>
+</ol>
+</li>
+<li><p><em>Which reading method(s) should be used to read large files?</em></p>
+<p>You should either use <code class="docutils literal notranslate"><span class="pre">readline()</span></code> or iterate through the file. Using <code class="docutils literal notranslate"><span class="pre">read()</span></code> or <code class="docutils literal notranslate"><span class="pre">readlines()</span></code> could lead to
+memory issues with extremely large files.</p>
+</li>
+<li><p><em>How do you write data to a file in Python? Explain the steps.</em></p>
+<p>You first need to open the file for writing, then output the data to the file, and, finally, close the file when you
+are complete.  You can output data by using the <code class="docutils literal notranslate"><span class="pre">write()</span></code> method on the file object or using <code class="docutils literal notranslate"><span class="pre">print()</span></code> and specifying
+the file object parameter. See question 9 for more details.</p>
+</li>
+<li><p><em>What is the purpose of the <code class="docutils literal notranslate"><span class="pre">with</span></code> statement when working with files, and how does it help with resource management?</em></p>
+<p>The with statement in Python is used in conjunction with context managers to ensure proper
+resource acquisition and release. When working with files, the with statement is particularly
+useful for automatically closing the file after operations are completed, even in the presence
+of exceptions or errors.</p>
+<p>Here’s how the with statement helps with resource management when working with files:</p>
+<ul class="simple">
+<li><p>Automatic acquisition of resources: The <code class="docutils literal notranslate"><span class="pre">with</span></code> statement sets up the context manager by
+acquiring the necessary resources (in this case, opening the file).</p></li>
+<li><p>Guaranteed release of resources: When the code inside the <code class="docutils literal notranslate"><span class="pre">with</span></code> block finishes executing,
+or if an exception occurs, the context manager automatically releases the acquired resources
+(closing the file). This ensures that the file is properly closed, regardless of the execution path.</p></li>
+<li><p>Exception handling: If an exception occurs within the <code class="docutils literal notranslate"><span class="pre">with</span></code> block, the context manager
+still properly releases the resources before propagating the exception.</p></li>
+</ul>
+<p>Without using the with statement, you would need to manually open and close the file, and
+ensure that the <code class="docutils literal notranslate"><span class="pre">close()</span></code> method is called in both the normal execution path and the
+exception handling path. This can lead to potential resource leaks if the <code class="docutils literal notranslate"><span class="pre">close()</span></code> method is not called properly.</p>
+<p>The following function echos a file’s contents to the terminal</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">echo</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">rstrip</span><span class="p">())</span>
+</pre></div>
+</div>
+</li>
+<li><p><em>Should resources be left open to optimize execution speed? Discuss possible tradeoffs.</em></p>
+<p>Leaving resources open to optimize execution speed is generally not recommended, as it
+can lead to resource leaks, instability, and potential security vulnerabilities.
+However, in certain scenarios, it may be a valid optimization technique, but it should be
+carefully evaluated and implemented with proper resource management practices.</p>
+<p>A common place in which resources are left open is database connections. Existing libraries,
+though, provide monitoring capabilities as well as periodic resource cleanup.</p>
+</li>
+<li><p><em>How do you open a file in append mode, and what does it allow you to do?</em></p>
+<p>You can open a file in append mode using the <code class="docutils literal notranslate"><span class="pre">'a'</span></code> mode with the <code class="docutils literal notranslate"><span class="pre">open()</span></code> function.
+The append mode allows you to write new data to the end of an existing file without
+overwriting its current contents.</p>
+</li>
+<li><p><em>Compare and contrast the <code class="docutils literal notranslate"><span class="pre">print()</span></code> and <code class="docutils literal notranslate"><span class="pre">write()</span></code> functions.</em></p>
+<p>The print() and write() functions can both output data, but they serve different purposes and have distinct characteristics, especially when it comes to writing data to a file.</p>
+<p><code class="docutils literal notranslate"><span class="pre">print()</span></code> Function: Primarily used for displaying output to the console, but can direct output to a file.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="o">*</span><span class="n">objects</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39; &#39;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stdout</span><span class="p">,</span> <span class="n">flush</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Key Features of <code class="docutils literal notranslate"><span class="pre">print()</span></code>:</p>
+<ul class="simple">
+<li><p>Multiple Objects: Can take multiple objects and print them with a specified separator (sep).</p></li>
+<li><p>End Character: By default, adds a newline character (\n) at the end of the output. This can be changed using the end parameter.</p></li>
+<li><p>Redirection: Output can be redirected to a file by specifying the file parameter.</p></li>
+<li><p>Formatting: Automatically converts non-string objects to strings.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;output.txt&#39;</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Hello, World!&#39;</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">f</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Another line&#39;</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">f</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">write()</span></code> Method: Specifically designed for writing raw data to a file. Available on
+file objects returned by open() in write or append mode.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">string</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Key Features:</p>
+<ul class="simple">
+<li><p>Single String Argument: Takes exactly one string argument. No automatic conversion of non-string types.</p></li>
+<li><p>No Extra Characters: Does not add any newline or other characters unless explicitly included in the string.</p></li>
+</ul>
+</li>
+<li><p><em>How do you read and write binary data to a file in Python?</em></p>
+<p>You can read and write binary data to a file by using the ‘b’ (binary) mode in conjunction
+with the open() function and the appropriate methods for reading and writing binary data.</p>
+<p><em>Writing Binary Data to a File</em></p>
+<p>To write binary data to a file, you need to open the file in binary write mode (<code class="docutils literal notranslate"><span class="pre">'wb'</span></code>)
+and use the <code class="docutils literal notranslate"><span class="pre">write()</span></code> method with bytes-like objects (bytes or bytearrays).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Open the file in binary write mode</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;output.bin&#39;</span><span class="p">,</span> <span class="s1">&#39;wb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="c1"># Write binary data to the file</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="sa">b</span><span class="s1">&#39;</span><span class="se">\x01\x02\x03\x04</span><span class="s1">&#39;</span>
+    <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+    <span class="c1"># Write more binary data</span>
+    <span class="n">more_data</span> <span class="o">=</span> <span class="nb">bytearray</span><span class="p">([</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">])</span>
+    <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">more_data</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><em>Reading Binary Data from a File</em></p>
+<p>To read binary data from a file, you need to open the file in binary read mode (<code class="docutils literal notranslate"><span class="pre">'rb'</span></code>)
+and use the <code class="docutils literal notranslate"><span class="pre">read()</span></code> method to read the binary data into bytes-like objects.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Open the file in binary read mode</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;output.bin&#39;</span><span class="p">,</span> <span class="s1">&#39;rb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="c1"># Read binary data from the file</span>
+    <span class="n">binary_data</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">binary_data</span><span class="p">)</span>  <span class="c1"># Output: b&#39;\x01\x02\x03\x04\x05\x06\x07\x08&#39;</span>
+</pre></div>
+</div>
+<p>You can also read binary data in smaller chunks by specifying the number of bytes to read:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;output.bin&#39;</span><span class="p">,</span> <span class="s1">&#39;rb&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="c1"># Read 4 bytes of binary data</span>
+    <span class="n">chunk</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>  <span class="c1"># Output: b&#39;\x01\x02\x03\x04&#39;</span>
+</pre></div>
+</div>
+<p>When working with binary data, it’s important to open the file in binary mode (<code class="docutils literal notranslate"><span class="pre">'rb'</span></code> or <code class="docutils literal notranslate"><span class="pre">'wb'</span></code>),
+as the default text mode (‘r’ or ‘w’) may introduce unwanted behavior, such as newline
+translations or encoding/decoding issues.</p>
+</li>
 </ol>
 </section>
 
