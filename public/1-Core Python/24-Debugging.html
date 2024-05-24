@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>27. Debugging &#8212; Programming for Financial Technology</title>
+    <title>28. Debugging &#8212; Programming for Financial Technology</title>
   
   
   
@@ -61,8 +61,8 @@
     <script>DOCUMENTATION_OPTIONS.pagename = '1-Core Python/24-Debugging';</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="28. Classes and Objects" href="25-ClassesAndObjects.html" />
-    <link rel="prev" title="26. Testing" href="23-Testing.html" />
+    <link rel="next" title="29. Classes and Objects" href="25-ClassesAndObjects.html" />
+    <link rel="prev" title="27. Testing" href="23-Testing.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
@@ -206,19 +206,20 @@
 <li class="toctree-l1"><a class="reference internal" href="14-Dictionaries.html">17. Dictionaries</a></li>
 <li class="toctree-l1"><a class="reference internal" href="15-Sets.html">18. Sets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="16-Miscellaneous.html">19. Miscellaneous Topics</a></li>
-<li class="toctree-l1"><a class="reference internal" href="17-Files.html">20. Files</a></li>
-<li class="toctree-l1"><a class="reference internal" href="18-FileOperations.html">21. File Operations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="19-Errors.html">22. Software and Errors</a></li>
-<li class="toctree-l1"><a class="reference internal" href="20-Recursion.html">23. Recursion</a></li>
-<li class="toctree-l1"><a class="reference internal" href="21-Modules.html">24. Modules</a></li>
-<li class="toctree-l1"><a class="reference internal" href="22-Validation%2CExceptionsAndErrorHandling.html">25. Validation, Exceptions, and Error Handling</a></li>
-<li class="toctree-l1"><a class="reference internal" href="23-Testing.html">26. Testing</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">27. Debugging</a></li>
-<li class="toctree-l1"><a class="reference internal" href="25-ClassesAndObjects.html">28. Classes and Objects</a></li>
-<li class="toctree-l1"><a class="reference internal" href="26-ClassesAndObjects-Inheritance.html">29. Classes: Inheritance</a></li>
-<li class="toctree-l1"><a class="reference internal" href="27-Comprehensions.html">30. Comprehensions</a></li>
-<li class="toctree-l1"><a class="reference internal" href="28-DateTime.html">31. Dates and Times</a></li>
-<li class="toctree-l1"><a class="reference internal" href="29-RegularExpressions.html">32. Finite Automata and Regular Expressions</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="17-Files.html">21. Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="18-FileOperations.html">22. File Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="19-Errors.html">23. Software and Errors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="20-Recursion.html">24. Recursion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="21-Modules.html">25. Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="22-Validation%2CExceptionsAndErrorHandling.html">26. Validation, Exceptions, and Error Handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="23-Testing.html">27. Testing</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">28. Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="25-ClassesAndObjects.html">29. Classes and Objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="26-ClassesAndObjects-Inheritance.html">30. Classes: Inheritance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="27-Comprehensions.html">31. Comprehensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="28-DateTime.html">32. Dates and Times</a></li>
+<li class="toctree-l1"><a class="reference internal" href="29-RegularExpressions.html">33. Finite Automata and Regular Expressions</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced Python</span></p>
 <ul class="nav bd-sidenav">
@@ -484,65 +485,65 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reproduce-the-bug">27.1. Reproduce the bug</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-reducing-a-bug-to-a-test-case">27.1.1. Exercise: Reducing a bug to a test case</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reproduce-the-bug">28.1. Reproduce the bug</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-reducing-a-bug-to-a-test-case">28.1.1. Exercise: Reducing a bug to a test case</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#find-the-bug-using-the-scientific-method">27.2. Find the bug using the scientific method</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-scientific-method">27.2.1. Exercise: Scientific Method</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#find-the-bug-using-the-scientific-method">28.2. Find the bug using the scientific method</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-scientific-method">28.2.1. Exercise: Scientific Method</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-study-the-data">27.3. Step 1. Study the data</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-reading-a-stack-trace">27.4. Exercise: Reading a stack trace</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-hypothesize">27.5. Step 2. Hypothesize</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#slicing">27.5.1. Slicing</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-slicing-1">27.5.1.1. Exercise Slicing - 1</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-slicing-2">27.5.1.2. Exercise Slicing - 2</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-study-the-data">28.3. Step 1. Study the data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-reading-a-stack-trace">28.4. Exercise: Reading a stack trace</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-hypothesize">28.5. Step 2. Hypothesize</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#slicing">28.5.1. Slicing</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-slicing-1">28.5.1.1. Exercise Slicing - 1</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-slicing-2">28.5.1.2. Exercise Slicing - 2</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#delta-debugging">27.5.2. Delta Debugging</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#prioritize-hypotheses">27.5.3. Prioritize Hypotheses</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#priority-exercise">27.5.3.1. Priority Exercise</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-experiment">27.6. Step 3. Experiment</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#probe-exercise">27.6.1. Probe Exercise</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#debugger-exercise">27.6.2. Debugger Exercise</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#swap-components">27.6.3. Swap Components</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#one-bug-at-a-time">27.6.4. One bug at a time</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dont-fix-yet">27.6.5. Don’t fix yet</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-premature-fixes">27.6.5.1. Exercise: Premature fixes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#delta-debugging">28.5.2. Delta Debugging</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#prioritize-hypotheses">28.5.3. Prioritize Hypotheses</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#priority-exercise">28.5.3.1. Priority Exercise</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-repeat">27.7. Step 4. Repeat</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#keep-an-audit-trail">27.7.1. Keep an audit trail</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#check-the-plug">27.7.2. Check the plug</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#if-you-didnt-fix-it-it-isnt-really-fixed">27.7.3. If YOU didn’t fix it, it isn’t really fixed</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-experiment">28.6. Step 3. Experiment</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#probe-exercise">28.6.1. Probe Exercise</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#debugger-exercise">28.6.2. Debugger Exercise</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#swap-components">28.6.3. Swap Components</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#one-bug-at-a-time">28.6.4. One bug at a time</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dont-fix-yet">28.6.5. Don’t fix yet</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-premature-fixes">28.6.5.1. Exercise: Premature fixes</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fix-the-bug">27.8. Fix the Bug</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#other-tips">27.9. Other tips</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-llm-prompts">27.10. Suggested LLM Prompts</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">27.11. Review Questions</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">27.12. Summary</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-answers">27.13. Exercise Answers</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-reducing-a-bug-to-a-test-case-1">27.13.1. Exercise: Reducing a bug to a test case - 1</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-reducing-a-bug-to-a-test-case-2">27.13.2. Exercise: Reducing a bug to a test case - 2</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">27.13.3. Exercise: Scientific method</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-stack-trace">27.13.4. Exercise: Stack trace</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">27.13.5. Exercise: Slicing 1</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">27.13.6. Exercise: Slicing 2</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-priority">27.13.7. Exercise: Priority</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-probes">27.13.8. Exercise: Probes</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-debugging">27.13.9. Exercise: Debugging</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">27.13.10. Exercise: Premature Fixes</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#license">27.14. License</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-repeat">28.7. Step 4. Repeat</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#keep-an-audit-trail">28.7.1. Keep an audit trail</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#check-the-plug">28.7.2. Check the plug</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#if-you-didnt-fix-it-it-isnt-really-fixed">28.7.3. If YOU didn’t fix it, it isn’t really fixed</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fix-the-bug">28.8. Fix the Bug</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#other-tips">28.9. Other tips</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-llm-prompts">28.10. Suggested LLM Prompts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">28.11. Review Questions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">28.12. Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-answers">28.13. Exercise Answers</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-reducing-a-bug-to-a-test-case-1">28.13.1. Exercise: Reducing a bug to a test case - 1</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-reducing-a-bug-to-a-test-case-2">28.13.2. Exercise: Reducing a bug to a test case - 2</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">28.13.3. Exercise: Scientific method</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-stack-trace">28.13.4. Exercise: Stack trace</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">28.13.5. Exercise: Slicing 1</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">28.13.6. Exercise: Slicing 2</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-priority">28.13.7. Exercise: Priority</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-probes">28.13.8. Exercise: Probes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-debugging">28.13.9. Exercise: Debugging</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">28.13.10. Exercise: Premature Fixes</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#license">28.14. License</a></li>
 </ul>
             </nav>
         </div>
@@ -555,7 +556,7 @@ document.write(`
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="debugging">
-<h1><span class="section-number">27. </span>Debugging<a class="headerlink" href="#debugging" title="Link to this heading">#</a></h1>
+<h1><span class="section-number">28. </span>Debugging<a class="headerlink" href="#debugging" title="Link to this heading">#</a></h1>
 <blockquote>
 <div><p><em>Four people are riding in the car when the car breaks down and coasts to the side of the road. The first person - a chemical engineer - states, “hmmm.  We may have gotten in some bad gasoline when stopped. Let me test it to be sure it’s correct.  The second individual - a mechanical engineer - states, “I thought I heard some knocking from the engine.  Let me take a look at that, and we should be back on the road soon.”  The third person - an electrical engineer, states, “That was odd the car stopped suddenly. That could be a sign that the electrical system has an issue.  Let me check that, and I’ll get us going again in a minute.”  The final person - a computer scientist - says, “Why don’t we just get out of the car, change seats, get back in, and see if the car starts.”</em></p>
 </div></blockquote>
@@ -583,7 +584,7 @@ document.write(`
 <p>Also related is <a class="reference external" href="https://blog.regehr.org/archives/199">“How to Debug”</a> by John Regehr, a lecture from an embedded systems course, which is more low-level than this course but with the same general principles for systematic debugging.</p>
 <p>Finally, <em><a class="reference external" href="https://debuggingrules.com">Debugging: The Nine Indispensable Rules for Finding Even the Most Elusive Software and Hardware Problems</a></em> by David Agans is a readable, eminently practical guide to debugging in a various technical situations, from software to hardware to cars to plumbing. We refer to several of the <a class="reference external" href="https://www.debuggingrules.com/Debugging_CH2.PDF">Nine Rules</a> here.</p>
 <section id="reproduce-the-bug">
-<h2><span class="section-number">27.1. </span>Reproduce the bug<a class="headerlink" href="#reproduce-the-bug" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">28.1. </span>Reproduce the bug<a class="headerlink" href="#reproduce-the-bug" title="Link to this heading">#</a></h2>
 <p>Start by finding a small, repeatable test case that produces the failure. If the bug was found by regression testing, then you are in luck; you already have a failing test case in your test suite. If the bug was reported by a user, it may take some effort to reproduce the bug. For graphical user interfaces and multithreaded programs, a bug may be hard to reproduce consistently if it depends on timing of events or thread execution.</p>
 <p>Nevertheless, any effort you put into making the test case small and repeatable will pay off, because you will have to run it over and over while you search for the bug and develop a fix for it. Furthermore, after you successfully fixed the bug, you will want to keep the test case in your regression test suite, so that the bug never crops up again. Once you have a test case for the bug, making this test work becomes your goal.</p>
 <p>For example, suppose you have written this function: (We have not provided the body, which is represented by <code class="docutils literal notranslate"><span class="pre">...</span></code>.)</p>
@@ -614,7 +615,7 @@ document.write(`
 </ul>
 <p>Once you discovered a small test case, find and fix the bug using that smaller test case, and then go back to the original buggy input and confirm that you fixed the same bug.</p>
 <section id="exercise-reducing-a-bug-to-a-test-case">
-<h3><span class="section-number">27.1.1. </span>Exercise: Reducing a bug to a test case<a class="headerlink" href="#exercise-reducing-a-bug-to-a-test-case" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">28.1.1. </span>Exercise: Reducing a bug to a test case<a class="headerlink" href="#exercise-reducing-a-bug-to-a-test-case" title="Link to this heading">#</a></h3>
 <p>Note: The answers for all of the exercises are at the end of this notebook. You should write down your answers prior to checking if they are correct.</p>
 <p>Suppose a user reports that <code class="docutils literal notranslate"><span class="pre">mostCommonWord(&quot;chicken</span> <span class="pre">chicken</span> <span class="pre">chicken</span> <span class="pre">beef&quot;)</span></code> returns “beef” instead of “chicken”.</p>
 <ol class="arabic simple">
@@ -642,7 +643,7 @@ document.write(`
 </section>
 </section>
 <section id="find-the-bug-using-the-scientific-method">
-<h2><span class="section-number">27.2. </span>Find the bug using the scientific method<a class="headerlink" href="#find-the-bug-using-the-scientific-method" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">28.2. </span>Find the bug using the scientific method<a class="headerlink" href="#find-the-bug-using-the-scientific-method" title="Link to this heading">#</a></h2>
 <p>To localize the bug and its cause, you can use the scientific method:</p>
 <ol class="arabic simple">
 <li><p><em>Study the data.</em> Look at the test input that causes the bug, and examine the incorrect results, failed assertions, and stack traces that result from it.</p></li>
@@ -660,7 +661,7 @@ document.write(`
 </ul>
 <p>These kinds of questions should be very familiar to you from your past experience in science classes. In the next few sections, we will see what kind of form they take when you debug code. In debugging, some hypotheses and some experiments are better than others.</p>
 <section id="exercise-scientific-method">
-<h3><span class="section-number">27.2.1. </span>Exercise: Scientific Method<a class="headerlink" href="#exercise-scientific-method" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">28.2.1. </span>Exercise: Scientific Method<a class="headerlink" href="#exercise-scientific-method" title="Link to this heading">#</a></h3>
 <p>The process that we already discussed for simplifying a bug report down to a simple test case is an example of applying the scientific method. For each of these moments in a particular test-simplification process, which step of the scientific method above is being applied?</p>
 <ol class="arabic simple">
 <li><p>A user reports that mostCommonWord(“chicken chicken chicken beef”) returns “beef” instead of “chicken”:</p>
@@ -688,13 +689,13 @@ document.write(`
 </section>
 </section>
 <section id="step-1-study-the-data">
-<h2><span class="section-number">27.3. </span>Step 1. Study the data<a class="headerlink" href="#step-1-study-the-data" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">28.3. </span>Step 1. Study the data<a class="headerlink" href="#step-1-study-the-data" title="Link to this heading">#</a></h2>
 <p>With “Study the data”, we look at the test input that causes the bug, and examine the incorrect results, failed assertions, and stack traces that result from it.  Also, we track what occurred as we reproduced the issue. As part of this reproduction, we can gather information about the state of the programming by placing print statements or stepping through the code with a debugger.</p>
 <p>One important form of data is the stack trace from an exception. Practice reading the stack traces that you get, because they will give you enormous amounts of information about where and what the bug might be.</p>
 <p>In a Python stack trace (traceback), the oldest call is on top, and the latest call is on the bottom. (Other languages may have a different ordering.) But the calls at the top or bottom of the stack may be library code that you did not write. Your own code - where the bug is most likely to be - is often somewhere in the middle. Do not let that dissuade you. Scan through the stack trace until you see something familiar, and then find it in your code.</p>
 </section>
 <section id="exercise-reading-a-stack-trace">
-<h2><span class="section-number">27.4. </span>Exercise: Reading a stack trace<a class="headerlink" href="#exercise-reading-a-stack-trace" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">28.4. </span>Exercise: Reading a stack trace<a class="headerlink" href="#exercise-reading-a-stack-trace" title="Link to this heading">#</a></h2>
 <p>Consider a program that attempts to read the contents of a file and print them to the console.
 The following stack trace is produced if the file is not found:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>---------------------------------------------------------------------------
@@ -732,7 +733,7 @@ FileNotFoundError: [Errno 2] No such file or directory: &#39;test.txt&#39;
 <p>As you can see, we can gather quite a bit of information from stack traces.</p>
 </section>
 <section id="step-2-hypothesize">
-<h2><span class="section-number">27.5. </span>Step 2. Hypothesize<a class="headerlink" href="#step-2-hypothesize" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">28.5. </span>Step 2. Hypothesize<a class="headerlink" href="#step-2-hypothesize" title="Link to this heading">#</a></h2>
 <p>The point where the program actually failed, by throwing an exception or producing a wrong answer, is not necessarily where the bug is. The buggy code may have propagated some bad values through good parts of the program before it eventually failed. So your hypotheses should be about where the bug actually is (or is not), and what might have caused it.</p>
 <p>It can help to think about your program as a flow of data, or steps in an algorithm, and try to rule out whole sections of the program at once. Let’s think about this in the context of the <code class="docutils literal notranslate"><span class="pre">mostCommonWord()</span></code> example, fleshed out a little more with three helper methods:</p>
 <div class="cell docutils container">
@@ -761,7 +762,7 @@ FileNotFoundError: [Errno 2] No such file or directory: &#39;test.txt&#39;
 </ul>
 <p>Which hypothesis to try first? Debugging is a search process, and you can use binary search to speed up the process. To do a <strong>binary search</strong>, you could divide this dataflow in half, perhaps guessing that the bug is in the connection between the first helper method and the second, and use one of the experiments below (like print statements, breakpoints, or assertions) to check the value there. From the answer to that experiment, you would know whether to pursue the bug in the earlier half of the dataflow or the later half.</p>
 <section id="slicing">
-<h3><span class="section-number">27.5.1. </span>Slicing<a class="headerlink" href="#slicing" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">28.5.1. </span>Slicing<a class="headerlink" href="#slicing" title="Link to this heading">#</a></h3>
 <p>The <code class="docutils literal notranslate"><span class="pre">mostCommonWord()</span></code> data flow we just looked at is an example of <a class="reference external" href="https://en.wikipedia.org/wiki/Program_slicing">slicing</a>, which means finding the parts of a program that contributed to computing a particular value. When you have a failure - a bad value at a particular point in the program - the slice for that value consists of the lines of the program that helped compute that bad value. The bug that caused the bad value lies somewhere in that slice, so that’s your search space.</p>
 <p>Automated tools for program slicing do exist, though they are not very practical yet. But programmers also do slicing naturally, in their heads, when looking at code to generate a hypothesis about where a bug might or might not be. It’s a useful skill for reasoning about programs, so let’s understand it better.</p>
 <p>Here’s an example. Suppose <code class="docutils literal notranslate"><span class="pre">x</span></code> is a local number variable which is not supposed to exceed 100. At some point a debugging print statement reports that it has gone bad:</p>
@@ -843,7 +844,7 @@ FileNotFoundError: [Errno 2] No such file or directory: &#39;test.txt&#39;
 <p>It’s worth noting that our design choices can help or hinder the efficiency of reasoning by slicing. One such design choice is immutability. When we see an immutable collection (or a constant value in another programming language), we can immediately knew that we do not have to look any further - no other lines can be in the slice for that collection as it cannot be altered. Immutability saved us a lot of time in reasoning and searching. When we saw <code class="docutils literal notranslate"><span class="pre">s</span> <span class="pre">in</span> <span class="pre">salesList</span></code> though, we didn’t have quite the same confidence. Certainly <code class="docutils literal notranslate"><span class="pre">s</span></code> could never be reassigned within the body of the loop, but if the element type of <code class="docutils literal notranslate"><span class="pre">salesList</span></code> is a mutable type, we would have to check the subsequent <code class="docutils literal notranslate"><span class="pre">...</span></code> code to make sure no mutators were called on <code class="docutils literal notranslate"><span class="pre">s</span></code> or other aliases of the <code class="docutils literal notranslate"><span class="pre">Sale</span></code> object.</p>
 <p>Another design choice that helps slicing is scope <em>minimization</em>. All the variables in this example were local variables, with minimal scope, so we only had to look close by for lines of code that might affect them. With instance variables, the slicing search might have to expand to include the entire class. For a global variable (gasp), the search expands to include the entire program.</p>
 <section id="exercise-slicing-1">
-<h4><span class="section-number">27.5.1.1. </span>Exercise Slicing - 1<a class="headerlink" href="#exercise-slicing-1" title="Link to this heading">#</a></h4>
+<h4><span class="section-number">28.5.1.1. </span>Exercise Slicing - 1<a class="headerlink" href="#exercise-slicing-1" title="Link to this heading">#</a></h4>
 <p>In the following code, which lines are part of the slice for the value of the variable tax at the end of the code?</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -896,7 +897,7 @@ FileNotFoundError: [Errno 2] No such file or directory: &#39;test.txt&#39;
 </ol>
 </section>
 <section id="exercise-slicing-2">
-<h4><span class="section-number">27.5.1.2. </span>Exercise Slicing - 2<a class="headerlink" href="#exercise-slicing-2" title="Link to this heading">#</a></h4>
+<h4><span class="section-number">28.5.1.2. </span>Exercise Slicing - 2<a class="headerlink" href="#exercise-slicing-2" title="Link to this heading">#</a></h4>
 <p>In the code below, which lines are part of the slice for the value of a at the end of the code?</p>
 <p>a is a list of integers</p>
 <div class="cell docutils container">
@@ -921,15 +922,15 @@ FileNotFoundError: [Errno 2] No such file or directory: &#39;test.txt&#39;
 </section>
 </section>
 <section id="delta-debugging">
-<h3><span class="section-number">27.5.2. </span>Delta Debugging<a class="headerlink" href="#delta-debugging" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">28.5.2. </span>Delta Debugging<a class="headerlink" href="#delta-debugging" title="Link to this heading">#</a></h3>
 <p>The process of isolating a small test case may also give you data that helps form a hypothesis, if it uncovers two closely-related test cases that bracket the bug, in the sense that one succeeds and one fails. For example, maybe <code class="docutils literal notranslate"><span class="pre">mostCommonWords(&quot;c</span> <span class="pre">c,</span> <span class="pre">b&quot;)</span></code> is broken, but <code class="docutils literal notranslate"><span class="pre">mostCommonWords(&quot;c</span> <span class="pre">c</span> <span class="pre">b&quot;)</span></code> is fine. Now you can examine the difference between the execution of these two test cases to help form your hypothesis. Which code is executed for the passing test case, but skipped for the failing test case, and vice versa? One hypothesis is that the bug lies in those lines of code, the delta between the passing run and the failing run.</p>
 <p>This is a specific example of a general idea in bug finding called <a class="reference external" href="https://en.wikipedia.org/wiki/Delta_debugging">delta debugging</a>, in which you compare successful runs with failing runs to try to localize the bug. Another kind of delta debugging is useful when a regression test starts failing. Using your version control system, you retrieve the most recent version that still passed the test, and then systematically explore the code-changes between the older working version and the newer failing version, until you find the change that introduced the bug. Delta debugging tools can automate this kind of search process, though like slicing tools they are not widely used yet.</p>
 </section>
 <section id="prioritize-hypotheses">
-<h3><span class="section-number">27.5.3. </span>Prioritize Hypotheses<a class="headerlink" href="#prioritize-hypotheses" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">28.5.3. </span>Prioritize Hypotheses<a class="headerlink" href="#prioritize-hypotheses" title="Link to this heading">#</a></h3>
 <p>When making your hypothesis, you may want to keep in mind that different parts of the system have different likelihoods of failure. For example, old, well-tested code is probably more trustworthy than recently-added code. Python library code is probably more trustworthy than yours. The Python compiler and runtime, operating system platform, and hardware are increasingly more trustworthy, because they are more tried and tested. You should trust these lower levels until you have found good reason not to.</p>
 <section id="priority-exercise">
-<h4><span class="section-number">27.5.3.1. </span>Priority Exercise<a class="headerlink" href="#priority-exercise" title="Link to this heading">#</a></h4>
+<h4><span class="section-number">28.5.3.1. </span>Priority Exercise<a class="headerlink" href="#priority-exercise" title="Link to this heading">#</a></h4>
 <p>Suppose you are debugging the quadraticRoots function, which appears to be producing wrong answers sometimes.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">quadraticRoots</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="n">number</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">number</span><span class="p">,</span> <span class="n">c</span><span class="p">:</span> <span class="n">number</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
@@ -959,7 +960,7 @@ FileNotFoundError: [Errno 2] No such file or directory: &#39;test.txt&#39;
 </section>
 </section>
 <section id="step-3-experiment">
-<h2><span class="section-number">27.6. </span>Step 3. Experiment<a class="headerlink" href="#step-3-experiment" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">28.6. </span>Step 3. Experiment<a class="headerlink" href="#step-3-experiment" title="Link to this heading">#</a></h2>
 <p>Your hypothesis should lead to a prediction, such as “I think variable x has a bad value at this point” or even “I think this code is never executed.” Your experiment should be chosen to test the prediction. The best experiment is a probe, a gentle observation of the system that disturbs it as little as possible.</p>
 <p>One familiar probe is a <strong>print statement</strong>. Print debugging has the advantage that it works for virtually every programming language. It has the disadvantage that it makes a change to the program, which you have to remember to revert. It’s too easy to end up with a program littered with print statements after a long debugging session. It’s also wise to be a little thoughtful when you write a debugging print statement. Rather than printing the same hi! in fifteen different places to trace how the program is executing, and losing track of which is which, print something clear and descriptive like <code class="docutils literal notranslate"><span class="pre">start</span> <span class="pre">of</span> <span class="pre">calculateTotalBonus</span></code>.</p>
 <p>A more elaborate kind of print debugging is logging, which keeps informative print statements permanently in the code and turns them on or off with a global setting or a method call.
@@ -968,7 +969,7 @@ Python contains a built-in <a class="reference external" href="https://docs.pyth
 <p>A third kind of probe is setting a <strong>breakpoint</strong> with a debugger, which stops the running program at that point, and allows you to single-step through the program and inspect values of variables. With Python debuggers, we can also set a <strong>watch</strong>, which allows us to monitor a conditional value we define.  Debuggers also allow us to inspect and change variables regardless of the scope in which they are defined.  In other languages we can set <strong>watchpoints</strong>, which stops the programming when a change is made to a variable or memory location.</p>
 <p>A debugger is a powerful tool that rewards the effort put into learning how to use it.</p>
 <section id="probe-exercise">
-<h3><span class="section-number">27.6.1. </span>Probe Exercise<a class="headerlink" href="#probe-exercise" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">28.6.1. </span>Probe Exercise<a class="headerlink" href="#probe-exercise" title="Link to this heading">#</a></h3>
 <p>Here is some code that has been successfully debugged, but still has some debugging probes left in it:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -1008,7 +1009,7 @@ Python contains a built-in <a class="reference external" href="https://docs.pyth
 23) <code class="docutils literal notranslate"><span class="pre">return</span> <span class="pre">fromValue</span> <span class="pre">*</span> <span class="pre">rate</span> <span class="pre">*</span> <span class="pre">(1-fee)</span></code><br></p>
 </section>
 <section id="debugger-exercise">
-<h3><span class="section-number">27.6.2. </span>Debugger Exercise<a class="headerlink" href="#debugger-exercise" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">28.6.2. </span>Debugger Exercise<a class="headerlink" href="#debugger-exercise" title="Link to this heading">#</a></h3>
 <p>For this exercise, we will look at a <a class="reference external" href="https://en.wikipedia.org/wiki/Collatz_conjecture">hailstone sequence</a> to see if the list of numbers converge to 1.</p>
 <p>You will need to use Visual Studio Code or another Python debugger.</p>
 <div class="cell docutils container">
@@ -1084,7 +1085,7 @@ hailstoneSequence(5)= [5, 16, 8.0, 4.0, 2.0, 1.0]
 </ol>
 </section>
 <section id="swap-components">
-<h3><span class="section-number">27.6.3. </span>Swap Components<a class="headerlink" href="#swap-components" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">28.6.3. </span>Swap Components<a class="headerlink" href="#swap-components" title="Link to this heading">#</a></h3>
 <p>If you hypothesize that the bug is in a module, and you happen to have a different implementation of it that satisfies the same interface, then one experiment you can do is to try swapping in the alternative. For example:</p>
 <ul class="simple">
 <li><p>If you suspect your binarySearch() implementation, then substitute a simpler linearSearch() instead.</p></li>
@@ -1095,18 +1096,18 @@ hailstoneSequence(5)= [5, 16, 8.0, 4.0, 2.0, 1.0]
 <p>You can waste a lot of time swapping unfailing components, however, so don’t do this unless you have good reason to suspect a component. As we discussed under prioritizing hypotheses, the programming language, operating system, or hardware should be very low on your list of suspects.</p>
 </section>
 <section id="one-bug-at-a-time">
-<h3><span class="section-number">27.6.4. </span>One bug at a time<a class="headerlink" href="#one-bug-at-a-time" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">28.6.4. </span>One bug at a time<a class="headerlink" href="#one-bug-at-a-time" title="Link to this heading">#</a></h3>
 <p>It’s not unusual, while you’re trying to debug one problem, to discover other problems. Maybe you notice that some other module is returning wrong answers. Maybe while you’re reading your own code (effectively a self code review), you notice obvious mistakes that need to be fixed.</p>
 <p><strong>Keep a bug list.</strong> This helps you deal with fresh problems that arise during debugging. Write them down on your bug list so that you can come back to them later. A bug list can be as simple as a paper notebook or text file. For software development in a group, an online bug tracker like GitHub’s Issues tab is the best approach.</p>
 <p><strong>Don’t get distracted from the bug you’re working on.</strong> Reflect on whether the new problem is informative data for the bug you’re working on — does it lead to new hypotheses? But don’t immediately start a recursive debugging process for the new bug, because you may have a hard time popping your mental stack to return to the original bug. And don’t edit your code arbitrarily while you are debugging, because you don’t know whether those changes might affect your debugging experiments. Keep your code changes focused on careful, controlled probes of one bug at a time.</p>
 <p>If the new problem is interfering with your ability to debug - for example, by crashing the program intermittently, so that you can’t reliably run your experiments - then you may need to reprioritize your bug fixing. Put the current bug down (unwinding or commenting out your experimental probes, and making sure the bug is on your bug list to fix later) and tackle the new bug instead.</p>
 </section>
 <section id="dont-fix-yet">
-<h3><span class="section-number">27.6.5. </span>Don’t fix yet<a class="headerlink" href="#dont-fix-yet" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">28.6.5. </span>Don’t fix yet<a class="headerlink" href="#dont-fix-yet" title="Link to this heading">#</a></h3>
 <p>It’s tempting to try to do an experiment that seems to fix the hypothesized bug, instead of a mere probe. This is almost always the wrong thing to do. First, it leads to a kind of ad hoc guess-and-test programming, which produces awful, complex, hard-to-understand code. Second, your fix may just mask the true bug without actually removing it - treating the symptom rather than the disease.</p>
 <p>For example, if you’re getting a ValueError, don’t just add code that catches the exception and ignores it. Make sure you’ve understood why that exception was being thrown, and fix the real problem that was causing it.</p>
 <section id="exercise-premature-fixes">
-<h4><span class="section-number">27.6.5.1. </span>Exercise: Premature fixes<a class="headerlink" href="#exercise-premature-fixes" title="Link to this heading">#</a></h4>
+<h4><span class="section-number">28.6.5.1. </span>Exercise: Premature fixes<a class="headerlink" href="#exercise-premature-fixes" title="Link to this heading">#</a></h4>
 <p>The following code has been debugged for a while:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -1145,10 +1146,10 @@ hailstoneSequence(5)= [5, 16, 8.0, 4.0, 2.0, 1.0]
 </section>
 </section>
 <section id="step-4-repeat">
-<h2><span class="section-number">27.7. </span>Step 4. Repeat<a class="headerlink" href="#step-4-repeat" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">28.7. </span>Step 4. Repeat<a class="headerlink" href="#step-4-repeat" title="Link to this heading">#</a></h2>
 <p>After the experiment, reflect on the results and modify your hypothesis. If what you observed disagreed with what the hypothesis predicted, then reject that hypothesis and make a new one. If the observation agreed with the prediction, then refine the hypothesis to narrow down the location and cause of the bug. Then repeat the process with this fresh hypothesis.</p>
 <section id="keep-an-audit-trail">
-<h3><span class="section-number">27.7.1. </span>Keep an audit trail<a class="headerlink" href="#keep-an-audit-trail" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">28.7.1. </span>Keep an audit trail<a class="headerlink" href="#keep-an-audit-trail" title="Link to this heading">#</a></h3>
 <p>This is one of Agans’ nine rules of debugging: Keep an Audit Trail.</p>
 <p>If a bug takes more than a few minutes to find, or more than a couple iterations of the study-hypothesis-experiment loop, then you need to <strong>start writing things down</strong>, because the short-term memory in your brain will very quickly lose track of what’s working and what isn’t.</p>
 <p>Keep a log in a text file of what you did, in what order, and what happened as a result. Include:</p>
@@ -1166,25 +1167,25 @@ hailstoneSequence(5)= [5, 16, 8.0, 4.0, 2.0, 1.0]
 <p>Systematic debugging techniques can rapidly exceed the ability of your brain to keep track of them, so start writing things down sooner rather than later. Minimizing a test case and delta debugging often require several iterations to zero in on an answer. If you do not write down which test case you are trying, and whether it passes or fails, then it will be hard to keep track of what you are doing.</p>
 </section>
 <section id="check-the-plug">
-<h3><span class="section-number">27.7.2. </span>Check the plug<a class="headerlink" href="#check-the-plug" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">28.7.2. </span>Check the plug<a class="headerlink" href="#check-the-plug" title="Link to this heading">#</a></h3>
 <p>If you have been iterating on a bug and nothing makes sense, consider another of Agans’ rules: Check the Plug. What this means is you should question your assumptions. For example, if you turn on the power switch of a machine, and the machine does not start, maybe you should not be debugging the switch or the machine – but asking whether the machine is even plugged in? Or whether the electrical outlet itself has power?</p>
 <p>An example of “checking the plug” in programming is to <strong>make sure your source code and object code are up to date.</strong> If none of your observations seem to make sense, one possible hypothesis is that the code you’re running (the object code) does not match the code you are reading (the source). To test this, pull the latest version from the repository and recompile all your program.  This can be also a simple as making sure you are using the correct location if multiple copies of the source code exist.  Within web applications, it may be necessary to restart the server to pick up the latest changes</p>
 </section>
 <section id="if-you-didnt-fix-it-it-isnt-really-fixed">
-<h3><span class="section-number">27.7.3. </span>If YOU didn’t fix it, it isn’t really fixed<a class="headerlink" href="#if-you-didnt-fix-it-it-isnt-really-fixed" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">28.7.3. </span>If YOU didn’t fix it, it isn’t really fixed<a class="headerlink" href="#if-you-didnt-fix-it-it-isnt-really-fixed" title="Link to this heading">#</a></h3>
 <p>This is another one of Agans’ nine rules. In a complex system, sometimes a bug will suddenly disappear. Maybe it was something you did, but maybe not. If the system seems to be working now, and you don’t know how the bug got fixed… then most likely it isn’t fixed. The bug is just hiding again, masked by some change in environment, but ready to rear its ugly head again someday. We will see some examples of nasty bugs like this when we talk about concurrency, later in the course.</p>
 <p>Systematic debugging helps build confidence that a bug is really fixed, and not just temporarily hidden. This is why you first reproduce the bug, so that you have seen the system in a failing state. Then you understand the cause of the bug without fixing it yet. Then finally apply a change to fix the bug using your knowledge of the cause. To gain confidence that you have really fixed it, you want to see that your change caused the system to transition from failing to working, and understand why.</p>
 </section>
 </section>
 <section id="fix-the-bug">
-<h2><span class="section-number">27.8. </span>Fix the Bug<a class="headerlink" href="#fix-the-bug" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">28.8. </span>Fix the Bug<a class="headerlink" href="#fix-the-bug" title="Link to this heading">#</a></h2>
 <p>Once you find the bug and understand its cause, the third step is to devise a fix for it. Avoid the temptation to slap a patch on it and move on. Ask yourself whether the bug was a coding error, like a misspelled variable or interchanged method parameters, or a design error, like an underspecified or insufficient interface. Design errors may suggest that you step back and revisit your design, or at the very least consider all the other clients of the failing interface to see if they suffer from the bug too.</p>
 <p><strong>Look for related bugs, and newly-created ones.</strong> Think about whether any similar bugs might appear elsewhere in your code. If I just found a divide-by-zero error here, did I do that anywhere else in the code? Try to make the code safe from future bugs like this. Also consider what effects your fix will have. Will it break any other code?</p>
 <p><strong>Undo debugging probes.</strong> In the course of finding the bug, you may have commented out code, added print statements, or made other changes in order to probe the program’s behavior or make it faster to debug. Undo all those changes now, before you commit your fix to version control.</p>
 <p><strong>Make a regression test.</strong> After you have applied your fix, add the bug’s test case to your regression test suite, and run all the tests to assure yourself that (a) the bug is fixed, and (b) no new bugs have been introduced.</p>
 </section>
 <section id="other-tips">
-<h2><span class="section-number">27.9. </span>Other tips<a class="headerlink" href="#other-tips" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">28.9. </span>Other tips<a class="headerlink" href="#other-tips" title="Link to this heading">#</a></h2>
 <p>Get a fresh view. This is another of Agans’ nine rules of debugging. It often helps to explain your problem to someone else, even if the person you’re talking to has no idea what you’re talking about. This is sometimes called <a class="reference external" href="https://en.wikipedia.org/wiki/Rubber_duck_debugging">rubber-duck debugging</a> or teddy-bear debugging. One computer lab had a big teddy bear sitting next to their help desk, with the rule that you had to “tell it to the bear” before you tried the human. The bear dealt with a surprising number of problems all by itself. Talking aloud about why you expect your code to work, and what it’s doing instead, can be good at helping you realize the problem yourself.</p>
 <p>When the teddy bear doesn’t help, course staff and fellow students usually know what you’re talking about, so they’re even better to get help from. Outside this class, you may seek a fresh view from other team members, coworkers, or StackOverflow. The effort you put into minimizing your bug will help you make a <a class="reference external" href="https://stackoverflow.com/help/minimal-reproducible-example">minimal, reproducible example</a> that you can use to ask a question online.</p>
 <p>Another resource for how to ask questions:
@@ -1192,7 +1193,7 @@ hailstoneSequence(5)= [5, 16, 8.0, 4.0, 2.0, 1.0]
 <p>Sleep on it. If you’re too tired, you won’t be an effective debugger. Trade latency for efficiency.</p>
 </section>
 <section id="suggested-llm-prompts">
-<h2><span class="section-number">27.10. </span>Suggested LLM Prompts<a class="headerlink" href="#suggested-llm-prompts" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">28.10. </span>Suggested LLM Prompts<a class="headerlink" href="#suggested-llm-prompts" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>Explain the concept of rubber duck debugging, where you explain your code line-by-line to an
 inanimate object or person. Describe how this strategy can help identify logical errors and
@@ -1221,7 +1222,7 @@ Explain how this can help refresh your perspective and potentially lead to new i
 </ul>
 </section>
 <section id="review-questions">
-<h2><span class="section-number">27.11. </span>Review Questions<a class="headerlink" href="#review-questions" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">28.11. </span>Review Questions<a class="headerlink" href="#review-questions" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
 <li><p>What is the goal of debugging?</p></li>
 <li><p>Describe a systematic debugging process. Why should such a process be used over just guessing?</p></li>
@@ -1242,7 +1243,7 @@ Explain how this can help refresh your perspective and potentially lead to new i
 <p><a class="reference internal" href="answers/rq-24-answers.html"><span class="std std-doc">answers</span></a></p>
 </section>
 <section id="summary">
-<h2><span class="section-number">27.12. </span>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">28.12. </span>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
 <p>In this notebook, we looked at how to debug systematically:</p>
 <ul class="simple">
 <li><p>reproduce the bug as a test case, and put it in your regression suite</p></li>
@@ -1257,9 +1258,9 @@ Explain how this can help refresh your perspective and potentially lead to new i
 <p>Thinking about our three main measures of code quality, systematic debugging is essentially about safety from bugs: we’re trying to get rid of a bug, while using regression testing to keep it from coming back.</p>
 </section>
 <section id="exercise-answers">
-<h2><span class="section-number">27.13. </span>Exercise Answers<a class="headerlink" href="#exercise-answers" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">28.13. </span>Exercise Answers<a class="headerlink" href="#exercise-answers" title="Link to this heading">#</a></h2>
 <section id="exercise-reducing-a-bug-to-a-test-case-1">
-<h3><span class="section-number">27.13.1. </span>Exercise: Reducing a bug to a test case - 1<a class="headerlink" href="#exercise-reducing-a-bug-to-a-test-case-1" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">28.13.1. </span>Exercise: Reducing a bug to a test case - 1<a class="headerlink" href="#exercise-reducing-a-bug-to-a-test-case-1" title="Link to this heading">#</a></h3>
 <p>Answer: A,E<br>
 A. “chicken chicken beef”: One fewer chicken is shorter.<br>
 B. “Chicken Chicken Chicken beef”: This adds a new wrinkle, capitalization, so it’s not simplifying the current bad input. It’s making it more complex and trying to reveal a different bug. Good idea to have capitalization in your test cases for this spec, but focus on one bug at a time.<br>
@@ -1268,12 +1269,12 @@ D. “a b c”: Too different; introduces a three-way tie.<br>
 E. “c c c b”: Shortens the words themselves.<br></p>
 </section>
 <section id="exercise-reducing-a-bug-to-a-test-case-2">
-<h3><span class="section-number">27.13.2. </span>Exercise: Reducing a bug to a test case - 2<a class="headerlink" href="#exercise-reducing-a-bug-to-a-test-case-2" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">28.13.2. </span>Exercise: Reducing a bug to a test case - 2<a class="headerlink" href="#exercise-reducing-a-bug-to-a-test-case-2" title="Link to this heading">#</a></h3>
 <p>Answer: B<br>
 You want to add a test case as a regression test against the risk of this bug appearing again. But since you have fixed both inputs with the same change, it is better to add the smaller, simpler of the two. Adding the “c b” test case would be a mistake, because it tests a stronger postcondition than the spec says.</p>
 </section>
 <section id="id1">
-<h3><span class="section-number">27.13.3. </span>Exercise: Scientific method<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">28.13.3. </span>Exercise: Scientific method<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
 <ol class="arabic simple">
 <li><p>“Study the data”. This is data that you received with the bug report.</p></li>
 <li><p>“Hypothesize”. This is a hypothesis that you can test by running a simpler test case.</p></li>
@@ -1281,7 +1282,7 @@ You want to add a test case as a regression test against the risk of this bug ap
 </ol>
 </section>
 <section id="exercise-stack-trace">
-<h3><span class="section-number">27.13.4. </span>Exercise: Stack trace<a class="headerlink" href="#exercise-stack-trace" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">28.13.4. </span>Exercise: Stack trace<a class="headerlink" href="#exercise-stack-trace" title="Link to this heading">#</a></h3>
 <ol class="arabic simple">
 <li><p>line 5 in <code class="docutils literal notranslate"><span class="pre">read_contents(filename)</span></code></p></li>
 <li><p>line 18 in which <code class="docutils literal notranslate"><span class="pre">main()</span></code> was called.</p></li>
@@ -1352,17 +1353,17 @@ You want to add a test case as a regression test against the risk of this bug ap
 </div>
 </section>
 <section id="id2">
-<h3><span class="section-number">27.13.5. </span>Exercise: Slicing 1<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">28.13.5. </span>Exercise: Slicing 1<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
 <p>The expressions that reassign <code class="docutils literal notranslate"><span class="pre">tax</span></code> are part of the slice. So are (recursively) the slices of the values used in those expressions, i.e. <code class="docutils literal notranslate"><span class="pre">taxRate</span></code> and <code class="docutils literal notranslate"><span class="pre">price</span></code>. So are the <code class="docutils literal notranslate"><span class="pre">if</span></code> and <code class="docutils literal notranslate"><span class="pre">for</span></code> statements that control the execution of those lines.</p>
 <p>answers: 2,3,4,5,7,8,9,10</p>
 </section>
 <section id="id3">
-<h3><span class="section-number">27.13.6. </span>Exercise: Slicing 2<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">28.13.6. </span>Exercise: Slicing 2<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
 <p>This example is subtle because of aliasing. The statement b=a makes b into an alias of a, which means that subsequent mutations of the array through b are also part of the slice of the value of a (in addition to the initial value passed in as an argument).</p>
 <p>answers: 1,2,3,4</p>
 </section>
 <section id="exercise-priority">
-<h3><span class="section-number">27.13.7. </span>Exercise: Priority<a class="headerlink" href="#exercise-priority" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">28.13.7. </span>Exercise: Priority<a class="headerlink" href="#exercise-priority" title="Link to this heading">#</a></h3>
 <p>Ordering:</p>
 <ol class="arabic simple">
 <li><p>Reproducing the bug - seeing it fail yourself - makes it much easier to debug, and is always the best thing to start with.</p></li>
@@ -1372,7 +1373,7 @@ You want to add a test case as a regression test against the risk of this bug ap
 </ol>
 </section>
 <section id="exercise-probes">
-<h3><span class="section-number">27.13.8. </span>Exercise: Probes<a class="headerlink" href="#exercise-probes" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">28.13.8. </span>Exercise: Probes<a class="headerlink" href="#exercise-probes" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>The first assertion asserts the precondition of the method, so it can be kept.</p></li>
 <li><p>The calls to <code class="docutils literal notranslate"><span class="pre">getConversionRate()</span></code> and <code class="docutils literal notranslate"><span class="pre">getFee()</span></code> are essential to the behavior of the method, so they must be kept.</p></li>
@@ -1383,7 +1384,7 @@ You want to add a test case as a regression test against the risk of this bug ap
 <p>answers: 18,21</p>
 </section>
 <section id="exercise-debugging">
-<h3><span class="section-number">27.13.9. </span>Exercise: Debugging<a class="headerlink" href="#exercise-debugging" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">28.13.9. </span>Exercise: Debugging<a class="headerlink" href="#exercise-debugging" title="Link to this heading">#</a></h3>
 <ol class="arabic simple">
 <li><p>0: The breakpoint stops before the statement executes, so the array is still empty.</p></li>
 <li><p>2: At this point, the debugger should be at line 18, n=n/2.</p></li>
@@ -1391,7 +1392,7 @@ You want to add a test case as a regression test against the risk of this bug ap
 </ol>
 </section>
 <section id="id4">
-<h3><span class="section-number">27.13.10. </span>Exercise: Premature Fixes<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">28.13.10. </span>Exercise: Premature Fixes<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
 <p>Answers: 1,3</p>
 <ul class="simple">
 <li><p>The special case for when one of the inputs is the empty string is likely to be a premature fix, because a well-designed sort should certainly be able to handle this case.</p></li>
@@ -1401,7 +1402,7 @@ You want to add a test case as a regression test against the risk of this bug ap
 </section>
 </section>
 <section id="license">
-<h2><span class="section-number">27.14. </span>License<a class="headerlink" href="#license" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">28.14. </span>License<a class="headerlink" href="#license" title="Link to this heading">#</a></h2>
 <p>Sourced from <a class="reference external" href="https://web.mit.edu/6.031/www/sp22/classes/13-debugging/">https://web.mit.edu/6.031/www/sp22/classes/13-debugging/</a>
 Original license comments: Collaboratively authored by Rob Miller and Max Goldman, with contributions from Saman Amarasinghe, Adam Chlipala, Srini Devadas, Michael Ernst, John Guttag, Daniel Jackson, Martin Rinard, and Armando Solar-Lezama, and from Robert Durfee, Jenna Himawan, Stacia Johanna, Jessica Shi, Daniel Whatley, and Elizabeth Zhou. This work is licensed under <a class="reference external" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
 <p>Updated to examples to Python, changed intro, added troubleshooting comments.</p>
@@ -1444,7 +1445,7 @@ Original license comments: Collaboratively authored by Rob Miller and Max Goldma
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">26. </span>Testing</p>
+        <p class="prev-next-title"><span class="section-number">27. </span>Testing</p>
       </div>
     </a>
     <a class="right-next"
@@ -1452,7 +1453,7 @@ Original license comments: Collaboratively authored by Rob Miller and Max Goldma
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">28. </span>Classes and Objects</p>
+        <p class="prev-next-title"><span class="section-number">29. </span>Classes and Objects</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1472,65 +1473,65 @@ Original license comments: Collaboratively authored by Rob Miller and Max Goldma
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reproduce-the-bug">27.1. Reproduce the bug</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-reducing-a-bug-to-a-test-case">27.1.1. Exercise: Reducing a bug to a test case</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reproduce-the-bug">28.1. Reproduce the bug</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-reducing-a-bug-to-a-test-case">28.1.1. Exercise: Reducing a bug to a test case</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#find-the-bug-using-the-scientific-method">27.2. Find the bug using the scientific method</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-scientific-method">27.2.1. Exercise: Scientific Method</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#find-the-bug-using-the-scientific-method">28.2. Find the bug using the scientific method</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-scientific-method">28.2.1. Exercise: Scientific Method</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-study-the-data">27.3. Step 1. Study the data</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-reading-a-stack-trace">27.4. Exercise: Reading a stack trace</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-hypothesize">27.5. Step 2. Hypothesize</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#slicing">27.5.1. Slicing</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-slicing-1">27.5.1.1. Exercise Slicing - 1</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-slicing-2">27.5.1.2. Exercise Slicing - 2</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-1-study-the-data">28.3. Step 1. Study the data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-reading-a-stack-trace">28.4. Exercise: Reading a stack trace</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-2-hypothesize">28.5. Step 2. Hypothesize</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#slicing">28.5.1. Slicing</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-slicing-1">28.5.1.1. Exercise Slicing - 1</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-slicing-2">28.5.1.2. Exercise Slicing - 2</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#delta-debugging">27.5.2. Delta Debugging</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#prioritize-hypotheses">27.5.3. Prioritize Hypotheses</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#priority-exercise">27.5.3.1. Priority Exercise</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-experiment">27.6. Step 3. Experiment</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#probe-exercise">27.6.1. Probe Exercise</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#debugger-exercise">27.6.2. Debugger Exercise</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#swap-components">27.6.3. Swap Components</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#one-bug-at-a-time">27.6.4. One bug at a time</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dont-fix-yet">27.6.5. Don’t fix yet</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-premature-fixes">27.6.5.1. Exercise: Premature fixes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#delta-debugging">28.5.2. Delta Debugging</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#prioritize-hypotheses">28.5.3. Prioritize Hypotheses</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#priority-exercise">28.5.3.1. Priority Exercise</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-repeat">27.7. Step 4. Repeat</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#keep-an-audit-trail">27.7.1. Keep an audit trail</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#check-the-plug">27.7.2. Check the plug</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#if-you-didnt-fix-it-it-isnt-really-fixed">27.7.3. If YOU didn’t fix it, it isn’t really fixed</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-3-experiment">28.6. Step 3. Experiment</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#probe-exercise">28.6.1. Probe Exercise</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#debugger-exercise">28.6.2. Debugger Exercise</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#swap-components">28.6.3. Swap Components</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#one-bug-at-a-time">28.6.4. One bug at a time</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dont-fix-yet">28.6.5. Don’t fix yet</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-premature-fixes">28.6.5.1. Exercise: Premature fixes</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fix-the-bug">27.8. Fix the Bug</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#other-tips">27.9. Other tips</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-llm-prompts">27.10. Suggested LLM Prompts</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">27.11. Review Questions</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">27.12. Summary</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-answers">27.13. Exercise Answers</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-reducing-a-bug-to-a-test-case-1">27.13.1. Exercise: Reducing a bug to a test case - 1</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-reducing-a-bug-to-a-test-case-2">27.13.2. Exercise: Reducing a bug to a test case - 2</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">27.13.3. Exercise: Scientific method</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-stack-trace">27.13.4. Exercise: Stack trace</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">27.13.5. Exercise: Slicing 1</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">27.13.6. Exercise: Slicing 2</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-priority">27.13.7. Exercise: Priority</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-probes">27.13.8. Exercise: Probes</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-debugging">27.13.9. Exercise: Debugging</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">27.13.10. Exercise: Premature Fixes</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#license">27.14. License</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#step-4-repeat">28.7. Step 4. Repeat</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#keep-an-audit-trail">28.7.1. Keep an audit trail</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#check-the-plug">28.7.2. Check the plug</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#if-you-didnt-fix-it-it-isnt-really-fixed">28.7.3. If YOU didn’t fix it, it isn’t really fixed</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fix-the-bug">28.8. Fix the Bug</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#other-tips">28.9. Other tips</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-llm-prompts">28.10. Suggested LLM Prompts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">28.11. Review Questions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">28.12. Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-answers">28.13. Exercise Answers</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-reducing-a-bug-to-a-test-case-1">28.13.1. Exercise: Reducing a bug to a test case - 1</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-reducing-a-bug-to-a-test-case-2">28.13.2. Exercise: Reducing a bug to a test case - 2</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">28.13.3. Exercise: Scientific method</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-stack-trace">28.13.4. Exercise: Stack trace</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">28.13.5. Exercise: Slicing 1</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">28.13.6. Exercise: Slicing 2</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-priority">28.13.7. Exercise: Priority</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-probes">28.13.8. Exercise: Probes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-debugging">28.13.9. Exercise: Debugging</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">28.13.10. Exercise: Premature Fixes</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#license">28.14. License</a></li>
 </ul>
   </nav></div>
 
