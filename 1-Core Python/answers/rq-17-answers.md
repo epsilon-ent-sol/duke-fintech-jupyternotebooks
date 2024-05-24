@@ -68,7 +68,119 @@
    the file object parameter. See question 9 for more details.
 
 6. *What is the purpose of the `with` statement when working with files, and how does it help with resource management?*
+
+   The with statement in Python is used in conjunction with context managers to ensure proper 
+   resource acquisition and release. When working with files, the with statement is particularly 
+   useful for automatically closing the file after operations are completed, even in the presence 
+   of exceptions or errors.
+
+   Here's how the with statement helps with resource management when working with files:
+   - Automatic acquisition of resources: The `with` statement sets up the context manager by 
+     acquiring the necessary resources (in this case, opening the file).
+   - Guaranteed release of resources: When the code inside the `with` block finishes executing, 
+     or if an exception occurs, the context manager automatically releases the acquired resources 
+     (closing the file). This ensures that the file is properly closed, regardless of the execution path.
+   - Exception handling: If an exception occurs within the `with` block, the context manager 
+     still properly releases the resources before propagating the exception.
+
+   Without using the with statement, you would need to manually open and close the file, and 
+   ensure that the `close()` method is called in both the normal execution path and the 
+   exception handling path. This can lead to potential resource leaks if the `close()` method is not called properly.
+
+   The following function echos a file's contents to the terminal
+   ```python
+   def echo(filename):
+       with open(filename, 'r') as f:
+           for line in f:
+               print(line.rstrip())
+   ```
+
 7. *Should resources be left open to optimize execution speed? Discuss possible tradeoffs.*
+
+   Leaving resources open to optimize execution speed is generally not recommended, as it 
+   can lead to resource leaks, instability, and potential security vulnerabilities. 
+   However, in certain scenarios, it may be a valid optimization technique, but it should be 
+   carefully evaluated and implemented with proper resource management practices.
+
+   A common place in which resources are left open is database connections. Existing libraries,
+   though, provide monitoring capabilities as well as periodic resource cleanup.
+
 8. *How do you open a file in append mode, and what does it allow you to do?*
+ 
+   You can open a file in append mode using the `'a'` mode with the `open()` function. 
+   The append mode allows you to write new data to the end of an existing file without 
+   overwriting its current contents.
+
 9. *Compare and contrast the `print()` and `write()` functions.*
+  
+   The print() and write() functions can both output data, but they serve different purposes and have distinct characteristics, especially when it comes to writing data to a file.
+
+   `print()` Function: Primarily used for displaying output to the console, but can direct output to a file.
+   ```python
+   print(*objects, sep=' ', end='\n', file=sys.stdout, flush=False)
+   ```
+   Key Features of `print()`:
+   - Multiple Objects: Can take multiple objects and print them with a specified separator (sep).
+   - End Character: By default, adds a newline character (\n) at the end of the output. This can be changed using the end parameter.
+   - Redirection: Output can be redirected to a file by specifying the file parameter.
+   - Formatting: Automatically converts non-string objects to strings.
+
+   ```python
+   with open('output.txt', 'w') as f:
+       print('Hello, World!', file=f)
+       print('Another line', file=f)
+   ```
+
+   `write()` Method: Specifically designed for writing raw data to a file. Available on 
+   file objects returned by open() in write or append mode.
+   ```python
+   file.write(string)
+   ```
+   Key Features:
+   - Single String Argument: Takes exactly one string argument. No automatic conversion of non-string types.
+   - No Extra Characters: Does not add any newline or other characters unless explicitly included in the string.
+
 10. *How do you read and write binary data to a file in Python?*
+
+    You can read and write binary data to a file by using the 'b' (binary) mode in conjunction 
+    with the open() function and the appropriate methods for reading and writing binary data.
+
+    *Writing Binary Data to a File*
+
+    To write binary data to a file, you need to open the file in binary write mode (`'wb'`) 
+    and use the `write()` method with bytes-like objects (bytes or bytearrays).
+    ```python
+    # Open the file in binary write mode
+    with open('output.bin', 'wb') as file:
+        # Write binary data to the file
+        data = b'\x01\x02\x03\x04'
+        file.write(data)
+
+        # Write more binary data
+        more_data = bytearray([5, 6, 7, 8])
+        file.write(more_data)
+    ```
+
+    *Reading Binary Data from a File*
+
+    To read binary data from a file, you need to open the file in binary read mode (`'rb'`) 
+    and use the `read()` method to read the binary data into bytes-like objects.
+    ```python
+    # Open the file in binary read mode
+    with open('output.bin', 'rb') as file:
+        # Read binary data from the file
+        binary_data = file.read()
+        print(binary_data)  # Output: b'\x01\x02\x03\x04\x05\x06\x07\x08'
+    ```
+
+    You can also read binary data in smaller chunks by specifying the number of bytes to read:
+    ```python 
+    with open('output.bin', 'rb') as file:
+        # Read 4 bytes of binary data
+        chunk = file.read(4)
+        print(chunk)  # Output: b'\x01\x02\x03\x04'
+    ```
+
+    When working with binary data, it's important to open the file in binary mode (`'rb'` or `'wb'`), 
+    as the default text mode ('r' or 'w') may introduce unwanted behavior, such as newline 
+    translations or encoding/decoding issues.
