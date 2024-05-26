@@ -9,6 +9,9 @@
 
 touch foo.sh
 chmod +x !$   # !$ is the last argument of the last command i.e. foo.sh
+
+history       # Lists the last 15 commands executes.  history -n lists the last n commands
+!n            # Run the numbered command from history
 ```
 
 ## Navigating Directories
