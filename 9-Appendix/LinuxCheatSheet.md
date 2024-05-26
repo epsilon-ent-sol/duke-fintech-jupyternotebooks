@@ -430,6 +430,8 @@ pkill -9 foo           # force shut down process by name. Sends SIGKILL signal.
 killall foo            # Kill all process with the specified name gracefully.
 ```
 
+tldr pages: [kill](https://tldr.inbrowser.app/pages/common/kill) [pkill](https://tldr.inbrowser.app/pages/common/pkill)  
+
 ## Date & Time
 
 ```bash
@@ -439,6 +441,8 @@ date --iso-8601=ns     # Print the ISO8601 date and time
 
 time tree              # Time how long the tree command takes to execute
 ```
+
+tldr pages: [date](https://tldr.inbrowser.app/pages/common/date) [time](https://tldr.inbrowser.app/pages/common/time)  
 
 ## Scheduled Tasks
 
@@ -469,6 +473,8 @@ at 12:34 PM next month     # Create a task in Vim to execute at 12:34 PM next mo
 at tomorrow                # Create a task in Vim to execute tomorrow
 ```
 
+tldr page: [crontab](https://tldr.inbrowser.app/pages/common/crontab)  [at](https://tldr.inbrowser.app/pages/common/at)
+
 ## HTTP Requests
 
 ```bash
@@ -483,6 +489,8 @@ curl -X POST -H --data-urlencode foo="bar" http://example.com                   
 wget https://example.com/file.txt .                            # Download a file to the current directory
 wget -O|--output-document foo.txt https://example.com/file.txt # Output to a file with the specified name
 ```
+
+tldr page: [curl](https://tldr.inbrowser.app/pages/common/curl)  [wget](https://tldr.inbrowser.app/pages/common/wget)
 
 ## Network Troubleshooting
 
@@ -507,6 +515,10 @@ nmap 192.168.4.3            # Scan for the 1000 most common open ports on a remo
 nmap -sP 192.168.1.1/24     # Discover all machines on the network by ping'ing them
 ```
 
+tldr page: [ping](https://tldr.inbrowser.app/pages/common/ping) [ip](https://tldr.inbrowser.app/pages/linux/ip)
+           [netstat](https://tldr.inbrowser.app/pages/common/netstat) [traceroute](https://tldr.inbrowser.app/pages/common/traceroute)
+           [mtr](https://tldr.inbrowser.app/pages/common/mtr) [nmap](https://tldr.inbrowser.app/pages/common/nmap)
+
 ## DNS
 
 ```bash
@@ -517,6 +529,8 @@ dig example.com             # Show complete DNS information
 cat /etc/resolv.conf        # resolv.conf lists nameservers
 ```
 
+tldr page: [host](https://tldr.inbrowser.app/pages/common/host) [dig](https://tldr.inbrowser.app/pages/common/dig)  [cat](https://tldr.inbrowser.app/pages/common/cat) 
+
 ## Hardware
 
 ```bash
@@ -524,6 +538,8 @@ lsusb                  # List USB devices
 lspci                  # List PCI hardware
 lshw                   # List all hardware
 ```
+
+tldr page: [lspci](https://tldr.inbrowser.app/pages/linux/lspci) [lshw](https://tldr.inbrowser.app/pages/linux/lshw) 
 
 ## Terminal Multiplexers
 
@@ -541,6 +557,8 @@ screen -R 31166  # Reattach to a session
 exit             # Exit a session
 ```
 
+tldr page: [tmux](https://tldr.inbrowser.app/pages/common/tmux) [screen](https://tldr.inbrowser.app/pages/common/screen)  [exit](https://tldr.inbrowser.app/pages/common/exit)
+
 ## Secure Shell Protocol (SSH)
 
 ```bash
@@ -550,6 +568,8 @@ ssh user@hostname            # Connect to hostname using the user over the defau
 ssh user@hostname -p 8765    # Connect to hostname using the user over a custom port
 ssh ssh://user@hostname:8765 # Connect to hostname using the user over a custom port
 ```
+
+tldr page: [ssh](https://tldr.inbrowser.app/pages/common/ssh)
 
 Set default user and port in `~/.ssh/config`, so you can just enter the name next time:
 
@@ -562,16 +582,22 @@ Host name
 $ ssh name
 ```
 
+Using the [SSH Config File](https://www.digitalocean.com/community/tutorials/how-to-configure-custom-connection-options-for-your-ssh-client)
+
 ## Secure Copy
 
 ```bash
 scp foo.txt ubuntu@hostname:/home/ubuntu # Copy foo.txt into the specified remote directory
 ```
 
+tlrd page: [scp](https://tldr.inbrowser.app/pages/common/scp)
+
 ## Bash Profile
 
 - bash - `.bashrc`
-- zsh - `.zshrc`
+- zsh - `.zshrc`      # Default shell for MacOS
+
+[.bashrc overview](https://www.digitalocean.com/community/tutorials/bashrc-file-in-linux)
 
 ```bash
 # Always run ls after cd

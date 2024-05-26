@@ -920,6 +920,122 @@ we can use `-v` (for **v**erbose)
 to get `rm` to print a message for each file it deletes.
 This option works the same way with `mv` and `cp`.
 
+## File Attributes
+In addition to the file (or directory) name, the Linux [file system](https://en.wikipedia.org/wiki/File_system), maintains a number of
+additional attributes for each file.  If you execute `ls -la` you can see the long listing for a directory (`-l`) and as well as hidden files (`-a`):
+
+```bash
+(venv) ORIED-M1XC712JYJ:zipf amira$ ls -la
+total 104
+drwxr-xr-x  19 amira  staff   608 Dec  3 22:19 .
+drwxr-xr-x   3 amira  staff    96 Dec  3 20:02 ..
+-rw-r--r--   1 amira  staff    12 Dec  3 22:19 .gitignore
+-rw-r--r--   1 amira  staff   616 Dec  3 22:19 CITATION.md
+-rw-r--r--   1 amira  staff  5228 Dec  3 22:19 CONDUCT.md
+-rw-r--r--   1 amira  staff   539 Dec  3 22:19 CONTRIBUTING.md
+-rw-r--r--   1 amira  staff   482 Dec  3 22:19 KhanVirtanen2020.md
+-rw-r--r--   1 amira  staff  1067 Dec  3 22:19 LICENSE.md
+-rw-r--r--   1 amira  staff  1444 Dec  3 22:19 Makefile
+-rw-r--r--   1 amira  staff  1677 Dec  3 22:19 README.rst
+drwxr-xr-x@ 10 amira  staff   320 Dec  3 22:19 bin
+drwxr-xr-x  10 amira  staff   320 Dec  3 20:02 data
+drwxr-xr-x   6 amira  staff   192 Dec  3 22:19 docs
+-rw-r--r--   1 amira  staff     6 Dec  3 22:19 environment.yml
+-rw-r--r--   1 amira  staff    44 Dec  3 22:19 requirements.txt
+-rw-r--r--   1 amira  staff    14 Dec  3 22:19 requirements_docs.txt
+drwxr-xr-x  13 amira  staff   416 Dec  3 22:19 results
+-rw-r--r--   1 amira  staff   430 Dec  3 22:19 setup.py
+drwxr-xr-x   4 amira  staff   128 Dec  3 22:19 test_data
+```
+The first column (e.g. `drwxr-xr-x`) shows the file type, permissions, and possible a flag `@` if additional attributes are available for the file type.
+This can be broken down as follows:
+1. *File Type*: The first character indicates the file type:
+   - - : Regular file
+   - d : Directory
+   - l : Symbolic link
+  - and other special types
+2. *Permissions*: The next nine characters are divided into three groups of three characters each, representing permissions for the user (owner), group, and others.
+   - *User (Owner) Permissions*: The first three characters after the file type.
+   - *Group Permissions*: The next three characters.
+   - *Others Permissions*: The last three characters.
+   Each set of three characters can include:
+   - r : Read permission
+   - w : Write permission
+   - x : Execute permission
+   - : No permission
+
+   For example, -rw-r--r-- means:
+   - The owner can read and write the file.
+   - The group can only read the file.
+   - Others can only read the file.
+
+The second column contains the number of hard links to the file. A hard link is a direct pointer to the [inode](https://en.wikipedia.org/wiki/Inode)(special data structure that describes the object
+as well as the disk block locations of the corresponding data) of a file. Each file has at least one hard link, which is the filename itself. When you create additional hard links to a file, you create additional directory entries (aliases) that point to the same inode.
+
+The third column (e.g. `amira`) specifies who owns the file while the fourth column (e.g. `staff`) specifies the group associated with the file.
+
+The fifth column contains the the file size in bytes.
+
+The sixth column contains when the file was last modified.
+
+The last column contains the file name.  `.` specifies the current directory, `..` specifies the parent directory. Files starting with a `.` are normally 
+hidden and can only bee seen when using the `-a` flag with the `ls` command.
+
+## Changing File Permissions
+The `chmod` command is used to change file permissions. There are two ways to specify permissions: symbolic (using +, -, =) and numeric (using octal numbers).
+
+### Symbolic Method
+1. Add a permission: `chmod u+x file.txt`
+   - `u` : User (owner)
+   - `g` : Group
+   - `o` : Others
+   - `a` : All (user, group, others)
+   - `+` : Add the permission
+   - `-` : Remove the permission
+   - `=` : Set the exact permission
+
+   Example: Add execute permission for the owner:
+   ```bash
+   chmod u+x file.txt
+   ```
+
+2. Remove a permission: `chmod g-w file.txt`
+
+   Example: Remove write permission for the group:
+   ```bash
+   chmod g-w file.txt
+   ```
+
+3. Set exact permissions: `chmod o=r file.txt`
+
+   Example: Set read-only permission for others:
+   ```bash
+   chmod o=r file.txt
+   ```
+
+### Numeric Method
+File permissions can also be represented using octal (base-8) numbers. Each permission type (read, write, execute) is assigned a number:
+- `r` (read) = 4
+- `w` (write) = 2
+- `x` (execute) = 1
+
+The permissions are summed to get the desired setting. For example:
+- `7` (rwx) = 4 + 2 + 1
+- `6` (rw-) = 4 + 2
+- `5` (r-x) = 4 + 1
+- `4` (r--) = 4
+- `3` (wx) = 2 + 1
+- `2` (w-) = 2
+- `1` (x) = 1
+- `0` (no permissions) = 0
+
+When using chmod, you specify permissions for the user, group, and others as a three-digit number.
+
+Example: Set read and write permissions for the owner, read-only for the group, and no permissions for others:
+```bash
+chmod 640 file.tx
+```
+
 ## Wildcards
 `zipf/data` contains the text files for several ebooks
 from [Project Gutenberg][project-gutenberg]:
