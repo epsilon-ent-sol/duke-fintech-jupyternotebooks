@@ -36,6 +36,9 @@ pushd foo                 # Go to foo sub-directory and add previous directory t
 popd                      # Go back to directory in stack saved by `pushd`
 ```
 
+tldr pages: [pwd](https://tldr.inbrowser.app/pages/common/pwd) [ls](https://tldr.inbrowser.app/pages/common/ls) [stat](https://tldr.inbrowser.app/pages/common/stat)
+[tree](https://tldr.inbrowser.app/pages/common/tree) [cd](https://tldr.inbrowser.app/pages/common/cd) 
+
 ## Creating Directories
 
 ```bash
@@ -47,6 +50,7 @@ mkdir -p|--parents {foo,bar}/baz # Create multiple nested directories
 mktemp -d|--directory            # Create a temporary directory
 ```
 
+tldr pages: [mkdir](https://tldr.inbrowser.app/pages/common/mkdir) [mktemp](https://tldr.inbrowser.app/pages/common/mktemp)
 ## Moving Directories
 
 ```bash
@@ -59,6 +63,8 @@ rsync -avz /foo username@hostname:/bar                  # Copy local directory t
 rsync -avz username@hostname:/foo /bar                  # Copy remote directory to local directory
 ```
 
+tldr pages: [cp](https://tldr.inbrowser.app/pages/common/cp) [mv](https://tldr.inbrowser.app/pages/common/mv) [rsync](https://tldr.inbrowser.app/pages/common/rsync)
+
 ## Deleting Directories
 
 ```bash
@@ -66,6 +72,8 @@ rmdir foo                        # Delete empty directory
 rm -r|--recursive foo            # Delete directory including contents
 rm -r|--recursive -f|--force foo # Delete directory including contents, ignore nonexistent files and never prompt
 ```
+
+tldr pages: [rmdir](https://tldr.inbrowser.app/pages/common/rmdir)  [rm](https://tldr.inbrowser.app/pages/common/rm)
 
 ## Creating Files
 
@@ -78,6 +86,8 @@ touch test{a..c}       # Create testa, testb and testc files
 
 mktemp                 # Create a temporary file
 ```
+
+tldr pages: [touch](https://tldr.inbrowser.app/pages/common/touch) [mktemp](https://tldr.inbrowser.app/pages/common/mktemp)
 
 ## Standard Output, Standard Error and Standard Input
 
@@ -93,6 +103,8 @@ ls > /dev/null             # Discard standard output and error
 read foo                   # Read from standard input and write to the variable foo
 ```
 
+tldr pages: [echo](https://tldr.inbrowser.app/pages/common/echo) [ls](https://tldr.inbrowser.app/pages/common/ls) [read](https://tldr.inbrowser.app/pages/common/read)
+
 ## Moving Files
 
 ```bash
@@ -103,12 +115,16 @@ rsync -z|--compress -v|--verbose /foo.txt /bar    # Copy file quickly if not cha
 rsync z|--compress -v|--verbose /foo.txt /bar.txt # Copy and rename file quickly if not changed
 ```
 
+tldr pages: [cp](https://tldr.inbrowser.app/pages/common/cp) [mv](https://tldr.inbrowser.app/pages/common/mv) [rsync](https://tldr.inbrowser.app/pages/common/rsync)
+
 ## Deleting Files
 
 ```bash
 rm foo.txt            # Delete file
 rm -f|--force foo.txt # Delete file, ignore nonexistent files and never prompt
 ```
+
+tldr pages: [rm](https://tldr.inbrowser.app/pages/common/rm)
 
 ## Reading Files
 
@@ -120,6 +136,9 @@ tail foo.txt           # Print bottom 10 lines of file
 open foo.txt           # Open file in the default editor
 wc foo.txt             # List number of lines words and characters in the file
 ```
+
+tldr pages: [cat](https://tldr.inbrowser.app/pages/common/cat) [less](https://tldr.inbrowser.app/pages/common/less) [head](https://tldr.inbrowser.app/pages/common/head)
+            [tail](https://tldr.inbrowser.app/pages/common/tail) [open](https://tldr.inbrowser.app/pages/common/open) [wc](https://tldr.inbrowser.app/pages/common/wc)
 
 ## File Permissions
 
@@ -158,6 +177,8 @@ chmod a+x foo.sh         # Give everybody execute permission
 chmod +x foo.sh          # Give everybody execute permission
 ```
 
+tldr pages: [ls](https://tldr.inbrowser.app/pages/common/ls) [chmod](https://tldr.inbrowser.app/pages/common/chmod)
+
 ## Finding Files
 
 Find binary files for a command.
@@ -168,6 +189,8 @@ which wget                                 # Find the binary
 whereis wget                               # Find the binary, source, and manual page files
 ```
 
+tldr pages: [type](https://tldr.inbrowser.app/pages/common/type) [which](https://tldr.inbrowser.app/pages/common/which) [whereis](https://tldr.inbrowser.app/pages/common/whereis)  
+
 `locate` uses an index and is fast.
 
 ```bash
@@ -177,6 +200,7 @@ locate foo.txt                             # Find a file
 locate --ignore-case                       # Find a file and ignore case
 locate f*.txt                              # Find a text file starting with 'f'
 ```
+tldr pages: [updatedb](https://tldr.inbrowser.app/pages/linux/updatedb) [locate](https://tldr.inbrowser.app/pages/linux/locate)
 
 `find` doesn't use an index and is slow.
 
@@ -192,6 +216,8 @@ find /path -type l -name foo.txt           # Find a symbolic link
 find /path -type f -mtime +30              # Find files that haven't been modified in 30 days
 find /path -type f -mtime +30 -delete      # Delete files that haven't been modified in 30 days
 ```
+
+tldr pages: [find](https://tldr.inbrowser.app/pages/common/find)
 
 ## Find in Files
 
@@ -213,6 +239,9 @@ grep --extended-regexp|-E 'foo|bar' /baz -R # Use regular expressions
 egrep 'foo|bar' /baz -R                     # Use regular expressions
 ```
 
+tldr pages: [grep](https://tldr.inbrowser.app/pages/common/grep) [egrep](https://tldr.inbrowser.app/pages/common/egrep)
+
+
 ### Replace in Files
 
 ```bash
@@ -223,6 +252,8 @@ sed 's/fox/bear/g' foo.txt > bar.txt     # Replace fox with bear in foo.txt and 
 sed 's/fox/bear/g' foo.txt -i|--in-place # Replace fox with bear and overwrite foo.txt
 ```
 
+tldr pages: [sed](https://tldr.inbrowser.app/pages/common/sed)
+
 ## Symbolic Links
 
 ```bash
@@ -230,6 +261,8 @@ ln -s|--symbolic foo bar            # Create a link 'bar' to the 'foo' folder
 ln -s|--symbolic -f|--force foo bar # Overwrite an existing symbolic link 'bar'
 ls -l                               # Show where symbolic links are pointing
 ```
+
+tldr pages: [ln](https://tldr.inbrowser.app/pages/common/ln)
 
 ## Compressing Files
 
@@ -243,6 +276,7 @@ zip foo.zip /bar.txt /baz.txt       # Compress bar.txt and baz.txt into foo.zip
 zip foo.zip /{bar,baz}.txt          # Compress bar.txt and baz.txt into foo.zip
 zip -r|--recurse-paths foo.zip /bar # Compress directory bar into foo.zip
 ```
+tldr pages: [zip](https://tldr.inbrowser.app/pages/common/zip)
 
 ### gzip
 
@@ -252,6 +286,7 @@ Compresses a single file into *.gz files.
 gzip /bar.txt foo.gz           # Compress bar.txt into foo.gz and then delete bar.txt
 gzip -k|--keep /bar.txt foo.gz # Compress bar.txt into foo.gz
 ```
+tldr pages: [gzip](https://tldr.inbrowser.app/pages/common/gzip)
 
 ### tar -c
 
@@ -262,6 +297,7 @@ tar -c|--create -z|--gzip -f|--file=foo.tgz /bar.txt /baz.txt # Compress bar.txt
 tar -c|--create -z|--gzip -f|--file=foo.tgz /{bar,baz}.txt    # Compress bar.txt and baz.txt into foo.tgz
 tar -c|--create -z|--gzip -f|--file=foo.tgz /bar              # Compress directory bar into foo.tgz
 ```
+tldr pages: [tar](https://tldr.inbrowser.app/pages/common/tar)
 
 ## Decompressing Files
 
@@ -270,6 +306,7 @@ tar -c|--create -z|--gzip -f|--file=foo.tgz /bar              # Compress directo
 ```bash
 unzip foo.zip          # Unzip foo.zip into current directory
 ```
+tldr pages: [unzip](https://tldr.inbrowser.app/pages/common/unzip)
 
 ### gunzip
 
@@ -277,6 +314,7 @@ unzip foo.zip          # Unzip foo.zip into current directory
 gunzip foo.gz           # Unzip foo.gz into current directory and delete foo.gz
 gunzip -k|--keep foo.gz # Unzip foo.gz into current directory
 ```
+tldr pages: [gunzip](https://tldr.inbrowser.app/pages/common/gunzip)
 
 ### tar -x
 
@@ -284,6 +322,7 @@ gunzip -k|--keep foo.gz # Unzip foo.gz into current directory
 tar -x|--extract -z|--gzip -f|--file=foo.tar.gz # Un-compress foo.tar.gz into current directory
 tar -x|--extract -f|--file=foo.tar              # Un-combine foo.tar into current directory
 ```
+tldr pages: [tar](https://tldr.inbrowser.app/pages/common/tar)
 
 ## Disk Usage
 
@@ -297,6 +336,7 @@ du -h|--human-readable # List current directory, subdirectories and file sizes i
 du -d|--max-depth      # List current directory, subdirectories and file sizes within the max depth
 du -d 0                # List current directory size
 ```
+tldr pages: [df](https://tldr.inbrowser.app/pages/common/df) [du](https://tldr.inbrowser.app/pages/common/du) 
 
 ## Memory Usage
 
@@ -306,8 +346,10 @@ free -h|--human        # Show human readable memory usage
 free -h|--human --si   # Show human readable memory usage in power of 1000 instead of 1024
 free -s|--seconds 5    # Show memory usage and update continuously every five seconds
 ```
+tldr pages: [free](https://tldr.inbrowser.app/pages/linux/free) 
 
 ## Packages
+Note: apt is for Ubuntu-based systems.  For MacOS, look at [Homebrew](https://brew.sh/)
 
 ```bash
 apt update                   # Refreshes repository index
@@ -319,6 +361,7 @@ apt install wget=1.2.3       # Install a specific version of the wget package
 apt remove wget              # Removes the wget package
 apt upgrade                  # Upgrades all upgradable packages
 ```
+tldr pages: [apt](https://tldr.inbrowser.app/pages/linux/apt) 
 
 ## Shutdown and Reboot
 
@@ -336,6 +379,8 @@ shutdown -c                  # Cancel a shutdown or reboot
 reboot                       # Reboot now
 reboot -f                    # Force a reboot
 ```
+
+tldr pages: [shutdown](https://tldr.inbrowser.app/pages/linux/shutdown) [reboot](https://tldr.inbrowser.app/pages/linux/reboot) 
 
 ## Identifying Processes
 
@@ -358,6 +403,10 @@ lsof                   # List all open files and the process using them
 lsof -itcp:4000        # Return the process listening on port 4000
 ```
 
+tldr pages: [top](https://tldr.inbrowser.app/pages/linux/top) [htop](https://tldr.inbrowser.app/pages/common/htop) [ps](https://tldr.inbrowser.app/pages/common/ps)
+            [pidof](https://tldr.inbrowser.app/pages/linux/pidof) [bg](https://tldr.inbrowser.app/pages/common/bg) [fg](https://tldr.inbrowser.app/pages/common/fg) 
+            [sleep](https://tldr.inbrowser.app/pages/common/sleep)  [jobs](https://tldr.inbrowser.app/pages/common/jobs) [lsof](https://tldr.inbrowser.app/pages/common/lsof)
+
 ## Process Priority
 
 Process priorities go from -20 (highest) to 19 (lowest).
@@ -367,6 +416,8 @@ nice -n -20 foo        # Change process priority by name
 renice 20 PID          # Change process priority by PID
 ps -o ni PID           # Return the process priority of PID
 ```
+
+tldr pages: [nice](https://tldr.inbrowser.app/pages/common/nice) [renice](https://tldr.inbrowser.app/pages/common/renice) [ps](https://tldr.inbrowser.app/pages/common/ps)
 
 ## Killing Processes
 
