@@ -288,6 +288,7 @@
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-15-answers.html">Core Python / Sets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-16-answers.html">Core Python / Misc. Topics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-17-answers.html">Core Python / Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-18-answers.html">Core Python / File Operations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-19-answers.html">Core Python / Errors</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-20-answers.html">Core Python / Recursion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-21-answers.html">Core Python / Modules</a></li>
@@ -503,7 +504,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reentrancy">23.8. Reentrancy</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-llm-prompts">23.9. Suggested LLM Prompts</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">23.10. Review Questions</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">23.11. Exercises:</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">23.11. Exercises</a></li>
 </ul>
             </nav>
         </div>
@@ -6894,24 +6895,44 @@ hello
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>02-ProblemSolvingByProgramming.ipynb
 09.b-FormattingStrings-fStrings.ipynb
-26-Comprehensions.ipynb
+22-Validation,ExceptionsAndErrorHandling.ipynb
 13-Iteration.ipynb
-27-DateTime.ipynb
+26-ClassesAndObjects-Inheritance.ipynb
+25-ClassesAndObjects.ipynb
+28-DateTime.ipynb
 answers
 other-Tuples-Answers.ipynb
 05-Control-Answers.ipynb
 19-Recursion-Answers.ipynb
+rq-26-answers.md
+rq-11-answers.md
 10-Lists-Answers.ipynb
+rq-05-answers.md
 blastText.txt
+rq-19-answers.md
+rq-08-answers.md
+rq-14-answers.md
+rq-23-answers.md
+rq-13-answers.md
+rq-24-answers.md
 other
 34-Comprehensions.ipynb
 36-RegularExpressions-Answers.ipynb
 15.2-FileOperations-Answers.ipynb
+rq-02-answers.md
 03-Answers
+rq-07-answers.md
 12-RandomNumbers-Answers.ipynb
+rq-21-answers.md
+rq-16-answers.md
 06-Functions-Answers.ipynb
+rq-04-answers.md
+rq-18-answers.md
+rq-09-answers.md
+rq-15-answers.md
 04-BasicInputAndOutput-Answers.ipynb
 09-FormattingStrings-Answers.ipynb
+rq-10-answers.md
 rq-01-answers.md
 12-Iteration-Answers.ipynb
 .ipynb_checkpoints
@@ -6926,9 +6947,14 @@ rq-01-answers.md
 10-Answers-checkpoint.ipynb
 06-Answers-checkpoint.ipynb
 16-Files-Answers.ipynb
+rq-06-answers.md
 14-Dictionaries-Answers.ipynb
+rq-20-answers.md
+rq-17-answers.md
 08-Strings-Answers.ipynb
-25-ClassesAndObjects-Inheritance.ipynb
+rq-12-answers.md
+rq-25-answers.md
+rq-03-answers.md
 images
 fencepost.png
 median_original.png
@@ -6976,33 +7002,32 @@ calculate_price_label.png
 runtime_cases.png
 wordcount.png
 relevantXKCD.png
-19-Recursion.ipynb
-22-Testing.ipynb
+27-Comprehensions.ipynb
 14-Dictionaries.ipynb
 09-FormattingStrings.ipynb
 resources
 therac25.pdf
 python_overloading.pdf
 17-Files.ipynb
+19-Errors.ipynb
+21-Modules.ipynb
 07-Functions.ipynb
 10-Lists.ipynb
-21-Validation,ExceptionsAndErrorHandling.ipynb
 03-Types,Values,Variables,Names.ipynb
 08.a-Strings-OtherFunctions.ipynb
 newDir
 newSubDir
 dickens.txt
 README.md
-24-ClassesAndObjects.ipynb
 04-Boolean,Numbers,Operations.ipynb
 12-RandomNumbers.ipynb
 06-Control.ipynb
+23-Testing.ipynb
 18-FileOperations.ipynb
-28-RegularExpressions.ipynb
-20-Modules.ipynb
 16-Miscellaneous.ipynb
 01-Introduction.ipynb
 11-Tuples.ipynb
+29-RegularExpressions.ipynb
 test.txt
 .ipynb_checkpoints
 19-Recursion-checkpoint.ipynb
@@ -7021,6 +7046,7 @@ test.txt
 22-Testing-checkpoint.ipynb
 09-FormattingStrings-checkpoint.ipynb
 16-Miscellaneous-checkpoint.ipynb
+19-Errors-checkpoint.ipynb
 07-Functions-checkpoint.ipynb
 06-Control-checkpoint.ipynb
 21-Validation,ExceptionsAndErrorHandling-checkpoint.ipynb
@@ -7039,8 +7065,8 @@ Untitled-checkpoint.ipynb
 17-Files-checkpoint.ipynb
 27-DateTime-checkpoint.ipynb
 13-Iteration-checkpoint.ipynb
-23-Debugging.ipynb
 15-Sets.ipynb
+20-Recursion.ipynb
 data
 djia_returns_1886_2022.csv
 state_populations.txt
@@ -7053,6 +7079,7 @@ AAPL.csv
 05-BasicInputAndOutput.ipynb
 09.a-FormattingStrings-OldStyle.ipynb
 08-Strings.ipynb
+24-Debugging.ipynb
 </pre></div>
 </div>
 </div>
@@ -7223,12 +7250,11 @@ hello
 <p><a class="reference internal" href="answers/rq-20-answers.html"><span class="std std-doc">answers</span></a></p>
 </section>
 <section id="exercises">
-<h2><span class="section-number">23.11. </span>Exercises:<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
-<ol class="arabic simple">
+<h2><span class="section-number">23.11. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<ol class="arabic">
 <li><p>Write a recursive function to compute the nth <a class="reference external" href="https://en.wikipedia.org/wiki/Fibonacci_number">Fibonacci number</a>.  This function should have the signature <code class="docutils literal notranslate"><span class="pre">fibonacci(n)</span></code>  Computing Fiboannic numbers is the other standard example often used for recursion.  Again, we leave it as an exercise for the reader.</p></li>
 <li><p>Sum a list. However, an element may be a number, a list, or a string. Ignore <a class="reference external" href="http://strings.To">strings.To</a> test if a variable is a string, use <code class="docutils literal notranslate"><span class="pre">type(variable_name)</span> <span class="pre">is</span> <span class="pre">str</span></code>; to test if a variable is a list, use <code class="docutils literal notranslate"><span class="pre">type(variable_name)</span> <span class="pre">is</span> <span class="pre">list</span></code>.</p></li>
-<li><p>Implement a modified version of the Linux command-line program tree as a recursive function. Below is the output. In this example, we called the function with the current directory as the argument. List the files and directories in alphabetical order. The number in parenthesis is the size of the file in bytes. At the bottom of the output, display the number of directories and files underneath the initial directory. Do not include the initial directory in the count. The final number is the total number of bytes allocated to the entire structure, including the initial directory. The starting point for the code should be the function  <code class="docutils literal notranslate"><span class="pre">tree(directory_name)</span></code>.  You can assume there will always be multiple files and directories. i.e., you do not have to special case the plurals for this problem. Show all files - including hidden files (those that start with a period).  Implementation note: to be able to reference a variable defined by an outer function within a nested function, use the <code class="docutils literal notranslate"><span class="pre">nonlocal</span></code> keyword.  This functions similarly to the <code class="docutils literal notranslate"><span class="pre">global</span></code> keyword used when discussing namespaces.</p></li>
-</ol>
+<li><p>Implement a modified version of the Linux command-line program tree as a recursive function. Below is the output. In this example, we called the function with the current directory as the argument. List the files and directories in alphabetical order. The number in parenthesis is the size of the file in bytes. At the bottom of the output, display the number of directories and files underneath the initial directory. Do not include the initial directory in the count. The final number is the total number of bytes allocated to the entire structure, including the initial directory. The starting point for the code should be the function  <code class="docutils literal notranslate"><span class="pre">tree(directory_name)</span></code>.  You can assume there will always be multiple files and directories. i.e., you do not have to special case the plurals for this problem. Show all files - including hidden files (those that start with a period).  Implementation note: to be able to reference a variable defined by an outer function within a nested function, use the <code class="docutils literal notranslate"><span class="pre">nonlocal</span></code> keyword.  This functions similarly to the <code class="docutils literal notranslate"><span class="pre">global</span></code> keyword used when discussing namespaces.</p>
 <pre>
 .
 ├── 00-Preliminaries.ipynb (456,333)
@@ -7243,10 +7269,12 @@ hello
 ├── images
 │   ├── ifElifStatement.png (45,045) 
 │   ├── ifElseStatement.png (47,334)
-
-3 directories, 9 files
+<p>3 directories, 9 files
 2,345,333 bytes
-<pre></section>
+</pre></p>
+</li>
+</ol>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -7327,7 +7355,7 @@ hello
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reentrancy">23.8. Reentrancy</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-llm-prompts">23.9. Suggested LLM Prompts</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">23.10. Review Questions</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">23.11. Exercises:</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">23.11. Exercises</a></li>
 </ul>
   </nav></div>
 

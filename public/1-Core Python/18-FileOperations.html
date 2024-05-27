@@ -286,6 +286,7 @@
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-15-answers.html">Core Python / Sets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-16-answers.html">Core Python / Misc. Topics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-17-answers.html">Core Python / Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-18-answers.html">Core Python / File Operations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-19-answers.html">Core Python / Errors</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-20-answers.html">Core Python / Recursion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-21-answers.html">Core Python / Modules</a></li>
@@ -934,32 +935,53 @@ isdir: test_binary.dat False
 </section>
 <section id="suggest-llm-prompts">
 <h2><span class="section-number">21.8. </span>Suggest LLM Prompts<a class="headerlink" href="#suggest-llm-prompts" title="Link to this heading">#</a></h2>
-<p>Explain how to work with file paths and directories in Python using the os and pathlib modules. Cover operations such as creating, renaming, moving, and deleting files and directories. Provide examples of joining paths and handling relative and absolute paths.</p>
+<ul class="simple">
+<li><p>Explain how to work with file paths and directories in Python using the os and pathlib modules. Cover operations such as creating,
+renaming, moving, and deleting files and directories. Provide examples of joining paths and handling relative and absolute paths.</p></li>
+<li><p>Create a beginner-friendly tutorial that introduces the basic file operations in Python using the os and pathlib modules. Cover
+topics such as creating, reading, writing, and deleting files and directories. Include clear examples and explanations for each
+operation. Ensure each section has a detailed explanation.</p></li>
+<li><p>Write a detailed tutorial on managing file and directory permissions in Python using the os module. Cover topics such as checking
+permissions, modifying permissions (chmod), and handling permission-related exceptions. Provide examples for different operating systems.</p></li>
+<li><p>Develop a comprehensive guide on advanced path manipulation techniques using the pathlib module in Python. Cover topics such as
+path normalization, joining paths, extracting components (parent, stem, suffix), and handling different path flavors (Windows vs. Unix).</p></li>
+<li><p>Create a comprehensive article that compares the os.path module and the pathlib module in Python for handling file and directory operations.
+Discuss the advantages and disadvantages of each approach, and provide guidance on when to use one over the other.</p></li>
+</ul>
 </section>
 <section id="review-questions">
 <h2><span class="section-number">21.9. </span>Review Questions<a class="headerlink" href="#review-questions" title="Link to this heading">#</a></h2>
-<p>How do you check if a file exists before attempting to open it?</p>
-<p>What is the purpose of the pathlib module, and how does it differ from the os module when working with file paths?
-How do you create a new directory in Python?</p>
-<ol class="arabic simple" start="8">
-<li><p>Which of the following are attributes of a file?
-A. name
-B. type
-C. owner
-D. creation timestamp
-E. deletion timestamp
-F. A, B, C, D
-G. A, C, D
-H. A, B, E</p></li>
+<ol class="arabic simple">
+<li><p>What is the purpose of the os module in Python, and what kind of operations does it support?</p></li>
+<li><p>How do you check if a file exists before attempting to open it?</p></li>
+<li><p>What is the purpose of the <code class="docutils literal notranslate"><span class="pre">pathlib</span></code> module, and how does it differ from the <code class="docutils literal notranslate"><span class="pre">os</span></code> module when working with file paths?</p></li>
+<li><p>How do you create a new directory in Python?</p></li>
+<li><p>How can you list the contents of a directory using the os module?</p></li>
+<li><p>What is the difference between <code class="docutils literal notranslate"><span class="pre">os.remove()</span></code> and <code class="docutils literal notranslate"><span class="pre">os.rmdir()</span></code> functions, and when would you use each one?</p></li>
+<li><p>Explain the concept of the current working directory? How do you determine this within a Python program? How do you change it in Python?</p></li>
+<li><p>List the various attributes of a file? How do you access this in Python? What about from the command-line?</p></li>
+<li><p>How can you handle file permissions using the <code class="docutils literal notranslate"><span class="pre">os</span></code> module and the <code class="docutils literal notranslate"><span class="pre">stat</span></code> module?</p></li>
+<li><p>What is the significance of the Unix epoch (January 1st, 1970) in file operations, and how is it related to the timestamps returned by <code class="docutils literal notranslate"><span class="pre">os.stat()</span></code>?</p></li>
 </ol>
+<p><a class="reference internal" href="answers/rq-18-answers.html"><span class="std std-doc">answers</span></a></p>
 </section>
 <section id="exercise">
 <h2><span class="section-number">21.10. </span>Exercise<a class="headerlink" href="#exercise" title="Link to this heading">#</a></h2>
-<p>For the current working directory, print each of the files on a separate line.  Each line should start with the file size in bytes, followed by a tab character, and then the file’s name. Do not display subdirectories. Sort this output by the file name. After all of the lines have been, print a blank line and then this line:</p>
-<pre>
-Directory size: XXXX
-</pre>
+<ol class="arabic">
+<li><p><em>Sizes</em>:  For the current working directory, print each of the files on a separate line.  Each line should start with the file
+size in bytes, followed by a tab character, and then the file’s name. Do not display subdirectories. Sort this output by the
+file name. After all of the lines have been, print a blank line and then this line:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Directory</span> <span class="n">size</span><span class="p">:</span> <span class="n">XXXX</span>
+</pre></div>
+</div>
 <p>where XXX is the total of all the file sizes (excluding subdirectories).</p>
+</li>
+<li><p><em>File Renaming and Moving</em>: Develop a Python script that renames all files with the extension “.txt” in a specified directory
+to have the prefix “backup_” before the original filename. Additionally, move all renamed files to a new directory called “backup_files.”</p></li>
+<li><p><em>Creating and Deleting Files and Directories</em>: Write a Python script that creates a new directory called “project_files” in the
+current working directory. Within this new directory, create three subdirectories named “data,” “scripts,” and “output.”
+Additionally, create an empty file called “README.txt” in the “project_files” directory. Finally, delete the “scripts” subdirectory and its contents.</p></li>
+</ol>
 </section>
 </section>
 
