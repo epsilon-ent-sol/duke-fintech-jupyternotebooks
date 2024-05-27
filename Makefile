@@ -23,3 +23,8 @@ clean:
 
 show:
 	$(BROWSER_OPEN) -a "Google Chrome.app" public/index.html
+
+push: book
+	git add *
+	git commit -m "static page updates"
+	git push
