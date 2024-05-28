@@ -495,22 +495,171 @@ document.write(`
   <section class="tex2jax_ignore mathjax_ignore" id="core-python-classes-and-objects">
 <h1>Core Python / Classes and Objects<a class="headerlink" href="#core-python-classes-and-objects" title="Link to this heading">#</a></h1>
 <ol class="arabic">
-<li><p>What is a class in Python, and what is its purpose?</p></li>
-<li><p>How do you define a class in Python?</p></li>
-<li><p>What is an object in Python, and how is it related to a class? Explain how an object has state, behavior, and an identity.</p></li>
-<li><p>How do you create an instance of a class (an object)?</p></li>
-<li><p>What is the purpose of the <code class="docutils literal notranslate"><span class="pre">__init__</span></code> method in a Python class?</p></li>
-<li><p>How do you define instance attributes in a class?</p></li>
-<li><p>What is the difference between instance attributes and class attributes?</p></li>
-<li><p>How do you define methods in a Python class? What is the purpose of the self parameter in Python class methods?</p></li>
-<li><p>How do you access and modify instance attributes from within a class method?</p></li>
-<li><p>What are class methods in Python, and how do they differ from instance methods?</p></li>
-<li><p>What are static methods in Python, and when would you use them?</p></li>
-<li><p>What is encapsulation in object-oriented programming, and how is it achieved in Python?</p></li>
-<li><p>How do you define and use getters and setters in Python classes? Focus on the appropriate decorators.</p></li>
-<li><p>Explain how it is not possible in Python to prevent code outside the class definition from directly accessing attributes. How do programmers signify
-to avoid doing this, though?</p></li>
-<li><p>What name pattern is used in Python to override various operators such as <code class="docutils literal notranslate"><span class="pre">==</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;</span></code>? What are these methods called?</p></li>
+<li><p><em>What is a class in Python, and what is its purpose?</em></p>
+<p>A class in Python is a blueprint or a template for creating objects. It defines a set of properties (attributes) and methods (functions) that the objects created from that class will have. The purpose of a class is to encapsulate data and behavior into a single entity, promoting code reusability, modularity, and organization. Classes are the fundamental building blocks of object-oriented programming in Python.</p>
+</li>
+<li><p><em>How do you define a class in Python?</em></p>
+<p>To define a class in Python, you use the class keyword followed by the name of the class, and then a colon (:) to start the class block.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">ClassName</span><span class="p">:</span>
+    <span class="c1"># Class attributes and methods go here</span>
+    <span class="k">pass</span>
+</pre></div>
+</div>
+<p>Within the class block, you can define attributes (variables) and methods (functions) that belong to the class.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">Dog</span><span class="p">:</span>
+    <span class="c1"># Class attribute</span>
+    <span class="n">species</span> <span class="o">=</span> <span class="s2">&quot;Canis familiaris&quot;</span>
+
+    <span class="c1"># Constructor method</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">breed</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">breed</span> <span class="o">=</span> <span class="n">breed</span>
+
+    <span class="c1"># Instance method</span>
+    <span class="k">def</span> <span class="nf">bark</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{}</span><span class="s2"> says: Woof!&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>In this example, <code class="docutils literal notranslate"><span class="pre">Dog</span></code> is the name of the class. It has a class attribute <code class="docutils literal notranslate"><span class="pre">species</span></code>,
+a constructor method <code class="docutils literal notranslate"><span class="pre">__init__</span></code> to initialize object attributes, and an instance method <code class="docutils literal notranslate"><span class="pre">bark</span></code> that prints a message.</p>
+</li>
+<li><p><em>What is an object in Python, and how is it related to a class? Explain how an object has state, behavior, and an identity.</em></p>
+<p>In Python, an object is an instance of a class. It is a concrete realization of the blueprint defined by the class.
+The class defines the structure and behavior, while the object represents a specific instance or entity within that structure.</p>
+<p>An object has the following three characteristics:</p>
+<ul class="simple">
+<li><p>State: The state of an object refers to its attributes or properties, which are defined in the class and hold data or values. These attributes represent the current state or condition of the object. For example, in a BankAccount class, the account_holder, account_number, and balance would be attributes representing the state of a particular bank account object.</p></li>
+<li><p>Behavior: The behavior of an object is determined by its methods, which are functions defined within the class. These methods define how the object can interact with its data or perform specific operations. In the BankAccount class, deposit(), withdraw(), and check_balance() are methods that define the behavior of a bank account object.</p></li>
+<li><p>Identity: Every object in Python has a unique identity, which is represented by its memory address. Even if two objects have the same state (attribute values), they are still distinct objects with different identities. The id() function in Python can be used to get the unique identity of an object.
+The object may posses attributes that provide a unique identifier as well.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">BankAccount</span><span class="p">:</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">account_holder</span><span class="p">,</span> <span class="n">account_number</span><span class="p">,</span> <span class="n">balance</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">account_holder</span> <span class="o">=</span> <span class="n">account_holder</span>  <span class="c1"># State</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">account_number</span> <span class="o">=</span> <span class="n">account_number</span>  <span class="c1"># State</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="n">balance</span>  <span class="c1"># State</span>
+
+    <span class="k">def</span> <span class="nf">deposit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>  <span class="c1"># Behavior</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">+=</span> <span class="n">amount</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Deposit of $</span><span class="si">{</span><span class="n">amount</span><span class="si">}</span><span class="s2"> successful. New balance: $</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">balance</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">withdraw</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>  <span class="c1"># Behavior</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">&gt;=</span> <span class="n">amount</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">-=</span> <span class="n">amount</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Withdrawal of $</span><span class="si">{</span><span class="n">amount</span><span class="si">}</span><span class="s2"> successful. Remaining balance: $</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">balance</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Insufficient funds. Your balance is $</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">balance</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+ <span class="c1"># Creating two objects</span>
+ <span class="n">account1</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">(</span><span class="s2">&quot;John Doe&quot;</span><span class="p">,</span> <span class="s2">&quot;12345&quot;</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
+ <span class="n">account2</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">(</span><span class="s2">&quot;Jane Smith&quot;</span><span class="p">,</span> <span class="s2">&quot;67890&quot;</span><span class="p">,</span> <span class="mi">500</span><span class="p">)</span>
+
+ <span class="c1"># Accessing state and behavior</span>
+ <span class="nb">print</span><span class="p">(</span><span class="n">account1</span><span class="o">.</span><span class="n">account_holder</span><span class="p">)</span>  <span class="c1"># State</span>
+ <span class="n">account1</span><span class="o">.</span><span class="n">deposit</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span>  <span class="c1"># Behavior</span>
+ <span class="nb">print</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">account1</span><span class="p">),</span> <span class="nb">id</span><span class="p">(</span><span class="n">account2</span><span class="p">))</span>  <span class="c1"># Identity</span>
+</pre></div>
+</div>
+</li>
+<li><p><em>How do you create an instance of a class (an object)?</em></p>
+<p>Call the object’s <code class="docutils literal notranslate"><span class="pre">__init___</span></code> method by using the class name as demonstrated in the code example of the previous question.</p>
+</li>
+<li><p><em>What is the purpose of the <code class="docutils literal notranslate"><span class="pre">__init__</span></code> method in a Python class?</em></p>
+<p>In Python, constructing an object actually consists of two special methods: <code class="docutils literal notranslate"><span class="pre">__new__</span></code> and <code class="docutils literal notranslate"><span class="pre">__init__</span></code>.</p>
+<p><em><code class="docutils literal notranslate"><span class="pre">__new__</span></code>:</em></p>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">__new__</span></code> method is a static method that is called before the object is created.</p></li>
+<li><p>It is responsible for creating and returning the new instance of the class.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">__new__</span></code> method is typically used for custom object creation, such as creating immutable objects or implementing custom memory allocation strategies.</p></li>
+<li><p>If the <code class="docutils literal notranslate"><span class="pre">__new__</span></code> method is not overridden, Python’s default <code class="docutils literal notranslate"><span class="pre">__new__</span></code> implementation is used, which creates and returns a new instance of the class.</p></li>
+</ul>
+<p><em><code class="docutils literal notranslate"><span class="pre">__init__</span></code>:</em></p>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">__init__</span></code> method is an instance method that is called after the object is created by <code class="docutils literal notranslate"><span class="pre">__new__</span></code>.</p></li>
+<li><p>It is responsible for initializing the attributes of the newly created object.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">__init__</span></code> method is where you typically set the initial state of the object by assigning values to its attributes.</p></li>
+<li><p>If the <code class="docutils literal notranslate"><span class="pre">__init__</span></code> method is not defined in a class, the object will be created without any initial attribute values.</p></li>
+</ul>
+<p>In most cases, you don’t need to override the <code class="docutils literal notranslate"><span class="pre">__new__</span></code> method unless you have specific requirements for custom object creation or memory management. However, defining the <code class="docutils literal notranslate"><span class="pre">__init__</span></code> method is a common practice to initialize the object’s attributes and set up its initial state.</p>
+</li>
+<li><p><em>How do you define instance attributes in a class?</em></p>
+<p>In Python, instance attributes are defined within the <code class="docutils literal notranslate"><span class="pre">__init__</span></code> method of a class.
+These attributes are specific to each instance (object) of the class and can have different values for different instances.
+There are two ways to define instance attributes:</p>
+<p><strong>Inside the <code class="docutils literal notranslate"><span class="pre">__init__</span></code> method</strong></p>
+<p>Instance attributes are typically initialized inside the <code class="docutils literal notranslate"><span class="pre">__init__</span></code> method.
+The <code class="docutils literal notranslate"><span class="pre">self</span></code> parameter is used to refer to the instance being created (technically, it is the position that matters, <code class="docutils literal notranslate"><span class="pre">self</span></code> is
+the expected convention used.), and instance attributes are assigned values using the dot notation (<code class="docutils literal notranslate"><span class="pre">self.attribute_name</span> <span class="pre">=</span> <span class="pre">value</span></code>).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">Circle</span><span class="p">:</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">radius</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">radius</span> <span class="o">=</span> <span class="n">radius</span>  <span class="c1"># Instance attribute</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">area</span> <span class="o">=</span> <span class="mf">3.14</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">radius</span> <span class="o">**</span> <span class="mi">2</span>  <span class="c1"># Instance attribute</span>
+
+<span class="n">circle1</span> <span class="o">=</span> <span class="n">Circle</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">circle1</span><span class="o">.</span><span class="n">radius</span><span class="p">)</span>  <span class="c1"># Output: 5</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">circle1</span><span class="o">.</span><span class="n">area</span><span class="p">)</span>    <span class="c1"># Output: 78.5</span>
+</pre></div>
+</div>
+<p><strong>Outside the <code class="docutils literal notranslate"><span class="pre">__init__</span></code> method</strong></p>
+<p>Instance attributes can also be defined directly inside the class body, outside of any method.
+These attributes will be shared among all instances of the class, and their values can be overridden
+within the <strong>init</strong> method or other instance methods.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">Rectangle</span><span class="p">:</span>
+    <span class="n">color</span> <span class="o">=</span> <span class="s2">&quot;blue&quot;</span>  <span class="c1"># Class attribute</span>
+
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">length</span><span class="p">,</span> <span class="n">width</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">length</span> <span class="o">=</span> <span class="n">length</span>     <span class="c1"># Instance attribute</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">width</span> <span class="o">=</span> <span class="n">width</span>       <span class="c1"># Instance attribute</span>
+
+<span class="n">rect1</span> <span class="o">=</span> <span class="n">Rectangle</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rect1</span><span class="o">.</span><span class="n">length</span><span class="p">)</span>      <span class="c1"># Output: 5</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rect1</span><span class="o">.</span><span class="n">width</span><span class="p">)</span>       <span class="c1"># Output: 3</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rect1</span><span class="o">.</span><span class="n">color</span><span class="p">)</span>       <span class="c1"># Output: blue.  Note, accessing the class attribute via the object</span>
+
+<span class="n">rect2</span> <span class="o">=</span> <span class="n">Rectangle</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rect2</span><span class="o">.</span><span class="n">color</span><span class="p">)</span>       <span class="c1"># Output: blue, Note, accessing the class attribute via the object </span>
+<span class="n">rect2</span><span class="o">.</span><span class="n">color</span> <span class="o">=</span> <span class="s2">&quot;red&quot;</span>      <span class="c1"># Assigning a specific instance attribute </span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rect2</span><span class="o">.</span><span class="n">color</span><span class="p">)</span>       <span class="c1"># Output: red   </span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rect1</span><span class="o">.</span><span class="n">color</span><span class="p">)</span>       <span class="c1"># Output: blue</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">Rectangle</span><span class="o">.</span><span class="n">color</span><span class="p">)</span>   <span class="c1"># Output: blue</span>
+</pre></div>
+</div>
+<p>In this example, <code class="docutils literal notranslate"><span class="pre">color</span></code> became an instance attribute with <code class="docutils literal notranslate"><span class="pre">rect2.color</span> <span class="pre">=</span> <span class="pre">&quot;red&quot;</span></code>. Generally, it is preferred to
+establish instance attributes in the initializer to avoid any confusion.</p>
+</li>
+<li><p><em>What is the difference between instance attributes and class attributes?</em></p>
+<p>The main difference between instance attributes and class attributes in Python lies in how they are associated with objects and classes.</p>
+<p><strong>Instance Attributes</strong></p>
+<ul class="simple">
+<li><p>Instance attributes are specific to each instance (object) of a class.</p></li>
+<li><p>Defined within the <code class="docutils literal notranslate"><span class="pre">__init__</span></code> method or other instance methods.</p></li>
+<li><p>Since Python is dynamic, can also be defined outside of the overall class definition. However, this should be avoided
+due to understandability concerns.</p></li>
+<li><p>Each instance of the class has its own copy of the instance attributes, and their values can be different for different instances.</p></li>
+<li><p>Instance attributes are accessed using the instance itself or the <code class="docutils literal notranslate"><span class="pre">self</span></code> reference within instance methods.</p></li>
+</ul>
+<p>Example: <code class="docutils literal notranslate"><span class="pre">self.name</span></code>, <code class="docutils literal notranslate"><span class="pre">self.age</span></code>, etc.</p>
+<p><strong>Class Attributes</strong></p>
+<ul class="simple">
+<li><p>Class attributes are associated with the class itself, rather than any specific instance.</p></li>
+<li><p>Defined directly within the class body, outside any method.</p></li>
+<li><p>All instances of the class share the same copy of the class attribute.</p></li>
+<li><p>Class attributes are usually used to store data or behavior that is common to all instances of the class.</p></li>
+<li><p>Class attributes are accessed using the class name or an instance of the class.</p></li>
+</ul>
+<p>Example: <code class="docutils literal notranslate"><span class="pre">ClassName.class_attribute</span></code> or <code class="docutils literal notranslate"><span class="pre">instance.class_attribute</span></code></p>
+<p>Class attributes are useful for storing constants or default values that should be shared among all instances of the class. Instance attributes, on the other hand, are used to store data that is specific to each object.</p>
+<p>Instance attributes take precedence over class attributes when accessed through an instance. If an instance attribute has the same name as a class attribute, the instance attribute will be used.</p>
+</li>
+<li><p><em>How do you define methods in a Python class? What is the purpose of the <code class="docutils literal notranslate"><span class="pre">self</span></code> parameter in Python class methods?</em></p></li>
+<li><p><em>How do you access and modify instance attributes from within a class method?</em></p></li>
+<li><p><em>What are class methods in Python, and how do they differ from instance methods?</em></p></li>
+<li><p><em>What are static methods in Python, and when would you use them?</em></p></li>
+<li><p><em>What is encapsulation in object-oriented programming, and how is it achieved in Python?</em></p></li>
+<li><p><em>How do you define and use getters and setters in Python classes? Focus on the appropriate decorators.</em></p></li>
+<li><p><em>Explain how it is not possible in Python to prevent code outside the class definition from directly accessing attributes. How do programmers signify
+to avoid doing this, though?</em></p></li>
+<li><p><em>What name pattern is used in Python to override various operators such as <code class="docutils literal notranslate"><span class="pre">==</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;</span></code>? What are these methods called?</em></p></li>
 <li><p>What will be the output of the following Python code:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">test</span><span class="p">:</span>
     <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">a</span><span class="o">=</span><span class="s2">&quot;Hello World&quot;</span><span class="p">):</span>
@@ -521,19 +670,14 @@ to avoid doing this, though?</p></li>
 
 <span class="n">obj</span><span class="o">=</span><span class="n">test</span><span class="p">()</span>
 <span class="n">obj</span><span class="o">.</span><span class="n">display</span><span class="p">()</span>
-
-<span class="o">&lt;</span><span class="n">ol</span> <span class="nb">type</span><span class="o">=</span><span class="s2">&quot;a&quot;</span><span class="o">&gt;</span>
-  <span class="o">&lt;</span><span class="n">li</span><span class="o">&gt;</span> <span class="n">The</span> <span class="n">program</span> <span class="n">has</span> <span class="n">an</span> <span class="n">error</span> <span class="n">because</span> <span class="n">constructor</span> <span class="n">can</span><span class="err">’</span><span class="n">t</span> <span class="n">have</span> <span class="n">default</span> <span class="n">arguments</span>
-  <span class="o">&lt;</span><span class="n">li</span><span class="o">&gt;</span> <span class="n">Nothing</span> <span class="ow">is</span> <span class="n">displayed</span>
-  <span class="o">&lt;</span><span class="n">li</span><span class="o">&gt;</span> <span class="err">“</span><span class="n">Hello</span> <span class="n">World</span><span class="err">”</span> <span class="ow">is</span> <span class="n">displayed</span>
-  <span class="o">&lt;</span><span class="n">li</span><span class="o">&gt;</span> <span class="n">The</span> <span class="n">program</span> <span class="n">contains</span> <span class="n">an</span> <span class="n">error</span> <span class="ow">and</span> <span class="n">a</span> <span class="n">stack</span> <span class="n">trace</span> <span class="n">appears</span>
-<span class="o">&lt;/</span><span class="n">ol</span><span class="o">&gt;</span>
-
 </pre></div>
 </div>
 </li>
-<li><p>What does built-in function type do in context of classes?</p></li>
-<li><p>How do you create an empty class in Python? Why is creating an empty class useful?</p></li>
+</ol>
+<p>The program contains an error and a stack trace appears - the <code class="docutils literal notranslate"><span class="pre">self</span></code> argument needs to be defined in the parameter list for <code class="docutils literal notranslate"><span class="pre">display()</span></code>.</p>
+<ol class="arabic" start="17">
+<li><p><em>What does built-in function <code class="docutils literal notranslate"><span class="pre">type*()</span></code> do in the context of classes?</em></p></li>
+<li><p><em>How do you create an empty class in Python? Why is creating an empty class useful?</em></p></li>
 <li><p>What is the output of the following code?</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">demo</span><span class="p">():</span>
     <span class="k">def</span> <span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -545,14 +689,9 @@ to avoid doing this, though?</p></li>
 <span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
 </pre></div>
 </div>
-<ol type="a">
-  <li> __str__ built-in function called
-  <li> __repr__ built-in function called
-  <li> An exception occurs as demo does not have an __init__ method
-  <li> Nothing is printed.
-</ol>
+<p><strong>str</strong> built-in function called</p>
 </li>
-<li><p>What is the <code class="docutils literal notranslate"><span class="pre">__del__</span></code> method used for in Python? Explain when it is invoked? Can programmers rely upon it being invoked?</p></li>
+<li><p><em>What is the <code class="docutils literal notranslate"><span class="pre">__del__</span></code> method used for in Python? Explain when it is invoked. Can programmers rely upon it being invoked?</em></p></li>
 </ol>
 </section>
 
