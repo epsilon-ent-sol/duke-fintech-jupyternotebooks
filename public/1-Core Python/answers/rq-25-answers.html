@@ -651,15 +651,260 @@ due to understandability concerns.</p></li>
 <p>Class attributes are useful for storing constants or default values that should be shared among all instances of the class. Instance attributes, on the other hand, are used to store data that is specific to each object.</p>
 <p>Instance attributes take precedence over class attributes when accessed through an instance. If an instance attribute has the same name as a class attribute, the instance attribute will be used.</p>
 </li>
-<li><p><em>How do you define methods in a Python class? What is the purpose of the <code class="docutils literal notranslate"><span class="pre">self</span></code> parameter in Python class methods?</em></p></li>
-<li><p><em>How do you access and modify instance attributes from within a class method?</em></p></li>
-<li><p><em>What are class methods in Python, and how do they differ from instance methods?</em></p></li>
-<li><p><em>What are static methods in Python, and when would you use them?</em></p></li>
-<li><p><em>What is encapsulation in object-oriented programming, and how is it achieved in Python?</em></p></li>
-<li><p><em>How do you define and use getters and setters in Python classes? Focus on the appropriate decorators.</em></p></li>
-<li><p><em>Explain how it is not possible in Python to prevent code outside the class definition from directly accessing attributes. How do programmers signify
-to avoid doing this, though?</em></p></li>
-<li><p><em>What name pattern is used in Python to override various operators such as <code class="docutils literal notranslate"><span class="pre">==</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;</span></code>? What are these methods called?</em></p></li>
+<li><p><em>How do you define methods in a Python class? What is the purpose of the <code class="docutils literal notranslate"><span class="pre">self</span></code> parameter in Python class methods?</em></p>
+<p>To define methods in a Python class, you use the <code class="docutils literal notranslate"><span class="pre">def</span></code> keyword as with a normal function, but you include the
+<code class="docutils literal notranslate"><span class="pre">self</span></code> parameter as the first argument of each method. The self parameter represents the instance of the class
+itself, allowing the method to access and manipulate the attributes (variables) and other methods of that specific instance.
+(Note: technically the parameter does not need to be called <code class="docutils literal notranslate"><span class="pre">self</span></code>.  However, this is the standard convention in Python and
+using any other name will confuse other developers - and, most likely you.)</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">self</span> <span class="pre">parameter</span></code> -</p>
+<ul class="simple">
+<li><p>allows methods to access and modify the instance attributes. For example, <code class="docutils literal notranslate"><span class="pre">self.balance</span></code> refers to the
+<code class="docutils literal notranslate"><span class="pre">balance</span></code> attribute of that particular instance of a <code class="docutils literal notranslate"><span class="pre">BankAccount</span></code>.</p></li>
+<li><p>enables methods to call other methods of the same class by using <code class="docutils literal notranslate"><span class="pre">self.other_method()</span></code>. This way, methods
+can interact with each other within the same instance.</p></li>
+<li><p>distinguishes instance attributes from local variables inside methods. Without <code class="docutils literal notranslate"><span class="pre">self</span></code>, Python would treat
+attributes as local variables within the method scope.</p></li>
+</ul>
+<p>Here’s an example using a BankAccount class:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">BankAccount</span><span class="p">:</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">initial_balance</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="n">initial_balance</span>
+
+    <span class="k">def</span> <span class="nf">deposit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">+=</span> <span class="n">amount</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Deposited </span><span class="si">{</span><span class="n">amount</span><span class="si">}</span><span class="s2"> into</span>
+</pre></div>
+</div>
+</li>
+<li><p><em>How do you access and modify instance attributes from within a class method?</em></p>
+<p>You need to use the <code class="docutils literal notranslate"><span class="pre">self</span></code> parameter to prefix the attribute.  See the answer to
+the previous question for more details.</p>
+</li>
+<li><p><em>What are class methods in Python, and how do they differ from instance methods?</em></p>
+<p>Class methods in Python are methods that are bound to the class itself, rather than any
+specific instance of the class. They are defined using the &#64;classmethod decorator and
+take the class (<code class="docutils literal notranslate"><span class="pre">cls</span></code>) as the first argument instead of the instance (<code class="docutils literal notranslate"><span class="pre">self</span></code>). Class
+methods can access and modify class attributes, but they cannot access or modify instance attributes directly.</p>
+<p>The main differences between class methods and instance methods are:</p>
+<ul class="simple">
+<li><p><em>Binding</em>: Instance methods are bound to instances of the class, while class methods are bound to the class itself.</p></li>
+<li><p><em>First argument</em>: Instance methods take <code class="docutils literal notranslate"><span class="pre">self</span></code> as the first argument, which represents the instance object.
+Class methods take <code class="docutils literal notranslate"><span class="pre">cls</span></code> as the first argument, which represents the class itself. (Note: As with the <code class="docutils literal notranslate"><span class="pre">self</span></code>
+name, <code class="docutils literal notranslate"><span class="pre">cls</span></code> is used by convention.)</p></li>
+<li><p><em>Access to attributes</em>: Instance methods can access and modify both instance attributes and class attributes.
+Class methods can access and modify class attributes directly, but they cannot access instance attributes directly
+(they can access them indirectly through an instance).</p></li>
+<li><p><em>Use cases</em>: Instance methods are used for operations that involve instance-specific data or behavior.
+Class methods are typically used for operations that involve the class itself, such as creating<br />
+alternative constructors (factory methods) or modifying class-level data.</p></li>
+</ul>
+<p>Here’s an example using a BankAccount class to illustrate the use of class methods:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">BankAccount</span><span class="p">:</span>
+    <span class="n">MIN_BALANCE</span> <span class="o">=</span> <span class="mi">1000</span>  <span class="c1"># Class attribute</span>
+
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">balance</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="n">balance</span>
+
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span> <span class="nf">create_account</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">initial_deposit</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">initial_deposit</span> <span class="o">&lt;</span> <span class="bp">cls</span><span class="o">.</span><span class="n">MIN_BALANCE</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Minimum deposit of </span><span class="si">{}</span><span class="s2"> is required to open an account.&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">MIN_BALANCE</span><span class="p">))</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">initial_deposit</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">deposit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">+=</span> <span class="n">amount</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Deposited </span><span class="si">{}</span><span class="s2"> into </span><span class="si">{}</span><span class="s2">&#39;s account. New balance: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">amount</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">balance</span><span class="p">))</span>
+
+    <span class="k">def</span> <span class="nf">withdraw</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">&gt;=</span> <span class="n">amount</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">-=</span> <span class="n">amount</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Withdrew </span><span class="si">{}</span><span class="s2"> from </span><span class="si">{}</span><span class="s2">&#39;s account. Remaining balance: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">amount</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">balance</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Insufficient funds in </span><span class="si">{}</span><span class="s2">&#39;s account.&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">))</span>
+
+<span class="c1"># Creating an account using the class method</span>
+<span class="n">account1</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="o">.</span><span class="n">create_account</span><span class="p">(</span><span class="s2">&quot;Alice&quot;</span><span class="p">,</span> <span class="mi">2000</span><span class="p">)</span>
+<span class="n">account2</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="o">.</span><span class="n">create_account</span><span class="p">(</span><span class="s2">&quot;Bob&quot;</span><span class="p">,</span> <span class="mi">500</span><span class="p">)</span>  <span class="c1"># Minimum deposit requirement not met</span>
+
+<span class="c1"># Using instance methods</span>
+<span class="k">if</span> <span class="n">account1</span><span class="p">:</span>
+    <span class="n">account1</span><span class="o">.</span><span class="n">deposit</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span>  <span class="c1"># Deposited 500 into Alice&#39;s account. New balance: 2500</span>
+    <span class="n">account1</span><span class="o">.</span><span class="n">withdraw</span><span class="p">(</span><span class="mi">1000</span><span class="p">)</span>  <span class="c1"># Withdrew 1000 from Alice&#39;s account. Remaining balance: 1500</span>
+
+</pre></div>
+</div>
+</li>
+<li><p><em>What are static methods in Python, and when would you use them?</em></p>
+<p>Static methods in Python are methods that are bound to the class itself, rather than any instance of the class.
+They are defined within a class but do not take the instance (<code class="docutils literal notranslate"><span class="pre">self</span></code>) or the class (<code class="docutils literal notranslate"><span class="pre">cls</span></code>) as the first argument.
+Static methods are used when you need a utility function that is logically related to the class but does not
+require access to the instance or class attributes.</p>
+<p>You would use static methods in the following scenarios:</p>
+<ul class="simple">
+<li><p><em>Utility Functions</em>: When you have a function that performs a specific operation related to the class but
+does not require access to the instance or class data. Static methods are useful for grouping related utility
+functions within a class for better code organization and readability.</p></li>
+<li><p><em>Independent Operations</em>: If you have a function that performs an operation independent of the instance or
+class state, it can be defined as a static method. For example, a function that performs mathematical
+calculations or data conversions.</p></li>
+<li><p><em>Single Implementation</em>: Static methods are useful when you want to ensure that a particular implementation
+of a method cannot be overridden by subclasses. This is because static methods are resolved at the class level,
+not the instance level.</p></li>
+<li><p><em>Code Organization</em>: Static methods can help organize code by grouping related utility functions within a class,
+even if they do not directly operate on the class or its instances. This can improve code readability and maintainability.</p></li>
+</ul>
+<p>Here’s an example to illustrate the use of a static method:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">datetime</span> <span class="k">as</span> <span class="nn">dt</span>
+
+<span class="k">class</span> <span class="nc">Bond</span><span class="p">:</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">face_value</span><span class="p">,</span> <span class="n">coupon_rate</span><span class="p">,</span> <span class="n">maturity_date</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">face_value</span> <span class="o">=</span> <span class="n">face_value</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">coupon_rate</span> <span class="o">=</span> <span class="n">coupon_rate</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">maturity_date</span> <span class="o">=</span> <span class="n">maturity_date</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span> <span class="nf">present_value</span><span class="p">(</span><span class="n">future_value</span><span class="p">,</span> <span class="n">discount_rate</span><span class="p">,</span> <span class="n">years</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">future_value</span> <span class="o">/</span> <span class="p">((</span><span class="mi">1</span> <span class="o">+</span> <span class="n">discount_rate</span><span class="p">)</span> <span class="o">**</span> <span class="n">years</span><span class="p">)</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span> <span class="nf">yield_to_maturity</span><span class="p">(</span><span class="n">bond_price</span><span class="p">,</span> <span class="n">face_value</span><span class="p">,</span> <span class="n">coupon_rate</span><span class="p">,</span> <span class="n">years_to_maturity</span><span class="p">):</span>
+        <span class="c1"># Implement yield to maturity calculation</span>
+        
+
+<span class="n">bond</span> <span class="o">=</span> <span class="n">Bond</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="n">dt</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<span class="n">pv</span> <span class="o">=</span> <span class="n">Bond</span><span class="o">.</span><span class="n">present_value</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mf">0.06</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>            <span class="c1"># Calculate present value</span>
+<span class="n">ytm</span> <span class="o">=</span> <span class="n">Bond</span><span class="o">.</span><span class="n">yield_to_maturity</span><span class="p">(</span><span class="mi">950</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>  <span class="c1"># Calculate yield to maturity</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">present_value</span></code> and <code class="docutils literal notranslate"><span class="pre">yield_to_maturity</span></code> are called directly on the Bond class, without the
+need to create an instance of the class. They perform financial calculations that are
+independent of any specific bond instance.</p>
+</li>
+<li><p><em>What is encapsulation in object-oriented programming, and how is it achieved in Python?</em></p>
+<p>Encapsulation is a fundamental principle of object-oriented programming (OOP) that involves
+bundling data (attributes) and methods (functions) that operate on that data within a single
+unit, called a class. The main goals of encapsulation are:</p>
+<ol class="arabic simple">
+<li><p><strong>Data Hiding</strong>: Encapsulation hides the internal implementation details of an object from
+the outside world, preventing direct access to the object’s data. This protects the data from
+accidental modification and ensures data integrity.</p></li>
+<li><p><strong>Access Control</strong>: Encapsulation allows you to control access to the object’s data and methods
+by defining access modifiers (public, protected, and private) that determine the level of accessibility.</p></li>
+</ol>
+<p>However, Python does not implement these explicit access modifiers. Instead, the language relies upon
+naming conventions to indicate the intended accessibility:</p>
+<ol class="arabic simple">
+<li><p><strong>Public Members</strong>: By default, all attributes and methods in a class are public, meaning they
+can be accessed from anywhere. There is no special syntax for public members.</p></li>
+<li><p><strong>Protected Members</strong>: A single leading underscore (<code class="docutils literal notranslate"><span class="pre">_</span></code>) before the name of an attribute or method
+indicates that it is protected. Protected members should be treated as private and accessed
+only from within the class and its subclasses.</p></li>
+<li><p><strong>Private Members</strong>: A double leading underscore (<code class="docutils literal notranslate"><span class="pre">__</span></code>) before the name of an attribute or method
+indicates that it is private. Private members should only be accessible only within the class itself
+and not directly accessed from outside the class or its subclasses.
+Example:</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">BankAccount</span><span class="p">:</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">balance</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_balance</span> <span class="o">=</span> <span class="n">balance</span>  <span class="c1"># Protected attribute</span>
+
+    <span class="k">def</span> <span class="nf">deposit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_balance</span> <span class="o">+=</span> <span class="n">amount</span>  <span class="c1"># Accessing protected attribute within the class</span>
+
+    <span class="k">def</span> <span class="nf">withdraw</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_balance</span> <span class="o">&gt;=</span> <span class="n">amount</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_balance</span> <span class="o">-=</span> <span class="n">amount</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Insufficient funds&quot;</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">get_balance</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_balance</span>  <span class="c1"># Providing controlled access to the protected attribute</span>
+
+<span class="c1"># Creating an instance of the BankAccount class</span>
+<span class="n">account</span> <span class="o">=</span> <span class="n">BankAccount</span><span class="p">(</span><span class="mi">1000</span><span class="p">)</span>
+<span class="n">account</span><span class="o">.</span><span class="n">deposit</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span>  <span class="c1"># Accessing public method</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">account</span><span class="o">.</span><span class="n">get_balance</span><span class="p">())</span>  <span class="c1"># Output: 1500</span>
+
+<span class="c1"># accessing the protected attribute directly (not recommended)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">account</span><span class="o">.</span><span class="n">_balance</span><span class="p">)</span>  <span class="c1"># Output: 1500</span>
+</pre></div>
+</div>
+<p>In this example, the <code class="docutils literal notranslate"><span class="pre">_balance</span></code> attribute is protected, and the <code class="docutils literal notranslate"><span class="pre">deposit</span></code>, <code class="docutils literal notranslate"><span class="pre">withdraw</span></code>, and <code class="docutils literal notranslate"><span class="pre">get_balance</span></code> methods
+provide controlled access to modify and retrieve the balance.</p>
+</li>
+<li><p><em>How do you define and use getters and setters in Python classes? Focus on the appropriate decorators.</em></p>
+<p>Python also supports the use of getter and setter methods to provide controlled access to attributes.
+These methods allow you to encapsulate the logic for getting and setting attribute values, respectively.
+While you can simplt use method names such as <code class="docutils literal notranslate"><span class="pre">get_radius</span></code> and `set_radius as below, the pythonic way is to
+use decorators.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">Circle</span><span class="p">:</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">radius</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_radius</span> <span class="o">=</span> <span class="n">radius</span>  <span class="c1"># Protected attribute</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span> <span class="nf">radius</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_radius</span>
+
+    <span class="nd">@radius</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span> <span class="nf">radius</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_radius</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">new_radius</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_radius</span> <span class="o">=</span> <span class="n">new_radius</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Radius cannot be a negative number&quot;</span><span class="p">)</span>
+
+<span class="c1"># Creating an instance of the Circle class</span>
+<span class="n">circle</span> <span class="o">=</span> <span class="n">Circle</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">circle</span><span class="o">.</span><span class="n">radius</span><span class="p">)</span>  <span class="c1"># Output: 5</span>
+<span class="n">circle</span><span class="o">.</span><span class="n">radius</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">circle</span><span class="o">.</span><span class="n">radius</span><span class="p">)</span>  <span class="c1"># Output: 10</span>
+<span class="n">circle</span><span class="o">.</span><span class="n">radius</span> <span class="o">=</span> <span class="o">-</span><span class="mi">10</span>   <span class="c1"># Raises ValueException</span>
+</pre></div>
+</div>
+</li>
+<li><p><em>Explain how it is not possible in Python to prevent code outside the class definition from
+directly accessing attributes. How do programmers signify to avoid doing this, though?</em></p>
+<p>In Python, it is not possible to completely prevent code outside the class definition from directly
+accessing attributes. Python does not have true private attributes like some other object-oriented
+programming languages. However, Python uses naming conventions and name mangling to signify that
+certain attributes should be treated as private and not accessed directly from outside the class.</p>
+</li>
+<li><p><em>What name pattern is used in Python to override various operators such as <code class="docutils literal notranslate"><span class="pre">==</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;</span></code>? What are these methods called?</em></p>
+<p>The methods used to override operators are called “special methods”, “dunder (double underscore) methods” or “magic methods”.
+These methods follow a specific naming pattern that begins and ends with double underscores (<code class="docutils literal notranslate"><span class="pre">__</span></code>).</p>
+<p>To override comparison operators such as <code class="docutils literal notranslate"><span class="pre">==</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;</span></code>, you need to define the following special methods in your class:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">__eq__(self,</span> <span class="pre">other)</span></code> - To override the <code class="docutils literal notranslate"><span class="pre">==</span></code> operator for equality comparison.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">__lt__(self,</span> <span class="pre">other)</span></code> - To override the <code class="docutils literal notranslate"><span class="pre">&lt;</span></code> operator for less than comparison.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">__le__(self,</span> <span class="pre">other)</span></code> - To override the <code class="docutils literal notranslate"><span class="pre">&lt;=</span></code> operator for less than or equal to comparison.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">__gt__(self,</span> <span class="pre">other)</span></code> - To override the <code class="docutils literal notranslate"><span class="pre">&gt;</span></code> operator for greater than comparison.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">__ge__(self,</span> <span class="pre">other)</span></code> - To override the <code class="docutils literal notranslate"><span class="pre">&gt;=</span></code> operator for greater than or equal to comparison.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">__ne__(self,</span> <span class="pre">other)</span></code> - To override the <code class="docutils literal notranslate"><span class="pre">!=</span></code> operator for inequality comparison.</p></li>
+</ul>
+<p>Here’s an example that overrides the <code class="docutils literal notranslate"><span class="pre">&lt;</span></code> and <code class="docutils literal notranslate"><span class="pre">==</span></code> operators for a <code class="docutils literal notranslate"><span class="pre">Person</span></code> class:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">Person</span><span class="p">:</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">age</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">age</span> <span class="o">=</span> <span class="n">age</span>
+
+    <span class="k">def</span> <span class="fm">__eq__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">age</span> <span class="o">==</span> <span class="n">other</span><span class="o">.</span><span class="n">age</span>
+
+    <span class="k">def</span> <span class="fm">__lt__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">age</span> <span class="o">&lt;</span> <span class="n">other</span><span class="o">.</span><span class="n">age</span>
+
+<span class="n">person1</span> <span class="o">=</span> <span class="n">Person</span><span class="p">(</span><span class="s2">&quot;Alice&quot;</span><span class="p">,</span> <span class="mi">25</span><span class="p">)</span>
+<span class="n">person2</span> <span class="o">=</span> <span class="n">Person</span><span class="p">(</span><span class="s2">&quot;Bob&quot;</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">person1</span> <span class="o">&lt;</span> <span class="n">person2</span><span class="p">)</span>  <span class="c1"># Output: True</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">person1</span> <span class="o">==</span> <span class="n">person2</span><span class="p">)</span>  <span class="c1"># Output: False</span>
+</pre></div>
+</div>
+</li>
 <li><p>What will be the output of the following Python code:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">test</span><span class="p">:</span>
     <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">a</span><span class="o">=</span><span class="s2">&quot;Hello World&quot;</span><span class="p">):</span>
@@ -672,12 +917,112 @@ to avoid doing this, though?</em></p></li>
 <span class="n">obj</span><span class="o">.</span><span class="n">display</span><span class="p">()</span>
 </pre></div>
 </div>
-</li>
-</ol>
 <p>The program contains an error and a stack trace appears - the <code class="docutils literal notranslate"><span class="pre">self</span></code> argument needs to be defined in the parameter list for <code class="docutils literal notranslate"><span class="pre">display()</span></code>.</p>
-<ol class="arabic" start="17">
-<li><p><em>What does built-in function <code class="docutils literal notranslate"><span class="pre">type*()</span></code> do in the context of classes?</em></p></li>
-<li><p><em>How do you create an empty class in Python? Why is creating an empty class useful?</em></p></li>
+</li>
+<li><p><em>What does built-in function <code class="docutils literal notranslate"><span class="pre">type*()</span></code> do in the context of classes?</em></p>
+<p>Note: This is an advanced topic and is not required for the program.</p>
+<p>In Python, the type() function is a built-in function that returns the type of an object.
+However, when used in the context of classes, it has a special behavior and serves as a way to create new class objects dynamically.
+When you call type(name, bases, dict), it returns a new class.</p>
+<ul class="simple">
+<li><p><em>name</em> (string): The name of the class.</p></li>
+<li><p><em>bases</em> (tuple): A tuple of base classes that the new class should inherit from.</p></li>
+<li><p><em>dict</em> (dictionary): A dictionary containing the class attributes, methods, and other definitions.</p></li>
+</ul>
+<p>Imagine you have a financial institution that offers different types of accounts, such as Savings,
+Checking, and Investment accounts. Instead of hardcoding the classes for each account type, you
+can dynamically create these classes using <code class="docutils literal notranslate"><span class="pre">type()</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Creating a Savings Account class dynamically</span>
+<span class="n">SavingsAccount</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="s1">&#39;SavingsAccount&#39;</span><span class="p">,</span> <span class="p">(),</span> <span class="p">{</span>
+    <span class="s1">&#39;interest_rate&#39;</span><span class="p">:</span> <span class="mf">0.03</span><span class="p">,</span>
+    <span class="s1">&#39;deposit&#39;</span><span class="p">:</span> <span class="k">lambda</span> <span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">:</span> <span class="nb">setattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;balance&#39;</span><span class="p">,</span> <span class="n">amount</span><span class="p">),</span>
+    <span class="s1">&#39;withdraw&#39;</span><span class="p">:</span> <span class="k">lambda</span> <span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">:</span> <span class="nb">setattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;balance&#39;</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;balance&#39;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-</span> <span class="n">amount</span><span class="p">)</span>
+<span class="p">})</span>
+
+<span class="c1"># Creating a Checking Account class dynamically</span>
+<span class="n">CheckingAccount</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="s1">&#39;CheckingAccount&#39;</span><span class="p">,</span> <span class="p">(),</span> <span class="p">{</span>
+    <span class="s1">&#39;transaction_fee&#39;</span><span class="p">:</span> <span class="mf">5.00</span><span class="p">,</span>
+    <span class="s1">&#39;deposit&#39;</span><span class="p">:</span> <span class="k">lambda</span> <span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">:</span> <span class="nb">setattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;balance&#39;</span><span class="p">,</span> <span class="n">amount</span><span class="p">),</span>
+    <span class="s1">&#39;withdraw&#39;</span><span class="p">:</span> <span class="k">lambda</span> <span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">:</span> <span class="nb">setattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;balance&#39;</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">&#39;balance&#39;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-</span> <span class="n">amount</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">transaction_fee</span><span class="p">)</span>
+<span class="p">})</span>
+
+<span class="c1"># Creating instances of the dynamically created classes</span>
+<span class="n">savings_account</span> <span class="o">=</span> <span class="n">SavingsAccount</span><span class="p">()</span>
+<span class="n">checking_account</span> <span class="o">=</span> <span class="n">CheckingAccount</span><span class="p">()</span>
+
+<span class="c1"># Using the instances</span>
+<span class="n">savings_account</span><span class="o">.</span><span class="n">deposit</span><span class="p">(</span><span class="mi">1000</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">savings_account</span><span class="o">.</span><span class="n">balance</span><span class="p">)</span>  <span class="c1"># Output: 1000</span>
+
+<span class="n">checking_account</span><span class="o">.</span><span class="n">deposit</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span>
+<span class="n">checking_account</span><span class="o">.</span><span class="n">withdraw</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">checking_account</span><span class="o">.</span><span class="n">balance</span><span class="p">)</span>  <span class="c1"># Output: 395.0 (after deducting the transaction fee)</span>
+</pre></div>
+</div>
+<p>In this example, we dynamically create two classes: <code class="docutils literal notranslate"><span class="pre">SavingsAccount</span></code> and <code class="docutils literal notranslate"><span class="pre">CheckingAccount</span></code>. Each class has its
+own attributes (<code class="docutils literal notranslate"><span class="pre">interest_rate</span></code> and <code class="docutils literal notranslate"><span class="pre">transaction_fee</span></code>, respectively) and methods (<code class="docutils literal notranslate"><span class="pre">deposit</span></code> and <code class="docutils literal notranslate"><span class="pre">withdraw</span></code>).
+Note: Lambda functions will covered in the next section of this guide.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">deposit</span></code> method for both classes sets the <code class="docutils literal notranslate"><span class="pre">balance</span></code> attribute of the instance to the deposited amount. The <code class="docutils literal notranslate"><span class="pre">withdraw</span></code> method for <code class="docutils literal notranslate"><span class="pre">SavingsAccount</span></code> simply deducts the withdrawn amount from the balance, while the <code class="docutils literal notranslate"><span class="pre">withdraw</span></code> method for <code class="docutils literal notranslate"><span class="pre">CheckingAccount</span></code> also deducts a transaction fee.</p>
+<p>We then create instances of these dynamically created classes and use them like regular class instances.</p>
+<p>Using <code class="docutils literal notranslate"><span class="pre">type()</span></code> this way allows us to create classes on-the-fly based on certain conditions or configurations,
+without having to hardcode the class definitions. This can be useful in scenarios where the class structures
+need to be dynamic and flexible, such as in financial systems that offer different account types or features
+based on customer preferences or account configurations.</p>
+</li>
+<li><p><em>How do you create an empty class in Python? Why is creating an empty class useful?</em></p>
+<p>In Python, you can create an empty class by defining a class without any attributes or methods. Here’s the syntax:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">EmptyClass</span><span class="p">:</span>
+    <span class="k">pass</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">pass</span></code> statement is used as a placeholder because Python requires at least one statement in the class definition.</p>
+<p>Creating an empty class can be useful in several situations:</p>
+<ol class="arabic simple">
+<li><p><strong>Placeholder for Future Implementation</strong>: Sometimes, you might want to define an empty class as a
+placeholder or a stub, with the intention of adding attributes and methods later. This can be helpful
+when you’re planning the structure of your code or working with a framework that requires certain class definitions.</p></li>
+<li><p><strong>Base Class for Inheritance</strong>: An empty class can serve as a base class for other classes to inherit from.
+This can be useful when you want to create a hierarchy of classes and provide a common base for shared behavior or attributes.
+Inheritance is introduced in the next notebook.</p></li>
+<li><p><strong>Namespace or Container</strong>: An empty class can be used as a namespace or a container to group related
+functions or variables together. This can make your code more organized and easier to maintain.</p></li>
+<li><p><strong>Mixin Classes</strong>: In object-oriented programming, mixin classes are classes that provide additional methods
+or functionality to other classes through inheritance. Empty classes can be used as mixin classes to extend
+the functionality of existing classes.</p></li>
+<li><p><strong>Testing and Experimentation</strong>: When learning or experimenting with object-oriented programming concepts,
+creating empty classes can be a good starting point for understanding class definitions and inheritance mechanisms.</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">BaseClass</span><span class="p">:</span>
+    <span class="k">pass</span>
+
+<span class="k">class</span> <span class="nc">DerivedClass</span><span class="p">(</span><span class="n">BaseClass</span><span class="p">):</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="n">value</span>
+
+    <span class="k">def</span> <span class="nf">print_value</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+
+<span class="c1"># Using the empty class as a namespace</span>
+<span class="k">class</span> <span class="nc">Utils</span><span class="p">:</span>
+    <span class="k">pass</span>
+
+<span class="n">Utils</span><span class="o">.</span><span class="n">double</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="o">*</span> <span class="mi">2</span>
+<span class="n">Utils</span><span class="o">.</span><span class="n">square</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="o">**</span> <span class="mi">2</span>
+
+<span class="c1"># Using the DerivedClass</span>
+<span class="n">obj</span> <span class="o">=</span> <span class="n">DerivedClass</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">obj</span><span class="o">.</span><span class="n">print_value</span><span class="p">()</span>  <span class="c1"># Output: 10</span>
+
+<span class="c1"># Using the Utils namespace</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">Utils</span><span class="o">.</span><span class="n">double</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>  <span class="c1"># Output: 10</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">Utils</span><span class="o">.</span><span class="n">square</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>  <span class="c1"># Output: 9</span>
+</pre></div>
+</div>
+<p>In this example, <code class="docutils literal notranslate"><span class="pre">BaseClass</span></code> is an empty class that serves as a base class for <code class="docutils literal notranslate"><span class="pre">DerivedClass</span></code>.
+The <code class="docutils literal notranslate"><span class="pre">Utils</span></code> class is an empty class used as a namespace to group utility functions (<code class="docutils literal notranslate"><span class="pre">double</span></code> and <code class="docutils literal notranslate"><span class="pre">square</span></code>).</p>
+<p>While empty classes may not be as common as classes with attributes and methods, they can be useful in certain scenarios,
+especially when working with object-oriented programming concepts or frameworks that require specific class structures.</p>
+</li>
 <li><p>What is the output of the following code?</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">demo</span><span class="p">():</span>
     <span class="k">def</span> <span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -691,7 +1036,16 @@ to avoid doing this, though?</em></p></li>
 </div>
 <p><strong>str</strong> built-in function called</p>
 </li>
-<li><p><em>What is the <code class="docutils literal notranslate"><span class="pre">__del__</span></code> method used for in Python? Explain when it is invoked. Can programmers rely upon it being invoked?</em></p></li>
+<li><p><em>What is the <code class="docutils literal notranslate"><span class="pre">__del__</span></code> method used for in Python? Explain when it is invoked. Can programmers rely upon it being invoked?</em></p>
+<p>The <code class="docutils literal notranslate"><span class="pre">__del__</span></code> method in Python is a special method used for object destruction and resource cleanup. The garbage collecter calls
+this method on an object when it is about to be destroyed and its memory is reclaimed. However, programmers should not rely
+on <code class="docutils literal notranslate"><span class="pre">__del__</span></code> for resource cleanup, as its invocation is not guaranteed and can be delayed indefinitely by Python’s garbage collector.
+Further, it is possible for the interpreter to exit before <code class="docutils literal notranslate"><span class="pre">__del__</span></code> is called.</p>
+<p>It may be worth using <code class="docutils literal notranslate"><span class="pre">__del__</span></code> as a fallback mechanism to release any resources that may have been missed
+or leaked due to programming errors or exceptional circumstances. However, it should not be the primary
+mechanism for resource cleanup, as its invocation is not guaranteed and can lead to resource leaks if not handled properly. Even here,
+the <code class="docutils literal notranslate"><span class="pre">with</span></code> statement (with the appropriate contet manager) is the preferred and correct solution.</p>
+</li>
 </ol>
 </section>
 
