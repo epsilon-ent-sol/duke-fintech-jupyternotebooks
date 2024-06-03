@@ -297,6 +297,13 @@
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-24-answers.html">Core Python / Debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-25-answers.html">Core Python / Classes and Objects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-26-answers.html">Core Python / Inheritance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-27-answers.html">Core Python / Comprehensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-28-answers.html">Core Python / Dates and Times</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-29-answers.html">Core Python / Regular Expressions</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Exercise Answers - Python Basics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="answers/28-DateTime.html">Core Python / Date Time Exercise Answers</a></li>
 </ul>
 
     </div>
@@ -1230,89 +1237,106 @@ issubclass(Statistician,StatisticalAnalyst): False
 <section id="suggested-llm-prompts">
 <h2><span class="section-number">29.6. </span>Suggested LLM Prompts<a class="headerlink" href="#suggested-llm-prompts" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p>Explain the concept of inheritance in OOP, where a subclass inherits attributes and methods
+<li><p>Explain the concept of inheritance in object orient programming, where a subclass inherits attributes and methods
 from a parent or base class. Demonstrate how to create a subclass in Python and how to override
 or extend methods from the parent class. Include examples of single and multiple inheritance.</p></li>
+<li><p>Describe the different types of inheritance in Python (single, multiple, and multilevel inheritance)
+with code examples for each type. Discuss the advantages and potential pitfalls of using multiple inheritance.</p></li>
+<li><p>Explain the concept of method overriding in Python inheritance. Provide an example where a child class
+overrides a method from its parent class, and discuss the reasons for overriding methods.</p></li>
 <li><p>Explain polymorphism, which is the ability of objects to take on many forms. Demonstrate how to
 achieve polymorphism in Python through method overriding in subclasses. Show examples of how the
 same method can behave differently based on the object’s class.</p></li>
+<li><p>Discuss the use of the <code class="docutils literal notranslate"><span class="pre">super()</span></code> function in Python inheritance. Provide an example where <code class="docutils literal notranslate"><span class="pre">super()</span></code>
+is used to call a method in the parent class from a child class. Explain the benefits of using <code class="docutils literal notranslate"><span class="pre">super()</span></code>.</p></li>
+<li><p>Explain the concept of abstract classes and abstract methods in Python. Discuss the purpose of
+using abstract classes and provide an example of how to create an abstract class and abstract methods.</p></li>
+<li><p>Discuss the tradeoffs between inheritance and composition in Python. Provide examples of scenarios
+where inheritance would be preferable and scenarios where composition (using objects as attributes)
+would be a better design choice.</p></li>
+<li><p>Explain the concept of multiple inheritance in Python and discuss the potential issues that can arise,
+such as the diamond problem. Provide an example of the diamond problem and discuss possible solutions.</p></li>
+<li><p>Discuss the use of mixins in Python, which are classes designed to provide specific functionality to
+other classes through inheritance. Provide an example of creating and using a mixin class.</p></li>
 </ul>
 </section>
 <section id="review-questions">
 <h2><span class="section-number">29.7. </span>Review Questions<a class="headerlink" href="#review-questions" title="Link to this heading">#</a></h2>
-<p>What is inheritance in the context of object-oriented programming, and how is it implemented in Python?
-How do you create a subclass that inherits from a parent class in Python?
-What is the purpose of the super() function when working with inheritance in Python?
-What is method overriding, and how is it achieved in Python?
-What is polymorphism in object-oriented programming, and how is it implemented in Python?</p>
 <ol class="arabic">
-<li><p>Which of these is a common tool that software engineers use to describe the design of their classes?
-A. XML inheritance trees.
-B. HTML class refinements.
-C. CDML hierarchies.
-D. UML diagrams.</p></li>
-<li><p>What will be the output of the following Python code?
-class Test:
-def <strong>init</strong>(self):
-self.x = 0
-class Derived_Test(Test):
-def <strong>init</strong>(self):
-Test.<strong>init</strong>(self)
-self.y = 1</p>
-<p>b = Derived_Test()
-print(b.x,b.y)</p>
-<p>A. Syntax error in the code
-B. The program runs fine but nothing is printed
-C. 1 0
-D. 0 1</p>
-</li>
-<li><p>What will be the output of the following Python code?
-class A:
-def one(self):
-return self.two()</p>
-<p>def two(self):
-return ‘A’</p>
-<p>class B(A):
-def two(self):
-return ‘B’</p>
-<p>obj1=A()
-obj2=B()
-print(obj1.two(),obj2.two())</p>
-<p>A. A A
-B. A B
-C. B B
-D. An exception occurs</p>
-</li>
-<li><p>In an inheritance relationship, the ______ is the specialized class.
-A. superclass
-B. subclass
-C. worker class
-D. abstract class</p></li>
-<li><p>(True/False) Polymorphism allows us to send the same message (call a method) without knowing the exact type of the receiving object.
-A. True
-B. False</p></li>
-<li><p>(True/False) Within an initializer methods (<code class="docutils literal notranslate"><span class="pre">__init__</span></code>), it is not  necessary to call the parent’s initializer method as Python implicitly makes this call.
-A. True
-B. False</p></li>
-<li><p>Which of the following statements is not true about inheritance?
-A. Inheritance represents an “is a” relationship
-B. Classes can inherit from multiple parent classes in Python.
-C. Inheritance allows us to inherit attributes from a child class.
-D. Inheritance provides another mechanism for code reuse.</p></li>
-<li><p>____ ensures a class always appears before its parent and in the case of multiple parents, the order occurs left to right when determining which definition to use for a particular method.
-A. Multilevel resolution order
-B. Method resolution order
-C. Multiple resolution order
-D. Multiple resolution operator</p></li>
-<li><p>Mixins represent an “is a” relationship between classes.
-A. True
-B. False</p></li>
-<li><p>Which of the following class definitions is correct
-A. class Employee extends Person:
-B. class Employee inherits from Person:
-C. class Employee (Person):
-D. class Employee uses Person:</p></li>
+<li><p>What is inheritance in the context of object-oriented programming, why is it useful, and how is it implemented in Python?</p></li>
+<li><p>How do you create a subclass that inherits from a parent class in Python?  Explain the difference.</p></li>
+<li><p>What is the purpose of the super() function when working with inheritance in Python?</p></li>
+<li><p>What is method overriding, and how is it achieved in Python?</p></li>
+<li><p>What is the difference between single inheritance, multiple inheritance, and multilevel inheritance?</p></li>
+<li><p>What is polymorphism in object-oriented programming, and how is it implemented in Python?</p></li>
+<li><p>What is an abstract class, and how do you define one in Python?</p></li>
+<li><p>What is the purpose of abstract methods in abstract classes?</p></li>
+<li><p>What is the diamond problem in multiple inheritance, and how is it resolved in Python?</p></li>
+<li><p>What are mixins in Python, and how are they used in inheritance?</p></li>
+<li><p>How can you check if an instance is an instance of a particular class or its subclasses?</p></li>
+<li><p>Which of these is a common tool that software engineers use to describe the design of their classes?</p>
+<ol type="a">
+  <li>XML inheritance trees.
+  <li>HTML class refinements.
+  <li>CDML hierarchies.
+  <li>UML diagrams.
 </ol>
+</li>
+<li><p>What will be the output of the following Python code?</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">Test</span><span class="p">:</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">class</span> <span class="nc">Derived_Test</span><span class="p">(</span><span class="n">Test</span><span class="p">):</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">Test</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="mi">1</span>
+
+<span class="n">b</span> <span class="o">=</span> <span class="n">Derived_Test</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">x</span><span class="p">,</span><span class="n">b</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>
+</pre></div>
+</div>
+<ol type="a">
+  <li> Syntax error in the code
+  <li> The program runs fine but nothing is printed
+  <li> 1 0
+  <li> 0 1
+</ol>
+</li>
+<li><p>What will be the output of the following Python code?</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">A</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">one</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">two</span><span class="p">()</span>
+
+    <span class="k">def</span> <span class="nf">two</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s1">&#39;A&#39;</span>
+
+<span class="k">class</span> <span class="nc">B</span><span class="p">(</span><span class="n">A</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">two</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s1">&#39;B&#39;</span>
+
+<span class="n">obj1</span><span class="o">=</span><span class="n">A</span><span class="p">()</span>
+<span class="n">obj2</span><span class="o">=</span><span class="n">B</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">obj1</span><span class="o">.</span><span class="n">two</span><span class="p">(),</span><span class="n">obj2</span><span class="o">.</span><span class="n">two</span><span class="p">())</span>
+</pre></div>
+</div>
+<ol type="a">
+  <li> A A
+  <li> A B
+  <li> B B 
+  <li> An exception occurs
+</ol>
+</li>
+<li><p>Within an initializer methods (<code class="docutils literal notranslate"><span class="pre">__init__</span></code>), is it necessary to call the parent’s initializer method?</p></li>
+<li><p>Which of the following statements is not true about inheritance?</p>
+<ol type="a">
+  <li> Inheritance represents an "is a" relationship
+  <li> Classes can inherit from multiple parent classes in Python.
+  <li> Inheritance allows us to inherit attributes from a child class.
+  <li> Inheritance provides another mechanism for code reuse.
+</li>
+</ol>
+<p><a class="reference internal" href="answers/rq-26-answers.html"><span class="std std-doc">answers</span></a></p>
 </section>
 <section id="exercises">
 <h2><span class="section-number">29.8. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>

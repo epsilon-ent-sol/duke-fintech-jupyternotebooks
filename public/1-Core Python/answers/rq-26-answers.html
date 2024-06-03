@@ -61,6 +61,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = '1-Core Python/answers/rq-26-answers';</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Core Python / Comprehensions" href="rq-27-answers.html" />
     <link rel="prev" title="Core Python / Classes and Objects" href="rq-25-answers.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -294,6 +295,13 @@
 <li class="toctree-l1"><a class="reference internal" href="rq-24-answers.html">Core Python / Debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rq-25-answers.html">Core Python / Classes and Objects</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Core Python / Inheritance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rq-27-answers.html">Core Python / Comprehensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rq-28-answers.html">Core Python / Dates and Times</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rq-29-answers.html">Core Python / Regular Expressions</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Exercise Answers - Python Basics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="28-DateTime.html">Core Python / Date Time Exercise Answers</a></li>
 </ul>
 
     </div>
@@ -493,6 +501,63 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="core-python-inheritance">
 <h1>Core Python / Inheritance<a class="headerlink" href="#core-python-inheritance" title="Link to this heading">#</a></h1>
+<ol class="arabic">
+<li><p><em>What is inheritance in the context of object-oriented programming, why is it useful, and how is it implemented in Python?</em></p></li>
+<li><p><em>How do you create a subclass that inherits from a parent class in Python?  Explain the difference.</em></p></li>
+<li><p><em>What is the purpose of the super() function when working with inheritance in Python?</em></p></li>
+<li><p><em>What is method overriding, and how is it achieved in Python?</em></p></li>
+<li><p><em>What is the difference between single inheritance, multiple inheritance, and multilevel inheritance?</em></p></li>
+<li><p><em>What is polymorphism in object-oriented programming, and how is it implemented in Python?</em></p></li>
+<li><p><em>What is an abstract class, and how do you define one in Python?</em></p></li>
+<li><p><em>What is the purpose of abstract methods in abstract classes?</em></p></li>
+<li><p><em>What is the diamond problem in multiple inheritance, and how is it resolved in Python?</em></p></li>
+<li><p>*<em>What are mixins in Python, and how are they used in inheritance?</em></p></li>
+<li><p><em>How can you check if an instance is an instance of a particular class or its subclasses?</em></p></li>
+<li><p><em>Which of these is a common tool that software engineers use to describe the design of their classes?</em></p>
+<p>UML diagrams.</p>
+</li>
+<li><p><em>What will be the output of the following Python code?</em></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">Test</span><span class="p">:</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">class</span> <span class="nc">Derived_Test</span><span class="p">(</span><span class="n">Test</span><span class="p">):</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">Test</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="mi">1</span>
+
+<span class="n">b</span> <span class="o">=</span> <span class="n">Derived_Test</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">x</span><span class="p">,</span><span class="n">b</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>0 1</p>
+</li>
+<li><p><em>What will be the output of the following Python code?</em></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">A</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">one</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">two</span><span class="p">()</span>
+
+    <span class="k">def</span> <span class="nf">two</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s1">&#39;A&#39;</span>
+
+<span class="k">class</span> <span class="nc">B</span><span class="p">(</span><span class="n">A</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">two</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s1">&#39;B&#39;</span>
+
+<span class="n">obj1</span><span class="o">=</span><span class="n">A</span><span class="p">()</span>
+<span class="n">obj2</span><span class="o">=</span><span class="n">B</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">obj1</span><span class="o">.</span><span class="n">two</span><span class="p">(),</span><span class="n">obj2</span><span class="o">.</span><span class="n">two</span><span class="p">())</span>
+</pre></div>
+</div>
+<p>A B</p>
+</li>
+<li><p><em>Within an initializer methods (<code class="docutils literal notranslate"><span class="pre">__init__</span></code>), is it necessary to call the parent’s initializer method?</em></p>
+<p>Strictly speaking, no. However, any required behavior performed by the parent’s initiliazer method would not be executed.</p>
+</li>
+<li><p><em>Which of the following statements is not true about inheritance?</em></p>
+<p>Inheritance allows us to inherit attributes from a child class.</p>
+</li>
+</ol>
 </section>
 
     <script type="text/x-thebe-config">
@@ -533,6 +598,15 @@ document.write(`
         <p class="prev-next-subtitle">previous</p>
         <p class="prev-next-title">Core Python / Classes and Objects</p>
       </div>
+    </a>
+    <a class="right-next"
+       href="rq-27-answers.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Core Python / Comprehensions</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
     </a>
 </div>
                 </footer>

@@ -295,6 +295,13 @@
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-24-answers.html">Core Python / Debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-25-answers.html">Core Python / Classes and Objects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-26-answers.html">Core Python / Inheritance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-27-answers.html">Core Python / Comprehensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-28-answers.html">Core Python / Dates and Times</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-29-answers.html">Core Python / Regular Expressions</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Exercise Answers - Python Basics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="answers/28-DateTime.html">Core Python / Date Time Exercise Answers</a></li>
 </ul>
 
     </div>
@@ -533,7 +540,7 @@ document.write(`
 <p>So many formats?  Which comes first - the day or the month? Do we start counting at 0 or 1?   What about time zones?  Does  Arizona still not follow daylight savings time? You can not confuse coyotes. When did the cows in Indiana start following daylight savings time? Leap years occur every four years, except at the century mark, unless divisible by 400.  What about leap seconds?  When are those applied?  When was the last one applied?  Western civilization follows the Gregorian calendar, but what about the dates before its introduction in 1582?  What do other societies use?</p>
 <p>Most computer systems track datetime based upon <a class="reference external" href="https://en.wikipedia.org/wiki/Unix_time">Unix Epoch</a>, the number of seconds since January 1st, 1970 at 00:00:00 UTC.   Some implementations will also use finer-grained representations such as milliseconds and nanoseconds. Due to the size of most computer systems when this approach was adopted, systems represented the DateTime type with a signed 32-bit integer, limiting the acceptable date range from December 13, 1901 to January 19, 2038. Using 64-bit numbers in modern systems means these limits are no longer a practical concern.</p>
 <p>Reference: View current Epoch time and perform conversions: <a class="reference external" href="https://currentmillis.com/">https://currentmillis.com/</a></p>
-<p>For string representations of dates and times, you should strive to follow <a class="reference external" href="https://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a>.  The format expresses dates and times from the largest to the smallest unit. Python’s datetime module uses the following format for ISO (though several alternatives exist): 2005-10-05T22:40:32.123456+00:00  (YYYYMMDDTHHmmSS.sssuuu+00:00) where</p>
+<p>For string representations of dates and times, you should strive to follow <a class="reference external" href="https://en.wikipedia.org/wiki/ISO_8601">ISO 8601</a>.  The format expresses dates and times from the largest to the smallest unit. Python’s datetime module uses the following format for ISO (though several alternatives exist): 2005-10-05T22:40:32.123456+00:00  (YYYY-MM-DDTHH:mm:SS.sssuuu+00:00) where</p>
 <ul class="simple">
 <li><p>YYYY: 4-digit year</p></li>
 <li><p>MM: 2-digit month from 01 to 12</p></li>
@@ -544,6 +551,18 @@ document.write(`
 <li><p>SS: 2-digit seconds from 00 to 59</p></li>
 <li><p>sssuuu: 3-digits for milliseconds and 3-digits for microseconds.</p></li>
 <li><p>+00:00: offset from the GMT/UTC timezone.  This value may be negative. Expressed in hours and then minutes.</p></li>
+</ul>
+<p><strong>Advantages of the ISO 8601 Representation</strong>:</p>
+<ul class="simple">
+<li><p><em>Standardization</em>: ISO 8601 provides a consistent and unambiguous way to represent dates and times,
+which is crucial for communication and data interchange across different systems and cultures.</p></li>
+<li><p><em>Readability</em>: The format is intuitive and easy to read for humans, with components arranged
+from the largest to smallest unit (year, month, day, hour, minute, second).</p></li>
+<li><p><em>Sorting</em>: Dates and times represented in ISO 8601 format can be easily sorted alphabetically, which simplifies data organization and retrieval.</p></li>
+<li><p><em>Compatibility</em>: Most programming languages and database systems support parsing and formatting ISO 8601 dates and times,
+making it widely adopted in software development.</p></li>
+<li><p><em>Flexibility</em>: ISO 8601 allows for optional components such as milliseconds, time zone offsets, and durations,
+providing flexibility to accommodate various use cases while maintaining consistency.</p></li>
 </ul>
 <section id="the-datetime-module">
 <h2><span class="section-number">31.1. </span>The <code class="docutils literal notranslate"><span class="pre">datetime</span></code> Module<a class="headerlink" href="#the-datetime-module" title="Link to this heading">#</a></h2>
@@ -1267,13 +1286,126 @@ In the following code block, we have copied portions of Python’s datetime modu
 </section>
 <section id="suggested-llm-prompts">
 <h2><span class="section-number">31.8. </span>Suggested LLM Prompts<a class="headerlink" href="#suggested-llm-prompts" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Provide a detailed description of how dates are typically represented in computers.  Discuss the difficulties
+of date and time such as the complexities with different timezones and calendaring systems.</p></li>
+<li><p>Provide a detailed explanation and examples of how to convert different string formats representing dates and
+times into datetime objects in Python. Cover various string formats, including ISO, Unix timestamps, and custom
+formats. Discuss the use of the <code class="docutils literal notranslate"><span class="pre">strptime()</span></code> method and its counterpart <code class="docutils literal notranslate"><span class="pre">strftime()</span></code>.</p></li>
+<li><p>Explain the ISO-8601 representation for dates and times. Show example strings.  Break down the different
+components of the representation.  What are the advantages of this representation?</p></li>
+<li><p>Explain how to perform arithmetic operations on datetime objects, such as adding or subtracting time intervals.
+Provide examples of adding or subtracting days, hours, minutes, and seconds. Discuss the <code class="docutils literal notranslate"><span class="pre">timedelta</span></code> class and its usage.</p></li>
+<li><p>Demonstrate how to format datetime objects into human-readable strings using the <code class="docutils literal notranslate"><span class="pre">strftime()</span></code> method.
+Provide a comprehensive list of format codes and examples of their usage. Explain how to handle different locales and time zones.</p></li>
+<li><p>Explain the concept of time zones and how to handle them in Python’s datetime module. Discuss the <code class="docutils literal notranslate"><span class="pre">tzinfo</span></code> class and its subclasses.
+Provide examples of converting datetime objects between different time zones and handling daylight saving time. Include discussion of timezone
+aware datetime object.s</p></li>
+<li><p>Introduce the pendulum library, which provides a more user-friendly and intuitive interface for working with
+dates and times in Python. Provide examples of how to use pendulum for common datetime operations, such as
+parsing, formatting, and manipulating datetime objects.</p></li>
+<li><p>Discuss the importance of handling datetime objects correctly in web applications. Provide examples of
+common use cases, such as storing and retrieving dates and times from databases, displaying datetime
+information in different time zones, and validating user input for datetime fields.</p></li>
+</ul>
 </section>
 <section id="review-questions">
 <h2><span class="section-number">31.9. </span>Review Questions<a class="headerlink" href="#review-questions" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>What is the difference between the <code class="docutils literal notranslate"><span class="pre">datetime</span></code> and <code class="docutils literal notranslate"><span class="pre">date</span></code> classes in Python’s <code class="docutils literal notranslate"><span class="pre">datetime</span></code> module?</p></li>
+<li><p>How would you create a <code class="docutils literal notranslate"><span class="pre">datetime</span></code> object representing the current date and time?</p></li>
+<li><p>Explain the concept of time zones in Python’s <code class="docutils literal notranslate"><span class="pre">datetime</span></code> module and how to handle them.</p></li>
+<li><p>Explain the difference between aware and naive <code class="docutils literal notranslate"><span class="pre">datetime</span></code> objects in Python.</p></li>
+<li><p>Explain the difference between the <code class="docutils literal notranslate"><span class="pre">strftime()</span></code> and <code class="docutils literal notranslate"><span class="pre">strptime()</span></code> methods in the <code class="docutils literal notranslate"><span class="pre">datetime</span></code> module.</p></li>
+<li><p>How would you calculate the number of days between two <code class="docutils literal notranslate"><span class="pre">date</span></code> objects?</p></li>
+<li><p>What is the purpose of the <code class="docutils literal notranslate"><span class="pre">pendulum</span></code> library in Python, and how does it differ from the built-in <code class="docutils literal notranslate"><span class="pre">datetime</span></code> module?</p></li>
+<li><p>Compare and contrast the different representations of a date and time value by using an Unix Epoch value verus ISO 8601?</p></li>
+</ol>
 </section>
 <section id="exercises">
 <h2><span class="section-number">31.10. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
-<p>TODO</p>
+<ol class="arabic">
+<li><p><em>Parse Date</em>: Implement the following function -</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">parse_date</span><span class="p">(</span><span class="n">date_str</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Parse a date string in the format &quot;YYYY-MM-DD&quot; and return the corresponding datetime.date object.</span>
+<span class="sd"> </span>
+<span class="sd">    Parameters:</span>
+<span class="sd">        date_str (str): Date string in the format &quot;YYYY-MM-DD&quot;.</span>
+<span class="sd">     </span>
+<span class="sd">    Returns:</span>
+<span class="sd">        datetime.date: Corresponding date object.</span>
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: invalid date format</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p><em>Calculate Business Days</em>: Implement the following function -</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">count_business_days</span><span class="p">(</span><span class="n">start_date</span><span class="p">,</span> <span class="n">end_date</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Calculate the number of business days (excluding weekends) between two given dates.</span>
+<span class="sd"> </span>
+<span class="sd">    Parameters:</span>
+<span class="sd">        start_date (datetime.date): The start date.</span>
+<span class="sd">        end_date (datetime.date): The end date.</span>
+<span class="sd">     </span>
+<span class="sd">    Returns:</span>
+<span class="sd">        int: The number of business days between start_date and end_date (inclusive).</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+</pre></div>
+</div>
+</li>
+<li><p><em>Calculate the Number of Years until Retirement</em>:
+Write a Python script that prompts the user to enter their date of birth and retirement age.
+Then, calculate the number of years until they reach retirement age (67 years) based on the current date.</p>
+<p>To provide for better code reuse and abstraction, you solution needs to implement these two functions:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">get_date_input</span><span class="p">(</span><span class="n">prompt</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Prompt the user to enter a date in the format &quot;YYYY-MM-DD&quot; and return the corresponding date object.</span>
+<span class="sd"> </span>
+<span class="sd">    Parameters:</span>
+<span class="sd">        prompt (str): The prompt message to display.</span>
+<span class="sd">     </span>
+<span class="sd">    Returns:</span>
+<span class="sd">        datetime.date: Date object entered by the user.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+<span class="k">def</span> <span class="nf">calculate_years_until_retirement</span><span class="p">(</span><span class="n">date_of_birth</span><span class="p">,</span> <span class="n">retirement_age</span><span class="o">=</span><span class="mi">67</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Calculate the number of years until retirement based on the date of birth and retirement age.</span>
+<span class="sd"> </span>
+<span class="sd">    Parameters:</span>
+<span class="sd">        date_of_birth (datetime.date): Date of birth.</span>
+<span class="sd">        retirement_age (int): Retirement age. Default is 67.</span>
+<span class="sd">     </span>
+<span class="sd">    Returns:</span>
+<span class="sd">        int: Number of years until retirement.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+</pre></div>
+</div>
+</li>
+<li><p><em>Determine the Time Remaining until Bond Maturity</em>:
+Write a Python function that takes the issue date and maturity date of a bond and determines the time remaining until maturity based on the current date. The function should two values where the first is the percentage of time passed for maturity and the second is the number of years remaining.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">remaining_time_to_maturity</span><span class="p">(</span><span class="n">issue_date</span><span class="p">,</span> <span class="n">maturity_date</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Calculate the time remaining until maturity based on the issue date and maturity date of a bond.</span>
+<span class="sd"> </span>
+<span class="sd">    Parameters:</span>
+<span class="sd">       issue_date (datetime.date): The issue date of the bond.</span>
+<span class="sd">       maturity_date (datetime.date): The maturity date of the bond.</span>
+<span class="sd">     </span>
+<span class="sd">    Returns:</span>
+<span class="sd">        tuple: A tuple containing two values:</span>
+<span class="sd">            - Percentage of time passed for maturity</span>
+<span class="sd">            - Number of years remaining until maturity</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+</pre></div>
+</div>
+<p><a class="reference internal" href="answers/28-DateTime.html"><span class="std std-doc">Answers to exercises</span></a></p>
+</li>
+</ol>
 </section>
 </section>
 
