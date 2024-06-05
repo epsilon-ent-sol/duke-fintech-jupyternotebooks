@@ -501,17 +501,240 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="core-python-regular-expressions">
 <h1>Core Python / Regular Expressions<a class="headerlink" href="#core-python-regular-expressions" title="Link to this heading">#</a></h1>
+<ol class="arabic">
+<li><p><em>What is a finite automaton? Explain its components (states, transitions, and alphabet).</em></p>
+<p>A finite automaton (or finite state machine) is a mathematical model used to represent and
+simulate a system that transitions between different states in a pre-defined manner based on a
+given set of inputs.</p>
+<p>States are a finite set of “configurations” that the automaton can be in at any given time.
+One state is designated as the start state (or initial state), which is the state where the automaton begins its operation.
+Some states can be marked as accepting states (or final states), where if the automaton stops in one of these states, the input is considered accepted.</p>
+<p>Transitions are a set of “moves” that define how the automaton moves from one state to another based on the input symbols.
+Each transition is typically represented as a function or a set of rules that specify the current state, the input symbol, and the next state.
+In other words, if the automaton is in state 𝑞 and reads symbol 𝑎, it transitions to state 𝑝.</p>
+<p>An alphabet is a finite set of symbols (often denoted as Σ) that the automaton can read as inputs.</p>
+</li>
+<li><p><em>Explain what regular expressions are and how they relate to finite automata.</em></p>
+<p>Regular expressions are patterns used to match sequences of characters in strings, defining search criteria for text processing. They relate to finite automata because each regular expression can be represented by a finite automaton that accepts exactly the strings described by the regular expression.</p>
+</li>
+<li><p><em>How can you use the <code class="docutils literal notranslate"><span class="pre">re.search()</span></code> function in Python to find the first occurrence of a pattern in a string?</em></p>
+<p>The <code class="docutils literal notranslate"><span class="pre">re.search()</span></code> function from the <code class="docutils literal notranslate"><span class="pre">re</span></code> (regular expression) module is used to search for the first occurrence
+of a pattern within a string. If the pattern is found, <code class="docutils literal notranslate"><span class="pre">re.search()</span></code> returns a match object; otherwise, it returns <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">re</span>
+
+<span class="c1"># Define the pattern and the string</span>
+<span class="c1"># The `r` before the pattern indicates a raw string, which is useful for patterns containing backslashes.</span>
+<span class="n">pattern</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;Python&quot;</span>
+<span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;I love Python programming. Python is very versatile.&quot;</span>
+
+<span class="c1"># Search for the pattern in the string</span>
+<span class="n">match</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+
+<span class="c1"># Check if a match was found</span>
+<span class="k">if</span> <span class="n">match</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Match found: </span><span class="si">{</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Start position: </span><span class="si">{</span><span class="n">match</span><span class="o">.</span><span class="n">start</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;End position: </span><span class="si">{</span><span class="n">match</span><span class="o">.</span><span class="n">end</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;No match found.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Outputs</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Match</span> <span class="n">found</span><span class="p">:</span> <span class="n">Python</span>
+<span class="n">Start</span> <span class="n">position</span><span class="p">:</span> <span class="mi">7</span>
+<span class="n">End</span> <span class="n">position</span><span class="p">:</span> <span class="mi">13</span>
+</pre></div>
+</div>
+</li>
+<li><p><em>What is the difference between the <code class="docutils literal notranslate"><span class="pre">re.match()</span></code> and <code class="docutils literal notranslate"><span class="pre">re.search()</span></code> functions in Python’s <code class="docutils literal notranslate"><span class="pre">re</span></code> module?</em></p>
+<p>Both functions are used for pattern matching using regular expressions, but <code class="docutils literal notranslate"><span class="pre">re.match()</span></code> only checks for a
+match at the beginning of the string while <code class="docutils literal notranslate"><span class="pre">re.search()</span></code> searches the entire string for the first occurrence of the pattern.</p>
+<p>The notebook specifically did not discuss <code class="docutils literal notranslate"><span class="pre">re.match()</span></code> due to this slight difference and to avoid mistakes with
+regular expressions. If you need to match the beginning or end of a string, use the meta characters <code class="docutils literal notranslate"><span class="pre">^</span></code> and <code class="docutils literal notranslate"><span class="pre">$</span></code>, respectively.</p>
+</li>
+<li><p><em>Explain the purpose and usage of character classes in regular expressions.</em></p>
+<p>Character classes in regular expressions (regex) allow you to define a set of characters to match
+at a particular position in the input string. They are denoted by square brackets <code class="docutils literal notranslate"><span class="pre">[]</span></code>, and you can specify
+a range or a combination of characters that can match a single character in the target string.
+These classes provide a flexible way to match any one of a set of characters without having to specify
+each character individually. This makes regex patterns more concise and easier to read.</p>
+<p>Some examples:</p>
+<ul class="simple">
+<li><p><strong>Single Characters</strong>: <code class="docutils literal notranslate"><span class="pre">[abc]</span></code> matches any one of the characters <code class="docutils literal notranslate"><span class="pre">a</span></code>, <code class="docutils literal notranslate"><span class="pre">b</span></code>, or <code class="docutils literal notranslate"><span class="pre">c</span></code>.</p></li>
+<li><p><strong>Character Ranges</strong>: <code class="docutils literal notranslate"><span class="pre">[a-z]</span></code> matches any lowercase letter from <code class="docutils literal notranslate"><span class="pre">a</span></code> to <code class="docutils literal notranslate"><span class="pre">z</span></code>. <code class="docutils literal notranslate"><span class="pre">[0-9]</span></code> matches any digit from <code class="docutils literal notranslate"><span class="pre">0</span></code> to <code class="docutils literal notranslate"><span class="pre">9</span></code>.</p></li>
+<li><p><strong>Negation with <code class="docutils literal notranslate"><span class="pre">^</span></code></strong>: <code class="docutils literal notranslate"><span class="pre">[^abc]</span></code> matches any character except <code class="docutils literal notranslate"><span class="pre">a</span></code>, <code class="docutils literal notranslate"><span class="pre">b</span></code>, or <code class="docutils literal notranslate"><span class="pre">c</span></code>. <code class="docutils literal notranslate"><span class="pre">[^0-9]</span></code> matches any non-digit character.</p></li>
+<li><p><strong>Combination of Ranges</strong>: <code class="docutils literal notranslate"><span class="pre">[a-zA-Z0-9]</span></code> matches any alphanumeric character.</p></li>
+</ul>
+<p>Note: Some characters have special meanings in character classes and need to be escaped with a backslash <code class="docutils literal notranslate"><span class="pre">\</span></code>
+if you want to match them literally, such as <code class="docutils literal notranslate"><span class="pre">-</span></code>, <code class="docutils literal notranslate"><span class="pre">^</span></code>, <code class="docutils literal notranslate"><span class="pre">]</span></code>, and <code class="docutils literal notranslate"><span class="pre">\</span></code>.</p>
+</li>
+<li><p><em>How can you use quantifiers in regular expressions to match patterns with varying repetitions?</em></p>
+<p>Quantifiers in regular expressions are used to specify how many times a character, group, or character
+class must be present in the input string to make a match.</p>
+<p>Common Quantifiers:</p>
 <ol class="arabic simple">
-<li><p><em>What is a finite automaton? Explain its components (states, transitions, and alphabet).</em></p></li>
-<li><p><em>Explain what regular expressions are and how they relate to finite automata.</em></p></li>
-<li><p><em>Write a regular expression in Python to match valid email addresses.</em></p></li>
-<li><p><em>How can you use the <code class="docutils literal notranslate"><span class="pre">re.search()</span></code> function in Python to find the first occurrence of a pattern in a string?</em></p></li>
-<li><p><em>What is the difference between the <code class="docutils literal notranslate"><span class="pre">re.match()</span></code> and <code class="docutils literal notranslate"><span class="pre">re.search()</span></code> functions in Python’s <code class="docutils literal notranslate"><span class="pre">re</span></code> module?</em></p></li>
-<li><p><em>Explain the purpose and usage of character classes in regular expressions.</em></p></li>
-<li><p><em>How can you use quantifiers in regular expressions to match patterns with varying repetitions?</em></p></li>
-<li><p><em>How can you use capturing groups in regular expressions to extract substrings from a match?</em></p></li>
-<li><p><em>What is the purpose of the <code class="docutils literal notranslate"><span class="pre">re.sub()</span></code> function in Python, and provide an example of its usage.</em></p></li>
-<li><p><em>How can you precompile and reuse regular expressions in Python to improve performance?</em></p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">*</span></code> (Zero or More)</strong></p>
+<ul class="simple">
+<li><p>Matches zero or more occurrences of the preceding element.</p></li>
+<li><p>Example: <code class="docutils literal notranslate"><span class="pre">a*</span></code> matches <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">a</span></code>, <code class="docutils literal notranslate"><span class="pre">aa</span></code>, <code class="docutils literal notranslate"><span class="pre">aaa</span></code>, etc.</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">+</span></code> (One or More)</strong></p>
+<ul class="simple">
+<li><p>Matches one or more occurrences of the preceding element.</p></li>
+<li><p>Example: <code class="docutils literal notranslate"><span class="pre">a+</span></code> matches <code class="docutils literal notranslate"><span class="pre">a</span></code>, <code class="docutils literal notranslate"><span class="pre">aa</span></code>, <code class="docutils literal notranslate"><span class="pre">aaa</span></code>, but not <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>.</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">?</span></code> (Zero or One)</strong></p>
+<ul class="simple">
+<li><p>Matches zero or one occurrence of the preceding element.</p></li>
+<li><p>Example: <code class="docutils literal notranslate"><span class="pre">a?</span></code> matches <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">a</span></code>.</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">{n}</span></code> (Exactly n)</strong></p>
+<ul class="simple">
+<li><p>Matches exactly <code class="docutils literal notranslate"><span class="pre">n</span></code> occurrences of the preceding element.</p></li>
+<li><p>Example: <code class="docutils literal notranslate"><span class="pre">a{3}</span></code> matches <code class="docutils literal notranslate"><span class="pre">aaa</span></code>.</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">{n,}</span></code> (At Least n)</strong></p>
+<ul class="simple">
+<li><p>Matches at least <code class="docutils literal notranslate"><span class="pre">n</span></code> occurrences of the preceding element.</p></li>
+<li><p>Example: <code class="docutils literal notranslate"><span class="pre">a{2,}</span></code> matches <code class="docutils literal notranslate"><span class="pre">aa</span></code>, <code class="docutils literal notranslate"><span class="pre">aaa</span></code>, <code class="docutils literal notranslate"><span class="pre">aaaa</span></code>, etc.</p></li>
+</ul>
+</li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">{n,m}</span></code> (Between n and m)</strong></p>
+<ul class="simple">
+<li><p>Matches between <code class="docutils literal notranslate"><span class="pre">n</span></code> and <code class="docutils literal notranslate"><span class="pre">m</span></code> occurrences of the preceding element.</p></li>
+<li><p>Example: <code class="docutils literal notranslate"><span class="pre">a{2,4}</span></code> matches <code class="docutils literal notranslate"><span class="pre">aa</span></code>, <code class="docutils literal notranslate"><span class="pre">aaa</span></code>, or <code class="docutils literal notranslate"><span class="pre">aaaa</span></code>.</p></li>
+</ul>
+</li>
+</ol>
+<p>The following example finds an “a” followed by zero or more b’s.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">re</span>
+
+<span class="n">pattern</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;ab*&quot;</span>
+<span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;a ab abb abbb abbbb&quot;</span>
+
+<span class="n">matches</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">matches</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="s1">&#39;a&#39;</span><span class="p">,</span> <span class="s1">&#39;ab&#39;</span><span class="p">,</span> <span class="s1">&#39;abb&#39;</span><span class="p">,</span> <span class="s1">&#39;abbb&#39;</span><span class="p">,</span> <span class="s1">&#39;abbbb&#39;</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>The following pattern matches exactly three occurences:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">re</span>
+
+<span class="n">pattern</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;a</span><span class="si">{3}</span><span class="s2">&quot;</span>
+<span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;a aa aaa aaaa&quot;</span>
+
+<span class="n">matches</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">matches</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="s1">&#39;aaa&#39;</span><span class="p">,</span><span class="s1">&#39;aaa&#39;</span><span class="p">]</span>
+</pre></div>
+</div>
+</li>
+<li><p><em>How can you use capturing groups in regular expressions to extract substrings from a match?</em></p>
+<p>You can use capturing groups to collect parts of a pattern and extract the matched substrings.
+Capturing groups are created by enclosing the desired pattern in parentheses <code class="docutils literal notranslate"><span class="pre">()</span></code>.</p>
+<p>Consider a scenario where you want to extract the date components (day, month, year) from a
+date string formatted as <code class="docutils literal notranslate"><span class="pre">DD-MM-YYYY</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">re</span>
+
+<span class="c1"># Define the pattern with capturing groups</span>
+<span class="n">pattern</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;(\d</span><span class="si">{2}</span><span class="s2">)-(\d</span><span class="si">{2}</span><span class="s2">)-(\d</span><span class="si">{4}</span><span class="s2">)&quot;</span>
+<span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;The date is 15-06-2024.&quot;</span>
+
+<span class="c1"># Search for the pattern in the text</span>
+<span class="n">match</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">match</span><span class="p">:</span>
+    <span class="n">day</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>    <span class="c1"># First capturing group</span>
+    <span class="n">month</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>  <span class="c1"># Second capturing group</span>
+    <span class="n">year</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>   <span class="c1"># Third capturing group</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Day: </span><span class="si">{}</span><span class="s2">, Month: </span><span class="si">{}</span><span class="s2">, Year: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">day</span><span class="p">,</span> <span class="n">month</span><span class="p">,</span> <span class="n">year</span><span class="p">))</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;No match found.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Day</span><span class="p">:</span> <span class="mi">15</span><span class="p">,</span> <span class="n">Month</span><span class="p">:</span> <span class="mi">06</span><span class="p">,</span> <span class="n">Year</span><span class="p">:</span> <span class="mi">2024</span>
+</pre></div>
+</div>
+</li>
+<li><p><em>What is the purpose of the <code class="docutils literal notranslate"><span class="pre">re.sub()</span></code> function in Python, and provide an example of its usage.</em></p>
+<p>The <code class="docutils literal notranslate"><span class="pre">re.sub()</span></code> function searches for a pattern in a string and replaces all occurrences of that
+pattern with a specified replacement string. Useful tasks include</p>
+<ul class="simple">
+<li><p>cleaning or sanitizing input data.</p></li>
+<li><p>formatting strings.</p></li>
+<li><p>replacing specific patterns within strings.</p></li>
+</ul>
+<p>Syntax:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">repl</span><span class="p">,</span> <span class="n">string</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">flags</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>pattern</strong>: The regular expression pattern to search for.</p></li>
+<li><p><strong>repl</strong>: The replacement string (or a function that returns the replacement string).</p></li>
+<li><p><strong>string</strong>: The input string where the search and replacement will take place.</p></li>
+<li><p><strong>count</strong>: Maximum number of replacements (default is 0, which means replace all occurrences).</p></li>
+<li><p><strong>flags</strong>: Optional flags to modify the matching behavior (e.g., <code class="docutils literal notranslate"><span class="pre">re.IGNORECASE</span></code>).</p></li>
+</ul>
+<p>Example: Replace all occurrences of the word “dog” with “cat” in a given text -</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">re</span>
+
+<span class="c1"># Define the pattern and the replacement string</span>
+<span class="n">pattern</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;dog&quot;</span>
+<span class="n">replacement</span> <span class="o">=</span> <span class="s2">&quot;cat&quot;</span>
+<span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;The quick brown dog jumps over the lazy dog.&quot;</span>
+
+<span class="c1"># Perform the substitution</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">replacement</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">The</span> <span class="n">quick</span> <span class="n">brown</span> <span class="n">cat</span> <span class="n">jumps</span> <span class="n">over</span> <span class="n">the</span> <span class="n">lazy</span> <span class="n">cat</span><span class="o">.</span>
+</pre></div>
+</div>
+</li>
+<li><p><em>How can you precompile and reuse regular expressions in Python to improve performance?</em>
+You can precompile regular expressions using the <code class="docutils literal notranslate"><span class="pre">re.compile()</span></code> function. Precompiling regular expressions
+can improve performance, especially if you are using the same regular expression multiple times within your code.
+The performance improvement comes from only performing the compilation step once.  This step converts the
+regular expression pattern into an internal format.</p>
+<p>Example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">re</span>
+
+<span class="n">pattern</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;\d+&quot;</span>
+<span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;There are 123 apples and 456 oranges.&quot;</span>
+
+<span class="c1"># Compile the regular expression</span>
+<span class="n">compiled_pattern</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">pattern</span><span class="p">)</span>
+
+<span class="c1"># Use the compiled pattern with findall()</span>
+<span class="n">matches</span> <span class="o">=</span> <span class="n">compiled_pattern</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">matches</span><span class="p">)</span>
+
+<span class="c1"># Use the compiled pattern with search()</span>
+<span class="n">match</span> <span class="o">=</span> <span class="n">compiled_pattern</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">match</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">())</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="s1">&#39;123&#39;</span><span class="p">,</span> <span class="s1">&#39;456&#39;</span><span class="p">]</span>
+<span class="mi">123</span>
+</pre></div>
+</div>
+</li>
 </ol>
 </section>
 
