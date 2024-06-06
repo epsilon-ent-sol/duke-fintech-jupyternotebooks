@@ -501,15 +501,226 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="core-python-dates-and-times">
 <h1>Core Python / Dates and Times<a class="headerlink" href="#core-python-dates-and-times" title="Link to this heading">#</a></h1>
+<ol class="arabic">
+<li><p><em>What is the difference between the <code class="docutils literal notranslate"><span class="pre">datetime</span></code> and <code class="docutils literal notranslate"><span class="pre">date</span></code> classes in Python’s <code class="docutils literal notranslate"><span class="pre">datetime</span></code> module?</em></p>
+<p>The <code class="docutils literal notranslate"><span class="pre">datetime</span></code> module in Python provides classes for manipulating dates and times.
+Two of the primary classes in this module are <code class="docutils literal notranslate"><span class="pre">datetime</span></code> and <code class="docutils literal notranslate"><span class="pre">date</span></code>. The <code class="docutils literal notranslate"><span class="pre">datetime</span></code> class is used to work with
+both dates and times. It includes information down to the microsecond and allows for more complex manipulations,
+including time zone handling. The <code class="docutils literal notranslate"><span class="pre">date</span></code> class is used to work with dates only. It includes year, month, and day, but no time information.</p>
+<table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Feature</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">datetime</span></code> Class</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">date</span></code> Class</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Components</p></td>
+<td><p>Year, month, day, hour, minute, second, microsecond, and optional <code class="docutils literal notranslate"><span class="pre">tzinfo</span></code></p></td>
+<td><p>Year, month, day</p></td>
+</tr>
+<tr class="row-odd"><td><p>Time Handling</p></td>
+<td><p>Includes time information</p></td>
+<td><p>No time information</p></td>
+</tr>
+<tr class="row-even"><td><p>Time Zones</p></td>
+<td><p>Can handle time zones</p></td>
+<td><p>No time zone support</p></td>
+</tr>
+<tr class="row-odd"><td><p>Use Case</p></td>
+<td><p>When both date and time are needed</p></td>
+<td><p>When only date is needed</p></td>
+</tr>
+<tr class="row-even"><td><p>Methods</p></td>
+<td><p>More methods for time manipulations</p></td>
+<td><p>Simpler, focused on date only</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p>Use the <code class="docutils literal notranslate"><span class="pre">datetime</span></code> class when you need to work with both dates and times, or when you need time zone handling.</p></li>
+<li><p>Use the <code class="docutils literal notranslate"><span class="pre">date</span></code> class when you only need to work with dates, which simplifies the code and avoids unnecessary complexity.</p></li>
+</ul>
+</li>
+<li><p><em>How would you create a <code class="docutils literal notranslate"><span class="pre">datetime</span></code> object representing the current date and time?</em></p>
+<p>To create a <code class="docutils literal notranslate"><span class="pre">datetime</span></code> object representing the current date and time in Python,
+you can use the <code class="docutils literal notranslate"><span class="pre">now()</span></code> method of the <code class="docutils literal notranslate"><span class="pre">datetime</span></code> class from the <code class="docutils literal notranslate"><span class="pre">datetime</span></code> module.
+This method returns a <code class="docutils literal notranslate"><span class="pre">datetime</span></code> object with the current local date and time, but no timezone by default.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">datetime</span> <span class="kn">import</span> <span class="n">datetime</span> 
+
+<span class="n">current_datetime</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">current_datetime</span><span class="p">)</span>  
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mi">2024</span><span class="o">-</span><span class="mi">06</span><span class="o">-</span><span class="mi">05</span> <span class="mi">16</span><span class="p">:</span><span class="mi">01</span><span class="p">:</span><span class="mf">04.269456</span>
+</pre></div>
+</div>
+<p>If you need the current date and time with time zone awareness, you can use the <code class="docutils literal notranslate"><span class="pre">datetime.now()</span></code>
+method with the <code class="docutils literal notranslate"><span class="pre">timezone</span></code> argument from the <code class="docutils literal notranslate"><span class="pre">datetime</span></code> module.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">datetime</span> <span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timezone</span>
+
+<span class="n">current_datetime_utc</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">current_datetime_utc</span><span class="p">)</span>  <span class="c1"># This will print the current date and time in UTC</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mi">2024</span><span class="o">-</span><span class="mi">06</span><span class="o">-</span><span class="mi">06</span> <span class="mi">00</span><span class="p">:</span><span class="mi">02</span><span class="p">:</span><span class="mf">55.079759</span><span class="o">+</span><span class="mi">00</span><span class="p">:</span><span class="mi">00</span>
+</pre></div>
+</div>
+<p>Question: In what timezone was the author when this part was written?</p>
+</li>
+<li><p><em>Explain the concept of time zones in Python’s <code class="docutils literal notranslate"><span class="pre">datetime</span></code> module and how to handle them.</em></p>
+<p>Time zones in Python’s <code class="docutils literal notranslate"><span class="pre">datetime</span></code> module are managed using the <code class="docutils literal notranslate"><span class="pre">timezone</span></code> class and related functions.
+Handling time zones correctly is essential for working with dates and times in applications that operate across multiple regions.</p>
+<p>To create aware <code class="docutils literal notranslate"><span class="pre">datetime</span></code> objects, you use the <code class="docutils literal notranslate"><span class="pre">timezone</span></code> class along with <code class="docutils literal notranslate"><span class="pre">timedelta</span></code> to specify the time zone offset.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">datetime</span> <span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timezone</span><span class="p">,</span> <span class="n">timedelta</span>
+
+<span class="c1"># Define a time zone with a UTC offset of +2 hours</span>
+<span class="n">tzinfo</span> <span class="o">=</span> <span class="n">timezone</span><span class="p">(</span><span class="n">timedelta</span><span class="p">(</span><span class="n">hours</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+
+<span class="c1"># Create an aware datetime object with the specified time zone</span>
+<span class="n">aware_datetime</span> <span class="o">=</span> <span class="n">datetime</span><span class="p">(</span><span class="mi">2023</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="n">tzinfo</span><span class="o">=</span><span class="n">tzinfo</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">aware_datetime</span><span class="p">)</span>  <span class="c1"># Output: 2023-06-05 14:30:45+02:00</span>
+</pre></div>
+</div>
+<p>To get the current time in a specific time zone, you can use the <code class="docutils literal notranslate"><span class="pre">datetime.now()</span></code> method with the <code class="docutils literal notranslate"><span class="pre">timezone</span></code> argument.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">datetime</span> <span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timezone</span><span class="p">,</span> <span class="n">timedelta</span>
+
+<span class="c1"># Define a time zone with a UTC offset of +2 hours</span>
+<span class="n">tzinfo</span> <span class="o">=</span> <span class="n">timezone</span><span class="p">(</span><span class="n">timedelta</span><span class="p">(</span><span class="n">hours</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+
+<span class="c1"># Get the current time in the specified time zone</span>
+<span class="n">current_aware_datetime</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">tzinfo</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">current_aware_datetime</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>To convert between time zones, you can use the <code class="docutils literal notranslate"><span class="pre">astimezone()</span></code> method of a <code class="docutils literal notranslate"><span class="pre">datetime</span></code> object.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">datetime</span> <span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timezone</span><span class="p">,</span> <span class="n">timedelta</span>
+
+<span class="c1"># Define two time zones</span>
+<span class="n">tz_utc</span> <span class="o">=</span> <span class="n">timezone</span><span class="o">.</span><span class="n">utc</span>
+<span class="n">tz_pacific</span> <span class="o">=</span> <span class="n">timezone</span><span class="p">(</span><span class="n">timedelta</span><span class="p">(</span><span class="n">hours</span><span class="o">=-</span><span class="mi">8</span><span class="p">))</span>
+
+<span class="c1"># Create an aware datetime object in UTC</span>
+<span class="n">utc_datetime</span> <span class="o">=</span> <span class="n">datetime</span><span class="p">(</span><span class="mi">2023</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="n">tzinfo</span><span class="o">=</span><span class="n">tz_utc</span><span class="p">)</span>
+
+<span class="c1"># Convert the UTC datetime to Pacific time</span>
+<span class="n">pacific_datetime</span> <span class="o">=</span> <span class="n">utc_datetime</span><span class="o">.</span><span class="n">astimezone</span><span class="p">(</span><span class="n">tz_pacific</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">utc_datetime</span><span class="p">)</span>       <span class="c1"># Output: 2023-06-05 14:30:45+00:00</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pacific_datetime</span><span class="p">)</span>   <span class="c1"># Output: 2023-06-05 06:30:45-08:00</span>
+</pre></div>
+</div>
+<p>As you can see, the <code class="docutils literal notranslate"><span class="pre">timezone</span></code> class lacks some expressiveness.  As a result, the third-party library,
+<code class="docutils literal notranslate"><span class="pre">pytz</span></code> was developed to overcome the limitations.</p>
+<ul class="simple">
+<li><p>robust library that supports all modern time zones, including those with DST transitions and historical time zone data.</p></li>
+<li><p>provides a large database of time zones, including their past and future transitions.</p></li>
+<li><p>provides a tzinfo implementation that can be used with Python’s datetime objects to create time zone-aware datetime instances.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">datetime</span> <span class="kn">import</span> <span class="n">datetime</span>
+<span class="kn">import</span> <span class="nn">pytz</span>
+
+<span class="c1"># Define time zones using pytz</span>
+<span class="n">utc</span> <span class="o">=</span> <span class="n">pytz</span><span class="o">.</span><span class="n">utc</span>
+<span class="n">eastern</span> <span class="o">=</span> <span class="n">pytz</span><span class="o">.</span><span class="n">timezone</span><span class="p">(</span><span class="s1">&#39;US/Eastern&#39;</span><span class="p">)</span>
+<span class="n">pacific</span> <span class="o">=</span> <span class="n">pytz</span><span class="o">.</span><span class="n">timezone</span><span class="p">(</span><span class="s1">&#39;US/Pacific&#39;</span><span class="p">)</span>
+
+<span class="c1"># Get the current time in UTC</span>
+<span class="n">now_utc</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">utc</span><span class="p">)</span>
+
+<span class="c1"># Convert UTC time to Eastern and Pacific time</span>
+<span class="n">now_eastern</span> <span class="o">=</span> <span class="n">now_utc</span><span class="o">.</span><span class="n">astimezone</span><span class="p">(</span><span class="n">eastern</span><span class="p">)</span>
+<span class="n">now_pacific</span> <span class="o">=</span> <span class="n">now_utc</span><span class="o">.</span><span class="n">astimezone</span><span class="p">(</span><span class="n">pacific</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">now_utc</span><span class="p">)</span>      <span class="c1"># Output: 2023-06-05 14:30:45+00:00</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">now_eastern</span><span class="p">)</span>  <span class="c1"># Output: 2023-06-05 10:30:45-04:00</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">now_pacific</span><span class="p">)</span>  <span class="c1"># Output: 2023-06-05 07:30:45-07:00</span>
+</pre></div>
+</div>
+</li>
+<li><p><em>Explain the difference between aware and naive <code class="docutils literal notranslate"><span class="pre">datetime</span></code> objects in Python.</em></p>
+<ul class="simple">
+<li><p><em>Naive datetime objects</em>: Do not contain any time zone information. They are treated as “local time” but lack context about what “local” means.</p></li>
+<li><p><em>Aware datetime objects</em>: Contain time zone information, making them unambiguous about the specific moment in time they represent.</p></li>
+</ul>
+<p>Generally speaking, you should strive to use aware <code class="docutils literal notranslate"><span class="pre">datetime</span></code> objects.</p>
+</li>
+<li><p><em>Explain the difference between the <code class="docutils literal notranslate"><span class="pre">strftime()</span></code> and <code class="docutils literal notranslate"><span class="pre">strptime()</span></code> methods in the <code class="docutils literal notranslate"><span class="pre">datetime</span></code> module.</em></p>
+<p>The <code class="docutils literal notranslate"><span class="pre">strftime()</span></code> formats <code class="docutils literal notranslate"><span class="pre">datetime</span></code> objects into strings while <code class="docutils literal notranslate"><span class="pre">strptime()</span></code> parses strings into <code class="docutils literal notranslate"><span class="pre">datetime</span></code> objects. Both methods
+take a <em>format</em> string that consists of directives corresponding to various date and time components.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">datetime</span> <span class="kn">import</span> <span class="n">datetime</span>
+
+<span class="c1"># format a string</span>
+<span class="n">dt</span> <span class="o">=</span> <span class="n">datetime</span><span class="p">(</span><span class="mi">2023</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">45</span><span class="p">)</span>
+<span class="n">formatted_string</span> <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">&#39;%Y-%m-</span><span class="si">%d</span><span class="s1"> %H:%M:%S&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">formatted_string</span><span class="p">)</span>  <span class="c1"># Output: &#39;2023-06-05 14:30:45&#39;</span>
+
+<span class="c1"># Parse a string into a datetime object</span>
+<span class="n">date_string</span> <span class="o">=</span> <span class="s1">&#39;2023-06-05 14:30:45&#39;</span>
+<span class="n">dt</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="n">date_string</span><span class="p">,</span> <span class="s1">&#39;%Y-%m-</span><span class="si">%d</span><span class="s1"> %H:%M:%S&#39;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dt</span><span class="p">)</span>  <span class="c1"># Output: 2023-06-05 14:30:45</span>
+</pre></div>
+</div>
+<p><a class="reference external" href="https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes">Formatting Codes</a></p>
+</li>
+<li><p><em>How would you calculate the number of days between two <code class="docutils literal notranslate"><span class="pre">date</span></code> objects?</em></p>
+<p>To calculate the number of days between two <code class="docutils literal notranslate"><span class="pre">date</span></code> objects, subtract one <code class="docutils literal notranslate"><span class="pre">date</span></code> object from the other.
+This will give you a <code class="docutils literal notranslate"><span class="pre">timedelta</span></code> object representing the difference in days between the two dates.
+Then, access the <code class="docutils literal notranslate"><span class="pre">days</span></code> attribute of the <code class="docutils literal notranslate"><span class="pre">timedelta</span></code> object to get the total number of days.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">datetime</span> <span class="kn">import</span> <span class="n">date</span>
+
+<span class="c1"># Define two date objects</span>
+<span class="n">date1</span> <span class="o">=</span> <span class="n">date</span><span class="p">(</span><span class="mi">2023</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="n">date2</span> <span class="o">=</span> <span class="n">date</span><span class="p">(</span><span class="mi">2023</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span>
+
+<span class="n">difference</span> <span class="o">=</span> <span class="n">date2</span> <span class="o">-</span> <span class="n">date1</span>
+<span class="n">num_days</span> <span class="o">=</span> <span class="n">difference</span><span class="o">.</span><span class="n">days</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">num_days</span><span class="p">)</span>  <span class="c1"># Output: 10</span>
+</pre></div>
+</div>
+</li>
+<li><p><em>What is the purpose of the <code class="docutils literal notranslate"><span class="pre">pendulum</span></code> library in Python, and how does it differ from the built-in <code class="docutils literal notranslate"><span class="pre">datetime</span></code> module?</em></p>
+<p>The <code class="docutils literal notranslate"><span class="pre">pendulum</span></code> library in Python is a third-party library that provides enhanced date and time functionality compared
+to the built-in <code class="docutils literal notranslate"><span class="pre">datetime</span></code> module. Its purpose is to offer more features, better handling of time zones, and
+simpler syntax for working with dates and times. <code class="docutils literal notranslate"><span class="pre">pendulum</span></code> is a “drop-in” replacement for <code class="docutils literal notranslate"><span class="pre">datetime</span></code> in that its
+class extend the <code class="docutils literal notranslate"><span class="pre">datetime</span></code> classes.</p>
 <ol class="arabic simple">
-<li><p><em>What is the difference between the <code class="docutils literal notranslate"><span class="pre">datetime</span></code> and <code class="docutils literal notranslate"><span class="pre">date</span></code> classes in Python’s <code class="docutils literal notranslate"><span class="pre">datetime</span></code> module?</em></p></li>
-<li><p><em>How would you create a <code class="docutils literal notranslate"><span class="pre">datetime</span></code> object representing the current date and time?</em></p></li>
-<li><p><em>Explain the concept of time zones in Python’s <code class="docutils literal notranslate"><span class="pre">datetime</span></code> module and how to handle them.</em></p></li>
-<li><p><em>Explain the difference between aware and naive <code class="docutils literal notranslate"><span class="pre">datetime</span></code> objects in Python.</em></p></li>
-<li><p><em>Explain the difference between the <code class="docutils literal notranslate"><span class="pre">strftime()</span></code> and <code class="docutils literal notranslate"><span class="pre">strptime()</span></code> methods in the <code class="docutils literal notranslate"><span class="pre">datetime</span></code> module.</em></p></li>
-<li><p><em>How would you calculate the number of days between two <code class="docutils literal notranslate"><span class="pre">date</span></code> objects?</em></p></li>
-<li><p><em>What is the purpose of the <code class="docutils literal notranslate"><span class="pre">pendulum</span></code> library in Python, and how does it differ from the built-in <code class="docutils literal notranslate"><span class="pre">datetime</span></code> module?</em></p></li>
-<li><p><em>Compare and contrast the different representations of a date and time value by using an Unix Epoch value verus ISO 8601?</em></p></li>
+<li><p><strong>Enhanced Features:</strong> <code class="docutils literal notranslate"><span class="pre">pendulum</span></code> provides additional features not available in the built-in <code class="docutils literal notranslate"><span class="pre">datetime</span></code> module,
+such as better support for time zones, localization, and manipulation of dates and times.</p></li>
+<li><p><strong>Improved Time Zone Handling:</strong> <code class="docutils literal notranslate"><span class="pre">pendulum</span></code> offers improved time zone support, including automatic time zone
+detection and conversion, support for time zone database updates, and easier handling of time zone offsets and transitions.</p></li>
+<li><p><strong>Simpler Syntax:</strong> <code class="docutils literal notranslate"><span class="pre">pendulum</span></code> aims to provide a simpler and more intuitive syntax for common date and time operations,
+making it easier for developers to work with dates and times in their applications.</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">datetime</span> <span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timedelta</span><span class="p">,</span> <span class="n">timezone</span>
+
+<span class="n">utc_now</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">utcnow</span><span class="p">()</span>
+<span class="n">eastern_time</span> <span class="o">=</span> <span class="n">utc_now</span><span class="o">.</span><span class="n">astimezone</span><span class="p">(</span><span class="n">timezone</span><span class="p">(</span><span class="n">timedelta</span><span class="p">(</span><span class="n">hours</span><span class="o">=-</span><span class="mi">5</span><span class="p">)))</span>
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">pendulum</span>
+
+<span class="n">utc_now</span> <span class="o">=</span> <span class="n">pendulum</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="s1">&#39;UTC&#39;</span><span class="p">)</span>
+<span class="n">eastern_time</span> <span class="o">=</span> <span class="n">utc_now</span><span class="o">.</span><span class="n">in_timezone</span><span class="p">(</span><span class="s1">&#39;America/New_York&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p><em>Compare and contrast the different representations of a date and time value by using a Unix Epoch value versus ISO 8601?</em></p>
+<p>Both Unix Epoch time and ISO 8601 are standards used to represent date and time values, but they differ in their formats and granularity.</p>
+<p>Unix Epoch time is represented as the number of seconds that have elapsed since the Unix Epoch, which is midnight on January 1, 1970, UTC.
+Alternate versions are expressed in milliseconds or microseconds.</p>
+<p>The Unix Epoch time for January 1, 2023, at midnight would be <code class="docutils literal notranslate"><span class="pre">1672531200</span></code>. Unix Epoch time is commonly used in computer systems,
+especially in Unix-like operating systems, as it provides a simple and consistent way to represent time.</p>
+<p>ISO 8601 is an international standard for representing date and time values in a human-readable format.
+It follows the format <code class="docutils literal notranslate"><span class="pre">YYYY-MM-DDTHH:MM:SS±hh:mm</span></code>, where <code class="docutils literal notranslate"><span class="pre">T</span></code> separates the date and time components, and <code class="docutils literal notranslate"><span class="pre">±hh:mm</span></code>
+represents the time zone offset from UTC. ISO-8601 can represent time with sub-second precision, including
+milliseconds, microseconds, or even nanoseconds, depending on the specific implementation. ISO 8601 is widely used in various contexts, including communication between systems, data interchange, and human-readable displays of date and time values.</p>
+</li>
 </ol>
 </section>
 

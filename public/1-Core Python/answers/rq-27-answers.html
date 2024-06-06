@@ -501,12 +501,116 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="core-python-comprehensions">
 <h1>Core Python / Comprehensions<a class="headerlink" href="#core-python-comprehensions" title="Link to this heading">#</a></h1>
+<ol class="arabic">
+<li><p><em>How does a list comprehension differ from a traditional for loop?</em></p>
+<p>A list comprehension in Python is a concise way to create lists, often in a more readable and expressive than a traditional for loop.
+Comprehesions are particularly when the goal is to create a new list by applying an expression to each item in an existing iterable.</p>
+<p>List Comprehension allow a programmer to create a list in a single line of code while a <code class="docutils literal notranslate"><span class="pre">for</span></code> loop
+typically requires multiple lines of code to achieve the same result. For simple operations, list comprehensions are more readable
+as the transformation and iteration are expressed in a compact form. Programmer transitioning from other languages may
+consider a <code class="docutils literal notranslate"><span class="pre">for</span></code> loop as more readable, but that’s generally due to their experience and background.  For complex operations,
+<code class="docutils literal notranslate"><span class="pre">for</span></code> loops may be more readable for complex operations because each step is explicitly stated and can be commented on separately.</p>
+<p>From a performance standpoint, comprehensions tend to be slightly faster. However, readability and maintainability should be
+the primary factors.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Traditional for loop to create a list of squares</span>
+<span class="n">squares</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
+    <span class="n">squares</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">squares</span><span class="p">)</span>
+
+<span class="c1"># List comprehension to create a list of squares</span>
+<span class="n">squares</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">)]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">squares</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">36</span><span class="p">,</span> <span class="mi">49</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">81</span><span class="p">]</span>
+<span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">36</span><span class="p">,</span> <span class="mi">49</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">81</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>List comprehensions can also include conditional logic, making them more powerful for certain tasks.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># List comprehension to create a list of even squares</span>
+<span class="n">even_squares</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="k">if</span> <span class="n">x</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">even_squares</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">36</span><span class="p">,</span> <span class="mi">64</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>Choosing between a list comprehension and a traditional for loop depends on the specific task, readability,
+and personal or team coding style preferences. For straightforward list transformations, list comprehensions
+are usually preferred, while more complex logic might benefit from the clarity of traditional <code class="docutils literal notranslate"><span class="pre">for</span></code> loops.</p>
+</li>
+<li><p><em>What is the syntax for a list comprehension in Python?</em></p>
+<p>Basic Syntax</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">expression</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">iterable</span><span class="p">]</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">expression</span></code>: The expression that defines the elements of the new list.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">item</span></code>: The variable representing each element in the iterable.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">iterable</span></code>: Any iterable (e.g., list, range, string) that you want to iterate over.</p></li>
+</ul>
+<p>With Conditional Filtering</p>
+<p>You can add an <code class="docutils literal notranslate"><span class="pre">if</span></code> clause to include only elements that meet a certain condition.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">expression</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">iterable</span> <span class="k">if</span> <span class="n">condition</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>Nested List Comprehensions</p>
+<p>List comprehensions can also be nested for creating lists from nested iterables.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># flatten a 2d list</span>
+<span class="n">matrix</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">],</span> <span class="p">[</span><span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">]]</span>
+<span class="n">flat_list</span> <span class="o">=</span> <span class="p">[</span><span class="n">num</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">matrix</span> <span class="k">for</span> <span class="n">num</span> <span class="ow">in</span> <span class="n">row</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">flat_list</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">]</span>
+</pre></div>
+</div>
+</li>
+<li><p><em>What is the purpose of the conditional expression in a list comprehension?</em></p>
+<p>The purpose of the conditional expression in a list comprehension is to filter (only choose) elements
+from the iterable that satisfy a specified condition.</p>
+</li>
+<li><p><em>How would you use a dictionary comprehension to create a dictionary from two lists?</em></p>
+<p>You can use a dictionary comprehension in Python to create a dictionary from two lists by pairing
+elements from each list as key-value pairs. The syntax for a dictionary comprehension is similar
+to that of a list comprehension but uses curly braces <code class="docutils literal notranslate"><span class="pre">{}</span></code> instead of square brackets <code class="docutils literal notranslate"><span class="pre">[]</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">keys</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;a&#39;</span><span class="p">,</span> <span class="s1">&#39;b&#39;</span><span class="p">,</span> <span class="s1">&#39;c&#39;</span><span class="p">]</span>
+<span class="n">values</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+
+<span class="n">dictionary</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">value</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">keys</span><span class="p">,</span> <span class="n">values</span><span class="p">)}</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">dictionary</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s1">&#39;a&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">&#39;b&#39;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">&#39;c&#39;</span><span class="p">:</span> <span class="mi">3</span><span class="p">}</span>
+</pre></div>
+</div>
+<p>Note: <code class="docutils literal notranslate"><span class="pre">zip(keys,</span> <span class="pre">values)</span></code> pairs each element from <code class="docutils literal notranslate"><span class="pre">keys</span></code> with the corresponding element from <code class="docutils literal notranslate"><span class="pre">values</span></code>. <code class="docutils literal notranslate"><span class="pre">zip()</span></code>
+stops generating values once it reaches the end of the shortest list.</p>
+</li>
+<li><p><em>What are some best practices for writing readable and maintainable comprehensions in Python?</em></p>
+<p>Writing readable and maintainable comprehensions in Python is essential for ensuring that your code is easy to understand and work with. Here are some best practices to follow:</p>
 <ol class="arabic simple">
-<li><p><em>How does a list comprehension differ from a traditional for loop?</em></p></li>
-<li><p><em>What is the syntax for a basic list comprehension in Python?</em></p></li>
-<li><p><em>What is the purpose of the conditional expression in a list comprehension?</em></p></li>
-<li><p><em>How would you use a dictionary comprehension to create a dictionary from two lists?</em></p></li>
-<li><p><em>WWhat are some best practices for writing readable and maintainable comprehensions in Python?</em></p></li>
+<li><p><strong>Keep Comprehensions Simple</strong>: Comprehensions should be simple and concise.
+If a comprehension becomes too complex, it can be difficult to read and understand.
+In such cases, it’s better to use a traditional for loop.</p></li>
+<li><p><strong>Use Meaningful Variable Names</strong>: Use descriptive names for the variables within the comprehension to make the code more readable.</p></li>
+<li><p><strong>Avoid Multiple Levels of Nesting</strong>: Multiple nested comprehensions can be hard to read. If you need to nest comprehensions,
+consider breaking the logic into multiple comprehensions or using loops.</p></li>
+<li><p><strong>Use Conditional Logic Sparingly</strong>: While comprehensions support conditional logic, overuse can make
+them difficult to follow. Ensure that any conditions are simple and necessary.</p></li>
+<li><p><strong>Abstract Complex Logic</strong>: If the logic inside the comprehension is complex, consider breaking it down
+into separate functions to improve readability.</p></li>
+</ol>
+</li>
 </ol>
 </section>
 
