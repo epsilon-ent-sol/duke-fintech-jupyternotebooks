@@ -1,5 +1,5 @@
 # CPlusPlus / Exceptions
-1. Name four major types of errors and briefly define each one.
+1. *Name four major types of errors and briefly define each one.*
 
    1. Syntax Errors: Syntax errors occur when the code violates the rules of the programming language's syntax. These are typically caught   by the compiler or interpreter before the program runs.
    2. Runtime Errors: Runtime errors occur during program execution. These errors cause the program to terminate abnormally or produce unexpected results.
