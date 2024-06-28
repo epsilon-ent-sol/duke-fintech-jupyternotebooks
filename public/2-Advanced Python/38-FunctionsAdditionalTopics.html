@@ -617,7 +617,38 @@ Hello Edward Sorin!
 </section>
 <section id="pass-by-reference">
 <h2>Pass by Reference<a class="headerlink" href="#pass-by-reference" title="Link to this heading">#</a></h2>
-<p>As a reminder, everything in Python is an object.  Wehn we pass arguments to a function, the reference to the object is passed.  So if a mutable object is passed to a function, any changes to that object within the function will be reflected outside of the function.</p>
+<p>As a reminder, everything in Python is an object.  When we pass arguments to a function, the reference to the object is passed.  So if a mutable object is passed to a function, any changes to that object within the function will be reflected outside of the function.</p>
+<p>In Python, a <a class="reference external" href="https://en.wikipedia.org/wiki/Side_effect_(computer_science)">side effect</a> refers to any change that a function makes to its state or the global program state, in addition to its return value. Typically, side effects emerge from modifying a global variables or changing mutatable arguments (e.g., a list or dictionary passed to a function).</p>
+<p>An interesting case arises when a mutable object is used a default parameter. In the following function <code class="docutils literal notranslate"><span class="pre">f</span></code>, a naive reading would assume that a new list is created everytime <code class="docutils literal notranslate"><span class="pre">f</span></code> is called.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span> <span class="nf">f</span><span class="p">(</span><span class="n">a</span> <span class="o">=</span> <span class="p">[],</span> <span class="n">b</span> <span class="o">=</span> <span class="mf">2.34</span> <span class="o">*</span> <span class="mi">500</span><span class="p">):</span>
+<span class="linenos">2</span>    <span class="n">a</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;test&quot;</span><span class="p">)</span>
+<span class="linenos">3</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;b&#39;s identifier: &quot;</span><span class="p">,</span> <span class="nb">id</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
+<span class="linenos">4</span>    <span class="k">return</span> <span class="n">a</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>In actuality, the Python interpreter only evaluates the default arguments once - most likely when the function itself is evaluated and then stored for future use.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="p">())</span>
+<span class="linenos">2</span><span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>b&#39;s identifier:  4581675664
+[&#39;test&#39;]
+b&#39;s identifier:  4581675664
+[&#39;test&#39;, &#39;test&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+<p>Since the identifier for b remains constant, we can safely conclude that the interpreter only evaluates the expression <code class="docutils literal notranslate"><span class="pre">2.34</span> <span class="pre">*</span> <span class="pre">500</span></code> once.  That expression was explicitly chosen over something like <code class="docutils literal notranslate"><span class="pre">1</span></code>, which the Python intrepeter optimizes for performance.</p>
+<p>Also, you’ll see that the side effect of appending “test” to <code class="docutils literal notranslate"><span class="pre">a</span></code> occurs and that the default value for <code class="docutils literal notranslate"><span class="pre">a</span></code> remains unchanged through subsequent calls.</p>
 </section>
 <section id="functions-are-first-class-citizens">
 <h2>Functions are First-class Citizens<a class="headerlink" href="#functions-are-first-class-citizens" title="Link to this heading">#</a></h2>
