@@ -755,18 +755,18 @@ set the open directory to the one used previously.</p>
 </div>
 <ol class="arabic" start="15">
 <li><p>Next, create a shell script that we can use to start the JupyterLab server from the home directory in WSL. Later, we will create a shortcut on your Desktop to start JupyterLab.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cat</span> <span class="o">&gt;</span> <span class="o">~/</span><span class="n">startJuypter</span><span class="o">.</span><span class="n">sh</span> <span class="o">&lt;&lt;</span> <span class="n">EOF</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cat</span> <span class="o">&gt;</span> <span class="o">~/</span><span class="n">startJupyter</span><span class="o">.</span><span class="n">sh</span> <span class="o">&lt;&lt;</span> <span class="n">EOF</span>
 <span class="c1">#!/bin/bash</span>
 <span class="n">source</span> <span class="o">~/</span><span class="n">fintech</span><span class="o">/</span><span class="n">guide</span><span class="o">/</span><span class="n">venv</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">activate</span>
 <span class="n">jupyter</span> <span class="n">lab</span> <span class="o">--</span><span class="n">notebook</span><span class="o">-</span><span class="nb">dir</span><span class="o">=~/</span><span class="n">fintech</span><span class="o">/</span><span class="n">guide</span>
 <span class="n">EOF</span>
 
-<span class="n">chmod</span> <span class="mi">755</span> <span class="o">~/</span><span class="n">startJuypter</span><span class="o">.</span><span class="n">sh</span>
+<span class="n">chmod</span> <span class="mi">755</span> <span class="o">~/</span><span class="n">startJupyter</span><span class="o">.</span><span class="n">sh</span>
 </pre></div>
 </div>
 <p>Note: The initial five lines use a “<a class="reference external" href="https://tldp.org/LDP/abs/html/here-docs.html">here document</a>” to create a file in your home
 directory. The last line uses the linux commmand “<a class="reference external" href="https://tldp.org/LDP/GNU-Linux-Tools-Summary/html/x9543.htm">chmod</a>” to set
-execute permisions on the file.</p>
+execute permissions on the file.</p>
 <p>Now to view the guide within JupyterLab, start WSL. Then in the terminal, type <code class="docutils literal notranslate"><span class="pre">~/startJupyter.sh</span></code> and hit enter.</p>
 </li>
 </ol>
