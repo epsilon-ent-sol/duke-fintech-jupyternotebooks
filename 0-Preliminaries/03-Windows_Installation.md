@@ -234,17 +234,17 @@ To reset the session state to the default, use `/lab?reset` after the port numbe
 
 15. Next, create a shell script that we can use to start the JupyterLab server from the home directory in WSL. Later, we will create a shortcut on your Desktop to start JupyterLab.
     ```
-    cat > ~/startJuypter.sh << EOF
+    cat > ~/startJupyter.sh << EOF
     #!/bin/bash
     source ~/fintech/guide/venv/bin/activate
     jupyter lab --notebook-dir=~/fintech/guide
     EOF
 
-    chmod 755 ~/startJuypter.sh
+    chmod 755 ~/startJupyter.sh
     ```
     Note: The initial five lines use a "[here document](https://tldp.org/LDP/abs/html/here-docs.html)" to create a file in your home 
     directory. The last line uses the linux commmand "[chmod](https://tldp.org/LDP/GNU-Linux-Tools-Summary/html/x9543.htm)" to set
-    execute permisions on the file.
+    execute permissions on the file.
 
     Now to view the guide within JupyterLab, start WSL. Then in the terminal, type `~/startJupyter.sh` and hit enter.
 
@@ -337,7 +337,7 @@ and VS Code in the correct locations.
 
 2. For "Type the location of the item:", enter (all as one line)
    ```
-   C:\Windows\System32\wsl.exe bash -c "cd ~/fintech/guide && source guideenv/bin/activate && jupyter lab"
+   C:\Windows\System32\wsl.exe bash -c "cd ~/fintech/guide && source venv/bin/activate && jupyter lab"
    ```
 <p align=center>
 <img src="windows_media/image13.png" width=400 alt="" ></img>

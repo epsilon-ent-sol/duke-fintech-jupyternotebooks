@@ -295,6 +295,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-24-answers.html">Core Python / Debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-25-answers.html">Core Python / Classes and Objects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-26-answers.html">Core Python / Inheritance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-27-answers.html">Core Python / Comprehensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-28-answers.html">Core Python / Dates and Times</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-29-answers.html">Core Python / Regular Expressions</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Exercise Answers - Python Basics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/28-DateTime.html">Core Python / Date Time Exercise Answers</a></li>
 </ul>
 
     </div>
@@ -583,11 +590,13 @@ If you execute notebooks within VS Code, press <span class="keys"><kbd class="ke
 <p>The first line allows the script(program) utilize the <code class="docutils literal notranslate"><span class="pre">sys</span></code> module, which provides access to various parameters and settings used by the python interpreter.</p>
 <p>The second line ensures that the Python environment has the latest versions of the Python package manager(<code class="docutils literal notranslate"><span class="pre">pip</span></code>) and associated tools.</p>
 <p>The third line uses the current Python interpreter for the specific environment in which this Jupyter notebook executes.  The line then uses the <code class="docutils literal notranslate"><span class="pre">pip</span></code> module to install the latest version of the packages listed in the requirements.txt file.  (Programmers can also run <code class="docutils literal notranslate"><span class="pre">pip</span></code> as a command-line program.)  <code class="docutils literal notranslate"><span class="pre">pip</span></code> will install any dependencies required by those packages - so the output contains references to pandas, beautifulsoup4, soupsieve, and other libraries.</p>
-<p>For those familiar with Python, you may ask why not just execute <code class="docutils literal notranslate"><span class="pre">!pip</span> <span class="pre">install</span> <span class="pre">google</span></code>.  The short answer is that if the Python interpreter runs within a different virtual environment than the Jupyter server, pip will install the dependency in the wrong location. For more information, Jake VanderPlas describes this on <a class="reference external" href="https://jakevdp.github.io/blog/2017/12/05/installing-python-packages-from-jupyter/">his blog in much greater detail</a>. In addition,
-Jake VanderPlas has written an excellent book - <em>Python Data Science Handbook, 2nd Ed</em> <a class="reference external" href="https://jakevdp.github.io/blog/2017/12/05/installing-python-packages-from-jupyter/">O’Reilly</a> <a class="reference external" href="https://www.amazon.com/Python-Data-Science-Handbook-Essential-ebook/dp/B01N2JT3ST">Amazon</a>, which you may want to examine.</p>
-<p>As alternates for the pip install, either of these alternatives should work as well:</p>
-<p><code class="docutils literal notranslate"><span class="pre">%pip</span> <span class="pre">install</span> <span class="pre">-r</span> <span class="pre">../requirements.txt</span></code></p>
-<p><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-r</span> <span class="pre">../requirements.txt</span></code></p>
+<p>For those familiar with Python, you may ask why not just execute <code class="docutils literal notranslate"><span class="pre">!pip</span> <span class="pre">install</span> <span class="pre">package_name</span></code>. The exclamation mark <code class="docutils literal notranslate"><span class="pre">!</span></code> tells the notebook to run
+the rest of the command as a shell command (i.e., run this command-line). Depending upon your environment, if the Python interpreter runs within a different virtual environment than the Jupyter server, pip will install the dependency in the wrong location. For more information, Jake VanderPlas describes this on <a class="reference external" href="https://jakevdp.github.io/blog/2017/12/05/installing-python-packages-from-jupyter/">his blog in much greater detail</a>. In addition,
+Jake VanderPlas has written an excellent book - <em>Python Data Science Handbook, 2nd Ed</em> <a class="reference external" href="https://learning.oreilly.com/library/view/python-data-science/9781098121211/">O’Reilly</a> <a class="reference external" href="https://www.amazon.com/Python-Data-Science-Handbook-Essential-ebook/dp/B01N2JT3ST">Amazon</a>, which you may want to examine.</p>
+<p>Within a Jupyter lab cell, you can use the pip <a class="reference external" href="https://ipython.readthedocs.io/en/stable/interactive/magics.html">magic command</a>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>%pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>../requirements.txt
+</pre></div>
+</div>
 </section>
 <section id="updating-the-guide">
 <h2>Updating the Guide<a class="headerlink" href="#updating-the-guide" title="Link to this heading">#</a></h2>

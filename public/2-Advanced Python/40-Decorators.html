@@ -295,6 +295,13 @@
 <li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-24-answers.html">Core Python / Debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-25-answers.html">Core Python / Classes and Objects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-26-answers.html">Core Python / Inheritance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-27-answers.html">Core Python / Comprehensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-28-answers.html">Core Python / Dates and Times</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-29-answers.html">Core Python / Regular Expressions</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Exercise Answers - Python Basics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/28-DateTime.html">Core Python / Date Time Exercise Answers</a></li>
 </ul>
 
     </div>
@@ -498,6 +505,14 @@ document.write(`
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#performance-testing">Performance Testing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#decorators-with-arguments">Decorators with Arguments</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#closures-and-decorators">Closures and Decorators</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-closures-are-used-to-implement-decorators">How Closures Are Used to Implement Decorators</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-of-a-basic-decorator-using-closures">Example of a Basic Decorator Using Closures</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-of-a-decorator-with-arguments-using-closures">Example of a Decorator with Arguments Using Closures</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-closures-are-useful-for-decorators">Why Closures Are Useful for Decorators</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#decorators-and-flask">Decorators and Flask</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#register-route-handlers">Register Route Handlers</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#require-user-authentication">Require User Authentication</a></li>
@@ -505,6 +520,7 @@ document.write(`
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aspect-oriented-programming-and-decorators">Aspect-Oriented Programming and Decorators</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-they-work-together">How They Work Together</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-click">Example: click</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
@@ -665,21 +681,26 @@ Doc String: Prints hello to someone
 <p>We can use decorators to log function calls:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span> <span class="nf">log_function_call</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
-<span class="linenos"> 2</span>    <span class="k">def</span> <span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="linenos"> 3</span>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Function:&quot;</span><span class="p">,</span> <span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>    <span class="c1"># remember, functions are objects</span>
-<span class="linenos"> 4</span>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Positional arguments:&quot;</span><span class="p">,</span> <span class="n">args</span><span class="p">)</span>
-<span class="linenos"> 5</span>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Keyword arguments:&quot;</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">)</span>
-<span class="linenos"> 6</span>        <span class="n">result</span> <span class="o">=</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-<span class="linenos"> 7</span>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Result:&quot;</span><span class="p">,</span><span class="n">result</span><span class="p">);</span>
-<span class="linenos"> 8</span>        <span class="k">return</span> <span class="n">result</span>
-<span class="linenos"> 9</span>    <span class="k">return</span> <span class="n">wrapper</span>
-<span class="linenos">10</span>
-<span class="linenos">11</span><span class="nd">@log_function_call</span>
-<span class="linenos">12</span><span class="k">def</span> <span class="nf">add</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
-<span class="linenos">13</span>    <span class="k">return</span> <span class="n">x</span> <span class="o">+</span> <span class="n">y</span>
-<span class="linenos">14</span>
-<span class="linenos">15</span><span class="n">add</span><span class="p">(</span><span class="mi">1800</span><span class="p">,</span> <span class="mi">42</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">import</span> <span class="nn">functools</span>
+<span class="linenos"> 2</span>
+<span class="linenos"> 3</span><span class="k">def</span> <span class="nf">log_function_call</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+<span class="linenos"> 4</span>    <span class="nd">@functools</span><span class="o">.</span><span class="n">wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
+<span class="linenos"> 5</span>    <span class="k">def</span> <span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="linenos"> 6</span>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Function:&quot;</span><span class="p">,</span> <span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>    <span class="c1"># remember, functions are objects</span>
+<span class="linenos"> 7</span>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Positional arguments:&quot;</span><span class="p">,</span> <span class="n">args</span><span class="p">)</span>
+<span class="linenos"> 8</span>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Keyword arguments:&quot;</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">)</span>
+<span class="linenos"> 9</span>        <span class="n">result</span> <span class="o">=</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+<span class="linenos">10</span>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Result:&quot;</span><span class="p">,</span><span class="n">result</span><span class="p">);</span>
+<span class="linenos">11</span>        <span class="k">return</span> <span class="n">result</span>
+<span class="linenos">12</span>    <span class="k">return</span> <span class="n">wrapper</span>
+<span class="linenos">13</span>
+<span class="linenos">14</span><span class="nd">@log_function_call</span>
+<span class="linenos">15</span><span class="k">def</span> <span class="nf">add</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+<span class="linenos">16</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Adds two numbers&quot;&quot;&quot;</span>
+<span class="linenos">17</span>    <span class="k">return</span> <span class="n">x</span> <span class="o">+</span> <span class="n">y</span>
+<span class="linenos">18</span>
+<span class="linenos">19</span><span class="nb">print</span><span class="p">(</span><span class="n">add</span><span class="p">(</span><span class="mi">1800</span><span class="p">,</span> <span class="mi">42</span><span class="p">))</span>
+<span class="linenos">20</span><span class="nb">print</span><span class="p">(</span><span class="n">add</span><span class="o">.</span><span class="vm">__doc__</span><span class="p">)</span>    <span class="c1"># Another demostration of using @functools.wrap</span>
 </pre></div>
 </div>
 </div>
@@ -688,9 +709,8 @@ Doc String: Prints hello to someone
 Positional arguments: (1800, 42)
 Keyword arguments: {}
 Result: 1842
-</pre></div>
-</div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1842
+1842
+Adds two numbers
 </pre></div>
 </div>
 </div>
@@ -702,31 +722,226 @@ Result: 1842
 <p>Decorators can also be used to measure the execution time of a function:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">import</span> <span class="nn">time</span>
-<span class="linenos"> 2</span>
-<span class="linenos"> 3</span><span class="k">def</span> <span class="nf">timing_decorator</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
-<span class="linenos"> 4</span>    <span class="k">def</span> <span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="linenos"> 5</span>        <span class="n">start_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
-<span class="linenos"> 6</span>        <span class="n">result</span> <span class="o">=</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-<span class="linenos"> 7</span>        <span class="n">end_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
-<span class="linenos"> 8</span>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Executing </span><span class="si">{}</span><span class="s2"> took </span><span class="si">{}</span><span class="s2"> seconds&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">end_time</span> <span class="o">-</span> <span class="n">start_time</span><span class="p">))</span>
-<span class="linenos"> 9</span>        <span class="k">return</span> <span class="n">result</span>
-<span class="linenos">10</span>    <span class="k">return</span> <span class="n">wrapper</span>
-<span class="linenos">11</span>
-<span class="linenos">12</span><span class="nd">@timing_decorator</span>
-<span class="linenos">13</span><span class="k">def</span> <span class="nf">slow_function</span><span class="p">():</span>
-<span class="linenos">14</span>    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
-<span class="linenos">15</span>
-<span class="linenos">16</span><span class="n">slow_function</span><span class="p">()</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">import</span> <span class="nn">functools</span>
+<span class="linenos"> 2</span><span class="kn">import</span> <span class="nn">time</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="k">def</span> <span class="nf">timing_decorator</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+<span class="linenos"> 5</span>    <span class="nd">@functools</span><span class="o">.</span><span class="n">wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
+<span class="linenos"> 6</span>    <span class="k">def</span> <span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="linenos"> 7</span>        <span class="n">start_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+<span class="linenos"> 8</span>        <span class="n">result</span> <span class="o">=</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+<span class="linenos"> 9</span>        <span class="n">end_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+<span class="linenos">10</span>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Executing </span><span class="si">{}</span><span class="s2"> took </span><span class="si">{}</span><span class="s2"> seconds&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">end_time</span> <span class="o">-</span> <span class="n">start_time</span><span class="p">))</span>
+<span class="linenos">11</span>        <span class="k">return</span> <span class="n">result</span>
+<span class="linenos">12</span>    <span class="k">return</span> <span class="n">wrapper</span>
+<span class="linenos">13</span>
+<span class="linenos">14</span><span class="nd">@timing_decorator</span>
+<span class="linenos">15</span><span class="k">def</span> <span class="nf">slow_function</span><span class="p">():</span>
+<span class="linenos">16</span>    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="linenos">17</span>
+<span class="linenos">18</span><span class="n">slow_function</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Executing slow_function took 2.005100965499878 seconds
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Executing slow_function took 2.005077362060547 seconds
 </pre></div>
 </div>
 </div>
 </div>
+</section>
+<section id="decorators-with-arguments">
+<h2>Decorators with Arguments<a class="headerlink" href="#decorators-with-arguments" title="Link to this heading">#</a></h2>
+<p>When you want a decorator to accept arguments, you need to add another function layer:</p>
+<ul class="simple">
+<li><p><strong>Outer function</strong>: This function takes the decorator arguments.</p></li>
+<li><p><strong>Middle function</strong>: This function takes the function to be decorated.</p></li>
+<li><p><strong>Inner function (wrapper)</strong>: This function wraps original function that adds the extra functionality.</p></li>
+</ul>
+<p>So the general structure appears as -</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">decorator_with_arguments</span><span class="p">(</span><span class="n">arg1</span><span class="p">,</span> <span class="n">arg2</span><span class="p">,</span> <span class="o">...</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">middle_function</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+        <span class="nd">@functools</span><span class="o">.</span><span class="n">wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>            <span class="c1"># Used to maintain decoratored function&#39;s &quot;meta&quot; information (e.g., docstring)</span>
+        <span class="k">def</span> <span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+            <span class="c1"># Code to execute before calling the original function</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Decorator arguments: </span><span class="si">{}</span><span class="s2">, </span><span class="si">{}</span><span class="s2">, ...&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">arg1</span><span class="p">,</span> <span class="n">arg2</span><span class="p">,</span> <span class="o">...</span><span class="p">))</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+            <span class="c1"># Code to execute after calling the original function</span>
+            <span class="k">return</span> <span class="n">result</span>
+        <span class="k">return</span> <span class="n">wrapper</span>
+    <span class="k">return</span> <span class="n">middle_function</span>
+</pre></div>
+</div>
+<p><strong>Building upon the performance testing use case:</strong></p>
+<p>One of the difficulties with measuring code performance is that a function executes too fast to measure a function’s execution time. To work around
+this limitation, execute the function many times to gain an accurate sample. In our exaample, we can modify the timing decorator to take an
+optional parameter for the number of executions.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">import</span> <span class="nn">functools</span><span class="o">,</span>  <span class="nn">time</span>
+<span class="linenos"> 2</span>
+<span class="linenos"> 3</span><span class="k">def</span> <span class="nf">timing_decorator</span><span class="p">(</span><span class="n">execution_count</span> <span class="o">=</span> <span class="mi">1</span><span class="p">):</span>
+<span class="linenos"> 4</span>    <span class="k">def</span> <span class="nf">middle_function</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+<span class="linenos"> 5</span>        <span class="nd">@functools</span><span class="o">.</span><span class="n">wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
+<span class="linenos"> 6</span>        <span class="k">def</span> <span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="linenos"> 7</span>            <span class="n">start_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+<span class="linenos"> 8</span>            <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">execution_count</span><span class="p">):</span>
+<span class="linenos"> 9</span>                <span class="n">result</span> <span class="o">=</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+<span class="linenos">10</span>            <span class="n">end_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+<span class="linenos">11</span>            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Executing </span><span class="si">{}</span><span class="s2"> </span><span class="si">{}</span><span class="s2"> times() took </span><span class="si">{}</span><span class="s2"> seconds&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">execution_count</span><span class="p">,</span> <span class="n">end_time</span> <span class="o">-</span> <span class="n">start_time</span><span class="p">))</span>
+<span class="linenos">12</span>            <span class="k">return</span> <span class="n">result</span>
+<span class="linenos">13</span>        <span class="k">return</span> <span class="n">wrapper</span>
+<span class="linenos">14</span>    <span class="k">return</span> <span class="n">middle_function</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="nd">@timing_decorator</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="linenos">2</span><span class="k">def</span> <span class="nf">slow_function</span><span class="p">(</span><span class="n">seconds</span><span class="p">):</span>
+<span class="linenos">3</span><span class="w">    </span><span class="sd">&quot;&quot;&quot; function sleeps for a certain number of seconds&quot;&quot;&quot;</span>
+<span class="linenos">4</span>    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">seconds</span><span class="p">)</span>
+<span class="linenos">5</span>
+<span class="linenos">6</span><span class="n">slow_function</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Executing slow_function 3 times() took 3.012141704559326 seconds
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="closures-and-decorators">
+<h2>Closures and Decorators<a class="headerlink" href="#closures-and-decorators" title="Link to this heading">#</a></h2>
+<p>A <a class="reference external" href="https://en.wikipedia.org/wiki/Closure_(computer_programming)">closure</a> is a function object that
+retains bindings to the variables that were in its lexical scope
+when the function was created, even after those variables would normally go out of scope. In other words,
+a closure allows a function to access variables from an enclosing scope, even after that scope has finished executing.</p>
+<p>Closures are created by defining a function inside another function and then returning the inner function.
+The inner function has access to the variables of the outer function.</p>
+<p>Here’s a simple example to illustrate closures:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span> <span class="nf">outer_function</span><span class="p">(</span><span class="n">message</span><span class="p">):</span>
+<span class="linenos">2</span>    <span class="k">def</span> <span class="nf">inner_function</span><span class="p">():</span>
+<span class="linenos">3</span>        <span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+<span class="linenos">4</span>    <span class="k">return</span> <span class="n">inner_function</span>
+<span class="linenos">5</span>
+<span class="linenos">6</span><span class="n">closure</span> <span class="o">=</span> <span class="n">outer_function</span><span class="p">(</span><span class="s2">&quot;Hello, World!&quot;</span><span class="p">)</span>
+<span class="linenos">7</span><span class="n">closure</span><span class="p">()</span>  <span class="c1"># This will print &quot;Hello, World!&quot;</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Hello, World!
+</pre></div>
+</div>
+</div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">outer_function</span></code> takes a parameter <code class="docutils literal notranslate"><span class="pre">message</span></code> and defines an inner function <code class="docutils literal notranslate"><span class="pre">inner_function</span></code> that prints <code class="docutils literal notranslate"><span class="pre">message</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">outer_function</span></code> returns <code class="docutils literal notranslate"><span class="pre">inner_function</span></code>, which is a closure because it “remembers” the value of <code class="docutils literal notranslate"><span class="pre">message</span></code> even after <code class="docutils literal notranslate"><span class="pre">outer_function</span></code> has finished executing.</p></li>
+</ul>
+<section id="how-closures-are-used-to-implement-decorators">
+<h3>How Closures Are Used to Implement Decorators<a class="headerlink" href="#how-closures-are-used-to-implement-decorators" title="Link to this heading">#</a></h3>
+<p>Decorators rely on closures to modify the behavior of functions or methods. Here’s a step-by-step explanation:</p>
+<ol class="arabic simple">
+<li><p><strong>Outer Function</strong>: The outer function is called when the decorator is applied. It can take arguments if needed.</p></li>
+<li><p><strong>Inner Function (Wrapper)</strong>: The inner function, or wrapper, is defined inside the outer function and has access to the outer function’s variables.</p></li>
+<li><p><strong>Returning the Wrapper</strong>: The outer function returns the inner function, which becomes the decorated function.</p></li>
+</ol>
+</section>
+<section id="example-of-a-basic-decorator-using-closures">
+<h3>Example of a Basic Decorator Using Closures<a class="headerlink" href="#example-of-a-basic-decorator-using-closures" title="Link to this heading">#</a></h3>
+<p>Let’s create a simple decorator that adds logging around a function call:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span> <span class="nf">simple_logger</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+<span class="linenos"> 2</span>    <span class="k">def</span> <span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="linenos"> 3</span>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Calling function </span><span class="si">{}</span><span class="s2"> with arguments </span><span class="si">{}</span><span class="s2"> and keyword arguments </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span><span class="n">args</span><span class="p">,</span><span class="n">kwargs</span><span class="p">))</span>
+<span class="linenos"> 4</span>        <span class="n">result</span> <span class="o">=</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+<span class="linenos"> 5</span>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Function </span><span class="si">{}</span><span class="s2"> returned </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span><span class="n">result</span><span class="p">))</span>
+<span class="linenos"> 6</span>        <span class="k">return</span> <span class="n">result</span>
+<span class="linenos"> 7</span>    <span class="k">return</span> <span class="n">wrapper</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="nd">@simple_logger</span>
+<span class="linenos">10</span><span class="k">def</span> <span class="nf">add</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+<span class="linenos">11</span>    <span class="k">return</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span>
+<span class="linenos">12</span>
+<span class="linenos">13</span><span class="n">add</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Calling function add with arguments (2, 3) and keyword arguments {}
+Function add returned 5
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>5
+</pre></div>
+</div>
+</div>
+</div>
+<p>In this example:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">simple_logger</span></code> is the outer function that takes the original function <code class="docutils literal notranslate"><span class="pre">func</span></code> as an argument.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wrapper</span></code> is the inner function (closure) that logs the function call and its result.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">simple_logger</span></code> returns <code class="docutils literal notranslate"><span class="pre">wrapper</span></code>, so when <code class="docutils literal notranslate"><span class="pre">add</span></code> is called, the <code class="docutils literal notranslate"><span class="pre">wrapper</span></code> function is actually executed.</p></li>
+</ul>
+</section>
+<section id="example-of-a-decorator-with-arguments-using-closures">
+<h3>Example of a Decorator with Arguments Using Closures<a class="headerlink" href="#example-of-a-decorator-with-arguments-using-closures" title="Link to this heading">#</a></h3>
+<p>Let’s create a decorator that logs messages with a custom prefix:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">def</span> <span class="nf">logger</span><span class="p">(</span><span class="n">prefix</span><span class="p">):</span>
+<span class="linenos"> 2</span>    <span class="k">def</span> <span class="nf">decorator</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+<span class="linenos"> 3</span>        <span class="k">def</span> <span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="linenos"> 4</span>            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{}</span><span class="s2"> Calling function </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">prefix</span><span class="p">,</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="p">))</span>
+<span class="linenos"> 5</span>            <span class="n">result</span> <span class="o">=</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+<span class="linenos"> 6</span>            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{}</span><span class="s2"> Function </span><span class="si">{}</span><span class="s2"> returned </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">prefix</span><span class="p">,</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span><span class="n">result</span><span class="p">))</span>
+<span class="linenos"> 7</span>            <span class="k">return</span> <span class="n">result</span>
+<span class="linenos"> 8</span>        <span class="k">return</span> <span class="n">wrapper</span>
+<span class="linenos"> 9</span>    <span class="k">return</span> <span class="n">decorator</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="nd">@logger</span><span class="p">(</span><span class="s2">&quot;DEBUG:&quot;</span><span class="p">)</span>
+<span class="linenos">12</span><span class="k">def</span> <span class="nf">multiply</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+<span class="linenos">13</span>    <span class="k">return</span> <span class="n">a</span> <span class="o">*</span> <span class="n">b</span>
+<span class="linenos">14</span>
+<span class="linenos">15</span><span class="n">multiply</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>DEBUG: Calling function multiply
+DEBUG: Function multiply returned 12
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>12
+</pre></div>
+</div>
+</div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">logger</span></code> is the outer function that takes a prefix string as an argument and returns the actual decorator <code class="docutils literal notranslate"><span class="pre">decorator</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">decorator</span></code> is a function that takes the original function <code class="docutils literal notranslate"><span class="pre">func</span></code> and returns the <code class="docutils literal notranslate"><span class="pre">wrapper</span></code> function.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wrapper</span></code> is the closure that has access to both the original function <code class="docutils literal notranslate"><span class="pre">func</span></code> and the <code class="docutils literal notranslate"><span class="pre">prefix</span></code> from <code class="docutils literal notranslate"><span class="pre">logger</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">logger(&quot;DEBUG:&quot;)</span></code> returns <code class="docutils literal notranslate"><span class="pre">decorator</span></code>, which is then applied to <code class="docutils literal notranslate"><span class="pre">multiply</span></code>.</p></li>
+</ul>
+</section>
+<section id="why-closures-are-useful-for-decorators">
+<h3>Why Closures Are Useful for Decorators<a class="headerlink" href="#why-closures-are-useful-for-decorators" title="Link to this heading">#</a></h3>
+<p>Closures allow the decorator to retain state (such as arguments) and modify the behavior of functions or methods in a flexible way.
+By leveraging closures, decorators can:</p>
+<ul class="simple">
+<li><p>Access and manipulate variables from the enclosing scope.</p></li>
+<li><p>Maintain state across multiple calls.</p></li>
+<li><p>Provide a clean and readable way to extend or alter the behavior of functions and methods.</p></li>
+</ul>
+</section>
 </section>
 <section id="decorators-and-flask">
 <h2>Decorators and Flask<a class="headerlink" href="#decorators-and-flask" title="Link to this heading">#</a></h2>
@@ -771,6 +986,14 @@ Result: 1842
 <p><em>Pointcut and Join Points</em>: In AOP, a pointcut defines where an advice should be applied, and a join point is a specific point, like method execution. While Python doesn’t have a native concept of pointcuts, decorators can be selectively applied to functions or methods, acting like a manual pointcut.</p>
 <p><em>Separation of Concerns</em>: Both AOP and decorators help to separate concerns, such as logging, error handling, or performance measurement from the main business logic. This makes the code cleaner and more maintainable.</p>
 <p><em>Dynamic Behavior</em>: Just like AOP, decorators can dynamically add behavior to functions or methods without altering their actual code, which is especially useful in scenarios like authorization, where certain actions need to be performed based on dynamic context.</p>
+</section>
+<section id="example-click">
+<h3>Example: click<a class="headerlink" href="#example-click" title="Link to this heading">#</a></h3>
+<p>While not strictly an AOP framework, the <a class="reference external" href="https://click.palletsprojects.com/">click</a> library, which is used to create command line interfaces,
+demonstrates these principles.  Primarily,  <code class="docutils literal notranslate"><span class="pre">click</span></code> helps <em>separate the concern</em> of command-line interface handling from the business logic
+of the application. This separation allows you to focus on the core functionality of your commands without worrying about
+how to parse arguments or handle user inputs. This additional behavior is <em>dynamic</em> in that the original function does not need to be modified.
+The <em>advice</em> in this situation is the handling of command-line arguments in a reusable library.</p>
 </section>
 </section>
 <section id="summary">
@@ -852,6 +1075,14 @@ Result: 1842
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#performance-testing">Performance Testing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#decorators-with-arguments">Decorators with Arguments</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#closures-and-decorators">Closures and Decorators</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-closures-are-used-to-implement-decorators">How Closures Are Used to Implement Decorators</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-of-a-basic-decorator-using-closures">Example of a Basic Decorator Using Closures</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-of-a-decorator-with-arguments-using-closures">Example of a Decorator with Arguments Using Closures</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-closures-are-useful-for-decorators">Why Closures Are Useful for Decorators</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#decorators-and-flask">Decorators and Flask</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#register-route-handlers">Register Route Handlers</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#require-user-authentication">Require User Authentication</a></li>
@@ -859,6 +1090,7 @@ Result: 1842
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aspect-oriented-programming-and-decorators">Aspect-Oriented Programming and Decorators</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-they-work-together">How They Work Together</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-click">Example: click</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>

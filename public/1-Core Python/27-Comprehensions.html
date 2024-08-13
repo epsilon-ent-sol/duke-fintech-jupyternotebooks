@@ -295,6 +295,13 @@
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-24-answers.html">Core Python / Debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-25-answers.html">Core Python / Classes and Objects</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/rq-26-answers.html">Core Python / Inheritance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-27-answers.html">Core Python / Comprehensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-28-answers.html">Core Python / Dates and Times</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-29-answers.html">Core Python / Regular Expressions</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Exercise Answers - Python Basics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="answers/28-DateTime.html">Core Python / Date Time Exercise Answers</a></li>
 </ul>
 
     </div>
@@ -513,7 +520,8 @@ document.write(`
 <section class="tex2jax_ignore mathjax_ignore" id="comprehensions">
 <h1><span class="section-number">30. </span>Comprehensions<a class="headerlink" href="#comprehensions" title="Link to this heading">#</a></h1>
 <p>Python has a bit of <a class="reference external" href="https://en.wikipedia.org/wiki/Syntactic_sugar">syntactic sugar</a> to help create lists, sets, and dictionaries.</p>
-<p>While technically not needed, comprehensions allow programmers to create lists from other sequences cleanly and concisely.</p>
+<p>While technically not needed, comprehensions allow programmers to create these data structures from other sequences
+cleanly and concisely.</p>
 <section id="list-comprehension">
 <h2><span class="section-number">30.1. </span>List Comprehension<a class="headerlink" href="#list-comprehension" title="Link to this heading">#</a></h2>
 <p>The typical example to show list comprehensions is first building a list utilizing a for-loop.  For example, if we want to produce a list from 1 to 10, we can use the following code:</p>
@@ -704,22 +712,77 @@ for <i>item</i> in <i>iterable</i>:
 <h2><span class="section-number">30.5. </span>Notes<a class="headerlink" href="#notes" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
 <li><p>Only mutable types (lists, sets, and dictionaries) have comprehensions.</p></li>
-<li><p>While comprehensions are a powerful tool, it does become easier to write code that’s difficult to read - especially with nested comprehension. A fundamental tenet in programming is to produce maintainable code - this requires that the code be readable and understood both by yourself and by others. Using for-loops to create nested collections will likely be the easiest to understand.</p></li>
+<li><p>While comprehensions are a powerful tool, it does become easier to write code that’s difficult to read - especially with nested comprehension. A fundamental tenet in programming is to produce maintainable code - this requires that the code be readable and understood both by yourself and by others. Using <code class="docutils literal notranslate"><span class="pre">for</span></code> loops to create nested collections will likely be the easiest to understand.</p></li>
+<li><p>If the logic within the comprehension is complex, consider moving it to a separate function. This enhances readability and reusability.</p></li>
+<li><p>From a performance standpoint, list comprehensions are roughly 20% faster than equivalent <code class="docutils literal notranslate"><span class="pre">for</span></code> loops with <code class="docutils literal notranslate"><span class="pre">append()</span></code> statements. <a class="reference external" href="https://stackoverflow.com/questions/77922414/python-lists-why-is-the-pythonic-list-comprehension-8-20-slower">Stack Overflow Discussion</a>. From a practicality standpoint, choose which version is more understandable and readable. And, if you are really worried about speed, choose another programming language.</p></li>
+<li><p>Comprehensions are the “pythonic” way as compared to <code class="docutils literal notranslate"><span class="pre">for</span></code> loops.</p></li>
 </ol>
 </section>
 <section id="suggested-llm-prompts">
 <h2><span class="section-number">30.6. </span>Suggested LLM Prompts<a class="headerlink" href="#suggested-llm-prompts" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Write a detailed explanation of list comprehensions in Python, including their syntax, use cases,
+and how they differ from traditional for loops. Provide examples to illustrate different scenarios
+where list comprehensions can be used effectively.</p></li>
+<li><p>Given a set of simple and complex for loops, rewrite them using list comprehensions. Explain the
+thought process behind each conversion and highlight the benefits of using list comprehensions over the original for loops.</p></li>
+<li><p>Explore the concept of nested list comprehensions in Python. Provide examples of scenarios where nested
+list comprehensions can be useful, such as flattening lists or creating matrices. Explain the syntax and
+how it differs from regular list comprehensions. However, also discuss drawbacks of nested comprehensions.</p></li>
+<li><p>Demonstrate the use of conditional statements within list comprehensions. Provide examples of how to filter
+or modify elements based on specific conditions. Explain the syntax and potential use cases for conditional list comprehensions.</p></li>
+<li><p>Introduce dictionary comprehensions in Python, which work similarly to list comprehensions but create dictionaries
+instead of lists. Provide examples of how to create dictionaries from lists or other data structures using dictionary comprehensions.</p></li>
+<li><p>Explain set comprehensions in Python, which are used to create sets from other iterables. Provide examples of
+how set comprehensions can be used to remove duplicates or perform set operations efficiently.</p></li>
+<li><p>Compare the performance of list comprehensions with traditional for loops and other alternatives, such as
+generator expressions or built-in functions like map() and filter(). Provide benchmarks and analysis to
+help programmers understand the trade-offs between different approaches.</p></li>
+<li><p>Discuss best practices for using comprehensions in Python, including guidelines for when to use them and
+when to stick with traditional for loops or other constructs. Address readability concerns and provide
+tips for writing comprehensions that are easy to understand and maintain.</p></li>
+</ul>
 </section>
 <section id="review-questions">
 <h2><span class="section-number">30.7. </span>Review Questions<a class="headerlink" href="#review-questions" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>How does a list comprehension differ from a traditional for loop?</p></li>
+<li><p>What is the syntax for a list comprehension in Python?</p></li>
+<li><p>What is the purpose of the conditional expression in a list comprehension?</p></li>
+<li><p>How would you use a dictionary comprehension to create a dictionary from two lists?</p></li>
+<li><p>What are some best practices for writing readable and maintainable comprehensions in Python?</p></li>
+</ol>
+<p><a class="reference internal" href="answers/rq-27-answers.html"><span class="std std-doc">answers</span></a></p>
 </section>
 <section id="exercises">
 <h2><span class="section-number">30.8. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
-<ol class="arabic simple">
+<ol class="arabic">
 <li><p>Write a list comprehension to create a list of tuples.  Each tuple’s first element is the numbers 10,20,30,40,50,60,70,80,90,100.  The second value of the tuple is the first number squared</p></li>
-</ol>
-<ol class="arabic simple" start="2">
 <li><p>Write a list comprehension that creates a list of numbers from 1 to 30 that are multiples of 3 and divisible by 2</p></li>
+<li><p>Create an experiment that tests the performance of list comprehensions versus <code class="docutils literal notranslate"><span class="pre">for</span></code> loops.<br />
+Look at <a class="reference internal" href="../2-Advanced%20Python/40-Decorators.html#Performance Testing"><span class="std std-ref">performance testing</span></a> for a function decorator that times the execution time of a function.</p></li>
+<li><p>Given a list of dictionaries representing stock data, where each dictionary contains keys for the
+stock symbol, price, and volume, create a new list containing only the dictionaries for stocks with a
+price above a certain threshold (e.g., $50). Use a list comprehension with a conditional statement.</p>
+<p><em>Example input</em>: <code class="docutils literal notranslate"><span class="pre">[{'symbol':</span> <span class="pre">'AAPL',</span> <span class="pre">'price':</span> <span class="pre">120.50,</span> <span class="pre">'volume':</span> <span class="pre">10000},</span> <span class="pre">{'symbol':</span> <span class="pre">'GOOG',</span> <span class="pre">'price':</span> <span class="pre">2500.75,</span> <span class="pre">'volume':</span> <span class="pre">500},</span> <span class="pre">{'symbol':</span> <span class="pre">'META',</span> <span class="pre">'price':</span> <span class="pre">180.25,</span> <span class="pre">'volume':</span> <span class="pre">2000},</span> <span class="pre">{'symbol':</span> <span class="pre">'MSFT',</span> <span class="pre">'price':</span> <span class="pre">280.00,</span> <span class="pre">'volume':</span> <span class="pre">5000}]</span></code></p>
+<p><em>Example output</em>: <code class="docutils literal notranslate"><span class="pre">[{'symbol':</span> <span class="pre">'AAPL',</span> <span class="pre">'price':</span> <span class="pre">120.50,</span> <span class="pre">'volume':</span> <span class="pre">10000},</span> <span class="pre">{'symbol':</span> <span class="pre">'GOOG',</span> <span class="pre">'price':</span> <span class="pre">2500.75,</span> <span class="pre">'volume':</span> <span class="pre">500},</span> <span class="pre">{'symbol':</span> <span class="pre">'MSFT',</span> <span class="pre">'price':</span> <span class="pre">280.00,</span> <span class="pre">'volume':</span> <span class="pre">5000}]</span></code></p>
+</li>
+<li><p>Given a list of currency pairs (e.g., ‘USD/EUR’, ‘GBP/JPY’, ‘EUR/USD’), create a set containing the unique currencies present in the list using a set comprehension.</p>
+<p><em>Example input</em>: <code class="docutils literal notranslate"><span class="pre">['USD/EUR',</span> <span class="pre">'GBP/JPY',</span> <span class="pre">'EUR/USD',</span> <span class="pre">'AUD/NZD',</span> <span class="pre">'EUR/GBP']</span></code></p>
+<p><em>Example output</em>: <code class="docutils literal notranslate"><span class="pre">{'USD',</span> <span class="pre">'EUR',</span> <span class="pre">'GBP',</span> <span class="pre">'JPY',</span> <span class="pre">'AUD',</span> <span class="pre">'NZD'}</span></code></p>
+</li>
+<li><p>Given a list of tuples representing loan data, where each tuple contains the loan amount, the
+interest rate (as a decimal), and the term in years, calculate the total interest owed for each loan using a list comprehension.</p>
+<p><em>Example input</em>: <code class="docutils literal notranslate"><span class="pre">[(10000,</span> <span class="pre">0.05,</span> <span class="pre">5),</span> <span class="pre">(25000,</span> <span class="pre">0.07,</span> <span class="pre">10),</span> <span class="pre">(50000,</span> <span class="pre">0.035,</span> <span class="pre">15)]</span></code></p>
+<p><em>Example output</em>: <code class="docutils literal notranslate"><span class="pre">[2500.0,</span> <span class="pre">17500.0,</span> <span class="pre">26250.0]</span></code></p>
+</li>
+<li><p>Given a list of dictionaries representing budget items, where each dictionary contains
+keys for the item description, amount, and category, create a new dictionary where the
+keys are the categories, and the values are the total amount budgeted for that category.
+Use a dictionary comprehension.</p>
+<p><em>Example input</em>: <code class="docutils literal notranslate"><span class="pre">[{'description':</span> <span class="pre">'Rent',</span> <span class="pre">'amount':</span> <span class="pre">1200,</span> <span class="pre">'category':</span> <span class="pre">'Housing'},</span> <span class="pre">{'description':</span> <span class="pre">'Groceries',</span> <span class="pre">'amount':</span> <span class="pre">500,</span> <span class="pre">'category':</span> <span class="pre">'Food'},</span> <span class="pre">{'description':</span> <span class="pre">'Gas',</span> <span class="pre">'amount':</span> <span class="pre">150,</span> <span class="pre">'category':</span> <span class="pre">'Transportation'},</span> <span class="pre">{'description':</span> <span class="pre">'Utilities',</span> <span class="pre">'amount':</span> <span class="pre">300,</span> <span class="pre">'category':</span> <span class="pre">'Housing'}]</span></code></p>
+<p><em>Example output</em>: <code class="docutils literal notranslate"><span class="pre">{'Housing':</span> <span class="pre">1500,</span> <span class="pre">'Food':</span> <span class="pre">500,</span> <span class="pre">'Transportation':</span> <span class="pre">150}</span></code></p>
+</li>
 </ol>
 </section>
 </section>

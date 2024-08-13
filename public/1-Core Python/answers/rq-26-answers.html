@@ -61,6 +61,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = '1-Core Python/answers/rq-26-answers';</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Core Python / Comprehensions" href="rq-27-answers.html" />
     <link rel="prev" title="Core Python / Classes and Objects" href="rq-25-answers.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -294,6 +295,13 @@
 <li class="toctree-l1"><a class="reference internal" href="rq-24-answers.html">Core Python / Debugging</a></li>
 <li class="toctree-l1"><a class="reference internal" href="rq-25-answers.html">Core Python / Classes and Objects</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Core Python / Inheritance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rq-27-answers.html">Core Python / Comprehensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rq-28-answers.html">Core Python / Dates and Times</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rq-29-answers.html">Core Python / Regular Expressions</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Exercise Answers - Python Basics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="28-DateTime.html">Core Python / Date Time Exercise Answers</a></li>
 </ul>
 
     </div>
@@ -493,6 +501,316 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="core-python-inheritance">
 <h1>Core Python / Inheritance<a class="headerlink" href="#core-python-inheritance" title="Link to this heading">#</a></h1>
+<ol class="arabic">
+<li><p><em>What is inheritance in the context of object-oriented programming, why is it useful, and how is it implemented in Python?</em></p>
+<p>Inheritance in object-oriented programming (OOP) is a mechanism where a new class (called a child or subclass)
+is derived from an existing class (called a parent or superclass). The child class inherits attributes and
+methods from the parent class, allowing for code reuse and the creation of more complex systems by building on existing code.</p>
+<ol class="arabic simple">
+<li><p><strong>Code Reuse:</strong> By inheriting from existing classes, you can reuse code without having to rewrite it, which reduces redundancy.</p></li>
+<li><p><strong>Extensibility:</strong> You can extend the functionality of existing classes. This makes it easier to add new features.</p></li>
+<li><p><strong>Maintainability:</strong> Inheritance helps in organizing code into a hierarchical structure, making it easier to manage and understand.</p></li>
+<li><p><strong>Polymorphism:</strong> Inheritance allows for polymorphism, where a single function or method can work in different
+ways depending on the object it is acting upon.</p></li>
+</ol>
+<p>Inheritance is implemented by defining a new class that includes the name of the parent class in parentheses after the new class name.</p>
+<p>Let’s create a parent class <code class="docutils literal notranslate"><span class="pre">Investment</span></code> and two child classes <code class="docutils literal notranslate"><span class="pre">Stock</span></code> and <code class="docutils literal notranslate"><span class="pre">Bond</span></code> that inherit from <code class="docutils literal notranslate"><span class="pre">Investment</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">Investment</span><span class="p">:</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">principal</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">principal</span> <span class="o">=</span> <span class="n">principal</span>
+
+    <span class="k">def</span> <span class="nf">get_value</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">principal</span>
+
+<span class="k">class</span> <span class="nc">Stock</span><span class="p">(</span><span class="n">Investment</span><span class="p">):</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">principal</span><span class="p">,</span> <span class="n">shares</span><span class="p">,</span> <span class="n">share_price</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">principal</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">shares</span> <span class="o">=</span> <span class="n">shares</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">share_price</span> <span class="o">=</span> <span class="n">share_price</span>
+
+    <span class="k">def</span> <span class="nf">get_value</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">shares</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">share_price</span>
+
+<span class="k">class</span> <span class="nc">Bond</span><span class="p">(</span><span class="n">Investment</span><span class="p">):</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">principal</span><span class="p">,</span> <span class="n">interest_rate</span><span class="p">,</span> <span class="n">years</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">principal</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">interest_rate</span> <span class="o">=</span> <span class="n">interest_rate</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">years</span> <span class="o">=</span> <span class="n">years</span>
+
+    <span class="k">def</span> <span class="nf">get_value</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">principal</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">interest_rate</span><span class="p">)</span> <span class="o">**</span> <span class="bp">self</span><span class="o">.</span><span class="n">years</span>
+
+<span class="c1"># Example usage</span>
+<span class="n">stock</span> <span class="o">=</span> <span class="n">Stock</span><span class="p">(</span><span class="s1">&#39;TechCorp&#39;</span><span class="p">,</span> <span class="mi">10000</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">150</span><span class="p">)</span>
+<span class="n">bond</span> <span class="o">=</span> <span class="n">Bond</span><span class="p">(</span><span class="s1">&#39;GovBond&#39;</span><span class="p">,</span> <span class="mi">10000</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Stock Value: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">stock</span><span class="o">.</span><span class="n">get_value</span><span class="p">()))</span>  <span class="c1"># Output: 15000 (100 shares * $150 per share)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bond Value: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">bond</span><span class="o">.</span><span class="n">get_value</span><span class="p">()))</span>    <span class="c1"># Output: 16288.95 (Compound interest calculation)</span>
+</pre></div>
+</div>
+<ol class="arabic simple">
+<li><p><strong>Parent Class (<code class="docutils literal notranslate"><span class="pre">Investment</span></code>):</strong> This class includes common attributes like <code class="docutils literal notranslate"><span class="pre">name</span></code> and <code class="docutils literal notranslate"><span class="pre">principal</span></code>
+and a method <code class="docutils literal notranslate"><span class="pre">get_value</span></code> that simply returns the principal amount. This method can be overridden by
+subclasses to provide more specific behavior.</p></li>
+<li><p><strong>Child Class (<code class="docutils literal notranslate"><span class="pre">Stock</span></code>):</strong> This class extends <code class="docutils literal notranslate"><span class="pre">Investment</span></code>. It has additional attributes such as
+<code class="docutils literal notranslate"><span class="pre">shares</span></code> and <code class="docutils literal notranslate"><span class="pre">share_price</span></code>. It overrides the <code class="docutils literal notranslate"><span class="pre">get_value</span></code> method to calculate the value of the stock
+based on the number of shares and the share price.</p></li>
+<li><p><strong>Child Class (<code class="docutils literal notranslate"><span class="pre">Bond</span></code>):</strong> This class also extends <code class="docutils literal notranslate"><span class="pre">Investment</span></code>. It includes attributes like
+<code class="docutils literal notranslate"><span class="pre">interest_rate</span></code> and <code class="docutils literal notranslate"><span class="pre">years</span></code>. The <code class="docutils literal notranslate"><span class="pre">get_value</span></code> method is overridden to calculate the bond’s value using compound interest.</p></li>
+</ol>
+</li>
+<li><p><em>How do you create a subclass that inherits from a parent class in Python?  Explain the difference from a regular class.</em></p>
+<p>In Python, creating a subclass that inherits from a parent class involves using the syntax <code class="docutils literal notranslate"><span class="pre">class</span> <span class="pre">SubClassName(ParentClassName):</span></code>.
+Differences from a regular class:</p>
+<ol class="arabic simple">
+<li><p><strong>Inheritance</strong>: Subclassing allows a new class to inherit properties and behavior
+from an existing class (the parent or base class). This promotes code reusability and modularity.</p></li>
+<li><p><strong>Access to Parent Class Features</strong>: Subclasses have access to all the methods and attributes of
+the parent class, which can be used directly or overridden (redefined) as needed.</p></li>
+<li><p><strong>Overriding Methods</strong>: Subclasses can override methods of the parent class to provide specialized behavior.
+<code class="docutils literal notranslate"><span class="pre">get_value()</span></code> in the prior answer exemplifies this.</p></li>
+<li><p><strong>Extension</strong>: Subclasses can extend the functionality of the parent class by adding new methods or attributes.</p></li>
+<li><p><strong>super() Function</strong>: The <code class="docutils literal notranslate"><span class="pre">super()</span></code> function is used to call methods and constructors of the parent class
+within the subclass. This allows subclasses to reuse the functionality of the parent class while still customizing behavior.</p></li>
+<li><p><strong>Inheritance Hierarchy</strong>: Subclasses can themselves be subclassed, creating a hierarchy of classes.
+Each subclass inherits from its immediate parent and all ancestors in the chain.</p></li>
+</ol>
+</li>
+<li><p><em>What is the purpose of the super() function when working with inheritance in Python?</em></p>
+<p>The purpose of the <code class="docutils literal notranslate"><span class="pre">super()</span></code> function in Python is to access and call methods or constructors
+from the parent class within a subclass. It allows for cooperative multiple inheritance, ensuring
+that all necessary initialization and behavior from parent classes are properly executed. This
+promotes code reuse and maintains the integrity of the inheritance chain.</p>
+</li>
+<li><p><em>What is method overriding, and how is it achieved in Python?</em></p>
+<p>Method overriding is the process of redefining a method in a subclass that was already defined
+in the parent class. It allows the subclass to provide its own implementation of the method
+while retaining the same method signature (name and parameters) as the parent class.
+In Python, method overriding is achieved simply by defining a method in the subclass with the
+same name as the method in the parent class. When an object of the subclass calls the overridden
+method, the subclass’s implementation is executed instead of the parent class’s implementation.</p>
+</li>
+<li><p><em>What is the difference between single inheritance, multiple inheritance, and multilevel inheritance?</em></p>
+<ol class="arabic simple">
+<li><p><strong>Single Inheritance</strong>: In single inheritance, a subclass inherits from only one parent class.
+This is the simplest form of inheritance and is commonly used in many programming scenarios.</p></li>
+<li><p><strong>Multiple Inheritance</strong>: Multiple inheritance occurs when a subclass inherits from more than
+one parent class. This allows the subclass to inherit attributes and methods from multiple sources.
+While powerful, it can lead to complexity and potential conflicts if not managed carefully.</p></li>
+<li><p><strong>Multilevel Inheritance</strong>: Multilevel inheritance involves a chain of inheritance where a subclass
+inherits from a parent class, and another subclass inherits from this derived class, forming a hierarchy.
+It represents a structure where each derived class serves as the parent for the next level of subclasses.</p></li>
+</ol>
+</li>
+<li><p><em>What is polymorphism in object-oriented programming, and how is it implemented in Python?</em></p>
+<p>Polymorphism in object-oriented programming refers to the ability of different objects to respond to the
+same message (method call) in different ways. In Python, polymorphism is achieved through method overriding
+and duck typing. Method overriding allows subclasses to provide their own implementation of a method inherited
+from a parent class, while duck typing enables objects of different classes to be used interchangeably if
+they implement the same method interface. This flexibility allows for dynamic and versatile behavior in Python programs.</p>
+</li>
+<li><p><em>What is an abstract class, and how do you define one in Python?</em></p>
+<p>An abstract class in object-oriented programming is a class that cannot be instantiated on its own and
+is designed to be subclassed. Abstract classes typically include abstract methods, which are methods
+that are declared but contain no implementation. Subclasses of the abstract class are required to
+implement these abstract methods. Abstract classes serve as blueprints for other classes and help enforce
+a consistent interface across different subclasses.</p>
+<p>In Python, abstract classes are defined using the <code class="docutils literal notranslate"><span class="pre">abc</span></code> module, which stands for Abstract Base Classes.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">abc</span> <span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
+
+<span class="k">class</span> <span class="nc">Investment</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">principal</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">principal</span> <span class="o">=</span> <span class="n">principal</span>
+
+    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span> <span class="nf">get_value</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">pass</span>
+
+<span class="k">class</span> <span class="nc">Stock</span><span class="p">(</span><span class="n">Investment</span><span class="p">):</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">principal</span><span class="p">,</span> <span class="n">shares</span><span class="p">,</span> <span class="n">share_price</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">principal</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">shares</span> <span class="o">=</span> <span class="n">shares</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">share_price</span> <span class="o">=</span> <span class="n">share_price</span>
+
+    <span class="k">def</span> <span class="nf">get_value</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">shares</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">share_price</span>
+
+<span class="k">class</span> <span class="nc">Bond</span><span class="p">(</span><span class="n">Investment</span><span class="p">):</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">principal</span><span class="p">,</span> <span class="n">interest_rate</span><span class="p">,</span> <span class="n">years</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">principal</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">interest_rate</span> <span class="o">=</span> <span class="n">interest_rate</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">years</span> <span class="o">=</span> <span class="n">years</span>
+
+    <span class="k">def</span> <span class="nf">get_value</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">principal</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">interest_rate</span><span class="p">)</span> <span class="o">**</span> <span class="bp">self</span><span class="o">.</span><span class="n">years</span>
+
+<span class="c1"># Example usage</span>
+<span class="n">stock</span> <span class="o">=</span> <span class="n">Stock</span><span class="p">(</span><span class="s1">&#39;TechCorp&#39;</span><span class="p">,</span> <span class="mi">10000</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">150</span><span class="p">)</span>
+<span class="n">bond</span> <span class="o">=</span> <span class="n">Bond</span><span class="p">(</span><span class="s1">&#39;GovBond&#39;</span><span class="p">,</span> <span class="mi">10000</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Stock Value: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">stock</span><span class="o">.</span><span class="n">get_value</span><span class="p">()))</span>  <span class="c1"># Output: 15000</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bond Value: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">bond</span><span class="o">.</span><span class="n">get_value</span><span class="p">()))</span>    <span class="c1"># Output: 16288.95</span>
+</pre></div>
+</div>
+<p>This example largely follows the same code from the first example, but with the <code class="docutils literal notranslate"><span class="pre">Investment</span></code> class declared as abstract.</p>
+<ol class="arabic">
+<li><p><strong>Importing <code class="docutils literal notranslate"><span class="pre">ABC</span></code> and <code class="docutils literal notranslate"><span class="pre">abstractmethod</span></code>:</strong> The <code class="docutils literal notranslate"><span class="pre">ABC</span></code> class from the <code class="docutils literal notranslate"><span class="pre">abc</span></code> module is used to define an
+abstract base class. The <code class="docutils literal notranslate"><span class="pre">abstractmethod</span></code> decorator is used to declare abstract methods.</p></li>
+<li><p><strong>Defining the Abstract Class (<code class="docutils literal notranslate"><span class="pre">Investment</span></code>):</strong> The <code class="docutils literal notranslate"><span class="pre">Investment</span></code> class inherits from <code class="docutils literal notranslate"><span class="pre">ABC</span></code>,
+making it an abstract class. It has a constructor to initialize common attributes like <code class="docutils literal notranslate"><span class="pre">name</span></code>
+and <code class="docutils literal notranslate"><span class="pre">principal</span></code>. The <code class="docutils literal notranslate"><span class="pre">get_value</span></code> method is decorated with <code class="docutils literal notranslate"><span class="pre">&#64;abstractmethod</span></code>, indicating
+that it must be implemented by any subclass.</p></li>
+<li><p><strong>Subclassing the Abstract Class (<code class="docutils literal notranslate"><span class="pre">Stock</span></code> and <code class="docutils literal notranslate"><span class="pre">Bond</span></code>):</strong> <code class="docutils literal notranslate"><span class="pre">Stock</span></code> and <code class="docutils literal notranslate"><span class="pre">Bond</span></code> are concrete classes
+that inherit from <code class="docutils literal notranslate"><span class="pre">Investment</span></code>. They implement the <code class="docutils literal notranslate"><span class="pre">get_value</span></code> method, providing specific
+calculations for stocks and bonds, respectively.</p></li>
+<li><p><strong>Instantiating Subclasses:</strong> You can create instances of <code class="docutils literal notranslate"><span class="pre">Stock</span></code> and <code class="docutils literal notranslate"><span class="pre">Bond</span></code>, but you cannot create an
+instance of <code class="docutils literal notranslate"><span class="pre">Investment</span></code> directly. If you try to instantiate <code class="docutils literal notranslate"><span class="pre">Investment</span></code>, Python will raise an error since it contains an abstract method.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># This will raise a TypeError because Investment is abstract and cannot be instantiated</span>
+<span class="n">investment</span> <span class="o">=</span> <span class="n">Investment</span><span class="p">(</span><span class="s1">&#39;Generic&#39;</span><span class="p">,</span> <span class="mi">10000</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+</ol>
+<p>This setup ensures that any subclass of <code class="docutils literal notranslate"><span class="pre">Investment</span></code> provides an implementation for the <code class="docutils literal notranslate"><span class="pre">get_value</span></code> method, enforcing a consistent interface across different types of financial instruments.</p>
+</li>
+<li><p><em>What is the purpose of abstract methods in abstract classes?</em></p>
+<p>The purpose of abstract methods in abstract classes is to define a method signature without providing an implementation.
+Abstract methods serve as placeholders, ensuring that subclasses of the abstract class must implement these methods.
+These method interfaces enforce a contract, ensuring that all subclasses provide their own implementation of the abstract methods,
+promoting consistency and ensuring that the desired behavior is present in each subclass.</p>
+</li>
+<li><p><em>What is the diamond problem in multiple inheritance, and how is it resolved in Python?</em></p>
+<p>The diamond problem, also known as the diamond inheritance issue, occurs in multiple inheritance when a subclass
+inherits from two or more classes that have a common ancestor. If the common ancestor’s methods or attributes are
+overridden in the parent classes, it can lead to ambiguity in the subclass due to conflicting method implementations.</p>
+<p>In Python, the diamond problem is resolved using Method Resolution Order (MRO). Python’s MRO algorithm uses the ordering
+of the parent classes in the child class definition to create a repeatable search path to determine which method to use.</p>
+</li>
+<li><p>*<em>What are mixins in Python, and how are they used in inheritance?</em></p>
+<p>Mixins add specific functionality to classes through multiple inheritance. A mixin class is a type of class that provides
+methods to other classes but is not intended to stand alone. Instead, mixins are used to “mix in” additional behavior into other classes -
+in a flexible and decoupled manner.</p>
+<p>Here’s an example of how to apply two mixins to the <code class="docutils literal notranslate"><span class="pre">Investment</span></code> class hierarchy:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">LoggingMixin</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot; provides logging functionality &quot;&quot;&quot;</span>
+    <span class="k">def</span> <span class="nf">log</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;[LOG]: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">message</span><span class="p">))</span>
+
+<span class="k">class</span> <span class="nc">DiscountMixin</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot; Adds discount calculation functionality &quot;&quot;&quot;</span>
+    <span class="k">def</span> <span class="nf">apply_discount</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">discount_rate</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">principal</span> <span class="o">*=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">discount_rate</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="s2">&quot;Applied discount of </span><span class="si">{}</span><span class="s2">%: new principal is </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">discount_rate</span><span class="o">*</span><span class="mi">100</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">principal</span><span class="p">)</span> <span class="p">)</span>
+
+<span class="k">class</span> <span class="nc">Investment</span><span class="p">:</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">principal</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">principal</span> <span class="o">=</span> <span class="n">principal</span>
+
+    <span class="k">def</span> <span class="nf">get_value</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">principal</span>
+
+<span class="k">class</span> <span class="nc">Stock</span><span class="p">(</span><span class="n">Investment</span><span class="p">,</span> <span class="n">LoggingMixin</span><span class="p">,</span> <span class="n">DiscountMixin</span><span class="p">):</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">principal</span><span class="p">,</span> <span class="n">shares</span><span class="p">,</span> <span class="n">share_price</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">principal</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">shares</span> <span class="o">=</span> <span class="n">shares</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">share_price</span> <span class="o">=</span> <span class="n">share_price</span>
+
+    <span class="k">def</span> <span class="nf">get_value</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">shares</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">share_price</span>
+
+<span class="k">class</span> <span class="nc">Bond</span><span class="p">(</span><span class="n">Investment</span><span class="p">,</span> <span class="n">LoggingMixin</span><span class="p">,</span> <span class="n">DiscountMixin</span><span class="p">):</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">principal</span><span class="p">,</span> <span class="n">interest_rate</span><span class="p">,</span> <span class="n">years</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">principal</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">interest_rate</span> <span class="o">=</span> <span class="n">interest_rate</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">years</span> <span class="o">=</span> <span class="n">years</span>
+
+    <span class="k">def</span> <span class="nf">get_value</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">principal</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">interest_rate</span><span class="p">)</span> <span class="o">**</span> <span class="bp">self</span><span class="o">.</span><span class="n">years</span>
+
+<span class="c1"># Example usage</span>
+<span class="n">stock</span> <span class="o">=</span> <span class="n">Stock</span><span class="p">(</span><span class="s1">&#39;TechCorp&#39;</span><span class="p">,</span> <span class="mi">10000</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">150</span><span class="p">)</span>
+<span class="n">bond</span> <span class="o">=</span> <span class="n">Bond</span><span class="p">(</span><span class="s1">&#39;GovBond&#39;</span><span class="p">,</span> <span class="mi">10000</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+
+<span class="c1"># Using LoggingMixin</span>
+<span class="n">stock</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="s2">&quot;Calculating stock value&quot;</span><span class="p">)</span>
+<span class="n">bond</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="s2">&quot;Calculating bond value&quot;</span><span class="p">)</span>
+
+<span class="c1"># Using DiscountMixin</span>
+<span class="n">stock</span><span class="o">.</span><span class="n">apply_discount</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span>  <span class="c1"># Apply 10% discount</span>
+<span class="n">bond</span><span class="o">.</span><span class="n">apply_discount</span><span class="p">(</span><span class="mf">0.05</span><span class="p">)</span>  <span class="c1"># Apply 5% discount</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Stock Value: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">stock</span><span class="o">.</span><span class="n">get_value</span><span class="p">()))</span>  <span class="c1"># Output: 13500 (100 shares * $150 per share)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bond Value: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">bond</span><span class="o">.</span><span class="n">get_value</span><span class="p">()))</span>    <span class="c1"># Output: 15474.5 (after discount and interest)</span>
+</pre></div>
+</div>
+</li>
+<li><p><em>How can you check if an instance is an instance of a particular class or its subclasses?</em></p>
+<p>You can check if an instance is an instance of a particular class or its subclasses using the
+<code class="docutils literal notranslate"><span class="pre">isinstance()</span></code> function in Python. This function takes two arguments: the instance you want to
+check and the class (or tuple of classes) you want to check against. It returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the
+instance is an instance of the specified class or any of its subclasses, otherwise it returns <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">ParentClass</span><span class="p">:</span>
+    <span class="k">pass</span>
+
+<span class="k">class</span> <span class="nc">SubClass</span><span class="p">(</span><span class="n">ParentClass</span><span class="p">):</span>
+    <span class="k">pass</span>
+
+<span class="n">obj</span> <span class="o">=</span> <span class="n">SubClass</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">ParentClass</span><span class="p">))</span>  <span class="c1"># Output: True</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">SubClass</span><span class="p">))</span>     <span class="c1"># Output: True</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">SubClass</span><span class="p">))</span>       <span class="c1"># Output: False</span>
+</pre></div>
+</div>
+</li>
+<li><p><em>Which of these is a common tool that software engineers use to describe the design of their classes?</em></p>
+<p>UML diagrams.</p>
+</li>
+<li><p><em>What will be the output of the following Python code?</em></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">Test</span><span class="p">:</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">class</span> <span class="nc">Derived_Test</span><span class="p">(</span><span class="n">Test</span><span class="p">):</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">Test</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="mi">1</span>
+
+<span class="n">b</span> <span class="o">=</span> <span class="n">Derived_Test</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">x</span><span class="p">,</span><span class="n">b</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>0 1</p>
+</li>
+<li><p><em>What will be the output of the following Python code?</em></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">A</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">one</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">two</span><span class="p">()</span>
+
+    <span class="k">def</span> <span class="nf">two</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s1">&#39;A&#39;</span>
+
+<span class="k">class</span> <span class="nc">B</span><span class="p">(</span><span class="n">A</span><span class="p">):</span>
+    <span class="k">def</span> <span class="nf">two</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s1">&#39;B&#39;</span>
+
+<span class="n">obj1</span><span class="o">=</span><span class="n">A</span><span class="p">()</span>
+<span class="n">obj2</span><span class="o">=</span><span class="n">B</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">obj1</span><span class="o">.</span><span class="n">two</span><span class="p">(),</span><span class="n">obj2</span><span class="o">.</span><span class="n">two</span><span class="p">())</span>
+</pre></div>
+</div>
+<p>A B</p>
+</li>
+<li><p><em>Within an initializer methods (<code class="docutils literal notranslate"><span class="pre">__init__</span></code>), is it necessary to call the parent’s initializer method?</em></p>
+<p>Strictly speaking, no. However, any required behavior performed by the parent’s initiliazer method would not be executed.</p>
+</li>
+<li><p><em>Which of the following statements is not true about inheritance?</em></p>
+<p>Inheritance allows us to inherit attributes from a child class.</p>
+</li>
+</ol>
 </section>
 
     <script type="text/x-thebe-config">
@@ -533,6 +851,15 @@ document.write(`
         <p class="prev-next-subtitle">previous</p>
         <p class="prev-next-title">Core Python / Classes and Objects</p>
       </div>
+    </a>
+    <a class="right-next"
+       href="rq-27-answers.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Core Python / Comprehensions</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
     </a>
 </div>
                 </footer>
