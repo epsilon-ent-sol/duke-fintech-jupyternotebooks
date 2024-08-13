@@ -337,7 +337,7 @@ and VS Code in the correct locations.
 
 2. For "Type the location of the item:", enter (all as one line)
    ```
-   C:\Windows\System32\wsl.exe bash -c "cd ~/fintech/guide && source guideenv/bin/activate && jupyter lab"
+   C:\Windows\System32\wsl.exe bash -c "cd ~/fintech/guide && source venv/bin/activate && jupyter lab"
    ```
 <p align=center>
 <img src="windows_media/image13.png" width=400 alt="" ></img>
