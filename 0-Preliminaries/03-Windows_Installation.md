@@ -341,7 +341,7 @@ Use these steps as needed to start VS Code.
     In Windows, start VS Code, go to the Extensions tab along the left side, and then install 
     "Remote Development".  (Several other extensions need to be installed.) 
     Then restart your Ubuntu terminal window (close and then start WSL/Ubuntu again).  
-    Try executing <code>code .<code> again.
+    Try executing <code>code .</code> again.
 
     The "snap install code" is not the correct solution and will not fix this issue.
 
