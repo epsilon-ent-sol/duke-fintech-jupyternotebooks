@@ -126,7 +126,8 @@ jbs108@DESKTOP-1T48COB:~$
 
 ```{attention}
 If you do not have the opportunity to enter a default user (your account name will show as "root"). 
-You'll need to uninstall and re-install the Ubuntu environment.
+You'll need to uninstall and re-install the Ubuntu environment. You can "uninstall" the WSL environment
+in the Powershell window by executing <code>wsl --unregister Ubuntu-24.04</code>
 
 Alternatively, you can manually add a user and assign them to the sudo group:
 (enter these commands as the root user in the WSL environment)
