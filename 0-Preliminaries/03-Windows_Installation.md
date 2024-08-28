@@ -7,7 +7,8 @@ This chapter walks you through installing several different components for softw
 - VS Code
 - Programming for Financial Technology (this guide)
 
-Note: Unless otherwise stated, enter commands in the WSL terminal.
+**Note:** Unless otherwise stated, enter commands in the WSL terminal. 
+Only enter one command at a time - do not copy and paste a group of commands.
 
 ## Windows Subsystem for Linux
 For Windows 10/11, the recommended environment is to use the
@@ -15,19 +16,19 @@ For Windows 10/11, the recommended environment is to use the
 Linux](https://docs.microsoft.com/en-us/windows/wsl/). This
 environment allows developers to run and edit programs in a Linux
 environment without requiring a virtual machine or dual-dual-boot
-system. In industry settings, you will find most large systems and data
-processing environments run within some sort of a Linux server. By using
+system. In industry settings, most large systems and data
+processing environments run Linux-based operating systems. By using
 Linux now, you'll start to gain valuable experience for your
-professional work. Don't worry, your fellow students with their Mac
-laptops will be using their Terminal environment which will be extremely
+professional work. Don't worry; your fellow students with their Mac
+laptops will use their terminal environment, which will be extremely
 similar to yours. (For a more complete description, there's a [History
 of Unix](https://en.wikipedia.org/wiki/History_of_Unix) and
 [Linux](https://en.wikipedia.org/wiki/Linux) on Wikipedia.
 
-To install WSL 2, follow these steps which were taken from
+To install WSL 2, follow these steps adapted from
 <https://docs.microsoft.com/en-us/windows/wsl/install>
 
-1.  Press the Windows key () and "x" together. From the popup menu,
+1.  Press the Windows key (<span class="keys"><kbd class="key">&#8862; Win</kbd><span>) and "x" together. From the popup menu,
     select Windows PowerShell (Admin). The image below for the popup has
     been cropped.
 <p align="center">
@@ -57,7 +58,7 @@ WSL.
 
 4.  Once the installation is complete, you'll need to reboot your
     computer if this is the first installation of a Linux distribution. 
-    (Note, the below screenshot shows Ubuntu 20.04 rather than Ubuntu 24.04, you should use and expect to see 24.04.)
+    (Note that the screenshot below shows Ubuntu 20.04 rather than Ubuntu 24.04; you should use and expect to see 24.04.)
 
 <p align=center>
 <img src="windows_media/image6.png" width=600 alt="" ></img>
@@ -122,15 +123,32 @@ This message is shown once a day. To disable it please create the
 /home/jbs108/.hushlogin file.
 jbs108@DESKTOP-1T48COB:~$
 ```
+
+```{attention}
+If you do not have the opportunity to enter a default user (your account name will show as "root"). 
+You'll need to uninstall and re-install the Ubuntu environment.
+
+Alternatively, you can manually add a user and assign them to the sudo group:
+(enter these commands as the root user in the WSL environment)
+<code><pre>
+adduser username
+ussermod -a -G sudo username
+</pre></code>
+
+In the Powershell window, you'll need to set that user to be the default user for the environment.  Then restart WSL/Ubuntu.
+<code<pre>
+ubuntu2404 config --default-user username
+</pre></code>
+```
+
 7.  The final line in the output will differ -- based on the user name
-    you entered as well as the name of your laptop/workstation. This
+    you entered and the name of your laptop/workstation. This
     line is called the "command prompt". The prompt, by default,
     consists of 3 parts: the current user, the machine name, and the
-    current working directory. From this command prompt, you can enter a
-    wide variety of commands to perform various actions within the Linux
-    environment.
+    current working directory. From this command prompt, you can enter various
+    commands to perform various actions within the Linux environment.
 
-    Once the installation process has completed, the follow icon will be available in the Windows Start Menu.  You can click this icon to start WSL.
+    Once the installation process completes, the following icon will be available in the Windows Start Menu.  You can click this icon to start WSL.
 <p align=center>
 <img src="windows_media/image9.png" width=60 alt="" ></img>
 </p>
@@ -149,7 +167,7 @@ jbs108@DESKTOP-1T48COB:~$
     To reach your Windows C: drive from within the WSL environment, use `/mnt/c/` as the start of the directory path.
     ``` 
 
-9. While Ubuntu 24.04 does contain Python 3.12, some of the components are not installed. The following line installs all of the Python 3.12 components.  
+9. While Ubuntu 24.04 contains Python 3.12, some components are not installed. The following line installs all of the Python 3.12 components.  
    ```
    sudo apt install python3.12 python3.12-full -y
    ```
@@ -172,7 +190,7 @@ jbs108@DESKTOP-1T48COB:~$
     git clone https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks.git guide
     ```
     These commands created a "fintech" directory in your home directory within WSL. Then underneath the fintech directory, a "guide" directory was created.  This directory contains - 
-    - major sections of the guide are separated into directories starting with a number
+    - major sections of the guide, which are separated into directories starting with a number
     - several files exist to help build the static version of the book
     - the static version of the book is in the "public" directory
     - requirements.txt contains the dependencies to execute the notebooks locally as well as to generate the book.
@@ -202,7 +220,7 @@ More information is available in Section 8 under Python Environments.
     ```
 
 ```{admonition} Using Virtual Environments
-Any time you need to use a virtual environment, you will need to activate the environment. The "activation" step updates the Linux environment such that Python executables and libraries point to a specific location defined for your project.  Activate the environment by executing `source venv/bin/activate`.  'venv' is the name of the created environment from the second line in the above command block. 
+Any time you need to use a virtual environment, you will need to activate the environment. The "activation" step updates the Linux environment so that Python executables and libraries point to a specific location defined for your project.  Activate the environment by executing `source venv/bin/activate`.  'venv' is the name of the created environment from the second line in the above command block. 
 ```
 
 You can use these commands to view the guide in JupyterLab:
@@ -232,7 +250,7 @@ To reset the session state to the default, use `/lab?reset` after the port numbe
 <http://127.0.0.1:8888/lab?reset>
 ```
 
-15. Next, create a shell script that we can use to start the JupyterLab server from the home directory in WSL. Later, we will create a shortcut on your Desktop to start JupyterLab.
+15. Next, create a shell script to start the JupyterLab server from the home directory in WSL. Later, we will create a shortcut on your Desktop to start JupyterLab.
     ```
     cat > ~/startJupyter.sh << EOF
     #!/bin/bash
@@ -243,10 +261,11 @@ To reset the session state to the default, use `/lab?reset` after the port numbe
     chmod 755 ~/startJupyter.sh
     ```
     Note: The initial five lines use a "[here document](https://tldp.org/LDP/abs/html/here-docs.html)" to create a file in your home 
-    directory. The last line uses the linux commmand "[chmod](https://tldp.org/LDP/GNU-Linux-Tools-Summary/html/x9543.htm)" to set
+    directory. You should copy and past these five lines together.
+    The last line uses the Linux command "[chmod](https://tldp.org/LDP/GNU-Linux-Tools-Summary/html/x9543.htm)" to set
     execute permissions on the file.
 
-    Now to view the guide within JupyterLab, start WSL. Then in the terminal, type `~/startJupyter.sh` and hit enter.
+    To view the guide within JupyterLab, start WSL. Then, in the terminal, type `~/startJupyter.sh` and hit enter.
 
 ```{attention}
 If JupyterLab does not start properly and the terminal contains this message at the bottom of the output: `Running as root is not recommended. Use --allow-root to bypass.`, you can fix this condition in three ways:
@@ -285,7 +304,7 @@ To stop Jupyter Lab, you can use either of these methods:
 <img src="windows_media/image10.png" width=400 alt="" ></img>
 </p>
 
-4.  Install these extensions: Python, Python Extension Pack, Jupyter, C/C++, and Remote Development.  Close VSCode once this is complete.
+4.  Install the following extensions: Python, Python Extension Pack, Jupyter, C/C++, and Remote Development. Once this is complete, close VS Code.
 
 5.  Close your Ubuntu/WSL terminal window and start a new one. In the
     terminal, run these commands:
@@ -295,10 +314,10 @@ To stop Jupyter Lab, you can use either of these methods:
     ```
     This last step can be repeated to start VSCode whenever you need. You can also start VSCode from Windows and you should be able to access the fintech/guide folder. By default, VSCode opens the last folder location. The folder should also be available in the "Recent" section on the Welcome screen.
 
-6.  You will also need to install the following extensions into the WSL
+6.  You must install the following extensions into the WSL
     environment. Click on the extensions icon. You should see a button
     under your "Local -- Installed" extensions to install that extension
-    in WSL. Make sure the following are installed in the WSL
+    in WSL. Ensure the following are installed in the WSL
     environment: Python, Python Extension Pack, C/C++, and Jupyter.
 
 ### Starting VS Code 
@@ -311,6 +330,23 @@ Use these steps as needed to start VS Code.
     ```
     The primary concern when starting VSCode is to ensure both the guide's notebooks (i.e., the code) and the virtual environment are available from directory in which you start VSCode.
 
+    ```{attention}
+    For those installing the class environment on Windows and who receive the following error message when executing "code .",
+    <code><pre>
+    Command 'code' not found, but can be installed with
+    snap install code
+    </pre></code>
+
+    One possibility is that you did not install the "Remote Development" Extension for VS Code.  
+    In Windows, start VS Code, go to the Extensions tab along the left side, and then install 
+    "Remote Development".  (Several other extensions need to be installed.) 
+    Then restart your Ubuntu terminal window (close and then start WSL/Ubuntu again).  
+    Try executing <code>code .</code> again.
+
+    The "snap install code" is not the correct solution and will not fix this issue.
+
+    Once VS Code starts, install the extensions listed in Step 6 just above into WSL/Ubuntu environment in VS Code.
+    ```
 
 3.  The last commands opens VSCode in the fintech/guide folder. The window
     should look similar to -
@@ -366,7 +402,7 @@ and VS Code in the correct locations.
 </p>
 
 ```{attention}
-If the shortcut does not work, you should attempt to run the shortcut command manually in a Powershell window.
+If the shortcut does not work, you should try running the shortcut command manually in a Powershell window.
 1. Right-click on the shortcut and select properties.
 2. Copy the text in the Target text box.
 3. Open a Powershell window.
@@ -376,8 +412,8 @@ If the shortcut does not work, you should attempt to run the shortcut command ma
 
 For example, if you see a message similar to "/bin/ash: bash: not found" or 
 "bash: line 1: cd: /home/username/fintech/guide: No such file or directory", 
-it's possible that Ubuntu 24.04 is not your default WSL distribution and the system is attempting to run the
-command in another environment. To fix this, execute the follow command in a Powershell window to change
+it's possible that Ubuntu 24.04 is not your default WSL distribution, and the system is attempting to run the
+command in another environment. To fix this, execute the following command in a Powershell window to change
 the default WSL distribution to Ubuntu 24.04: `wsl -s Ubuntu-24.04`
 ```
 
