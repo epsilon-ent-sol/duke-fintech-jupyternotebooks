@@ -6,6 +6,8 @@ This chapter walks you through installing several different components for softw
 - VS Code
 - Programming for Financial Technology (this guide)
 
+**Note:** Only enter one command at a time - do not copy and paste a group of commands.
+
 ## Command-line Tools
 The MacOS command-line tools provide a number of utilities and compilers for software development.
 
@@ -119,7 +121,7 @@ This section explains cloning the gitlab repository that contains the book and t
    In this list of commands:
    - The second line creates the virtual environment for the guide.
    - The third line activates that environment.
-   - The fourth line updates pip and installs two other python packages. These three packages are used to install additional packages needed in the environment.
+   - The fourth line updates pip and installs two other Python packages. These three packages are used to install additional packages needed in the environment.
    - The final line installs the dependencies required to execute the notebooks in this guide.
    
 
@@ -185,7 +187,7 @@ To stop Jupyter Lab, you can use either of these methods:
           <img src="macos_media/image9.png" width="600" alt=""></img>
       </p>
 
-   d. Next, well need to install several extensions for VSCode. Along the left-hand navigation bar, click the "extensions: icon (looks like 4 boxes, with the top right separated from the rest).
+   d. Next, we will need to install several extensions for VSCode. Along the left-hand navigation bar, click the "extensions: icon (looks like four boxes, with the top right separated from the rest).
       <p align="center">
           <img src="macos_media/image10.png" width="600" alt=""></img>
       </p>
@@ -210,13 +212,13 @@ To stop Jupyter Lab, you can use either of these methods:
     source venv/bin/activate
     code .
     ```
-    You'll need to make sure you've activated the virtual environment so that VSCode will automatically locate it.
+    You'll need to ensure you've activated the virtual environment so VSCode will automatically locate it.
 
     Now, navigate to one of the Jupyter notebooks for the guide and open that file: (open 1-Core Python/07-Functions.ipynb)
     <p align="center">
           <img src="macos_media/functionNotebookOpened.png" width="600" alt=""></img>
     </p>
-    Click on the block that starts with `def say_hello()` at the bottom of the screen shot.  You'll see that the block now looks like
+    Click on the block that starts with `def say_hello()` at the bottom of the screenshot.  You'll see that the block now looks like
     <p align="center">
           <img src="macos_media/sayHello.png" width="600" alt="x"></img>
     </p>
@@ -224,7 +226,7 @@ To stop Jupyter Lab, you can use either of these methods:
     <p align="center">
           <img src="macos_media/selectKernel.png" width="600" alt=""></img>
     </p>
-    Click on "Python Environments..." and then select the virtual environment previously created:  (This should be named "venv" and have the version of Python that was just installed.)
+    Click "Python Environments..." and then select the previously created virtual environment.  (This should be named "venv" and have the version of Python that was just installed.)
     <p align="center">
           <img src="macos_media/chooseVenv.png" width="600" alt=""></img>
     </p>
@@ -233,12 +235,12 @@ To stop Jupyter Lab, you can use either of these methods:
           <img src="macos_media/functionResult.png" width="600" alt=""></img>
     </p>
 
-    Now when you re-launch VS Code it should start in this location or have the location available in the list of "recents".
+    Now, when you re-launch VS Code, it should start in this location or have the location available in the list of "recents".
 
 ### Starting VS Code 
-You can start VSCode through both the Desktop environment as well as a terminal window.
+You can start VSCode through both the Desktop environment and a terminal window.
 
-When starting from the Desktop, just ensure you open the correct folder for the project under development.
+When starting from the Desktop, ensure you open the correct folder for the project under development.
 
 To start VSCode from a terminal window.
 1. Open a terminal window (session)
@@ -247,13 +249,13 @@ To start VSCode from a terminal window.
     cd ~/fintech/guide
     code .
     ```
-    The primary concern when starting VSCode is to ensure both the guide's notebooks (i.e., the code) and the virtual environment are available from directory in which you start VSCode.  
+    The primary concern when starting VSCode is to ensure both the guide's notebooks (i.e., the code) and the virtual environment are available from the directory in which you start VSCode.  
     
     ```{note}
     Rather than using `.` to open the current working directory.  You can open a specific directory directly: `code ~/fintech/guide`
     ```
 
-3.  The last commands opens VSCode in the fintech/guide directory under your home directory(folder). The window
+3.  The last two commands opens VSCode in the fintech/guide directory under your home directory(folder). The window
     should look similar to -
     <p align=center>
         <img src="macos_media/vscode-welcome.png" width=600 alt="" ></img>
