@@ -1,18 +1,3 @@
-1. *Name the four parts of a function*
-Current Location: 01-Introduction
-Status: Needs to be moved.
-Suggested New Location: 05-Functions
-
-2. *What is the purpose of the #include directive?*
-Current Location: 01-Introduction
-Status: Requires additional material.
-Suggested Content: Expand the explanation of the #include directive after the explanation of the first program in section 1.3. Line 2 introduces the use of #include, which sets the context for this question. Include more detail about its function, such as how it links external libraries and the role of header files.
-
-3. *What is the difference between a source file and an object file?*
-Current Location: 01-Introduction
-Status: Requires additional material.
-Suggested Content: Add more detailed explanation of the compilation process after section 1.2 ("The First Program"), where the compilation process is briefly mentioned. Explaining source files, object files, and their roles in C++ programming.
-
 4. *Which operator do you use to read into a variable?*
 Current Location: 03-ExpressionsAndOperators
 Status: Needs to be moved.
