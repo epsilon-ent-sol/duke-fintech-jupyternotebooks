@@ -208,9 +208,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/16-Miscellaneous.html">19. Miscellaneous Topics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/17-Files.html">20. Files</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/18-FileOperations.html">21. File Operations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/19-Errors.html">22. Software and Errors</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/20-Recursion.html">23. Recursion</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/21-Modules.html">24. Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/19-Recursion.html">22. Recursion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/20-Modules.html">23. Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/21-Errors.html">24. Software and Errors</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/22-Validation%2CExceptionsAndErrorHandling.html">25. Validation, Exceptions, and Error Handling</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/23-Testing.html">26. Testing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/24-Debugging.html">27. Debugging</a></li>
@@ -301,9 +301,11 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Exercise Answers - Python Basics</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/08-Strings-Answers.html">Strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/09-FormattingStrings-Answers.html">Formatting Strings</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/28-DateTime.html">Core Python / Date Time Exercise Answers</a></li>
 </ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Answers - Python Basics Review Questions</span></p>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Answers - C++ Review Questions</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/01-Introduction/answers/rq-01-answers.html">CPlusPlus / Introduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/02-VariablesAndTypes/answers/rq-02-answers.html">CPlusPlus / Variables And Types</a></li>
@@ -550,7 +552,8 @@ document.write(`
 <li><p>VS Code</p></li>
 <li><p>Programming for Financial Technology (this guide)</p></li>
 </ul>
-<p>Note: Unless otherwise stated, enter commands in the WSL terminal.</p>
+<p><strong>Note:</strong> Unless otherwise stated, enter commands in the WSL terminal.
+Only enter one command at a time - do not copy and paste a group of commands.</p>
 <section id="windows-subsystem-for-linux">
 <h2>Windows Subsystem for Linux<a class="headerlink" href="#windows-subsystem-for-linux" title="Link to this heading">#</a></h2>
 <p>For Windows 10/11, the recommended environment is to use the
@@ -558,18 +561,18 @@ document.write(`
 Linux</a>. This
 environment allows developers to run and edit programs in a Linux
 environment without requiring a virtual machine or dual-dual-boot
-system. In industry settings, you will find most large systems and data
-processing environments run within some sort of a Linux server. By using
+system. In industry settings, most large systems and data
+processing environments run Linux-based operating systems. By using
 Linux now, you’ll start to gain valuable experience for your
-professional work. Don’t worry, your fellow students with their Mac
-laptops will be using their Terminal environment which will be extremely
+professional work. Don’t worry; your fellow students with their Mac
+laptops will use their terminal environment, which will be extremely
 similar to yours. (For a more complete description, there’s a <a class="reference external" href="https://en.wikipedia.org/wiki/History_of_Unix">History
 of Unix</a> and
 <a class="reference external" href="https://en.wikipedia.org/wiki/Linux">Linux</a> on Wikipedia.</p>
-<p>To install WSL 2, follow these steps which were taken from
+<p>To install WSL 2, follow these steps adapted from
 <a class="reference external" href="https://docs.microsoft.com/en-us/windows/wsl/install">https://docs.microsoft.com/en-us/windows/wsl/install</a></p>
 <ol class="arabic simple">
-<li><p>Press the Windows key () and “x” together. From the popup menu,
+<li><p>Press the Windows key (<span class="keys"><kbd class="key">⊞ Win</kbd><span>) and “x” together. From the popup menu,
 select Windows PowerShell (Admin). The image below for the popup has
 been cropped.</p></li>
 </ol>
@@ -599,7 +602,7 @@ WSL.</p>
 <ol class="arabic simple" start="4">
 <li><p>Once the installation is complete, you’ll need to reboot your
 computer if this is the first installation of a Linux distribution.
-(Note, the below screenshot shows Ubuntu 20.04 rather than Ubuntu 24.04, you should use and expect to see 24.04.)</p></li>
+(Note that the screenshot below shows Ubuntu 20.04 rather than Ubuntu 24.04; you should use and expect to see 24.04.)</p></li>
 </ol>
 <p align=center>
 <img src="windows_media/image6.png" width=600 alt="" ></img>
@@ -662,15 +665,30 @@ This message is shown once a day. To disable it please create the
 jbs108@DESKTOP-1T48COB:~$
 </pre></div>
 </div>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>If you do not have the opportunity to enter a default user (your account name will show as “root”).
+You’ll need to uninstall and re-install the Ubuntu environment. You can “uninstall” the WSL environment
+in the Powershell window by executing <code>wsl –unregister Ubuntu-24.04</code></p>
+<p>Alternatively, you can manually add a user and assign them to the sudo group:
+(enter these commands as the root user in the WSL environment)
+<code><pre>
+adduser username
+ussermod -a -G sudo username
+</pre></code></p>
+<p>In the Powershell window, you’ll need to set that user to be the default user for the environment.  Then restart WSL/Ubuntu.
+&lt;code<pre>
+ubuntu2404 config –default-user username
+</pre></code></p>
+</div>
 <ol class="arabic" start="7">
 <li><p>The final line in the output will differ – based on the user name
-you entered as well as the name of your laptop/workstation. This
+you entered and the name of your laptop/workstation. This
 line is called the “command prompt”. The prompt, by default,
 consists of 3 parts: the current user, the machine name, and the
-current working directory. From this command prompt, you can enter a
-wide variety of commands to perform various actions within the Linux
-environment.</p>
-<p>Once the installation process has completed, the follow icon will be available in the Windows Start Menu.  You can click this icon to start WSL.</p>
+current working directory. From this command prompt, you can enter various
+commands to perform various actions within the Linux environment.</p>
+<p>Once the installation process completes, the following icon will be available in the Windows Start Menu.  You can click this icon to start WSL.</p>
 </li>
 </ol>
 <p align=center>
@@ -690,7 +708,7 @@ environment.</p>
 <p>To reach your Windows C: drive from within the WSL environment, use <code class="docutils literal notranslate"><span class="pre">/mnt/c/</span></code> as the start of the directory path.</p>
 </div>
 </li>
-<li><p>While Ubuntu 24.04 does contain Python 3.12, some of the components are not installed. The following line installs all of the Python 3.12 components.</p>
+<li><p>While Ubuntu 24.04 contains Python 3.12, some components are not installed. The following line installs all of the Python 3.12 components.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sudo</span> <span class="n">apt</span> <span class="n">install</span> <span class="n">python3</span><span class="mf">.12</span> <span class="n">python3</span><span class="mf">.12</span><span class="o">-</span><span class="n">full</span> <span class="o">-</span><span class="n">y</span>
 </pre></div>
 </div>
@@ -714,7 +732,7 @@ environment.</p>
 </div>
 <p>These commands created a “fintech” directory in your home directory within WSL. Then underneath the fintech directory, a “guide” directory was created.  This directory contains -</p>
 <ul class="simple">
-<li><p>major sections of the guide are separated into directories starting with a number</p></li>
+<li><p>major sections of the guide, which are separated into directories starting with a number</p></li>
 <li><p>several files exist to help build the static version of the book</p></li>
 <li><p>the static version of the book is in the “public” directory</p></li>
 <li><p>requirements.txt contains the dependencies to execute the notebooks locally as well as to generate the book.</p></li>
@@ -749,7 +767,7 @@ pip install -r requirements.txt
 </div>
 <div class="admonition-using-virtual-environments admonition">
 <p class="admonition-title">Using Virtual Environments</p>
-<p>Any time you need to use a virtual environment, you will need to activate the environment. The “activation” step updates the Linux environment such that Python executables and libraries point to a specific location defined for your project.  Activate the environment by executing <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">venv/bin/activate</span></code>.  ‘venv’ is the name of the created environment from the second line in the above command block.</p>
+<p>Any time you need to use a virtual environment, you will need to activate the environment. The “activation” step updates the Linux environment so that Python executables and libraries point to a specific location defined for your project.  Activate the environment by executing <code class="docutils literal notranslate"><span class="pre">source</span> <span class="pre">venv/bin/activate</span></code>.  ‘venv’ is the name of the created environment from the second line in the above command block.</p>
 </div>
 <p>You can use these commands to view the guide in JupyterLab:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="o">~/</span><span class="n">fintech</span><span class="o">/</span><span class="n">guide</span>
@@ -776,7 +794,7 @@ set the open directory to the one used previously.</p>
 <a class="reference external" href="http://127.0.0.1:8888/lab?reset">http://127.0.0.1:8888/lab?reset</a></p>
 </div>
 <ol class="arabic" start="15">
-<li><p>Next, create a shell script that we can use to start the JupyterLab server from the home directory in WSL. Later, we will create a shortcut on your Desktop to start JupyterLab.</p>
+<li><p>Next, create a shell script to start the JupyterLab server from the home directory in WSL. Later, we will create a shortcut on your Desktop to start JupyterLab.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cat</span> <span class="o">&gt;</span> <span class="o">~/</span><span class="n">startJupyter</span><span class="o">.</span><span class="n">sh</span> <span class="o">&lt;&lt;</span> <span class="n">EOF</span>
 <span class="c1">#!/bin/bash</span>
 <span class="n">source</span> <span class="o">~/</span><span class="n">fintech</span><span class="o">/</span><span class="n">guide</span><span class="o">/</span><span class="n">venv</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">activate</span>
@@ -787,9 +805,10 @@ set the open directory to the one used previously.</p>
 </pre></div>
 </div>
 <p>Note: The initial five lines use a “<a class="reference external" href="https://tldp.org/LDP/abs/html/here-docs.html">here document</a>” to create a file in your home
-directory. The last line uses the linux commmand “<a class="reference external" href="https://tldp.org/LDP/GNU-Linux-Tools-Summary/html/x9543.htm">chmod</a>” to set
+directory. You should copy and past these five lines together.
+The last line uses the Linux command “<a class="reference external" href="https://tldp.org/LDP/GNU-Linux-Tools-Summary/html/x9543.htm">chmod</a>” to set
 execute permissions on the file.</p>
-<p>Now to view the guide within JupyterLab, start WSL. Then in the terminal, type <code class="docutils literal notranslate"><span class="pre">~/startJupyter.sh</span></code> and hit enter.</p>
+<p>To view the guide within JupyterLab, start WSL. Then, in the terminal, type <code class="docutils literal notranslate"><span class="pre">~/startJupyter.sh</span></code> and hit enter.</p>
 </li>
 </ol>
 <div class="admonition attention">
@@ -835,7 +854,7 @@ boxes, with the top right separated from the rest).</p></li>
 <img src="windows_media/image10.png" width=400 alt="" ></img>
 </p>
 <ol class="arabic" start="4">
-<li><p>Install these extensions: Python, Python Extension Pack, Jupyter, C/C++, and Remote Development.  Close VSCode once this is complete.</p></li>
+<li><p>Install the following extensions: Python, Python Extension Pack, Jupyter, C/C++, and Remote Development. Once this is complete, close VS Code.</p></li>
 <li><p>Close your Ubuntu/WSL terminal window and start a new one. In the
 terminal, run these commands:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="o">~/</span><span class="n">fintech</span><span class="o">/</span><span class="n">guide</span>
@@ -844,10 +863,10 @@ terminal, run these commands:</p>
 </div>
 <p>This last step can be repeated to start VSCode whenever you need. You can also start VSCode from Windows and you should be able to access the fintech/guide folder. By default, VSCode opens the last folder location. The folder should also be available in the “Recent” section on the Welcome screen.</p>
 </li>
-<li><p>You will also need to install the following extensions into the WSL
+<li><p>You must install the following extensions into the WSL
 environment. Click on the extensions icon. You should see a button
 under your “Local – Installed” extensions to install that extension
-in WSL. Make sure the following are installed in the WSL
+in WSL. Ensure the following are installed in the WSL
 environment: Python, Python Extension Pack, C/C++, and Jupyter.</p></li>
 </ol>
 <section id="starting-vs-code">
@@ -861,6 +880,21 @@ environment: Python, Python Extension Pack, C/C++, and Jupyter.</p></li>
 </pre></div>
 </div>
 <p>The primary concern when starting VSCode is to ensure both the guide’s notebooks (i.e., the code) and the virtual environment are available from directory in which you start VSCode.</p>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>For those installing the class environment on Windows and who receive the following error message when executing “code .”,
+<code><pre>
+Command ‘code’ not found, but can be installed with
+snap install code
+</pre></code></p>
+<p>One possibility is that you did not install the “Remote Development” Extension for VS Code.<br />
+In Windows, start VS Code, go to the Extensions tab along the left side, and then install
+“Remote Development”.  (Several other extensions need to be installed.)
+Then restart your Ubuntu terminal window (close and then start WSL/Ubuntu again).<br />
+Try executing <code>code .</code> again.</p>
+<p>The “snap install code” is not the correct solution and will not fix this issue.</p>
+<p>Once VS Code starts, install the extensions listed in Step 6 just above into WSL/Ubuntu environment in VS Code.</p>
+</div>
 </li>
 <li><p>The last commands opens VSCode in the fintech/guide folder. The window
 should look similar to -</p>
@@ -920,7 +954,7 @@ browser:</p></li>
 </p>
 <div class="admonition attention">
 <p class="admonition-title">Attention</p>
-<p>If the shortcut does not work, you should attempt to run the shortcut command manually in a Powershell window.</p>
+<p>If the shortcut does not work, you should try running the shortcut command manually in a Powershell window.</p>
 <ol class="arabic simple">
 <li><p>Right-click on the shortcut and select properties.</p></li>
 <li><p>Copy the text in the Target text box.</p></li>
@@ -931,8 +965,8 @@ searches are often helpful.</p></li>
 </ol>
 <p>For example, if you see a message similar to “/bin/ash: bash: not found” or
 “bash: line 1: cd: /home/username/fintech/guide: No such file or directory”,
-it’s possible that Ubuntu 24.04 is not your default WSL distribution and the system is attempting to run the
-command in another environment. To fix this, execute the follow command in a Powershell window to change
+it’s possible that Ubuntu 24.04 is not your default WSL distribution, and the system is attempting to run the
+command in another environment. To fix this, execute the following command in a Powershell window to change
 the default WSL distribution to Ubuntu 24.04: <code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">-s</span> <span class="pre">Ubuntu-24.04</span></code></p>
 </div>
 </section>

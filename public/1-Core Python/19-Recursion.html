@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>23. Recursion &#8212; Programming for Financial Technology</title>
+    <title>22. Recursion &#8212; Programming for Financial Technology</title>
   
   
   
@@ -60,11 +60,11 @@
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = '1-Core Python/20-Recursion';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '1-Core Python/19-Recursion';</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="24. Modules" href="21-Modules.html" />
-    <link rel="prev" title="22. Software and Errors" href="19-Errors.html" />
+    <link rel="next" title="23. Modules" href="20-Modules.html" />
+    <link rel="prev" title="21. File Operations" href="18-FileOperations.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
@@ -210,9 +210,9 @@
 <li class="toctree-l1"><a class="reference internal" href="16-Miscellaneous.html">19. Miscellaneous Topics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="17-Files.html">20. Files</a></li>
 <li class="toctree-l1"><a class="reference internal" href="18-FileOperations.html">21. File Operations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="19-Errors.html">22. Software and Errors</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">23. Recursion</a></li>
-<li class="toctree-l1"><a class="reference internal" href="21-Modules.html">24. Modules</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">22. Recursion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="20-Modules.html">23. Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="21-Errors.html">24. Software and Errors</a></li>
 <li class="toctree-l1"><a class="reference internal" href="22-Validation%2CExceptionsAndErrorHandling.html">25. Validation, Exceptions, and Error Handling</a></li>
 <li class="toctree-l1"><a class="reference internal" href="23-Testing.html">26. Testing</a></li>
 <li class="toctree-l1"><a class="reference internal" href="24-Debugging.html">27. Debugging</a></li>
@@ -303,9 +303,11 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Exercise Answers - Python Basics</span></p>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="answers/08-Strings-Answers.html">Strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/09-FormattingStrings-Answers.html">Formatting Strings</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/28-DateTime.html">Core Python / Date Time Exercise Answers</a></li>
 </ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Answers - Python Basics Review Questions</span></p>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Answers - C++ Review Questions</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/01-Introduction/answers/rq-01-answers.html">CPlusPlus / Introduction</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/02-VariablesAndTypes/answers/rq-02-answers.html">CPlusPlus / Variables And Types</a></li>
@@ -397,7 +399,7 @@
       
       
       
-      <li><a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks/-/issues/new?issue[title]=Issue%20on%20page%20%2F1-Core Python/20-Recursion.html&issue[description]=Your%20issue%20content%20here." target="_blank"
+      <li><a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks/-/issues/new?issue[title]=Issue%20on%20page%20%2F1-Core Python/19-Recursion.html&issue[description]=Your%20issue%20content%20here." target="_blank"
    class="btn btn-sm btn-source-issues-button dropdown-item"
    title="Open an issue"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -427,7 +429,7 @@
       
       
       
-      <li><a href="../_sources/1-Core Python/20-Recursion.ipynb" target="_blank"
+      <li><a href="../_sources/1-Core Python/19-Recursion.ipynb" target="_blank"
    class="btn btn-sm btn-download-source-button dropdown-item"
    title="Download source file"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -521,21 +523,21 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recursion-rules">23.1. Recursion Rules</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#defensive-programming">23.2. Defensive Programming</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-summing-a-list">23.3. Example: Summing a List</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#case-study-recursive-directory-listings">23.4. Case Study: Recursive Directory Listings</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recursion-notes">23.5. Recursion Notes</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#head-and-tail-recursion">23.5.1. Head and Tail Recursion</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#wrapper-functions">23.5.2. Wrapper Functions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recursion-rules">22.1. Recursion Rules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#defensive-programming">22.2. Defensive Programming</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-summing-a-list">22.3. Example: Summing a List</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#case-study-recursive-directory-listings">22.4. Case Study: Recursive Directory Listings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recursion-notes">22.5. Recursion Notes</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#head-and-tail-recursion">22.5.1. Head and Tail Recursion</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#wrapper-functions">22.5.2. Wrapper Functions</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verifying-correctness">23.6. Verifying Correctness</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-recursive-issues">23.7. Common Recursive Issues</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reentrancy">23.8. Reentrancy</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-llm-prompts">23.9. Suggested LLM Prompts</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">23.10. Review Questions</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">23.11. Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verifying-correctness">22.6. Verifying Correctness</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-recursive-issues">22.7. Common Recursive Issues</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reentrancy">22.8. Reentrancy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-llm-prompts">22.9. Suggested LLM Prompts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">22.10. Review Questions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">22.11. Exercises</a></li>
 </ul>
             </nav>
         </div>
@@ -549,7 +551,7 @@ document.write(`
                   
   <div class="pagebreak"></div>
 <section class="tex2jax_ignore mathjax_ignore" id="recursion">
-<h1><span class="section-number">23. </span>Recursion<a class="headerlink" href="#recursion" title="Link to this heading">#</a></h1>
+<h1><span class="section-number">22. </span>Recursion<a class="headerlink" href="#recursion" title="Link to this heading">#</a></h1>
 <p>Recursion is an algorithmic technique in which the solution defines itself in terms of the solution itself. A recursive solution continually solves smaller and smaller instances of itself until the solution reaches a base case.</p>
 <p>Suppose you are waiting in line -
 <img alt="" src="../_images/line.png" /></p>
@@ -629,7 +631,7 @@ document.write(`
 <p><a class="reference external" href="https://pythontutor.com/render.html#code=def%20factorial%28n%29%3A%0A%20%20%20%20%22%22%22Return%20the%20factorial%20of%20n.%22%22%22%0A%20%20%20%20if%20n%20%3D%3D%200%3A%0A%20%20%20%20%20%20%20%20return%201%0A%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20return%20n%20*%20factorial%28n-1%29%0A%0Aprint%28factorial%285%29%29&amp;amp;cumulative=false&amp;amp;curInstr=0&amp;amp;heapPrimitives=nevernest&amp;amp;mode=display&amp;amp;origin=opt-frontend.js&amp;amp;py=3&amp;amp;rawInputLstJSON=%5B%5D&amp;amp;textReferences=false">View execution on PythonTutor</a></p>
 <p>As you can see from the factorial example, the <code class="docutils literal notranslate"><span class="pre">def</span></code> statement header looks just like other functions.  We then have a conditional statement (<code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">n</span> <span class="pre">==</span> <span class="pre">0:</span></code>) to check for the base case - these are evaluated without any further recursive call.  Finally we have the recursive case (<code class="docutils literal notranslate"><span class="pre">return</span> <span class="pre">n</span> <span class="pre">*</span> <span class="pre">factorial(n-1)</span></code>) in which we solve for n in terms of a smaller version of the problem (<code class="docutils literal notranslate"><span class="pre">factorial(n-1)</span></code>).</p>
 <section id="recursion-rules">
-<h2><span class="section-number">23.1. </span>Recursion Rules<a class="headerlink" href="#recursion-rules" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">22.1. </span>Recursion Rules<a class="headerlink" href="#recursion-rules" title="Link to this heading">#</a></h2>
 <p>Recursive algorithms must follow three rules:</p>
 <ul class="simple">
 <li><p>a recursive algorithm must call itself (recursive case)</p></li>
@@ -3734,7 +3736,7 @@ hello
 <p><a class="reference external" href="https://pythontutor.com/render.html#code=def%20say_hello_decreasing%28count%29%3A%0A%20%20%20%20if%20%28count%20%3D%3D%200%29%3A%0A%20%20%20%20%20%20%20%20return%0A%20%20%20%20print%28%22hello%22%29%0A%20%20%20%20say_hello_decreasing%28count%20-%201%29%0A%20%20%20%20%0Asay_hello_decreasing%285%29&amp;amp;cumulative=false&amp;amp;curInstr=0&amp;amp;heapPrimitives=false&amp;amp;mode=display&amp;amp;origin=opt-frontend.js&amp;amp;py=3&amp;amp;rawInputLstJSON=%5B%5D&amp;amp;textReferences=false">View say hello decreasing on pythontutor.com</a></p>
 </section>
 <section id="defensive-programming">
-<h2><span class="section-number">23.2. </span>Defensive Programming<a class="headerlink" href="#defensive-programming" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">22.2. </span>Defensive Programming<a class="headerlink" href="#defensive-programming" title="Link to this heading">#</a></h2>
 <p>Defensive programming is the practice of writing code such that the code continues to function correctly even if used in a manner that was not originally intended or imagined. Defensive programming strives to reduce the number of potential problems by using slightly different logic that still meets the original intent.</p>
 <p>As mentioned, Python is a dynamically, strongly typed language. By dynamic, the types are determined at runtime. By strongly typed, the interpreter enforces which operations variables and expressions may participate based on type. In contrast, C, C++, and Java are statically typed. C is considered weakly typed as type checking is not strongly enforced - an assumption exists that programmers know what they are doing. C++ has much stronger type checking during the compilation process and is considered strongly typed. Java has both static checks during compilation as well as runtime checks. [Ada](<a class="reference external" href="https://en.wikipedia.org/wiki/Ada_(programming_language)">https://en.wikipedia.org/wiki/Ada_(programming_language)</a> is most likely the strongest-typed language.</p>
 <p>As one of the effects of being dynamically  typed, it is possible to use different types than  the programmer originally intended as long as the operations or methods called on that type are supported.</p>
@@ -6829,7 +6831,7 @@ hello
 <p>Which approach is better? As with just about any answer with consulting, it depends. The second function will always print at least one message. What is the desired behavior?</p>
 </section>
 <section id="example-summing-a-list">
-<h2><span class="section-number">23.3. </span>Example: Summing a List<a class="headerlink" href="#example-summing-a-list" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">22.3. </span>Example: Summing a List<a class="headerlink" href="#example-summing-a-list" title="Link to this heading">#</a></h2>
 <p>While recursion is not an optimal way to sum a list (a <code class="docutils literal notranslate"><span class="pre">for</span></code> loop is more appropriate, using the built-in function <code class="docutils literal notranslate"><span class="pre">sum</span></code> is the best approach), programmers can use recursion for this task.</p>
 <p>So to approach a recursive solution, revisit the Seven Steps and work through some sample cases by hand first.</p>
 <p>The sum of an empty list is 0. The sum of a list with just one element is that element itself. A negative length for a list is illogical.</p>
@@ -6897,7 +6899,7 @@ hello
 <p>Adding intermediary variables like this may help debugging. By separating and making explicit the different steps, it becomes easier to analyze. Using a debugger, programmers can step through each code line and follow the variables’ changes. The variable names provide additional context as well.</p>
 </section>
 <section id="case-study-recursive-directory-listings">
-<h2><span class="section-number">23.4. </span>Case Study: Recursive Directory Listings<a class="headerlink" href="#case-study-recursive-directory-listings" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">22.4. </span>Case Study: Recursive Directory Listings<a class="headerlink" href="#case-study-recursive-directory-listings" title="Link to this heading">#</a></h2>
 <p>In a previous notebook, we learned the basic operations to perform directory and file operations.</p>
 <p>One common task with filesystems is to list all of the files within a particularly directory, including any subdirectories, as well as any subdirectories those may have, then subdirectories within those subdirectories, and then …</p>
 <p>As you can read, traversing a directory and all of the children can become complex - a priori, we do not know the depth of the directory structure. Nor do we want to code for a specific structure depth; we are after generalized solutions.</p>
@@ -6926,44 +6928,24 @@ hello
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>02-ProblemSolvingByProgramming.ipynb
 09.b-FormattingStrings-fStrings.ipynb
-22-Validation,ExceptionsAndErrorHandling.ipynb
+26-Comprehensions.ipynb
 13-Iteration.ipynb
-26-ClassesAndObjects-Inheritance.ipynb
-25-ClassesAndObjects.ipynb
-28-DateTime.ipynb
+27-DateTime.ipynb
 answers
 other-Tuples-Answers.ipynb
 05-Control-Answers.ipynb
 19-Recursion-Answers.ipynb
-rq-26-answers.md
-rq-11-answers.md
 10-Lists-Answers.ipynb
-rq-05-answers.md
 blastText.txt
-rq-19-answers.md
-rq-08-answers.md
-rq-14-answers.md
-rq-23-answers.md
-rq-13-answers.md
-rq-24-answers.md
 other
 34-Comprehensions.ipynb
 36-RegularExpressions-Answers.ipynb
 15.2-FileOperations-Answers.ipynb
-rq-02-answers.md
 03-Answers
-rq-07-answers.md
 12-RandomNumbers-Answers.ipynb
-rq-21-answers.md
-rq-16-answers.md
 06-Functions-Answers.ipynb
-rq-04-answers.md
-rq-18-answers.md
-rq-09-answers.md
-rq-15-answers.md
 04-BasicInputAndOutput-Answers.ipynb
 09-FormattingStrings-Answers.ipynb
-rq-10-answers.md
 rq-01-answers.md
 12-Iteration-Answers.ipynb
 .ipynb_checkpoints
@@ -6978,14 +6960,9 @@ rq-01-answers.md
 10-Answers-checkpoint.ipynb
 06-Answers-checkpoint.ipynb
 16-Files-Answers.ipynb
-rq-06-answers.md
 14-Dictionaries-Answers.ipynb
-rq-20-answers.md
-rq-17-answers.md
 08-Strings-Answers.ipynb
-rq-12-answers.md
-rq-25-answers.md
-rq-03-answers.md
+25-ClassesAndObjects-Inheritance.ipynb
 images
 fencepost.png
 median_original.png
@@ -7033,32 +7010,33 @@ calculate_price_label.png
 runtime_cases.png
 wordcount.png
 relevantXKCD.png
-27-Comprehensions.ipynb
+19-Recursion.ipynb
+22-Testing.ipynb
 14-Dictionaries.ipynb
 09-FormattingStrings.ipynb
 resources
 therac25.pdf
 python_overloading.pdf
 17-Files.ipynb
-19-Errors.ipynb
-21-Modules.ipynb
 07-Functions.ipynb
 10-Lists.ipynb
+21-Validation,ExceptionsAndErrorHandling.ipynb
 03-Types,Values,Variables,Names.ipynb
 08.a-Strings-OtherFunctions.ipynb
 newDir
 newSubDir
 dickens.txt
 README.md
+24-ClassesAndObjects.ipynb
 04-Boolean,Numbers,Operations.ipynb
 12-RandomNumbers.ipynb
 06-Control.ipynb
-23-Testing.ipynb
 18-FileOperations.ipynb
+28-RegularExpressions.ipynb
+20-Modules.ipynb
 16-Miscellaneous.ipynb
 01-Introduction.ipynb
 11-Tuples.ipynb
-29-RegularExpressions.ipynb
 test.txt
 .ipynb_checkpoints
 19-Recursion-checkpoint.ipynb
@@ -7077,7 +7055,6 @@ test.txt
 22-Testing-checkpoint.ipynb
 09-FormattingStrings-checkpoint.ipynb
 16-Miscellaneous-checkpoint.ipynb
-19-Errors-checkpoint.ipynb
 07-Functions-checkpoint.ipynb
 06-Control-checkpoint.ipynb
 21-Validation,ExceptionsAndErrorHandling-checkpoint.ipynb
@@ -7096,8 +7073,8 @@ Untitled-checkpoint.ipynb
 17-Files-checkpoint.ipynb
 27-DateTime-checkpoint.ipynb
 13-Iteration-checkpoint.ipynb
+23-Debugging.ipynb
 15-Sets.ipynb
-20-Recursion.ipynb
 data
 djia_returns_1886_2022.csv
 state_populations.txt
@@ -7110,16 +7087,15 @@ AAPL.csv
 05-BasicInputAndOutput.ipynb
 09.a-FormattingStrings-OldStyle.ipynb
 08-Strings.ipynb
-24-Debugging.ipynb
 </pre></div>
 </div>
 </div>
 </div>
 </section>
 <section id="recursion-notes">
-<h2><span class="section-number">23.5. </span>Recursion Notes<a class="headerlink" href="#recursion-notes" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">22.5. </span>Recursion Notes<a class="headerlink" href="#recursion-notes" title="Link to this heading">#</a></h2>
 <section id="head-and-tail-recursion">
-<h3><span class="section-number">23.5.1. </span>Head and Tail Recursion<a class="headerlink" href="#head-and-tail-recursion" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">22.5.1. </span>Head and Tail Recursion<a class="headerlink" href="#head-and-tail-recursion" title="Link to this heading">#</a></h3>
 <p>Two types of recursive functions exist - <em>head recursion</em> and <em>tail recursion</em>.</p>
 <p>For <em>head recursion</em>, the recursive call comes first, then any other processing in the function. <code class="docutils literal notranslate"><span class="pre">say_hello_increasing()</span></code> is an example of head recursion.  Note that we had the base condition check executed first. If the recursive call had occurred first, then a stack overflow error would have happened as the condition for calling the function never changed.</p>
 <p>In <em>tail recursion</em>, the function’s processing comes first, followed by the recursive call.  <code class="docutils literal notranslate"><span class="pre">walk_directory()</span></code> is an example of tail recursion.
@@ -7128,7 +7104,7 @@ Tail recursion enables an optimization technique known as tail call optimization
 an argument as to why not to worry about the concept.  Worry about writing correct code that is understandable.</p>
 </section>
 <section id="wrapper-functions">
-<h3><span class="section-number">23.5.2. </span>Wrapper Functions<a class="headerlink" href="#wrapper-functions" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">22.5.2. </span>Wrapper Functions<a class="headerlink" href="#wrapper-functions" title="Link to this heading">#</a></h3>
 <p>Often, we may want to initiate a recursive algorithm but initially perform one or more of the following items as part of that process:</p>
 <ul class="simple">
 <li><p>validate parameters</p></li>
@@ -7206,7 +7182,7 @@ hello
 </section>
 </section>
 <section id="verifying-correctness">
-<h2><span class="section-number">23.6. </span>Verifying Correctness<a class="headerlink" href="#verifying-correctness" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">22.6. </span>Verifying Correctness<a class="headerlink" href="#verifying-correctness" title="Link to this heading">#</a></h2>
 <p>To verify a recursive algorithm is correct, we need to show that both a base case and a recursive case exist within the algorithm.</p>
 <p>We can also apply <a class="reference external" href="https://en.wikipedia.org/wiki/Mathematical_induction">mathematical induction</a> to prove a numerical recursive algorithm works correctly.</p>
 <p>In mathematical induction, we show:</p>
@@ -7230,7 +7206,7 @@ hello
 </ul>
 </section>
 <section id="common-recursive-issues">
-<h2><span class="section-number">23.7. </span>Common Recursive Issues<a class="headerlink" href="#common-recursive-issues" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">22.7. </span>Common Recursive Issues<a class="headerlink" href="#common-recursive-issues" title="Link to this heading">#</a></h2>
 <p>Several issues can arise when using recursion:</p>
 <ol class="arabic simple">
 <li><p>No update exists to the data prior to the recursive call.  In this situation, we have not reduced the problem into a smaller subprogram.  This leads to a <code class="docutils literal notranslate"><span class="pre">RecursionError</span></code> as the function will just be called from itself without any change.</p></li>
@@ -7239,7 +7215,7 @@ hello
 </ol>
 </section>
 <section id="reentrancy">
-<h2><span class="section-number">23.8. </span>Reentrancy<a class="headerlink" href="#reentrancy" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">22.8. </span>Reentrancy<a class="headerlink" href="#reentrancy" title="Link to this heading">#</a></h2>
 <p>The last issue brings up a concept within computing termed <a class="reference external" href="https://en.wikipedia.org/wiki/Reentrancy_(computing)">“reentrancy”</a>. Functions are considered reentrant if multiple invocations can be safely executed concurrently.  Such concurrency exists on multi-processor system or when a procedure is temporarily interrupted (paused) to allow another thread/process to execute the function as well. This situation frequently occurs within web applications.  Typically, a function exists that serves as a route (an endpoint) for a particular URL. As many clients can request that URL simultaneously, the code that handles the request must allow for reentrancy.  While the Wikipedia page provides several rules functions should follow to be reentrant, the follow conditions suffice:</p>
 <ul class="simple">
 <li><p>State needs to be maintained within parameters and local variables</p></li>
@@ -7252,7 +7228,7 @@ hello
 <small>Credit: <a class="reference external" href="https://thomaspark.co/2017/01/relevant-xkcd/">https://thomaspark.co/2017/01/relevant-xkcd/</a></small></p>
 </section>
 <section id="suggested-llm-prompts">
-<h2><span class="section-number">23.9. </span>Suggested LLM Prompts<a class="headerlink" href="#suggested-llm-prompts" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">22.9. </span>Suggested LLM Prompts<a class="headerlink" href="#suggested-llm-prompts" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>Explain the concept of recursion and its importance in programming. Describe the key components of a recursive function, such as the base case and the recursive case. Provide a simple example of a recursive function in Python, like calculating the factorial of a number.</p></li>
 <li><p>Compare and contrast recursion with iterative approaches. Discuss the advantages and disadvantages of each approach, and provide examples of problems that are better suited for recursion or iteration. Explain when recursion might be a more elegant or efficient solution.</p></li>
@@ -7265,7 +7241,7 @@ hello
 </ul>
 </section>
 <section id="review-questions">
-<h2><span class="section-number">23.10. </span>Review Questions<a class="headerlink" href="#review-questions" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">22.10. </span>Review Questions<a class="headerlink" href="#review-questions" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
 <li><p>What is recursion, and how does it differ from iteration?</p></li>
 <li><p>What are the two essential components of a recursive function?</p></li>
@@ -7281,10 +7257,10 @@ hello
 <p><a class="reference internal" href="answers/rq-20-answers.html"><span class="std std-doc">answers</span></a></p>
 </section>
 <section id="exercises">
-<h2><span class="section-number">23.11. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">22.11. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
 <ol class="arabic">
 <li><p>Write a recursive function to compute the nth <a class="reference external" href="https://en.wikipedia.org/wiki/Fibonacci_number">Fibonacci number</a>.  This function should have the signature <code class="docutils literal notranslate"><span class="pre">fibonacci(n)</span></code>  Computing Fiboannic numbers is the other standard example often used for recursion.  Again, we leave it as an exercise for the reader.</p></li>
-<li><p>Sum a list. However, an element may be a number, a list, or a string. Ignore <a class="reference external" href="http://strings.To">strings.To</a> test if a variable is a string, use <code class="docutils literal notranslate"><span class="pre">type(variable_name)</span> <span class="pre">is</span> <span class="pre">str</span></code>; to test if a variable is a list, use <code class="docutils literal notranslate"><span class="pre">type(variable_name)</span> <span class="pre">is</span> <span class="pre">list</span></code>.</p></li>
+<li><p>Sum a list. However, an element may be a number, a list, or a string. Ignore strings. To test if a variable is a string, use <code class="docutils literal notranslate"><span class="pre">type(variable_name)</span> <span class="pre">is</span> <span class="pre">str</span></code>; to test if a variable is a list, use <code class="docutils literal notranslate"><span class="pre">type(variable_name)</span> <span class="pre">is</span> <span class="pre">list</span></code>.</p></li>
 <li><p>Implement a modified version of the Linux command-line program tree as a recursive function. Below is the output. In this example, we called the function with the current directory as the argument. List the files and directories in alphabetical order. The number in parenthesis is the size of the file in bytes. At the bottom of the output, display the number of directories and files underneath the initial directory. Do not include the initial directory in the count. The final number is the total number of bytes allocated to the entire structure, including the initial directory. The starting point for the code should be the function  <code class="docutils literal notranslate"><span class="pre">tree(directory_name)</span></code>.  You can assume there will always be multiple files and directories. i.e., you do not have to special case the plurals for this problem. Show all files - including hidden files (those that start with a period).  Implementation note: to be able to reference a variable defined by an outer function within a nested function, use the <code class="docutils literal notranslate"><span class="pre">nonlocal</span></code> keyword.  This functions similarly to the <code class="docutils literal notranslate"><span class="pre">global</span></code> keyword used when discussing namespaces.</p>
 <pre>
 .
@@ -7301,10 +7277,25 @@ hello
 │   ├── ifElifStatement.png (45,045) 
 │   ├── ifElseStatement.png (47,334)
 <p>3 directories, 9 files
-2,345,333 bytes
-</pre></p>
+2,345,333 bytes</p>
+</pre>
+</li>
+<li><p>Write a function that takes two integers and returns their greatest common divisor (GCD).
+The GCD of two integers is the largest positive integer that divides both numbers without
+leaving a remainder. Assume both integers are non-negative.</p>
+<p>For example:</p>
+<ul class="simple">
+<li><p>The GCD of 24 and 18 is 6 because both numbers are divisible by 6, and 6 is the largest such number.</p></li>
+<li><p>The GCD of 10 and 15 is 5.</p></li>
+</ul>
+<p>You need to implement this using a recursive function that follows the <a class="reference external" href="https://en.wikipedia.org/wiki/Euclidean_algorithm">Euclidean Algorithm</a>:</p>
+<ul class="simple">
+<li><p>If b is zero, the GCD is a.</p></li>
+<li><p>Otherwise, the GCD of a and b is the same as the GCD of b and a % b.</p></li>
+</ul>
 </li>
 </ol>
+<p><a class="reference internal" href="answers/19-Recursion-Answers.html"><span class="std std-doc">answers</span></a></p>
 </section>
 </section>
 
@@ -7339,20 +7330,20 @@ hello
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="19-Errors.html"
+       href="18-FileOperations.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">22. </span>Software and Errors</p>
+        <p class="prev-next-title"><span class="section-number">21. </span>File Operations</p>
       </div>
     </a>
     <a class="right-next"
-       href="21-Modules.html"
+       href="20-Modules.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">24. </span>Modules</p>
+        <p class="prev-next-title"><span class="section-number">23. </span>Modules</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -7372,21 +7363,21 @@ hello
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recursion-rules">23.1. Recursion Rules</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#defensive-programming">23.2. Defensive Programming</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-summing-a-list">23.3. Example: Summing a List</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#case-study-recursive-directory-listings">23.4. Case Study: Recursive Directory Listings</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recursion-notes">23.5. Recursion Notes</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#head-and-tail-recursion">23.5.1. Head and Tail Recursion</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#wrapper-functions">23.5.2. Wrapper Functions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recursion-rules">22.1. Recursion Rules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#defensive-programming">22.2. Defensive Programming</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example-summing-a-list">22.3. Example: Summing a List</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#case-study-recursive-directory-listings">22.4. Case Study: Recursive Directory Listings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recursion-notes">22.5. Recursion Notes</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#head-and-tail-recursion">22.5.1. Head and Tail Recursion</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#wrapper-functions">22.5.2. Wrapper Functions</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verifying-correctness">23.6. Verifying Correctness</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-recursive-issues">23.7. Common Recursive Issues</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reentrancy">23.8. Reentrancy</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-llm-prompts">23.9. Suggested LLM Prompts</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">23.10. Review Questions</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">23.11. Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verifying-correctness">22.6. Verifying Correctness</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-recursive-issues">22.7. Common Recursive Issues</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reentrancy">22.8. Reentrancy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-llm-prompts">22.9. Suggested LLM Prompts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">22.10. Review Questions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">22.11. Exercises</a></li>
 </ul>
   </nav></div>
 
