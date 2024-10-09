@@ -35,7 +35,7 @@ int main() {
     displayArray(value_array, 4);
 
     std::cout << "values_array via displaySpan: ";
-    displaySpan(value_array); // notice how the complile automatically creates the span
+    displaySpan(value_array); // notice how the compile automatically creates the span
 
     std::cout << "value_stdarray via displaySpan: ";
     displaySpan(value_stdarray);
