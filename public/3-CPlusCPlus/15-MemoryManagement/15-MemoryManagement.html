@@ -593,7 +593,7 @@ document.write(`
 <p>In the following code, we create the simple Point class and then demonstrate creating two reference variables <code class="docutils literal notranslate"><span class="pre">c</span></code> and <code class="docutils literal notranslate"><span class="pre">d</span></code> to <code class="docutils literal notranslate"><span class="pre">p</span></code>. Unlike pointers, the references are automatically dereferenced (i.e., we do not to need to explicitly use the <code class="docutils literal notranslate"><span class="pre">*</span></code> dereferencing operator).</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">pointer_reference</span><span class="o">.</span><span class="n">cpp</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">pointer_reference</span><span class="o">.</span><span class="n">cpp</span>
 <span class="linenos"> 2</span><span class="o">//</span><span class="nb">compile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">pointer_reference</span> <span class="n">pointer_reference</span><span class="o">.</span><span class="n">cpp</span>
 <span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">pointer_reference</span>
 <span class="linenos"> 4</span><span class="c1">#include &lt;iostream&gt;</span>
@@ -634,7 +634,7 @@ document.write(`
 <p>The following example demonstrates uses reference variables for function parameters in the swap functions as well as in overriding the <code class="docutils literal notranslate"><span class="pre">+</span></code> operator when both operands are <code class="docutils literal notranslate"><span class="pre">Point</span></code> objects. Notice that we can use these reference parameters for both classes as well as the standard built-in data types.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">pointer_ref_func</span><span class="o">.</span><span class="n">cpp</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">pointer_ref_func</span><span class="o">.</span><span class="n">cpp</span>
 <span class="linenos"> 2</span><span class="o">//</span><span class="nb">compile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">pointer_ref_func</span> <span class="n">pointer_ref_func</span><span class="o">.</span><span class="n">cpp</span>
 <span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">pointer_ref_func</span>
 <span class="linenos"> 4</span><span class="c1">#include &lt;iostream&gt;</span>
@@ -693,9 +693,9 @@ document.write(`
 </div>
 </div>
 </div>
-<p>Reference variables as parameters provides two advantages: 1) passing large objects and 2) provide capability to mutate existing objects. We can add the <code class="docutils literal notranslate"><span class="pre">const</span></code> modify to avoid mutation of the passed object. The <code class="docutils literal notranslate"><span class="pre">+</span></code> method demonstrates this both in making the “other” point constant as well as the entire function.  The <code class="docutils literal notranslate"><span class="pre">const</span></code> at the end of the method header informs other programmers that we are not mutating the original object, but rather creating a new object as the result. Anywhere you see <code class="docutils literal notranslate"><span class="pre">const</span></code> at the end of a function, you should read that method as being designated as an accessor in which the object it belongs to will remain unchanged when the method is invoked/called.</p>
+<p>Reference variables as parameters provide two advantages: 1) passing large objects and 2) providing the capability to mutate existing objects. We can add the <code class="docutils literal notranslate"><span class="pre">const</span></code> modify to avoid mutation of the passed object. The <code class="docutils literal notranslate"><span class="pre">+</span></code> method demonstrates this both in making the “other” point constant as well as the entire function.  The <code class="docutils literal notranslate"><span class="pre">const</span></code> at the end of the method header informs other programmers that we are not mutating the original object, but rather creating a new object as the result. Anywhere you see <code class="docutils literal notranslate"><span class="pre">const</span></code> at the end of a function, you should read that method as being designated as an accessor in which the object it belongs to will remain unchanged when the method is invoked/called.</p>
 <p>In the <code class="docutils literal notranslate"><span class="pre">+=</span></code> method, we can’t make method <code class="docutils literal notranslate"><span class="pre">const</span></code> as the object itself needs to be mutated and returned.</p>
-<p>_Note: _In a later docable page, we will see how to use templates to avoid writing multiple versions of the same function (e.g., swap) that just differ by their type.</p>
+<p><em>Note:</em> In a later page, we will see how to use templates to avoid writing multiple versions of the same function (e.g., swap) that just differ by their type.</p>
 </section>
 <section id="pointer-variables">
 <h2><span class="section-number">15.3. </span>Pointer Variables<a class="headerlink" href="#pointer-variables" title="Link to this heading">#</a></h2>
@@ -704,9 +704,9 @@ document.write(`
 <section id="comparison-between-nullptr-null-and-0">
 <h2><span class="section-number">15.4. </span>Comparison between nullptr, NULL, and 0:<a class="headerlink" href="#comparison-between-nullptr-null-and-0" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">nullptr</span></code>:Type std::nullptr_t<code class="docutils literal notranslate"> <span class="pre">with</span> <span class="pre">implicit</span> <span class="pre">conversions</span> <span class="pre">to</span> <span class="pre">any</span> <span class="pre">pointer</span> <span class="pre">type.Cannot</span> <span class="pre">be</span> <span class="pre">converted</span> <span class="pre">to</span> <span class="pre">integral</span> <span class="pre">types,</span> <span class="pre">except</span> <span class="pre">for</span> <span class="pre">bool</span></code>.Type-safe and preferred for representing a null pointer in modern C++.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">NULL</span></code>:Macro that typically represents the integer zero.May cause issues in function overloading and template specialization due to being an integer type, not a pointer type.</p></li>
-<li><p>0 (Zero):Integer that can be implicitly converted to any pointer type, representing a null pointer.Like NULL, possible ambiguity in function overloading and template specialization.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nullptr</span></code>:Type <code class="docutils literal notranslate"><span class="pre">std::nullptr_t</span></code> with implicit conversions to any pointer type. Cannot be converted to integral types, except for bool. Type-safe and preferred for representing a null pointer in modern C++.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NULL</span></code>: Macro that typically represents the integer zero. May cause issues in function overloading and template specialization due to being an integer type, not a pointer type.</p></li>
+<li><p>0 (Zero): Integer that can be implicitly converted to any pointer type, representing a null pointer. Like NULL, possible ambiguity can arise in function overloading and template specialization.</p></li>
 </ul>
 </section>
 <section id="dynamic-memory-management">
@@ -732,7 +732,7 @@ document.write(`
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">type</span><span class="w"> </span><span class="o">*</span><span class="n">variableName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">type</span><span class="p">[</span><span class="n">numberOfElements</span><span class="p">];</span>
 </pre></div>
 </div>
-<p>Notice that it was not necessary the compute the memory size - the C++ takes care of this.</p>
+<p>Notice that it was unnecessary to compute the memory size - C++ takes care of this.</p>
 <p>When this allocation occurs, the default constructor for the object is utilized.</p>
 <p>To free the allocated memory, use</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">delete</span><span class="p">[]</span><span class="w"> </span><span class="n">variableName</span><span class="p">;</span>
@@ -741,7 +741,7 @@ document.write(`
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">point_dmm</span><span class="o">.</span><span class="n">cpp</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">point_dmm</span><span class="o">.</span><span class="n">cpp</span>
 <span class="linenos"> 2</span><span class="o">//</span><span class="nb">compile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">point_dmm</span> <span class="n">point_dmm</span><span class="o">.</span><span class="n">cpp</span>
 <span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">point_dmm</span>
 <span class="linenos"> 4</span><span class="c1">#include &lt;iostream&gt;</span>
@@ -781,7 +781,7 @@ document.write(`
 <p>Using matrices (two-dimensional arrays) is another common programming task.  Matrices often represent spreadsheet-like information.  They can also be used to represent positions on a game board such as chess or <a href="https://en.wikipedia.org/wiki/Battleship_(game)">Battleship</a>.   For creating a two-dimensional array, we need to create an array of of pointers to a pointer.  We first create the array of pointers for the rows, then for each row allocate another array to represent the columns within that row.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">matrix</span><span class="o">.</span><span class="n">cpp</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">matrix</span><span class="o">.</span><span class="n">cpp</span>
 <span class="linenos"> 2</span><span class="o">//</span><span class="nb">compile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">matrix</span> <span class="n">matrix</span><span class="o">.</span><span class="n">cpp</span>
 <span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">matrix</span>
 <span class="linenos"> 4</span><span class="c1">#include &lt;iostream&gt;</span>
@@ -844,7 +844,7 @@ document.write(`
 <p>Unlike C, C++ does not have a function to reallocate memory.  We’ll need to manually allocate new space, copy over the existing data, and then delete the previously allocated space.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">realloc</span><span class="o">.</span><span class="n">cpp</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">realloc</span><span class="o">.</span><span class="n">cpp</span>
 <span class="linenos"> 2</span><span class="o">//</span><span class="nb">compile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">realloc</span> <span class="n">realloc</span><span class="o">.</span><span class="n">cpp</span>
 <span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">realloc</span>
 <span class="linenos"> 4</span><span class="c1">#include &lt;iostream&gt;</span>
@@ -871,7 +871,7 @@ document.write(`
 <span class="linenos">25</span>
 <span class="linenos">26</span>    <span class="n">arr</span> <span class="o">=</span> <span class="n">realloc_int_array</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">);</span>  <span class="o">//</span> <span class="n">change</span> <span class="n">the</span> <span class="n">size</span> <span class="n">to</span> <span class="mf">10.</span>
 <span class="linenos">27</span>
-<span class="linenos">28</span>    <span class="o">//</span> <span class="n">DANGER</span><span class="err">!!!</span> <span class="n">Accessing</span> <span class="n">the</span> <span class="n">newly</span> <span class="n">allocate</span> <span class="n">memory</span> <span class="n">before</span> <span class="n">assignment</span> 
+<span class="linenos">28</span>    <span class="o">//</span> <span class="n">DANGER</span><span class="o">!</span>!!<span class="w"> </span>Accessing<span class="w"> </span>the<span class="w"> </span>newly<span class="w"> </span>allocate<span class="w"> </span>memory<span class="w"> </span>before<span class="w"> </span>assignment<span class="w"> </span>
 <span class="linenos">29</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="n">arr</span><span class="p">[</span><span class="mi">9</span><span class="p">]</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot; - do not do this!&quot;</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">endl</span><span class="p">;</span>
 <span class="linenos">30</span>    
 <span class="linenos">31</span>    <span class="n">delete</span><span class="p">[]</span> <span class="n">arr</span><span class="p">;</span>

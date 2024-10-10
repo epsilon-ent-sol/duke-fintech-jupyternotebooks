@@ -760,7 +760,8 @@ document.write(`
 <section id="common-mistakes">
 <h2><span class="section-number">13.6. </span>Common Mistakes<a class="headerlink" href="#common-mistakes" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p>Accessing a memory location that has been freed/deallocated</p></li>
+<li><p>Accessing a memory location that has been freed/deallocated. This also includes accessing memory allocated
+by a function once that function exists - commonly referred to a dangling pointer or dangling reference.  See the second example below.</p></li>
 <li><p>Trying to access a memory location when the pointer variable contains <code class="docutils literal notranslate"><span class="pre">nullptr</span></code>.</p></li>
 <li><p>In pointer arithmetic, accessing beyond the bounds of the allocated memory segment (e.g., going beyond the end of an array).</p></li>
 </ul>
@@ -780,6 +781,32 @@ document.write(`
 <span class="linenos">10</span>
 <span class="linenos">11</span>    <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
 <span class="linenos">12</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">dangling</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 2</span><span class="o">//</span><span class="nb">compile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">dangling</span> <span class="n">dangling</span><span class="o">.</span><span class="n">cpp</span>
+<span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">dangling</span>
+<span class="linenos"> 4</span><span class="o">//</span> <span class="n">Note</span><span class="p">:</span> <span class="n">Program</span> <span class="n">compiles</span> <span class="k">with</span> <span class="n">a</span> <span class="n">warning</span> <span class="n">message</span><span class="p">:</span> 
+<span class="linenos"> 5</span><span class="o">//</span>       <span class="n">warning</span><span class="p">:</span> <span class="n">reference</span> <span class="n">to</span> <span class="n">stack</span> <span class="n">memory</span> <span class="n">associated</span> <span class="k">with</span> <span class="n">local</span> <span class="n">variable</span> <span class="s1">&#39;temp&#39;</span> <span class="n">returned</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="c1">#include &lt;iostream&gt;</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="nb">int</span><span class="o">&amp;</span> <span class="n">badReference</span><span class="p">()</span> <span class="p">{</span>
+<span class="linenos">10</span>    <span class="nb">int</span> <span class="n">temp</span> <span class="o">=</span> <span class="mi">10</span><span class="p">;</span>
+<span class="linenos">11</span>    <span class="k">return</span> <span class="n">temp</span><span class="p">;</span> <span class="o">//</span> <span class="n">temp</span> <span class="ow">is</span> <span class="n">destroyed</span> <span class="n">when</span> <span class="n">the</span> <span class="n">function</span> <span class="n">exits</span>
+<span class="linenos">12</span><span class="p">}</span>
+<span class="linenos">13</span>
+<span class="linenos">14</span><span class="nb">int</span> <span class="n">main</span><span class="p">()</span> <span class="p">{</span>
+<span class="linenos">15</span>    <span class="nb">int</span> <span class="o">&amp;</span><span class="n">a</span> <span class="o">=</span> <span class="n">badReference</span><span class="p">();</span>
+<span class="linenos">16</span> 
+<span class="linenos">17</span>    <span class="n">std</span><span class="p">::</span><span class="n">cout</span> <span class="o">&lt;&lt;</span> <span class="s2">&quot;ref = &quot;</span> <span class="o">&lt;&lt;</span> <span class="n">a</span> <span class="o">&lt;&lt;</span> <span class="n">std</span><span class="p">::</span><span class="n">endl</span><span class="p">;</span>  <span class="o">//</span> <span class="n">behavior</span> <span class="ow">is</span> <span class="n">undefined</span>
+<span class="linenos">18</span>    
+<span class="linenos">19</span>    <span class="k">return</span> <span class="mi">0</span><span class="p">;</span>
+<span class="linenos">20</span><span class="p">}</span>
 </pre></div>
 </div>
 </div>
