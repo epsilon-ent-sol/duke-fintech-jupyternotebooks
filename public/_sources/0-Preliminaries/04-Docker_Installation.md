@@ -51,11 +51,11 @@ To create the initial Docker container, open a terminal window (MacOS) or WSL (W
 
 At the command prompt:
 1. Pull (copy to your computer) the Duke Fintech 510 image
-   ```
+   ```bash
    docker pull dukefintech/510:latest
    ```
 2. Start the image for the first time 
-   ```
+   ```bash
    docker run -it -p 8888:8888 --name fintech dukefintech/510
    ```
 
@@ -88,6 +88,14 @@ Within Docker Desktop, under Containers, click on the associated "Stop" button f
 ## Jupyter Labs / Notebooks
 Once the image is running, open a web browser and access [http://localhost:8888/lab](http://localhost:8888/lab).
 
+You can also update the notebooks with the latest content by opening a terminal window in Jupyter Lab.  Then execute:
+```bash
+cd /repo/guide
+git reset --hard
+git pull
+```
+
+
 ## VSCode
 With the `fintech` container running:
 1. Start VS Code
@@ -106,7 +114,7 @@ With the `fintech` container running:
 6. Select the File Explorer tab along the left-hand side.  Click "Open Folder".  Select "/repo/" in the dialog.
 7. If you need to clone additional materials into the container, run the appropriate command within the VSCode terminal.
    For example, to clone the Duke FinTech 510 course assignments execute:
-   ```
+   ```bash
    cd /repo
    git clone https://gitlab.oit.duke.edu/fintech-510/fintech510-studentrepository.git
    ```
@@ -114,8 +122,9 @@ With the `fintech` container running:
 8. To update the guide (i.e., these notebooks within the docker environment):
    1. Open the terminal window within VSCode
    2. Execute
-      ```
+      ```bash
+      cd /repo/guide
       git reset --hard
       git pull
       ```
-      The first command removes any changes that you have made to the notebooks while the seconds downloads any changes.
+      The first command removes any changes made to the notebooks while the second downloads any changes.

@@ -595,12 +595,12 @@ is integrated with the distribution you are using.</p></li>
 <p>At the command prompt:</p>
 <ol class="arabic">
 <li><p>Pull (copy to your computer) the Duke Fintech 510 image</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">docker</span> <span class="n">pull</span> <span class="n">dukefintech</span><span class="o">/</span><span class="mi">510</span><span class="p">:</span><span class="n">latest</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>pull<span class="w"> </span>dukefintech/510:latest
 </pre></div>
 </div>
 </li>
 <li><p>Start the image for the first time</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">docker</span> <span class="n">run</span> <span class="o">-</span><span class="n">it</span> <span class="o">-</span><span class="n">p</span> <span class="mi">8888</span><span class="p">:</span><span class="mi">8888</span> <span class="o">--</span><span class="n">name</span> <span class="n">fintech</span> <span class="n">dukefintech</span><span class="o">/</span><span class="mi">510</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>-p<span class="w"> </span><span class="m">8888</span>:8888<span class="w"> </span>--name<span class="w"> </span>fintech<span class="w"> </span>dukefintech/510
 </pre></div>
 </div>
 <p>Within Docker Desktop, you can create the container by selecting images.  Then
@@ -632,6 +632,12 @@ and “8888” as the image port:</p>
 <section id="jupyter-labs-notebooks">
 <h2>Jupyter Labs / Notebooks<a class="headerlink" href="#jupyter-labs-notebooks" title="Link to this heading">#</a></h2>
 <p>Once the image is running, open a web browser and access <a class="reference external" href="http://localhost:8888/lab">http://localhost:8888/lab</a>.</p>
+<p>You can also update the notebooks with the latest content by opening a terminal window in Jupyter Lab.  Then execute:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/repo/guide
+git<span class="w"> </span>reset<span class="w"> </span>--hard
+git<span class="w"> </span>pull
+</pre></div>
+</div>
 </section>
 <section id="vscode">
 <h2>VSCode<a class="headerlink" href="#vscode" title="Link to this heading">#</a></h2>
@@ -655,8 +661,8 @@ the container:</p>
 <li><p>Select the File Explorer tab along the left-hand side.  Click “Open Folder”.  Select “/repo/” in the dialog.</p></li>
 <li><p>If you need to clone additional materials into the container, run the appropriate command within the VSCode terminal.
 For example, to clone the Duke FinTech 510 course assignments execute:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="o">/</span><span class="n">repo</span>
-<span class="n">git</span> <span class="n">clone</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">gitlab</span><span class="o">.</span><span class="n">oit</span><span class="o">.</span><span class="n">duke</span><span class="o">.</span><span class="n">edu</span><span class="o">/</span><span class="n">fintech</span><span class="o">-</span><span class="mi">510</span><span class="o">/</span><span class="n">fintech510</span><span class="o">-</span><span class="n">studentrepository</span><span class="o">.</span><span class="n">git</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/repo
+git<span class="w"> </span>clone<span class="w"> </span>https://gitlab.oit.duke.edu/fintech-510/fintech510-studentrepository.git
 </pre></div>
 </div>
 </li>
@@ -664,11 +670,12 @@ For example, to clone the Duke FinTech 510 course assignments execute:</p>
 <ol class="arabic">
 <li><p>Open the terminal window within VSCode</p></li>
 <li><p>Execute</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">git</span> <span class="n">reset</span> <span class="o">--</span><span class="n">hard</span>
-<span class="n">git</span> <span class="n">pull</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/repo/guide
+git<span class="w"> </span>reset<span class="w"> </span>--hard
+git<span class="w"> </span>pull
 </pre></div>
 </div>
-<p>The first command removes any changes that you have made to the notebooks while the seconds downloads any changes.</p>
+<p>The first command removes any changes made to the notebooks while the second downloads any changes.</p>
 </li>
 </ol>
 </li>
