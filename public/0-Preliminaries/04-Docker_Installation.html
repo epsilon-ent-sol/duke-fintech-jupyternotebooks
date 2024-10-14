@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Generative AI and Large Language Models &#8212; Programming for Financial Technology</title>
+    <title>Docker Installation &#8212; Programming for Financial Technology</title>
   
   
   
@@ -58,11 +58,11 @@
     <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script>DOCUMENTATION_OPTIONS.pagename = '0-Preliminaries/05-LLMs';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '0-Preliminaries/04-Docker_Installation';</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="1. Introduction" href="../1-Core%20Python/01-Introduction.html" />
-    <link rel="prev" title="Jupyter Lab Notes" href="04-JupyterNotebooks.html" />
+    <link rel="next" title="Jupyter Lab Notes" href="05-JupyterNotebooks.html" />
+    <link rel="prev" title="Windows 10/11 Installation" href="03-Windows_Installation.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
@@ -182,8 +182,9 @@
 <li class="toctree-l1"><a class="reference internal" href="01-Environment.html">Establishing Your Environment</a></li>
 <li class="toctree-l1"><a class="reference internal" href="02-MacOS_Installation.html">MacOS Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="03-Windows_Installation.html">Windows 10/11 Installation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="04-JupyterNotebooks.html">Jupyter Lab Notes</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">Generative AI and Large Language Models</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Docker Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05-JupyterNotebooks.html">Jupyter Lab Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-LLMs.html">Generative AI and Large Language Models</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Python Basics</span></p>
 <ul class="nav bd-sidenav">
@@ -397,7 +398,7 @@
       
       
       
-      <li><a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks/-/issues/new?issue[title]=Issue%20on%20page%20%2F0-Preliminaries/05-LLMs.html&issue[description]=Your%20issue%20content%20here." target="_blank"
+      <li><a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks/-/issues/new?issue[title]=Issue%20on%20page%20%2F0-Preliminaries/04-Docker_Installation.html&issue[description]=Your%20issue%20content%20here." target="_blank"
    class="btn btn-sm btn-source-issues-button dropdown-item"
    title="Open an issue"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -427,7 +428,7 @@
       
       
       
-      <li><a href="../_sources/0-Preliminaries/05-LLMs.md" target="_blank"
+      <li><a href="../_sources/0-Preliminaries/04-Docker_Installation.md" target="_blank"
    class="btn btn-sm btn-download-source-button dropdown-item"
    title="Download source file"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -511,7 +512,7 @@ document.write(`
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Generative AI and Large Language Models</h1>
+    <h1>Docker Installation</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -521,9 +522,19 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#general-pitfalls-of-large-language-models">General Pitfalls of Large Language Models</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#general-advice-for-llms">General Advice for LLMs</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sample-llm-prompts-to-help-you-learn-to-code">Sample LLM Prompts to Help You Learn to Code</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prerequisites">Prerequisites</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#macos">MacOS</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#windows">Windows</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#docker">Docker</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-the-docker-container">Creating the Docker Container</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stopping">Stopping</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#starting">Starting</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#jupyter-labs-notebooks">Jupyter Labs / Notebooks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vscode">VSCode</a></li>
 </ul>
             </nav>
         </div>
@@ -535,42 +546,133 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="generative-ai-and-large-language-models">
-<h1>Generative AI and Large Language Models<a class="headerlink" href="#generative-ai-and-large-language-models" title="Link to this heading">#</a></h1>
-<p>Generative AI technologies have become some of the most powerful capabilities for information technology. Probably, the most common application now is text generation with the ability to produce human-like text based on a given prompt and some context. People use this for writing assistance and content generation.  Generative AI can also create images, videos, and music.  Generative AI is also remarkably adept at programming tasks, especially when the task is well-defined and broken down into appropriate sizes.  As such, it can be tempting to copy the assignment text into a tool such as <a class="reference external" href="https://chat.openai.com/">ChatGPT</a> and then submit the response to the autograder, hoping that it will pass the test cases without any further work.  We refer to this homework approach as “submit and pray”.  However, does someone learn anything? Programming, as with most other activities, takes practice to become proficient. We’ve designed these notebooks and course assignments to help guide students and provide the appropriate practice. We don’t expect these notebooks to be the only source of information that you will use. Many other high-quality books, websites(<a class="reference external" href="https://stackoverflow.com/">Stack Overflow</a>, <a class="reference external" href="https://www.geeksforgeeks.org/">Geeks for Geeks</a>, <a class="reference external" href="https://leetcode.com/">LeetCode</a>, <a class="reference external" href="https://realpython.com/">Real Python</a>, …), videos, and other resources will be helpful.  We also expect you to work with your fellow students, teaching assistants, and instructors.  Finally, we do not expect you to avoid Generative AI tools, but rather to use these tools to help assist you in your journey to learn how to program.</p>
-<p>Ultimately, learning takes place when we apply knowledge in the context of a specific problem. We need to understand why something works as well as to understand when something does not work. Use Generative AI to increase your knowledge, not as a shortcut to completing homework.</p>
-<p>At the end of each notebook, we include several prompts that may be helpful as samples and a starting point for you to develop your own prompts. In the Software Engineering course, we will discuss many ways to utilize these tools throughout the software development process.</p>
-<section id="general-pitfalls-of-large-language-models">
-<h2>General Pitfalls of Large Language Models<a class="headerlink" href="#general-pitfalls-of-large-language-models" title="Link to this heading">#</a></h2>
-<p>While large language models (LLMs) can generate content that appears correct with a seemingly confident tone, you need to analyze the responses to verify that they are correct.  You may also wish to utilize a service such as <a class="reference external" href="https://www.perplexity.ai/">Perplexity</a> that provides sources from which the responses were derived.</p>
-<p>As LLMs generate content based on their training data, existing biases within those datasets may appear in the results.
-<a class="reference external" href="https://www.google.com/search?q=bias+in+word+embeddings">Search “bias in word embeddings”</a> as a starting point to see how such biases can arise.</p>
-<p>Additionally, LLMs often struggle with common problems such as mathematics and logic.  Here, you need to make sure you are using the appropriate tool, such as <a class="reference external" href="https://www.wolframalpha.com/">Wolfram Alpha</a>, for computational logic.</p>
+  <section class="tex2jax_ignore mathjax_ignore" id="docker-installation">
+<h1>Docker Installation<a class="headerlink" href="#docker-installation" title="Link to this heading">#</a></h1>
+<p>If neither of the previous installations work, you can also use the notebooks (and have the associated
+development) through using Docker.</p>
+<p>Docker is an open-source platform designed to automate applications’ deployment, scaling, and management
+of lightweight, portable containers. Containers bundle an application with all
+its dependencies, libraries, and configuration files, enabling consistent and efficient deployment
+across different environments, from development to production. Docker’s containerization approach
+helps eliminate “it works on my machine” issues by creating isolated, reproducible
+environments that run independently of the underlying operating system.</p>
+<p><a class="reference external" href="https://www.docker.com/101-tutorial/">Docker 101 Tutorial</a></p>
+<p>Ideally, your laptop should have 16 GB of RAM. However, the bare minimum required is 4 GB.</p>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">#</a></h2>
+<p>Based on your platform, perform the necessary commands to install the prerequisites.</p>
+<section id="macos">
+<h3>MacOS<a class="headerlink" href="#macos" title="Link to this heading">#</a></h3>
+<p>Install <a class="reference external" href="https://code.visualstudio.com/docs/setup/mac">VSCode</a>.</p>
 </section>
-<section id="general-advice-for-llms">
-<h2>General Advice for LLMs<a class="headerlink" href="#general-advice-for-llms" title="Link to this heading">#</a></h2>
-<p><a class="reference external" href="https://en.wikipedia.org/wiki/Prompt_engineering">Prompt engineering</a> is the process of crafting effective prompts or instructions for large language models to produce desired outputs. It involves careful framing of queries, providing relevant context, and iteratively refining prompts based on the model’s responses. An excellent prompt engineering guide is available at <a class="reference external" href="https://www.promptingguide.ai/">https://www.promptingguide.ai/</a>.</p>
-<p>In terms of immediate advice, providing relevant context is essential to using LLMs correctly.  Context can -</p>
-<ul class="simple">
-<li><p><strong>improve accuracy</strong>:  Providing the appropriate context to an LLM can significantly improve the accuracy of its outputs. On the flip side, if an LLM is given an entire document when only a specific section is relevant to the user’s query, it can become confused and provide less accurate responses</p></li>
-<li><p><strong>prevent hallucination</strong>: Providing the right context can help mitigate this issue, as the LLM will have a better understanding of the task at hand and the information it should be drawing from.</p></li>
-<li><p><strong>provide in-context learning</strong>: LLMs have the remarkable ability to learn new concepts and skills within the context of a given prompt, without requiring changes to the model’s underlying weights. This “in-context learning” allows LLMs to adapt to specific use cases and tasks, but it relies heavily on the quality and relevance of the provided context. For one such technique, explore <a class="reference external" href="https://www.google.com/search?q=retrieval+augmented+generation">retrieval augmented generation</a>.</p></li>
-</ul>
-<p>Specify precise instructions for what you ask the LLM to produce.  This includes an overall instruction such as write, summarize, extract, etc.  These instructions should also include specific numbers if you are asking for a list of items.  You can specify tags or specify formats (e.g., <a class="reference external" href="https://en.wikipedia.org/wiki/JSON">JSON</a>) for the output. You can also ask the LLM to justify its answer. Tell the LLM what to do, not what not to do - this can lead to confusion.</p>
+<section id="windows">
+<h3>Windows<a class="headerlink" href="#windows" title="Link to this heading">#</a></h3>
+<p>You’ll first need to install Windows Subsystem for Linux. Follow the instructions to step 8 on the
+<a class="reference internal" href="03-Windows_Installation.html"><span class="std std-doc">Windows Installation</span></a> page.</p>
+<p>Install <a class="reference external" href="https://code.visualstudio.com/docs/setup/windows">VSCode</a>.</p>
+<div class="admonition-docker-not-accessible admonition">
+<p class="admonition-title">Docker Not Accessible</p>
+<p>If you receive the message “Command ‘docker’ could not be found in this WSL 2 distro” when executing
+the steps in the Docker section, you will need to take the following steps.</p>
+<ol class="arabic">
+<li><p>Make sure that you are using WSL version 2 for your distribution.
+In Powershell, execute <code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">-l</span> <span class="pre">-v</span></code></p>
+<p>If it’s not at version 2, execute <code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">--set-version</span> <span class="pre">DistributionName</span> <span class="pre">2</span></code></p>
+</li>
+<li><p>Within Docker Desktop, select Settings, then Resources, and then WSL Integration.  Ensure Docker
+is integrated with the distribution you are using.</p></li>
+</ol>
+</div>
 </section>
-<section id="sample-llm-prompts-to-help-you-learn-to-code">
-<h2>Sample LLM Prompts to Help You Learn to Code<a class="headerlink" href="#sample-llm-prompts-to-help-you-learn-to-code" title="Link to this heading">#</a></h2>
-<p>The following are some possibilities on how you can start to use an LLM to learn how to program:</p>
+</section>
+<section id="docker">
+<h2>Docker<a class="headerlink" href="#docker" title="Link to this heading">#</a></h2>
+<p>Following the appropriate install instructions for <a class="reference external" href="https://docs.docker.com/desktop/">Docker Desktop</a>.</p>
+<p>It is not necessary to sign in to the Docker Desktop.</p>
+<section id="creating-the-docker-container">
+<h3>Creating the Docker Container<a class="headerlink" href="#creating-the-docker-container" title="Link to this heading">#</a></h3>
+<p>To create the initial Docker container, open a terminal window (MacOS) or WSL (Windows).</p>
+<p>At the command prompt:</p>
+<ol class="arabic">
+<li><p>Pull (copy to your computer) the Duke Fintech 510 image</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">docker</span> <span class="n">pull</span> <span class="n">dukefintech</span><span class="o">/</span><span class="mi">510</span><span class="p">:</span><span class="n">latest</span>
+</pre></div>
+</div>
+</li>
+<li><p>Start the image for the first time</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">docker</span> <span class="n">run</span> <span class="o">-</span><span class="n">it</span> <span class="o">-</span><span class="n">p</span> <span class="mi">8888</span><span class="p">:</span><span class="mi">8888</span> <span class="o">--</span><span class="n">name</span> <span class="n">fintech</span> <span class="n">dukefintech</span><span class="o">/</span><span class="mi">510</span>
+</pre></div>
+</div>
+<p>Within Docker Desktop, you can create the container by selecting images.  Then
+click on the “play” icon in the dukefintech/510 row.</p>
+<p>In the dialog that appears, expand the Option settings.  Use “fintech” as the image name
+and “8888” as the image port:</p>
+<p><img alt="" src="../_images/docker_run.png" /></p>
+<p>Then click “Run”.</p>
+</li>
+</ol>
+</section>
+<section id="stopping">
+<h3>Stopping<a class="headerlink" href="#stopping" title="Link to this heading">#</a></h3>
+<p>From the command line,</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">docker</span> <span class="n">stop</span> <span class="n">fintech</span>
+</pre></div>
+</div>
+<p>Within Docker Desktop, under Containers, click on the associated “Stop” button for the “fintech” container.</p>
+</section>
+<section id="starting">
+<h3>Starting<a class="headerlink" href="#starting" title="Link to this heading">#</a></h3>
+<p>Once the container has been created, you can restart the container at the command line using</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">docker</span> <span class="n">start</span> <span class="n">fintech</span>
+</pre></div>
+</div>
+<p>Within Docker Desktop, under Containers, click on the associated “Stop” button for the “fintech” container.</p>
+</section>
+</section>
+<section id="jupyter-labs-notebooks">
+<h2>Jupyter Labs / Notebooks<a class="headerlink" href="#jupyter-labs-notebooks" title="Link to this heading">#</a></h2>
+<p>Once the image is running, open a web browser and access <a class="reference external" href="http://localhost:8888/lab">http://localhost:8888/lab</a>.</p>
+</section>
+<section id="vscode">
+<h2>VSCode<a class="headerlink" href="#vscode" title="Link to this heading">#</a></h2>
+<p>With the <code class="docutils literal notranslate"><span class="pre">fintech</span></code> container running:</p>
+<ol class="arabic">
+<li><p>Start VS Code</p></li>
+<li><p>Ensure the Remote Development Extension Pack is installed. Click on the Extensions tab along the left-hand side.
+Then search for “Remote Development”.  Install if necessary.</p></li>
+<li><p>On MacOS, press <span class="keys"><kbd class="key-shift">Command(⌘)</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-p">p</kbd></span>.
+For Windows, press <span class="keys"><kbd class="key-shift">Ctrl</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-p">p</kbd></span>.  This opens the Command Palette.  Start typing “Dev Containers”.</p></li>
+<li><p>Select “Dev Containers: Attach to running containers and then select the “fintech’ container.</p></li>
+<li><p>In the new VSCode window that appears, click on the Extensions tab.  Now, install the following extensions into
+the container:</p>
 <ul class="simple">
-<li><p>Provide 5 pieces of advice to give to a novice on how to learn to program</p></li>
-<li><p>I’m trying to write a program to read stock data from a CSV file and compute the daily average returns, but I’m not sure how to get started. Please give me some hints and advice without telling me the solution.</p></li>
-<li><p>Explain the following code block: <em>add code</em></p></li>
-<li><p>You can also build upon the explanation approach to ask the LLM to use an analogy for a given circumstance:
-Explain the following code block to me using an analogy as if I were a high school student: <em>add code</em></p></li>
-<li><p>Provide five use cases in the financial domain for using Python lists.</p></li>
-<li><p>Why does the following code block not work when trying to do <em>x</em>? <em>add code</em></p></li>
-<li><p>While we have provided answers to the review questions, you can also put these questions into an LLM.</p></li>
+<li><p>Python (from Microsoft)</p></li>
+<li><p>Python Extension Pack (from Don Jayamanne)</p></li>
+<li><p>C/C++ (from Microsoft)</p></li>
+<li><p>C/C++ Extension (from Microsft)</p></li>
 </ul>
+</li>
+<li><p>Select the File Explorer tab along the left-hand side.  Click “Open Folder”.  Select “/repo/” in the dialog.</p></li>
+<li><p>If you need to clone additional materials into the container, run the appropriate command within the VSCode terminal.
+For example, to clone the Duke FinTech 510 course assignments execute:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="o">/</span><span class="n">repo</span>
+<span class="n">git</span> <span class="n">clone</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">gitlab</span><span class="o">.</span><span class="n">oit</span><span class="o">.</span><span class="n">duke</span><span class="o">.</span><span class="n">edu</span><span class="o">/</span><span class="n">fintech</span><span class="o">-</span><span class="mi">510</span><span class="o">/</span><span class="n">fintech510</span><span class="o">-</span><span class="n">studentrepository</span><span class="o">.</span><span class="n">git</span>
+</pre></div>
+</div>
+</li>
+<li><p>To update the guide (i.e., these notebooks within the docker environment):</p>
+<ol class="arabic">
+<li><p>Open the terminal window within VSCode</p></li>
+<li><p>Execute</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">git</span> <span class="n">reset</span> <span class="o">--</span><span class="n">hard</span>
+<span class="n">git</span> <span class="n">pull</span>
+</pre></div>
+</div>
+<p>The first command removes any changes that you have made to the notebooks while the seconds downloads any changes.</p>
+</li>
+</ol>
+</li>
+</ol>
 </section>
 </section>
 
@@ -605,20 +707,20 @@ Explain the following code block to me using an analogy as if I were a high scho
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="04-JupyterNotebooks.html"
+       href="03-Windows_Installation.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Jupyter Lab Notes</p>
+        <p class="prev-next-title">Windows 10/11 Installation</p>
       </div>
     </a>
     <a class="right-next"
-       href="../1-Core%20Python/01-Introduction.html"
+       href="05-JupyterNotebooks.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">1. </span>Introduction</p>
+        <p class="prev-next-title">Jupyter Lab Notes</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -638,9 +740,19 @@ Explain the following code block to me using an analogy as if I were a high scho
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#general-pitfalls-of-large-language-models">General Pitfalls of Large Language Models</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#general-advice-for-llms">General Advice for LLMs</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sample-llm-prompts-to-help-you-learn-to-code">Sample LLM Prompts to Help You Learn to Code</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prerequisites">Prerequisites</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#macos">MacOS</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#windows">Windows</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#docker">Docker</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-the-docker-container">Creating the Docker Container</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stopping">Stopping</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#starting">Starting</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#jupyter-labs-notebooks">Jupyter Labs / Notebooks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vscode">VSCode</a></li>
 </ul>
   </nav></div>
 

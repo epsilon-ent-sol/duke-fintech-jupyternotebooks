@@ -10,7 +10,7 @@ int main(int argc, char *argv[]) {
     string item;
     vector<string> items;    // creates an empty vector;
 
-    cout << "Enter a series of strings to add to the vector, ctrl-d to stop: ";
+    cout << "Enterlots of strings to add to the vector, ctrl-d to stop: ";
     while (cin >> item) {
         items.push_back(item);
     }
