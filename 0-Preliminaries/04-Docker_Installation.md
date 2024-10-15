@@ -1,7 +1,7 @@
 # Docker Installation
 
-If neither of the previous installations work, you can also use the notebooks (and have the associated
-development) through using Docker. 
+If neither of the previous installations work, you can also use the notebooks 
+(and have the associated development environment) through using Docker. 
 
 Docker is an open-source platform designed to automate applications' deployment, scaling, and management 
 of lightweight, portable containers. Containers bundle an application with all 
@@ -29,25 +29,25 @@ Install [VSCode](https://code.visualstudio.com/docs/setup/windows).
 
 ```{admonition} Docker Not Accessible
 If you receive the message "Command 'docker' could not be found in this WSL 2 distro" when executing
-the steps in the Docker section, you will need to take the following steps.
+the steps in the Docker section, take the following steps.
 
-1. Make sure that you are using WSL version 2 for your distribution. 
+1. Make sure you are using WSL version 2 for your distribution. 
    In Powershell, execute `wsl -l -v`
 
    If it's not at version 2, execute `wsl --set-version DistributionName 2`
 
 2. Within Docker Desktop, select Settings, then Resources, and then WSL Integration.  Ensure Docker
-   is integrated with the distribution you are using.
+   is integrated with your distribution.
 ```
 
 
 ## Docker
-Following the appropriate install instructions for [Docker Desktop](https://docs.docker.com/desktop/).
+Follow the platform-specific install instructions for [Docker Desktop](https://docs.docker.com/desktop/).
 
 It is not necessary to sign in to the Docker Desktop.
 
 ### Creating the Docker Container
-To create the initial Docker container, open a terminal window (MacOS) or WSL (Windows).
+Open a terminal window (MacOS) or WSL (Windows) to create the initial Docker container.
 
 At the command prompt:
 1. Pull (copy to your computer) the Duke Fintech 510 image
@@ -86,7 +86,7 @@ docker start fintech
 Within Docker Desktop, under Containers, click on the associated "Stop" button for the "fintech" container.
 
 ## Jupyter Labs / Notebooks
-Once the image is running, open a web browser and access [http://localhost:8888/lab](http://localhost:8888/lab).
+Once the container is running, open a web browser and access [http://localhost:8888/lab](http://localhost:8888/lab).
 
 You can also update the notebooks with the latest content by opening a terminal window in Jupyter Lab.  Then execute:
 ```bash
@@ -127,4 +127,4 @@ With the `fintech` container running:
       git reset --hard
       git pull
       ```
-      The first command removes any changes made to the notebooks while the second downloads any changes.
+      The second command removes any changes to the notebooks, while the third downloads any updates.
