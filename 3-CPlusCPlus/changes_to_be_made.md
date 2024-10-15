@@ -24,16 +24,6 @@ Status: Needs to be moved.
 Suggested New Location: 02-VariablesAndTypes
 Suggested Content: Add content on the importance of initializing variables.
 
-9. *What's the difference between push_back() and append() for std::string?*
-Current Location: 06-Strings
-Status: Requires additional material.
-Suggested Content: Explain and demonstrate the use of push_back() and append() methods on section 6.1 "String Operations".
-
-10. *What's the difference between erase() and clear() for std::string?*
-Current Location: 06-Strings
-Status: Requires additional material.
-Suggested Content: Explain and demonstrate the use of erase() and clear() methods on section 6.1 "String Operations".
-
 11. *Name four major types of errors and briefly define each one.*
 Current Location: 08-Exceptions
 Status: Requires additional material.
@@ -68,16 +58,6 @@ Status: Needs to be removed, already in 17-GenericProgrammingAndTemplates.
 Current Location: 13-Pointers
 Status: Requires additional material.
 Suggested Content: Explicitly state the consequences of dereferencing a null pointer.
-
-18. *How do you declare a pointer to a function in C++?*
-Current Location: 13-Pointers
-Status: Requires additional material.
-Suggested Content: Expand the section on function pointers with more detailed examples and explanations to ensure students can grasp the syntax and usage.
-
-19. *How do you create a pointer to a class member function?*
-Current Location: 13-Pointers
-Status: Requires additional material.
-Suggested Content: Add information on pointers to member functions in the section about pointers and classes/structs.
 
 20. *How do you copy an array?*
 Current Location: 14-Built-InArrays
