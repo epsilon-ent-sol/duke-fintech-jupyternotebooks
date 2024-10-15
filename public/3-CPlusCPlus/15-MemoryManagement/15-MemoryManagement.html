@@ -248,8 +248,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../17-GenericProgrammingAndTemplates/17-GenericProgrammingAndTemplates.html">17. Generic Programming and Templates</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../18-Inheritance/18-Inheritance.html">18. Inheritance in C++</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../19-StandardTemplateLibary/19-StandardTemplateLibrary.html">19. C++ Standard Library</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../20-Resources.html">20. C++ Resources</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../21-QuickReferenceGuide.html">21. C++ Quick Reference Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../20-SmartPointers/20-SmartPointers.html">20. Smart Pointers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../21-Resources.html">21. C++ Resources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../22-QuickReferenceGuide.html">22. C++ Quick Reference Guide</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">The Tools</span></p>
 <ul class="nav bd-sidenav">
@@ -728,12 +729,12 @@ document.write(`
 </section>
 <section id="dynamic-memory-management-for-arrays">
 <h2><span class="section-number">15.6. </span>Dynamic Memory Management for Arrays<a class="headerlink" href="#dynamic-memory-management-for-arrays" title="Link to this heading">#</a></h2>
-<p>For better or worse, C++ treats built-in arrays about the same as C treats arrays.  As with C, if we know the size of the array, we can declare array with that size.</p>
-<p>However, if we need to dynamically allocate the array (e.g., so that it can be used as a result of a function, we can use the following pattern:</p>
+<p>For better or worse, C++ treats built-in arrays the same way C treats arrays.  As with C, if we know the size of the array, we can declare an array with that size.</p>
+<p>However, if we need to dynamically allocate the array (e.g., so that it can be used as a result of a function), we can use the following pattern:</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">type</span><span class="w"> </span><span class="o">*</span><span class="n">variableName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">type</span><span class="p">[</span><span class="n">numberOfElements</span><span class="p">];</span>
 </pre></div>
 </div>
-<p>Notice that it was unnecessary to compute the memory size - C++ takes care of this.</p>
+<p>Unlike C, it was unnecessary to compute the memory size - C++ handles this.</p>
 <p>When this allocation occurs, the default constructor for the object is utilized.</p>
 <p>To free the allocated memory, use</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">delete</span><span class="p">[]</span><span class="w"> </span><span class="n">variableName</span><span class="p">;</span>
