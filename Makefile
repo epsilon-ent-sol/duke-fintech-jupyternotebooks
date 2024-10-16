@@ -28,3 +28,7 @@ push: book
 	git add *
 	git commit -m "static page updates"
 	git push
+
+epub:
+	. venv/bin/activate && export PYDEVD_DISABLE_FILE_VALIDATION=1 && jupyter-book build --all . --builder custom --custom-builder epub
+
