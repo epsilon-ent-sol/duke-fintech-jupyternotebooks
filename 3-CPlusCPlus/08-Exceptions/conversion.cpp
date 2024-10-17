@@ -18,7 +18,7 @@ int main() {
         std::cerr << "Invalid argument: " << a.what() << "\n";
         return EXIT_FAILURE;
     } catch (const std::out_of_range& r) {
-        std::cerr << "out of range of double: " << r.what() << "\n";
+        std::cerr << "out of range of int: " << r.what() << "\n";
         return EXIT_FAILURE;
     }
     return EXIT_SUCCESS;
