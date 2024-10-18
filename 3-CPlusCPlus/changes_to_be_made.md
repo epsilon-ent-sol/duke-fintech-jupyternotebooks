@@ -97,6 +97,3 @@ Suggested Content: Include an explanation of common STL algorithms.
 Status: Requires additional material.
 Suggested Content: Include information on how STL algorithms handle failure cases.
 
-28. What is an associative container? Give at least three examples.
-Status: Requires additional material.
-Suggested Content: Mentioned briefly in section 19.1 "STL Containers". Expand the explanation of associative containers and provide more examples.
