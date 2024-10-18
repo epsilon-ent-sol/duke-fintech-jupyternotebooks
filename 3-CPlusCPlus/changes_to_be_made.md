@@ -29,10 +29,6 @@ Current Location: 08-Exceptions
 Status: Requires additional material.
 Suggested Content: Add a section at the beginning of the chapter introducing different types of errors, including syntax, runtime, logical, and compilation errors.
 
-12. *What are the three levels of exception safety guarantees?*
-Current Location: 08-Exceptions
-Status: Remove or requires additional material.
-Suggested Content: Expand the chapter content to include three levels of exception safety guarantees.
 
 13. *What is the difference between cin.get() and cin.getline()?*
 Current Location: 11-StreamsIO
