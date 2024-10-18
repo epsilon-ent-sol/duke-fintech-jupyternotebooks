@@ -89,11 +89,3 @@ Current Location: 16-EssentialClassOperations
 Status: Requires additional material.
 Suggested Content: Add a section that explicitly explains shallow versus deep copying, including the implications for classes with pointer members.
 
-26. What does the STL algorithm find() do?
-Status: Requires additional material.
-Suggested Content: Include an explanation of common STL algorithms.
-
-27. How does an STL algorithm usually indicate "not found" or "failure"?
-Status: Requires additional material.
-Suggested Content: Include information on how STL algorithms handle failure cases.
-

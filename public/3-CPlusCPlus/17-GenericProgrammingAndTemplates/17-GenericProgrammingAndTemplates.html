@@ -543,7 +543,7 @@ document.write(`
 <p>In Python, we could easily write functions that dealt with a variety of different input types without knowing those exact types as we wrote our code.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">script0</span><span class="o">.</span><span class="n">py</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">script0</span><span class="o">.</span><span class="n">py</span>
 <span class="linenos"> 2</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="n">python</span> <span class="n">script0</span><span class="o">.</span><span class="n">py</span>
 <span class="linenos"> 3</span><span class="k">def</span> <span class="nf">min</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">):</span>
 <span class="linenos"> 4</span>    <span class="k">if</span> <span class="p">(</span><span class="n">a</span> <span class="o">&lt;</span> <span class="n">b</span><span class="p">):</span>
@@ -562,19 +562,19 @@ document.write(`
 <p>The idea behind generic programming is to have templated functions and classes in which the logic is written independently of any particular type. As we use templated code, we then supply the appropriate types and the compiler instantiates functions and/or classes specific to the specified type(s). Effectively, these templates serve as blueprints and we still have the advantage of well-defined types.</p>
 <section id="templated-functions">
 <h2><span class="section-number">17.1. </span>Templated Functions<a class="headerlink" href="#templated-functions" title="Link to this heading">#</a></h2>
-<p>In the following code, we define a templated function min that works for a variety of different types as long as that type (class) implements the <code class="docutils literal notranslate"><span class="pre">&amp;lt;</span></code> operator.</p>
-<p>In this example, we declare a placeholder for the type name immediately before the function definition: <code class="docutils literal notranslate"><span class="pre">template</span> <span class="pre">&amp;lt;typename</span> <span class="pre">t&amp;gt;</span></code></p>
+<p>In the following code, we define a templated function min that works for a variety of different types as long as that type (class) implements the <code class="docutils literal notranslate"><span class="pre">&lt;</span></code> operator.</p>
+<p>In this example, we declare a placeholder for the type name immediately before the function definition: <code class="docutils literal notranslate"><span class="pre">template</span> <span class="pre">&lt;typename</span> <span class="pre">t&gt;;</span></code></p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
 <span class="n">returnType</span><span class="w"> </span><span class="n">functionName</span><span class="p">(</span><span class="n">parameterList</span><span class="p">){</span>
 <span class="w">    </span><span class="c1">//function body</span>
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>T can be any type.  We can use other placeholder names than T and have multiple “substitution” types (just separate by commas)</p>
-<p>If the compiler can determine the type(s) for the templated function, we do not need to explicitly state the type (line 16). However, in the case of line 17 as the two arguments differ in type, we need explicitly tell the compiler which type to using within the myMin function.</p>
+<p>T can be any type.  We can use other placeholder names than T and have multiple “substitution” types (just separated by commas)</p>
+<p>If the compiler can determine the type(s) for the templated function, we do not need to state the type (line 16) explicitly. However, in the case of line 17, as the two arguments differ in type, we need to explicitly tell the compiler which type to use within the myMin function.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">min_template</span><span class="o">.</span><span class="n">cpp</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">min_template</span><span class="o">.</span><span class="n">cpp</span>
 <span class="linenos"> 2</span><span class="o">//</span><span class="nb">compile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">min_template</span> <span class="n">min_template</span><span class="o">.</span><span class="n">cpp</span>
 <span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">min_template</span>
 <span class="linenos"> 4</span><span class="c1">#include &lt;iostream&gt;</span>
@@ -622,7 +622,7 @@ document.write(`
 <p>As the entire class must be available for the compiler to instantiate a new class definition where the templated classes are instantiated, the entire body of the class is typically defined in header files.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">point</span><span class="o">.</span><span class="n">hpp</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">point</span><span class="o">.</span><span class="n">hpp</span>
 <span class="linenos"> 2</span><span class="o">//</span><span class="nb">compile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">point</span> <span class="n">point</span><span class="o">.</span><span class="n">hpp</span>
 <span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">point</span>
 <span class="linenos"> 4</span><span class="c1">#include &lt;string&gt;</span>
@@ -676,7 +676,7 @@ document.write(`
 <p>The follow main method demonstrates using the templated Point class.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">testPoint</span><span class="o">.</span><span class="n">cpp</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">testPoint</span><span class="o">.</span><span class="n">cpp</span>
 <span class="linenos"> 2</span><span class="o">//</span><span class="nb">compile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">testPoint</span> <span class="n">testPoint</span><span class="o">.</span><span class="n">cpp</span>
 <span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">testPoint</span>
 <span class="linenos"> 4</span><span class="c1">#include &quot;point.hpp&quot;</span>
