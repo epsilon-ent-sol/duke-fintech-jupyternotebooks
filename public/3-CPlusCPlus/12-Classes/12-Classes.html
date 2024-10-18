@@ -527,7 +527,11 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#improving-the-point-class">12.2. Improving the Point Class</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#constructors">12.3. Constructors</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#destructor">12.4. Destructor</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#copy-assignment-operator">12.5. Copy-Assignment Operator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#copy-assignment-operator">12.5. Copy-Assignment Operator</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#syntax">12.5.1. Syntax</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#potential-issues">12.5.2. Potential Issues</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accessors-vs-mutators">12.6. Accessors vs Mutators</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#static">12.7. Static</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sample-llm-prompts">12.8. Sample LLM Prompts</a></li>
@@ -553,7 +557,7 @@ document.write(`
 <p>The following file demonstrates creating a class to represent an x,y coordinate.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">simple_point</span><span class="o">.</span><span class="n">cpp</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">simple_point</span><span class="o">.</span><span class="n">cpp</span>
 <span class="linenos"> 2</span><span class="o">//</span><span class="nb">compile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">simple_point</span> <span class="n">simple_point</span><span class="o">.</span><span class="n">cpp</span>
 <span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">simple_point</span>
 <span class="linenos"> 4</span><span class="c1">#include &lt;iostream&gt;</span>
@@ -632,7 +636,7 @@ document.write(`
 <p><code class="docutils literal notranslate"><span class="pre">point.hpp</span></code>: Defines a header file that other classes can use via #include point.h at the top of the source file.  Notice this defines our state and then the interfaces (behavior) that other classes and source files can use.  We also use a preprocessor directive, <code class="docutils literal notranslate"><span class="pre">#ifndef</span></code> to test if the <code class="docutils literal notranslate"><span class="pre">POINT_H</span></code> macro has already been defined. If it has, then the code between <code class="docutils literal notranslate"><span class="pre">#ifndef</span></code> and <code class="docutils literal notranslate"><span class="pre">#endif</span></code> is skipped.  This is useful when we have complicated includes to prevent code from appearing more than once.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">point</span><span class="o">.</span><span class="n">hpp</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">point</span><span class="o">.</span><span class="n">hpp</span>
 <span class="linenos"> 2</span><span class="o">//</span><span class="nb">compile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">point</span><span class="o">.</span><span class="n">o</span> <span class="n">point</span><span class="o">.</span><span class="n">hpp</span>
 <span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="ow">not</span> <span class="n">applicable</span> <span class="o">-</span> <span class="n">no</span> <span class="n">main</span> <span class="n">function</span> 
 <span class="linenos"> 4</span><span class="c1">#ifndef POINT_H</span>
@@ -674,7 +678,7 @@ document.write(`
 <p>Lines 67-70 overload the <code class="docutils literal notranslate"><span class="pre">&lt;&lt;</span></code> operator. Note the return of the stream reference which supports chaining these method calls in an expression.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">point</span><span class="o">.</span><span class="n">cpp</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">point</span><span class="o">.</span><span class="n">cpp</span>
 <span class="linenos"> 2</span><span class="o">//</span><span class="nb">compile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">point</span><span class="o">.</span><span class="n">o</span> <span class="n">point</span><span class="o">.</span><span class="n">cpp</span>
 <span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="ow">not</span> <span class="n">applicable</span> <span class="o">-</span> <span class="n">only</span> <span class="n">builds</span> <span class="n">an</span> <span class="nb">object</span> <span class="n">file</span><span class="o">.</span>
 <span class="linenos"> 4</span><span class="c1">#include &quot;point.hpp&quot;</span>
@@ -751,7 +755,7 @@ document.write(`
 <p><code class="docutils literal notranslate"><span class="pre">main.cpp</span></code>: Provides example code for using the <code class="docutils literal notranslate"><span class="pre">Point</span></code> class. Notice that in line 11, the uniform (brace) initialization syntax is used.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">main</span><span class="o">.</span><span class="n">cpp</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">main</span><span class="o">.</span><span class="n">cpp</span>
 <span class="linenos"> 2</span><span class="o">//</span><span class="nb">compile</span><span class="p">:</span> <span class="n">make</span>
 <span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="o">./</span><span class="n">point</span>
 <span class="linenos"> 4</span><span class="c1">#include &quot;point.hpp&quot;</span>
@@ -783,7 +787,7 @@ document.write(`
 <p><code class="docutils literal notranslate"><span class="pre">Makefile</span></code>: Compiles each of the object files (main.o and point.o) and then combines them into the executable.  Also provides another target to remove the object files and any temporary files.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">Makefile</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">Makefile</span>
 <span class="linenos"> 2</span><span class="o">//</span><span class="n">Note</span> <span class="o">-</span> <span class="n">builds</span> <span class="n">to</span> <span class="n">executable</span>
 <span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="n">make</span>
 <span class="linenos"> 4</span><span class="n">CPPFLAGS</span><span class="o">=-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">pedantic</span> <span class="o">-</span><span class="n">Wall</span> <span class="o">-</span><span class="n">Werror</span> <span class="o">-</span><span class="n">ggdb3</span>
@@ -847,12 +851,12 @@ document.write(`
 </section>
 <section id="copy-assignment-operator">
 <h2><span class="section-number">12.5. </span>Copy-Assignment Operator<a class="headerlink" href="#copy-assignment-operator" title="Link to this heading">#</a></h2>
-<p>The copy-assignment operator controls how objects of the class are assigned</p>
+<p>The copy-assignment operator controls how the state of one instance of a class is assigned to another instance of the class.  The operator is invoked when you assign an already initialized object the value of another object using the <code class="docutils literal notranslate"><span class="pre">=</span></code> operator.</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">Point</span><span class="w"> </span><span class="nf">p1</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="n">p2</span><span class="p">;</span>
 <span class="n">p2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p1</span><span class="p">;</span><span class="w">  </span><span class="c1">//uses the Point copy-assignment operator</span>
 </pre></div>
 </div>
-<p>As with the copy constructor and destructor, the compile creates a synthesized copy-assignment operator for a class if it is not already defined. The synthesized constructor assigns each data member of the right-hand side object to the object’s data members on the left-hand side.  The following code explicitly defines the copy-assignment operator for Point:</p>
+<p>As with the copy constructor and destructor, the compiler creates a synthesized copy-assignment operator for a class if it is not already defined. The synthesized constructor assigns each data member of the right-hand side object to the object’s data members on the left-hand side.  The following code explicitly defines the copy-assignment operator for Point:</p>
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">Point</span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="o">=</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Point</span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">x</span><span class="p">;</span>
 <span class="w">    </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">y</span><span class="p">;</span>
@@ -862,6 +866,28 @@ document.write(`
 </div>
 <p>In the last line, we want to return the Point itself, so we need to dereference <code class="docutils literal notranslate"><span class="pre">this</span></code> to refer to the actual object.</p>
 <p>As with the copy constructor and destructor, the copy-assignment operator needs to be written when dynamically allocated objects are present or with other allocated resources (e.g, file, network connection, etc.). Commonly, this is referred to as the “<a href="https://en.wikipedia.org/wiki/Rule_of_three_(C%2B%2B_programming)">Rule of Three</a>”.</p>
+<section id="syntax">
+<h3><span class="section-number">12.5.1. </span>Syntax<a class="headerlink" href="#syntax" title="Link to this heading">#</a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">ClassName</span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="o">=</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">ClassName</span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">);</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ClassName&amp;</span></code>: The copy assignment operator returns a reference to the object it is assigning to.
+This allows for chaining of assignment operations (e.g., <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">=</span> <span class="pre">b</span> <span class="pre">=</span> <span class="pre">c</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">ClassName&amp;</span> <span class="pre">other</span></code>: The parameter is a constant reference to the object that is being assigned
+(the right-hand side of the = operator). The use of const ensures that the original object is not
+modified during the assignment.</p></li>
+</ul>
+</section>
+<section id="potential-issues">
+<h3><span class="section-number">12.5.2. </span>Potential Issues<a class="headerlink" href="#potential-issues" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Check if the variable is being assigned to itself. If you are allocating and deallocating memory or
+other resources, this could cause an issue</p></li>
+<li><p>Make decisions on how you want the state.  Are you making a deep copy or a shallow copy?</p></li>
+<li><p>Remember that the compiler will create a default version of the copy assignment operator if you do not provide one.</p></li>
+</ul>
+</section>
 </section>
 <section id="accessors-vs-mutators">
 <h2><span class="section-number">12.6. </span>Accessors vs Mutators<a class="headerlink" href="#accessors-vs-mutators" title="Link to this heading">#</a></h2>
@@ -873,7 +899,7 @@ document.write(`
 <p>As with Python, C++ supports the concept that classes may require members (both properties and methods) that belong to the class itself rather than instances of the class (objects). Static members are declared by placing the keyword static before that member’s declaration.  Static members can be public, private, or protected as well as refer to any possible variable.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">account</span><span class="o">.</span><span class="n">cpp</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="o">//</span><span class="n">filename</span><span class="p">:</span> <span class="n">account</span><span class="o">.</span><span class="n">cpp</span>
 <span class="linenos"> 2</span><span class="o">//</span><span class="nb">compile</span><span class="p">:</span> <span class="n">g</span><span class="o">++</span> <span class="o">-</span><span class="n">std</span><span class="o">=</span><span class="n">c</span><span class="o">++</span><span class="mi">17</span> <span class="o">-</span><span class="n">o</span> <span class="n">account</span><span class="o">.</span><span class="n">o</span> <span class="n">account</span><span class="o">.</span><span class="n">cpp</span>
 <span class="linenos"> 3</span><span class="o">//</span><span class="n">execute</span><span class="p">:</span> <span class="ow">not</span> <span class="n">applicable</span> <span class="o">-</span> <span class="n">only</span> <span class="n">an</span> <span class="nb">object</span> <span class="n">file</span> <span class="ow">is</span> <span class="n">produced</span><span class="o">.</span>
 <span class="linenos"> 4</span><span class="k">class</span> <span class="nc">Account</span> <span class="p">{</span>
@@ -989,7 +1015,11 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#improving-the-point-class">12.2. Improving the Point Class</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#constructors">12.3. Constructors</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#destructor">12.4. Destructor</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#copy-assignment-operator">12.5. Copy-Assignment Operator</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#copy-assignment-operator">12.5. Copy-Assignment Operator</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#syntax">12.5.1. Syntax</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#potential-issues">12.5.2. Potential Issues</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accessors-vs-mutators">12.6. Accessors vs Mutators</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#static">12.7. Static</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sample-llm-prompts">12.8. Sample LLM Prompts</a></li>
