@@ -210,6 +210,12 @@ as well as possible conflict/compatibility issues if new packages need to be add
 Rather, you should explicitly start with an empty environment and add the packages required for the current project.
 ```
 
+### Miniconda
+Miniconda is a distribution of Conda that only includes Conda, Python, and essential packages that the tools depend upon.
+
+Follow these [instructions](https://docs.anaconda.com/miniconda/#quick-command-line-install) for installation.  Windows users should install Miniconda into their WSL environment.
+
+
 ### poetry
 [Poetry](https://python-poetry.org/) is a popular Python packaging and dependency management tool that aims to simplify the process of building, packaging, and distributing Python applications and libraries. We do recommend using Poetry due to the packaging and build management capabilities.
 
