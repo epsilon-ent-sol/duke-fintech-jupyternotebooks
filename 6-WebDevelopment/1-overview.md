@@ -17,5 +17,5 @@ One of the most important development areas for creating financial platforms, ap
 
 The "client-side" portion of the section has been significantly adopted (well, copied) from the *[Client-Side Web Development](https://info340.github.io/)* online book created for Info 340: Client-Side Web Development at the [University of Washington Information School](https://ischool.uw.edu/).  That book was licensed under a [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License](http://creativecommons.org/licenses/by-nc-sa/4.0/).  [Original book source](https://github.com/info340/book).
 
-<h3>Original Info 340 Acknowledgements</h3>
+## Original Info 340 Acknowledgements
 Chapters were originally authored by [Joel Ross](https://faculty.washington.edu/joelross/) and [Mike Freeman](http://mfviz.com/#/). Some content was originally adapted from [tutorials](https://drstearns.github.io/tutorials/) by [David Stearns](https://www.linkedin.com/in/david-stearns-09a27319/). Some structure and explanations inspired by [Learning Web Design](https://learningwebdesign.com/) by Jennifer Robbins.
