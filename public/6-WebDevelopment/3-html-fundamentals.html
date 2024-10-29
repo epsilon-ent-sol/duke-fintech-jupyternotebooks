@@ -61,7 +61,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = '6-WebDevelopment/3-html-fundamentals';</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="The Basics of the Unix Shell" href="../8-The%20Tools/1-Bash-Basics.html" />
+    <link rel="next" title="4. CSS Fundamentals" href="4-css-fundamentals.html" />
     <link rel="prev" title="2. Development Environment" href="2-environment.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -257,6 +257,8 @@
 <li class="toctree-l1"><a class="reference internal" href="1-overview.html">1. Web Development</a></li>
 <li class="toctree-l1"><a class="reference internal" href="2-environment.html">2. Development Environment</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">3. HTML Fundamentals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="4-css-fundamentals.html">4. CSS Fundamentals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="5-html-semantics.html">5. Semantic HTML</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">The Tools</span></p>
 <ul class="nav bd-sidenav">
@@ -314,6 +316,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/12-RandomNumbers-Answers.html">Random Numbers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/13-Iteration-Answers.html">Iteration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/14-Dictionaries-Answers.html">Dictionaries: Answers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/19-Recursion-Answers.html">Recursion Answers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/28-DateTime.html">Core Python / Date Time Exercise Answers</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Answers - C++ Review Questions</span></p>
@@ -656,7 +659,7 @@ If you’re using a code editor, try placing your cursor on a line and using tha
 </div>
 <p>Note that, when specifying an id (i.e., <code class="docutils literal notranslate"><span class="pre">&lt;h1</span> <span class="pre">id=&quot;title&quot;&gt;</span></code>) you do not include the <code class="docutils literal notranslate"><span class="pre">#</span></code> symbol. However, to <em>link</em> to an element with id <code class="docutils literal notranslate"><span class="pre">title</span></code>, you include the <code class="docutils literal notranslate"><span class="pre">#</span></code> symbol before the id (i.e., <code class="docutils literal notranslate"><span class="pre">&lt;a</span> <span class="pre">href=&quot;#title&quot;&gt;</span></code>)</p>
 </li>
-<li><p>Every HTML element can include a <strong><code class="docutils literal notranslate"><span class="pre">class</span></code></strong> attribute, which is used to specify what <em>CSS classes</em> apply to it. See <span class="xref myst">CSS Fundamentals</span> for more details.</p></li>
+<li><p>Every HTML element can include a <strong><code class="docutils literal notranslate"><span class="pre">class</span></code></strong> attribute, which is used to specify what <em>CSS classes</em> apply to it. See <a class="reference internal" href="4-css-fundamentals.html"><span class="std std-doc">CSS Fundamentals</span></a> for more details.</p></li>
 <li><p>The <code class="docutils literal notranslate"><span class="pre">lang</span></code> attribute indicates the language in which the element’s content is written. Programs reading this file might use that to properly index the content, correctly pronounce it via a screen reader, or even translate it into another language:</p>
 <div class="highlight-html notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">p</span> <span class="na">lang</span><span class="o">=</span><span class="s">&quot;sp&quot;</span><span class="p">&gt;</span>No me gusta<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
 </pre></div>
@@ -704,6 +707,10 @@ If you’re using a code editor, try placing your cursor on a line and using tha
 </div>
 <p>This model of HTML as a tree of “nodes” - along with an API (programming interface) for manipulating them - is known as the <a class="reference external" href="https://en.wikipedia.org/wiki/Document_Object_Model"><strong>Document Object Model (DOM)</strong></a>. See <a class="reference internal" href="#12-dom.md"><span class="xref myst">Document Object Model (DOM)</span></a> for details.</p>
 <p>Following the “tree” structure metaphor, you refer an element as being the <em>parent</em> of any element it contains, and the contained element as the <em>child</em>. In the above example, the <code class="docutils literal notranslate"><span class="pre">&lt;em&gt;</span></code> element is the child of the <code class="docutils literal notranslate"><span class="pre">&lt;p&gt;</span></code> element, and the <code class="docutils literal notranslate"><span class="pre">&lt;p&gt;</span></code> element is the parent of the <code class="docutils literal notranslate"><span class="pre">&lt;em&gt;</span></code> element. The <code class="docutils literal notranslate"><span class="pre">&lt;body&gt;</span></code> is a child of the <code class="docutils literal notranslate"><span class="pre">&lt;html&gt;</span></code>, and the parent of the <code class="docutils literal notranslate"><span class="pre">&lt;h1&gt;</span></code> and the <code class="docutils literal notranslate"><span class="pre">&lt;p&gt;</span></code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Caution!</strong> HTML elements have to be “closed” correctly, or the semantic meaning may be incorrect! If you forget to close the <code class="docutils literal notranslate"><span class="pre">&lt;h1&gt;</span></code> tag, then <em>all</em> of the following content will be considered part of the heading! Remember to close your inner tags <em>before</em> you close the outer ones. <a class="reference external" href="http://validator.w3.org/">Validating</a> your HTML can help find errors in this.</p>
+</div>
 <p>Nesting elements is fundamental to HTML; in fact, all elements on the page are the child of some other element (except the <code class="docutils literal notranslate"><span class="pre">&lt;html&gt;</span></code> at the root). For example, a <em>list</em> can be specified by nesting list item (<code class="docutils literal notranslate"><span class="pre">&lt;li&gt;</span></code>) elements inside of an unordered list (<code class="docutils literal notranslate"><span class="pre">&lt;ul&gt;</span></code>) element. And of course, those <code class="docutils literal notranslate"><span class="pre">&lt;li&gt;</span></code> elements can contain even more elements, such as additional ordered list (<code class="docutils literal notranslate"><span class="pre">&lt;ol&gt;</span></code>) elements!</p>
 <div class="highlight-html notranslate"><div class="highlight"><pre><span></span><span class="cm">&lt;!-- An unordered list &lt;ul&gt; with 3 items &lt;li&gt;. The second item&#39;s content</span>
 <span class="cm">     contains another ordered list &lt;ol&gt; containing 2 items. --&gt;</span>
@@ -742,6 +749,10 @@ If you’re using a code editor, try placing your cursor on a line and using tha
 </ul>
 <p>In general, block elements specify the “parts” of the page or annotate large blocks of content, while inline elements annotate parts of that content (individual words or phrases).</p>
 <p>When nesting elements, inline elements can go inside of block elements or other inline elements, and it’s common to put block elements inside of the other block elements (e.g., an <code class="docutils literal notranslate"><span class="pre">&lt;li&gt;</span></code> inside of a <code class="docutils literal notranslate"><span class="pre">&lt;ul&gt;</span></code>, or a <code class="docutils literal notranslate"><span class="pre">&lt;p&gt;</span></code> inside of a <code class="docutils literal notranslate"><span class="pre">&lt;div&gt;</span></code>). However, nesting a block element inside an inline element is invalid. For example, you can’t put a <code class="docutils literal notranslate"><span class="pre">&lt;p&gt;</span></code> inside of an <code class="docutils literal notranslate"><span class="pre">&lt;em&gt;</span></code> to say that the paragraph is emphasized (it would need to go the other way around). The one exception is that you can nest block elements inside of <code class="docutils literal notranslate"><span class="pre">&lt;a&gt;</span></code> elements to turn the entire block into a hyperlink, though this isn’t very common.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Some elements have further restrictions on nesting. For example, a <code class="docutils literal notranslate"><span class="pre">&lt;ul&gt;</span></code> (unordered list) is <em>only</em> allowed to contain <code class="docutils literal notranslate"><span class="pre">&lt;li&gt;</span></code> elements; anything else is considered invalid markup.</p>
+</div>
 <p>Each element has a different default display type (e.g., <code class="docutils literal notranslate"><span class="pre">block</span></code> or <code class="docutils literal notranslate"><span class="pre">inline</span></code>, but it is also possible to change how an element is
 displayed using CSS. See <a class="reference internal" href="#css-properties.md#flow-layout"><span class="xref myst">the <code class="docutils literal notranslate"><span class="pre">display</span></code> property</span></a>.</p>
 </section>
@@ -857,11 +868,11 @@ displayed using CSS. See <a class="reference internal" href="#css-properties.md#
       </div>
     </a>
     <a class="right-next"
-       href="../8-The%20Tools/1-Bash-Basics.html"
+       href="4-css-fundamentals.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">The Basics of the Unix Shell</p>
+        <p class="prev-next-title"><span class="section-number">4. </span>CSS Fundamentals</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

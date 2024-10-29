@@ -194,7 +194,7 @@ This model of HTML as a tree of "nodes" - along with an API (programming interfa
 
 Following the "tree" structure metaphor, you refer an element as being the _parent_ of any element it contains, and the contained element as the _child_. In the above example, the `<em>` element is the child of the `<p>` element, and the `<p>` element is the parent of the `<em>` element. The `<body>` is a child of the `<html>`, and the parent of the `<h1>` and the `<p>`.
 
-```{alert}
+```{warning}
 **Caution!** HTML elements have to be "closed" correctly, or the semantic meaning may be incorrect! If you forget to close the `<h1>` tag, then _all_ of the following content will be considered part of the heading! Remember to close your inner tags _before_ you close the outer ones. [Validating](http://validator.w3.org/) your HTML can help find errors in this.
 ```
 
@@ -244,7 +244,7 @@ In general, block elements specify the "parts" of the page or annotate large blo
 
 When nesting elements, inline elements can go inside of block elements or other inline elements, and it's common to put block elements inside of the other block elements (e.g., an `<li>` inside of a `<ul>`, or a `<p>` inside of a `<div>`). However, nesting a block element inside an inline element is invalid. For example, you can't put a `<p>` inside of an `<em>` to say that the paragraph is emphasized (it would need to go the other way around). The one exception is that you can nest block elements inside of `<a>` elements to turn the entire block into a hyperlink, though this isn't very common.
 
-```{alert}
+```{warning}
 Some elements have further restrictions on nesting. For example, a `<ul>` (unordered list) is _only_ allowed to contain `<li>` elements; anything else is considered invalid markup.
 ```
 
