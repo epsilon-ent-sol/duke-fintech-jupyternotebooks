@@ -1,8 +1,8 @@
 # Semantic HTML
 
-As explained in previous chapters, the purpose of HTML markup is to **semantically** annote text. When we say that HTML is "semantic", we mean that it is used to describe the meaning, structure, or purpose of text&mdash;_not_ to describe that content's visual appearance. Using HTML only for semantics helps follow the _separation of concerns_ principle (making your code more flexible and easier to modify and maintain). It also helps to make web pages more **accessible**, as they can be better understood and navigated by assistive technology such as screenreaders.
+As explained in previous chapters, the purpose of HTML markup is to **semantically** annotate text. When we say that HTML is "semantic", we mean that it is used to describe the meaning, structure, or purpose of text&mdash;_not_ to describe that content's visual appearance. Using HTML only for semantics helps follow the _separation of concerns_ principle (making your code more flexible and easier to modify and maintain). It also helps to make web pages more **accessible**, as they can be better understood and navigated by assistive technology such as screen readers.
 
-Un-semantic HTML is HTML that doesn't actually describe the meaning of some content, but may have a visual appearance that suggests that meaning through the use of CSS. For example, an `<h1>` element is used to indicate a top-level heading, such as the title of the page. But by default, browsers will give `<h1>` elements a different visual appearance than unmarked content (usually by making it larger and bold). It is possible to achieve a similar visual effect just using CSS:
+Un-semantic HTML is HTML that doesn't actually describe the meaning of some content but may have a visual appearance that suggests that meaning through CSS. For example, an `<h1>` element is used to indicate a top-level heading, such as the page's title. But by default, browsers will give `<h1>` elements a different visual appearance than unmarked content (usually by making it larger and bold). It is possible to achieve a similar visual effect just through CSS:
 
 
 ```html
@@ -23,22 +23,22 @@ Un-semantic HTML is HTML that doesn't actually describe the meaning of some cont
 
 ![A real heading (top) and a fake heading (bottom).](img/accessibility/headings.png)
 
-In this example, the second line _looks_ like a heading (it's big and bold)&mdash;but the HTML says that it isn't a heading, it's just a paragraph. This can cause problems and confusion, especially for screenreaders and other systems that aren't concerned with the visual appearance. A blind user visiting this page wouldn't know that the second paragraph is supposed to act as a heading, because that isn't indicated in the HTML (just by the rendered visual appearance).
+In this example, the second line _looks_ like a heading (it's big and bold) - but the HTML says that it isn't a heading - it's just a paragraph. This can cause problems and confusion, especially for screen readers and other systems that are not concerned with visual appearance. A blind user visiting this page wouldn't know that the second paragraph is supposed to act as a heading because that isn't indicated in the HTML (just by the rendered visual appearance).
 
-For this reason, it's vitally important that HTML markup is only used to provide accurate semantic annotation. Don't use an un-semantic element type (such as a heading) because of its default appearance, and do use elements that provide additional information about the purpose of content when possible so that screenreaders and other assistive technology will know about that.
+For this reason, it's vitally important that HTML markup is only used to provide accurate semantic annotation. Don't use an un-semantic element type (such as a heading) because of its default appearance. Do use elements that provide additional information about the purpose of content when possible so that screen readers and other assistive technology will know about that.
 
 ```{note}
 Many of the rules in the [code style guide](xx-code-style-guide.md) exist to ensure that HTML is used semantically.
 ```
 
-This chapter discusses a number of specific HTML elements, providing details on including them in your documents and how to use them semantically to ensure your page best supports assistive technologies. It also discusses the ARIA standard for adding additional semantic meanings to elements to further support accessibility.
+This chapter discusses many specific HTML elements, providing details on including them in your documents and how to use them semantically to ensure your page best supports assistive technologies. It also discusses the ARIA standard for adding additional semantic meanings to elements to further support accessibility.
 
 
 ```{admonition} Syntax vs Semantics
 :class: note
 Syntax and semantics are two fundamental concepts in programming and markup languages, and understanding their differences is key to effective coding, especially in languages like HTML. 
 
-*Syntax* refers to the set of rules that define the structure and arrangement of code—how code should be written to be considered valid by a browser or interpreter. In HTML, syntax is about using tags correctly, including:
+*Syntax* refers to the rules that define the structure and arrangement of code—how code should be written to be considered valid by a browser or interpreter. In HTML, syntax is about using tags correctly, including:
 - Properly opening and closing tags (e.g., `<p>Text</p>`)
 - Nesting tags correctly (e.g., `<div><p>Text</p></div>`)
 - Using attributes appropriately within tags (e.g., `<img src="image.jpg" alt="Image description">`)
@@ -52,10 +52,10 @@ and SEO (Search Engine Optimization) by helping screen readers and search engine
 There are over 100 different HTML elements, each with its own semantic meaning. This chapter is not intended to be a complete reference (use [the MDN element reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Element) for that!), but rather to provide specific points and requirements to use them effectively and semantically.
 
 ### Hyperlinks
-Hyperlinks are fundamental to HTML (it's right in the name!), so the **anchor element `<a>`** may be the most important. The `<a>` element denotes a hyperlink: text that when _activated_ (e.g., clicked or selected) will cause the browser to _navigate_ to a different URL than the current one. Clicking on a hyperlink is called _following_ the link.
+Hyperlinks are fundamental to HTML (it's right in the name!), so the **anchor element `<a>`** may be the most important. The `<a>` element denotes a hyperlink, text that when _activated_ (e.g., clicked or selected), will cause the browser to _navigate_ to a different URL than the current one. Clicking on a hyperlink is called _following_ the link.
 
 ```{tip}
-From a usability perspective, make your hyperlinks clear to the user as to where they will go by clicking on a link.
+From a usability perspective, make the destination of your hyperlinks unambiguous to your viewers - don't make them guess the destination!
 ```
 
 As discussed in [HTML Fundamentals](3-html-fundamentals.md), the `<a>` element almost always has an `href` attribute that indicates where the text of the element goes to:
@@ -67,7 +67,7 @@ As discussed in [HTML Fundamentals](3-html-fundamentals.md), the `<a>` element a
 
 The value of the `href` attribute can be any valid URL (including ones that use protocols other than `https`). Most a hyperlink will have one of two types of URLs:
 
-1. **external hyperlinks** are hyperlinks that navigate to a _different domain_. For example, a link to Google or the Duke homepage (such as the above example) from this book would be an external hyperlink, because the book's pages aren't on the same domain. External hyperlinks are usually written as full URLs, including the protocol, since they include the other domain they link.
+1. **external hyperlinks** are hyperlinks that navigate to a _different domain_. For example, a link to Google or the Duke homepage (such as the above example) from this book would be an external hyperlink because the book's pages aren't on the same domain. External hyperlinks are usually written as full URLs, including the protocol since they include the other domain they link.
 
 2. **internal hyperlinks** are hyperlinks that navigate to other web pages in the _same domain_. For example, links to other chapters in this book are internal hyperlinks. The URLs for these hyperlinks are just specified as just the _path_ portion of the other URLs; the domain and protocol are assumed to be the same and so ommitted as redundant. For example:
 
@@ -76,24 +76,24 @@ The value of the `href` attribute can be any valid URL (including ones that use 
     <a href="/client-side-development.html">Chapter 2: Client-Side Development</a>
     ```
 
-    Internal hyperlinks may use _absolute paths_ as in the above example. The URL path is then determined from the "root folder" of the server. Such URLs will still resolve even if the link is in a page that is nested inside of one or more folders on the server. It is also possible for internal hyperlinks to use _relative paths_, in which case the target of the hyperlink is relative to the URL of the _current page_ (which is usually rendering the file that includes the link):
+    Internal hyperlinks may use _absolute paths_ as in the above example. The URL path is then determined from the "root folder" of the server. Such URLs will still resolve even if the link is on a page nested inside one or more folders on the server. It is also possible for internal hyperlinks to use _relative paths_, in which case the target of the hyperlink is relative to the URL of the _current page_ (the file being rendered that includes the link):
 
     ```html
     <!-- An internal hyperlink to a file in a different folder on the same domain.
-         Note that the relative URL cam include moving up a folder. -->
+         Note that the relative URL can include moving up a folder. -->
     <a href="../assignments/exercise-01.html">Exercise 01</a>
     ```
 
-    And as noted in [HTML Fundamentals](#attributes), a hyperlink's URL can also include the _fragment_ (the part after the `#`) to create a **bookmark link** to an element with a particular `id` attribute on a page:
+    As noted in [HTML Fundamentals](3-html-fundamentals.md#attributes), a hyperlink's URL can also include the _fragment_ (the part after the `#`) to create a **bookmark link** to an element with a particular `id` attribute on a page:
 
     ```html
     <a href="index.html#nav">Link to element on `index.html` with `id="nav"`</a>
     <a href="#title">Link to element on current page with `id="title"`</a>
     ```
 
-In order to make a hyperlink open in a new tab or window (browser-dependent), provide a **`target="_blank"`** attribute. The `"_blank"` value is a special keyword that tells the browser to open the link in a new context.
+To open a hyperlink in a new tab or window (browser-dependent), provide a **`target="_blank"`** attribute. The `"_blank"` value is a special keyword that tells the browser to open the link in a new context.
 
-Finally, it is important to note that activating a hyperlink (such as by clicking on it) _sends a new HTTP request_ to the server, who then responds with the new page for the browser to render. This means that even if you have a hyperlink to the same page (with the exception of bookmark links), it will still cause the page to "reload":
+Finally, it is important to note that activating a hyperlink (such as by clicking on it) _sends a new HTTP request_ to the server, which then responds with a new page for the browser to render. This means that even if you have a hyperlink to the same page (except for bookmark links), the link will cause the page to "reload":
 
 ```html
 <!-- in index.html -->
@@ -103,13 +103,24 @@ Finally, it is important to note that activating a hyperlink (such as by clickin
 
 Reloading a page means that all of the assets (images, etc) may be re-downloaded, and any state information in JavaScript will be lost. Be careful about when you trigger page reloads.
 
-<p class="alert alert-info">HTTP is a [**stateless**](https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview#http_is_stateless_but_not_sessionless) protocol. That means that every single HTTP request&mdash;every page load&mdash;is considered to be independent and have no inherent relationship. Visiting or loading a page once will have no impact on future page loads; ever visit is a "first and last time". Servers and browsers can and often do include extra logic to help track _sessions_ to make it seem like page loads are related (e.g., so that items in an online shopping cart stay around), but this is extra work separate from the page encoding itself. In client-side development its best to act as if each page load were a unique one-time occurrence, unless informed otherwise by the server.</p>
+```{note} Stateless Protocol
+:class: tip
+HTTP is a [**stateless**](https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview#http_is_stateless_but_not_sessionless) protocol. 
+That means that every single HTTP request - every page load - is considered to be independent and has no inherent relationship. 
+Visiting or loading a page once will not impact future page loads; every visit is a "first and last time". Servers and browsers 
+can and often do include extra logic to help track _sessions_ to make it seem like page loads are related (e.g., so that items in 
+an online shopping cart stay around), but this is extra work separate from the page encoding itself. In client-side development, 
+it is best to act as if each page load were a unique one-time occurrence unless the server informs otherwise.
+```
 
-Hyperlinks are for _navigation_&mdash;activating a hyperlink directs the user to a different URL. The `<a>` element is _not_ used for clickable elements on a page that do not perform navigation (such as submitting a form or expanding a dropdown). Clickable non-navigation should be annotated as **`<button>`** elements. Similarly, do not use a `<button>` for navigation&mdash;that should instead be a hyperlink `<a>`! If you want a hyperlink to look like a button, you can use CSS to style it in that way&mdash;[Bootstrap](#utility-classes) provides support for doing this easily for example.
+Hyperlinks are for _navigation_ - activating a hyperlink directs the user to a different URL. The `<a>` element _should not_ used for clickable elements on a 
+page that do not perform navigation (such as submitting a form or expanding a dropdown). Clickable non-navigation should be annotated as **`<button>`** elements. 
+Similarly, do not use a `<button>` for navigation - that should be a hyperlink `<a>`! If you want a hyperlink to look like a button, you can use CSS to style 
+it in that way - [Bootstrap](9-css-frameworks.md#utility-classess) provides support for doing this easily for example.
 
 
-#### Accessible Hyperlinks {-}
-Assistive technologies such as screenreaders are able to quickly jump between hyperlinks on a page&mdash;this helps users understand what navigation elements are available and to quickly get around without needing to listen to extra content. For this reason, in order to make a hyperlink accessible, _the text content of a link should indicate where it goes_ even when taken out of context:
+#### Accessible Hyperlinks
+Assistive technologies such as screen readers can jump between hyperlinks on a page quickly; this helps users understand what navigation elements are available and quickly get around without needing to listen to extra content. For this reason, to make a hyperlink accessible, _the text content of a link should indicate where it goes_ even when taken out of context:
 
 ```html
 <!-- Do this -->
@@ -119,12 +130,12 @@ Assistive technologies such as screenreaders are able to quickly jump between hy
 see assignments <a href="/assignments">here</a>
 ```
 
-In the second example, the link only consists of the word "here", meaning that when a screenreader lists all of the navigational elements, it will just list the word "here" without any context for the user to understand what is there! This will also help sighted users, who are more easily able to see and understand the links in context.
+In the second example, the link only consists of the word "here", meaning that when a screen reader lists all of the navigational elements, it will just list the word "here" without any context for the user to understand what is there! This will also help sighted users, who are more easily able to see and understand the links in context.
 
-Similarly, you'll want to make sure that "similar" link text that refers to different locations are made unique:
+Similarly, you'll want to make sure that "similar" link text that refers to different locations is unique:
 
 ```html
-<!-- Don't do this; screenreaders can't distinguish between the links -->
+<!-- Don't do this; screen readers can't distinguish between the links -->
 For the first <a href="exercise-01.html">exercise</a> you'll practice HTML, for
 the second <a href="exercise-02.html">exercise</a> you'll practice CSS.
 ```
@@ -132,10 +143,10 @@ the second <a href="exercise-02.html">exercise</a> you'll practice CSS.
 Using ARIA attributes such as `aria-label` (see below) can also help ensure that hyperlink text is accessible by providing screen-reading specific context if you struggle to make the prose itself self-contained.
 
 
-### Inline Textual Elements {-}
-//historically individual words of a sentence can be typo-graphically formatted to be marked as distinct by making them either boldface or italicized. But these are _appearance_/formatting properties only&mdash;they don't provide any semantic information about the text. So while HTML does includes elements `<b>` for italics and `<i>` for italics, these are historical artifacts and _should not be used_. For example, the `<b>` causes the browser to render text as bold, but doesn't do anything to indicate _why_ that text is bold. A sighted user may be able to infer something about the boldness from context, but a screenreader will able to make no such guesses from such un-semenatic elements.
+### Inline Textual Elements
+Historically individual words of a sentence can be typo-graphically formatted to be marked as distinct by making them either boldface or italicized. But these are _appearance_/formatting properties only - they don't provide any semantic information about the text. So while HTML includes elements `<b>` for italics and `<i>` for italics, these are historical artifacts and _should not be used_. For example, the `<b>` causes the browser to render text as bold but doesn't do anything to indicate _why_ that text is bold. A sighted user may be able to infer something about the boldness from context, but a screen reader can make no such guesses from such un-semantic elements.
 
-HTML instead includes a wide number of [inline textual elements](https://developer.mozilla.org/en-US/docs/Web/HTML/Element#inline_text_semantics) that you can use to semantically set apart text. By default these may cause the text to render in boldface or italics (and that can be further customized with CSS), while also providing additional semantic support for the text to make it more accessible to assistive technologies.
+HTML instead includes several [inline textual elements](https://developer.mozilla.org/en-US/docs/Web/HTML/Element#inline_text_semantics) that you can use to set apart text semantically. By default, these may cause the text to render in boldface or italics (and that can be further customized with CSS) while providing additional semantic support for the text to make it more accessible to assistive technologies.
 
 Some of the more useful or interesting inline semantic elements are described below, along with links to their documentation in MDN for further information:
 
@@ -143,42 +154,47 @@ Some of the more useful or interesting inline semantic elements are described be
 - [`<strong>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/strong) marks text as **strongly** important, which by default is boldface. This is distinct from `<em>` emphasis, as it's not just stressed by particularly important.
 - [`<code>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/strong) marks text as computer code, which by default is in `monospace`. The `<pre>` element can be used to manage pre-formatted text to help with larger code blocks.
 - [`<del>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/del) marks text as deleted, which by default is <span style="text-decoration:line-through">strike-through</span>.
-- [`<u>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/del) marks text as having a non-textual annotation, such as an underline or "energy lines" or some other decoration. While by default such text renders with an underline, the meaning of this element is to annote that element has _having_ something like an underline (even if that underlining is provided by the tag!) Overall, it is best to avoid this element as mostly un-semantic (similar to how you avoid `<i>` and `<b>`), and just use the CSS `text-decoration` property to create underlines instead.
-- [`<cite>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/cite) marks text as being the title of a cited creative work&mdash;like the title of a book or movie. Note that this doesn't mark what you may think of as a "citation" in an essay&mdash;it isn't the inline `(Brown, 1999)` from MLA-style, or an item in a biblography&mdash;it just marks the title of a work. By default this renders text italicized.
+- [`<u>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/del) marks text as having a non-textual annotation, such as an underline or "energy lines" or some other decoration. While by default, such text renders with an underline, the meaning of this element is to annotate that element has _having_ something like an underline (even if that underline is provided by the tag!) Overall, it is best to avoid this element as mostly un-semantic (similar to how you avoid `<i>` and `<b>`), and use the CSS `text-decoration` property to create underlines instead.
+- [`<cite>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/cite) marks text as being the title of a cited creative work - like the title of a book or movie. Note that this doesn't mark what you may think of as a "citation" in an essay - it isn't the inline `(Brown, 1999)` from MLA-style or an item in a bibliography - it just marks the title of a work. By default, this renders text italicized.
 - [`<abbr>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/abbr) marks text as being an abbreviation or acronym. In particular, if you give the element a `title` attribute that is the expanded meaning of the acronym, the user will be able to hover over that element and see a pop-up of the meaning:
 
     ```html
     <abbr title="Hypertext Markup Language">HTML</abbr>
     ```
 
-    This helps with providing definitions outside the flow of the text&mdash;though when presenting information its best to include those definition as part of the sentence!
+    This helps with providing definitions outside the flow of the text - though when presenting information, it's best to include that definition as part of the sentence!
 
-- [`<time>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/time) represents a time or date. Providing the `datetime` attribute will can encode the time in machine-readable format, which can help with search engine optimization or other systems:
+- [`<time>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/time) represents a time or date. Providing the `datetime` attribute can encode the time in machine-readable format, which can help with search engine optimization or other systems:
 
     ```html
     <time datetime="2023-12-23">New Year's Eve</time>
     ```
 
-Importantly, although many of these elements provide some default styling, you should only use them for _semantic purposes_. Don't use the `<em>` element just because you want text to be italic: instead you could use another semantic element (or a `<span>`, see below) and then use CSS to style that element: the `font-style` property can make content italic, the `font-weight` property can make it bold, the `text-decoration` property can add underlines, etc.
+Importantly, although many of these elements provide some default styling, you should only use them for _semantic purposes_. Don't use the `<em>` element just because you want the text to be italic; instead, you could use another semantic element (or a `<span>`, see below) and then use CSS to style that element: the `font-style` property can make content italic, the `font-weight` property can make it bold, the `text-decoration` property can add underlines, etc.
 
-<p class="alert alert-warning">The `<i>` (italics) and `<b>` (bold) elements were originally part of HTML as purely styling  elements, without semantic meanings (and thus should not be used). Modern HTML does assign semantic meaning to these elements: `<i>` is used for content that is "set apart" (but for a reason covered by another element), and `<b>` is used for content that "deserves attention" (but for a reason not covered by another element). Because the meaning of these elements is vague, its often best to just not use them to avoid confusion. If you want to make some text italic, think about why: is it because it is being emphasized (so should be `<em>`) or because it is a term that needs to be defined or a work that is being cited? There is almost always a better, more informative element that you can use to annotate content.</p>
+```{admonition} Historical Note
+:class: note
+The `<i>` (italics) and `<b>` (bold) elements were originally part of HTML as purely styling elements without semantic meanings (and thus should not be used). Modern HTML does assign semantic meaning to these elements: `<i>` is used for content that is "set apart" (but for a reason covered by another element), and `<b>` is used for content that "deserves attention" (but for a reason not covered by another element). Because the meaning of these elements is vague, it's often best not to use them to avoid confusion. If you want to make some text italic, think about why: is it because it is being emphasized (so it should be `<em>`) or because it is a term that needs to be defined or a work being cited? A better, more informative element that you can use to annotate content almost always exists.
+```
 
-<!-- line breaks -- leave in the style guide? -->
+### Images and Media
+Although webpages are primarily a textual medium, they often contain significant amounts of purely _visual_ information. This includes media such as images or video, but also visual labels such as icons (e.g., a "search" button labeled with a magnifying glass or a [hamburger button](https://en.wikipedia.org/wiki/Hamburger_button)). These features can be created through multiple elements, though specific care is needed to ensure they are accessible and can be _perceived_ by screen readers.
 
-### Images and Media {-}
-All though webpages are primarily a textual medium, they often contain significant amounts of purely _visual_ information. This includes media such as images or video, but also visual labels such as icons (e.g., a "search" button labeled with a magnifying class or a [hamburger button](https://en.wikipedia.org/wiki/Hamburger_button)). These features can be created through multiple elements, though specific care is needed to ensure that they are accessible and can be _perceived_ by screnreaders.
+The most common form of visual media on the web are images, created with the **`<img>`** element. As noted in [HTML Fundamentals](3-html-fundamentals.md), 
+the `src` attribute specifies the path to the location of the image file that will be displayed. Most commonly, this will be a _relative path_ to a file 
+served from the same domain (e.g., `src="imgs/my_pic.jpg"`). But it is also possible to use an absolute path to an image location on another domain 
+(e.g., `src="http://pictures.com/cat_pic.jpg"`) - this is known as [hotlinking](https://simple.wikipedia.org/wiki/Hotlinking) an image. Hotlinking is often 
+considered bad practice - not only does it cause another domain to provide download bandwidth for content on your site, but it also means that the file being served may change without your knowledge, causing your site to include undesired content accidentally.
 
-The most common form of visual media in the web are images, created with the **`<img>`** element. As noted in [HTML Fundamentals](#html-fundamentals), the `src` attribute specifies the path to the location of the image file that will be displayed. Most commonly, this will be a _relative path_ to a file served from the same domain (e.g., `src="imgs/my_pic.jpg"`). But it also possible to use an absolute path to an image location on another domain (e.g., `src="http://pictures.com/cat_pic.jpg"`)&mdash;this is known as [hotlinking](https://simple.wikipedia.org/wiki/Hotlinking) an image. Hotlinking is often considered bad practice&mdash;not only does it for another domain to provide download bandwidth for content on your site, but it also means that the file being served may change without your knowledge, causing your site to accidentally include undesired content.
-
-In order to make images accessible, always include an `alt` attribute that gives **alt**ernate text for when the image cannot be displayed (e.g., on screen readers, but also if the image fails to load):
+To make images accessible, always include an `alt` attribute that gives **alt**ernate text for when the image cannot be displayed (e.g., on-screen readers, but also if the image fails to load):
 
 ```html
 <img src="puppy_picture.jpg" alt="a cute puppy">
 ```
 
-This element will be read by screen readers as "a cute puppy, image". Note that the "alt-text" should _not_ include introductory text such as _"a picture of"_, as screen readers will already report that something is an image! The WAI (Web Accessibility Initiative) provides further [guidance on writing effective alt text](https://www.w3.org/WAI/tutorials/images/tips/).
+Screen readers will read this element as "a cute puppy, image". Note that the "alt-text" should _not_ include introductory text such as _"a picture of"_, as screen readers will already report that something is an image! The WAI (Web Accessibility Initiative) provides further [guidance on writing effective alt text](https://www.w3.org/WAI/tutorials/images/tips/).
 
-For more complex images (such as charts or infographics), you can additionally provide a _hyperlink_ to a longer description by using the `longdesc` attribute. This attribute takes a value that is a URI (relative or absolute; what you would put in the `href` attribute of a hyperlink) referring to where the description can be found. Screen readers will prompt the user with the option to then navigate to this long description.
+For more complex images (such as charts or infographics), you can additionally provide a _hyperlink_ to a longer description by using the `longdesc` attribute. This attribute takes a value that is a URI (relative or absolute; what you would put in the `href` attribute of a hyperlink) referring to where the description can be found. Screen readers will prompt the user with the option to navigate to this long description.
 
 ```html
 <img src="accessibility_infographic.png"
@@ -186,19 +202,19 @@ For more complex images (such as charts or infographics), you can additionally p
      longdesc="infographic_text.html"> <!-- link to other page with text description -->
 ```
 
-Of course, providing descriptive text for images can be useful for _all_ users (so they know what they are looking at)!  You can semantically add a caption to an image by placing the image inside a [`<figure>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/figure) element, and then using a `<figcaption>` element for the caption:
+Of course, providing descriptive text for images can be useful for _all_ users (so they know what they are looking at)!  You can semantically add a caption to an image by placing the image inside a [`<figure>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/figure) element and then using a `<figcaption>` element for the caption:
 
 ```html
 <figure>
   <img src="chart.png" alt="a chart showing some information">
   <figcaption>
-    A caption for the above figure. It provides the same information,
+    A caption for the above figure. It provides the same information
     but in a text format.
   </figcaption>
 </figure>
 ```
 
-The `<figure>` and `<figcaption>` element are good examples of semantic elements that are used together: a `<figcaption>` can only be used inside of a `<figure>` (and must be the first or last child of that element!). If you wish to adjust the appearance or placement of the caption, you would use CSS.
+The `<figure>` and `<figcaption>` elements are good examples of semantic elements used together: a `<figcaption>` can only be used inside of a `<figure>` (and must be the first or last child of that element!). If you wish to adjust the appearance or placement of the caption, you would use CSS.
 
 It is also possible to embed video or audio elements into a webpage by using the [**`<video>`**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video) and [**`<audio>`**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/audio) elements respectively. These elements expect a "source", specified either with the `src` attribute or `<source>` child element (used to have multiple simultaneous sources):
 
@@ -211,19 +227,21 @@ It is also possible to embed video or audio elements into a webpage by using the
 </video>
 ```
 
-Both `<video>` and `<audio>` support a large number of additional attributes (such as `controls` in the above example) that are used to customize the presentation, controls, and playback. Full discussion of all these options is outside the scope of this text; see the documentation for more details and examples.
+Both `<video>` and `<audio>` support a large number of additional attributes (such as `controls` in the above example) that are used to customize the presentation, controls, and playback. Full discussion of all these options is outside the scope of this text; see the appropriate documentation for more details and examples. 
 
-Note that video controls in particular [may not be fully accessible to screen readers](https://developer.mozilla.org/en-US/docs/Learn/Accessibility/Multimedia) depending on the browser. At the very least, you should [add captions and subtitles](https://developer.mozilla.org/en-US/docs/Web/Media/Audio_and_video_delivery/Adding_captions_and_subtitles_to_HTML5_video) to videos (by providing `<track>` child elements) in to make sure all users can access them.
+Note that video controls, in particular [may not be fully accessible to screen readers](https://developer.mozilla.org/en-US/docs/Learn/Accessibility/Multimedia) depending on the browser. At the very least, you should [add captions and subtitles](https://developer.mozilla.org/en-US/docs/Web/Media/Audio_and_video_delivery/Adding_captions_and_subtitles_to_HTML5_video) to videos (by providing `<track>` child elements) in to make sure all users can access them.
 
-Finally, the [**`<canvas>`**](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API) element is used for programmatically generating graphical images (2d or 3d) using JavaScript, It is the HTML basis for many graphical interactions or web games&mdash;though most of the actual work is done in JavaScript and other languages.
+Finally, the [**`<canvas>`**](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API) element is used for programmatically generating graphical images (2d or 3d) using JavaScript, It is the HTML basis for many graphical interactions or web games - though most of the actual work is done in JavaScript and other languages.
 
 
-### Headings {-}
-[**Heading**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/Heading_Elements) elements (`<h1>`, `<h2>`, through `<h6>`) are used to provide structure to a web page, allowing users and screenreaders to easily navigate and move through different parts of the content. `<h#>` elements are block-level elements that are by default larger and bolder than normal text (with smaller headings rendered as smaller). However, _do not_ use heading elements only to change the formatting of text&mdash;use CSS for that!
+### Headings
+[**Heading**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/Heading_Elements) elements (`<h1>`, `<h2>`, through `<h6>`) are used to provide structure to a web page, allowing users and screen readers to navigate and move through different parts of the content easily. `<h#>` elements are block-level elements that are by default larger and bolder than normal text (with smaller headings rendered as smaller). However, _do not_ use heading elements only to change the formatting of text - use CSS for that!
 
-<p class="alert alert-warning">Be careful not to confuse a head**ing** (`<h1>`) element with the `<head>` element (used for meta-data), or wth the `<header>` sectioning element described below!</p>
+```{warning}
+Be careful not to confuse a head**ing** (`<h1>`) element with the `<head>` element (used for meta-data), or wth the `<header>` sectioning element described below!
+```
 
-Heading elements are used by browsers and screenreaders to automatically construct a "table of contents" for the page. Thus you should think of them similar to chapter or section titles&mdash;how you would label parts of an "outline" of the page. Each web page should only have a single `<h1>`, representing the "title" of the page. Different sections may be marked by `<h2>` section titles, while subsections would be marked by `<h3>` subsection titles and so on. A page may have many `<h2>` or `<h3>` elements, each marking a "level" in the outline. For example, the sections of this chapter are annotated with `<h#>` headings:
+Browsers and screen readers use heading elements to automatically construct a "table of contents" for the page. Think of them similar to chapter or section titles - how you would label parts of an "outline" of the page. Each web page should only have a single `<h1>`, representing the "title" of the page. Different sections may be marked by `<h2>` section titles, while subsections would be marked by `<h3>` subsection titles and so on. A page may have many `<h2>` or `<h3>` elements, each marking a "level" in the outline. For example, the sections of this chapter are annotated with `<h#>` headings:
 
 ```html
 <h1>Semantic HTML</h1>
@@ -235,15 +253,15 @@ Heading elements are used by browsers and screenreaders to automatically constru
 <h2>ARIA for Accessibility</h2>
 ```
 
-It's possible that a page won't have any sections or subsections, and thus may not have any `<h2>` or smaller elements.
+Pages may not have any sections or subsections and thus would not have any `<h2>` or smaller elements.
 
-Because screenreaders and other systems will use headings to automatically generate a "table of contents" (which helps screenreaders to quickly navigate the page), it's important that headings are both meaningful and hierarchical. They should be _meaningful_ in that they describe what content is in the section they start, similar to a book section title. They should be _hierarchical_ in that they don't skip levels: every `<h3>` has an `<h2>` above it&mdash;you can't have a sub-section that isn't in a section!
+Because screen readers and other systems will use headings to generate a "table of contents automatically" (which helps screen readers quickly navigate the page), headings must be both meaningful and hierarchical. They should be _meaningful_ in describing what content is in the section they start, similar to a book section title. They should be _hierarchical_ in that they don't skip levels: every `<h3>` has an `<h2>` above it - you can't have a sub-section that isn't in a section!
 
-See also [Sectioning Elements](#sectioning-elements) below for more about structual organization of page content.
+See also [Sectioning Elements](#sectioning-elements) below for more about the structural organization of page content.
 
 
-### Non-Semantic Elements {-}
-While the purpose of HTML is to provide semantic information about content, there are some elements that have no specific meaning or appearance of their own. The [**`<div>`**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/div) (division) element is use to "group" other content together, providing a shared parent or container for that content. It is a block element that has no additional semantic or apperance impact on its own; it is just used to organize content within the tree of HTML elements.
+### Non-Semantic Elements
+While the purpose of HTML is to provide semantic content information, some elements have no specific meaning or appearance. The [**`<div>`**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/div) (division) element is used to "group" other content together, providing a shared parent or container for that content. It is a block element that has no additional semantic or appearance impact on its own; it is just used to organize content within the tree of HTML elements.
 
 ```html
 <!-- these three paragraphs will all have the same
@@ -283,30 +301,32 @@ This is particularly for organizing content and for applying styling with CSS:
 </div>
 ```
 
-In the above example, `<div>` elements are given different CSS classes in order to style them differently: the elements with the `card` class may be styled to look like a ["card"](https://m2.material.io/components/cards) of content, while the elements with `card-header` may be styled to look like the headers of those cards. As in this example, it is very common to have multiple nested `<div>` elements (a `<div>` inside of a `<div>` inside of a `<div>`)&mdash;indeed, `<div>` is possibly the most common HTML element used in the web!
+In the above example, `<div>` elements are given different CSS classes to style them differently: the elements with the `card` class may be styled to look like a ["card"](https://m2.material.io/components/cards) of content, while the elements with `card-header` may be styled to look like the headers of those cards. As in this example, it is very common to have multiple nested `<div>` elements (a `<div>` inside of a `<div>` inside of a `<div>`) - indeed, `<div>` is possibly the most common HTML element used in the web!
 
-Remember that a `<div>` provides no semantic information; any styling changes that are applied through it will only be perceivable by sighted users! Thus it is always good to consider whether another block element&mdash;such as a paragraph, a heading, or a sectioning element&mdash;may be more appropriate (and they may not be).
+Remember that a `<div>` provides no semantic information; any styling changes applied through it will only be perceivable by sighted users! Thus it is always good to consider whether another block element - such as a paragraph, a heading, or a sectioning element - may be more appropriate (and they may not be).
 
-Similarly, a **`<span>`** element is like a `<div>` (it has no semantic or appearance impact on its own), but is an _inline_ element so goes inside of text of text content to mark short passages:
+Similarly, a **`<span>`** element is like a `<div>` (it has no semantic or appearance impact on its own) but is an _inline_ element so it goes inside of text content to mark short passages:
 
 ```html
 <p>Baa baa <span class="dark">black</span> sheep,
    have you any wool?</p>
 ```
 
-A `<span>` can be used to apply styling to inline content, such as to make a certain work a different color. But because there is usually a reason for such styling changes, it is almost always better to use an appropriate semantic textual element instead. For example, if the word is important, use an `<em>` instead. You can think of `<span>` as the element to use when inline styling is needed but no other element is appropriate.
+A `<span>` can apply styling to inline content, such as to make a certain work a different color. However, because there is usually a reason for such styling changes, it is almost always better to use an appropriate semantic textual element instead. For example, if the word is important, use an `<em>` instead. You can think of `<span>` as the element when inline styling is needed, but no other element is appropriate.
 
 
-### Sectioning Elements {-}
-The `<h#>` heading elements are part of the original HTML specification, and so will be supported by _all_ screen reader systems. However, HTML 5 introduced additional elements that can be used to help organize web page content in order to make its structure more explicit. These are often referred to as [**sectioning elements**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element#content_sectioning) These are all _block-level_ elements that have no appearance impact on their own, but do provide semantic information about the organization of their content. You can think of these as specialized `<div>` elements&mdash;they group elements together, but also provide some meaning as to why they are grouped!
+### Sectioning Elements
+The `<h#>` heading elements are part of the original HTML specification and so will be supported by _all_ screen reader systems. However, HTML 5 introduced additional elements that can be used to help organize web page content to make its structure more explicit. These are often referred to as [**sectioning elements**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element#content_sectioning). These are all _block-level_ elements that have no appearance impact on their own but do provide semantic information about the organization of their content. You can think of these as specialized `<div>` elements - they group elements together, but also provide some meaning as to why they are grouped!
 
-These are often referred to as [semantic elements](https://www.w3schools.com/html/html5_semantic_elements.asp) or "sectioning elements". These are all **block-level** elements that produce no visual effects on their own, but provide semantic structuring to web content. You can think of them as specialized `<div>` elements.
+```{note}
+Many consider these section elements to be "semantic" HTML, while this guide takes a more encompassing view of HTML elements and their role in semantics.
+```
+
+These elements are often referred to as [semantic elements](https://www.w3schools.com/html/html5_semantic_elements.asp) or "sectioning elements". These are all **block-level** elements that produce no visual effects on their own but provide semantic structuring to web content. You can think of them as specialized `<div>` elements (or "named" `<div>` elements).
 
 Common sectioning elements are described below.
 
-<!-- #### `<section>` {-} -->
-
-- A [**`<section>`**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/section) represents a specific section of content. In particular, a "section" is a portion of content that would be identified by a heading (e.g., an `<h2>` or an `<h3>`)&mdash;a section should almost always contain a heading element as a child. Thus this element can be used to semantically group all of the content of that section (that falls below that heading). If a group of content would not have a heading, it probably isn't a `<section>` (and would liekly just be represented by a `<div>`).
+- A [**`<section>`**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/section) represents a specific section of content. In particular, a "section" is a portion of content that would be identified by a heading (e.g., an `<h2>` or an `<h3>`) - a section should almost always contain a heading element as a child. Thus, this element can be used to group all of the content of that section (which falls below that heading) semantically. If a group of content would not have a heading, it probably isn't a `<section>` (and would likely just be represented by a `<div>`).
 
   ```html
   <section>
@@ -325,13 +345,15 @@ Common sectioning elements are described below.
 
   Note that as in the above example, `<section>` elements can contain other `<section>` elements ("subsections"), each with an appropriate heading.
 
-  Remember that a `<section>` has no default appearance, though you can use CSS to customize the elements. They are used to provide organizational semantics that can be used by screenreaders and other systems.
+  Remember that a `<section>` has no default appearance, though you can use CSS to customize the elements. They are used to provide organizational semantics that screen readers and other systems can use.
 
-  The `<section>` is the most generic of the sectioning elements; other sectioning elements cna be seen as "more specific" types of sections.
+  The `<section>` is the most generic of the sectioning elements; other sectioning elements can be seen as "more specific" types of sections.
 
 - A [**`<header>`**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/header) represents introductory content, such as heading elements, titles, or banner images. It may also include common page elements such as navigation or search bars.
 
-  <div class="alert alert-warning">Be careful not to confuse a `<header>` with a head**ing** (`<h1>`) element or the `<head>` element. A _<code>&lt;head**er**&gt;</code>_ is a sectioning element for introductory content that is shown on the page and can contain multiple child elements. The `<head>` is an element that is NOT part of the `<body>` (so is not shown in the web page), and contains _metadata_ about that page.</div>
+```{admonition} "Head" Confusion
+Be careful not to confuse a `<header>` with a head**ing** (`<h1>`) element or the `<head>` element. A `<header>` is a sectioning element for introductory content that is shown on the page and can contain multiple child elements. The `<head>` is an element that is NOT part of the `<body>` (so is not shown in the web page), and contains _metadata_ about that page.
+```
 
   A page almost always should contain a `<header>` element that has introductory content for that page, such as the `<h1>` and banner images. This usages implies the `role="banner"` landmark role (see [ARIA for Accessibility](#aria-for-accessibility) below). In addition, specific `<section>` elements may include a `<header>` to contain the introductory content for that section.
 
@@ -396,7 +418,7 @@ Common sectioning elements are described below.
 
 - An [**`<article>`**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/article) is similar to a `<section>`, but represents standalone content that could be published independently&mdash;such as a news article or a blog post. If a section would likely be published as its own document, then it may be an `<article>`. Note that a `<section>` may group together multiple `<article>` elements (such as a blog roll), and an `<article>` might contain more than one `<section>`. This mirrors how a newspaper is structured (e.g., with a "Sports Section" that contains articles, which may themselves have different sections).
 
-Overall, using semantic sectioning elements can help make the content by clearly structured, as well as organize the content for screenreaders and make it more accessible for users to navigate the page. Most every page should have a `<header>`, `<main>`, and `<footer>`; pages with more content will be broken up into `<section>` elements; and sites with multiple pages will organization navigation through a `<nav>`.
+Overall, using semantic sectioning elements can help make the content by clearly structured, as well as organize the content for screen readers and make it more accessible for users to navigate the page. Most every page should have a `<header>`, `<main>`, and `<footer>`; pages with more content will be broken up into `<section>` elements; and sites with multiple pages will organization navigation through a `<nav>`.
 
 
 <!-- ### Lists {-}
@@ -443,7 +465,7 @@ Tables are encoded in HTML by using the `<table>` element. A `<table>` contains 
 </div>
 </div>
 
-A **`<th>`** (**t**able **h**eader) element represents a _cell_ that is in the "header" row or column, can is used in place of a `<td>` (it is also a cell, just a specialized kind of cell). For example, the first row a table might contain `<th>` element instead of `<td>` elements because those cells are the headings for their respective columns. By default, `<th>` elements will render their content in bold type. A `<th>` element expects a `scope` attribute indicating whether it is a header for a `"row"` or for a `"col"` (column). While the `scope` may be redundant for simple tables, it is best practice to include it to ensure that assistive technologies like screenreaders best support presenting and navigating the table.
+A **`<th>`** (**t**able **h**eader) element represents a _cell_ that is in the "header" row or column, can is used in place of a `<td>` (it is also a cell, just a specialized kind of cell). For example, the first row a table might contain `<th>` element instead of `<td>` elements because those cells are the headings for their respective columns. By default, `<th>` elements will render their content in bold type. A `<th>` element expects a `scope` attribute indicating whether it is a header for a `"row"` or for a `"col"` (column). While the `scope` may be redundant for simple tables, it is best practice to include it to ensure that assistive technologies like screen readers best support presenting and navigating the table.
 
 ```html
 <table>
@@ -481,13 +503,15 @@ Tables can also be made more accessible by including _table sectioning_ elements
 </table>
 ```
 
-Cell elenents (`<td>` or `<tr>`) can be made to stretch across multiple rows or columns by specifying the `colspan` and `rowspan` attributes. If one cell stretches across multiple columns or rows, then you omit the `<td>` cells that it is replacing. Note that spanning rows or columns is not common in tabular data (since a datum won't span multiple features or multiple observations), and can make it difficult for people using screenreaders to understand the structure of the data. Better practice is to organize the data so that it doesn't need to do such spanning.
+Cell elenents (`<td>` or `<tr>`) can be made to stretch across multiple rows or columns by specifying the `colspan` and `rowspan` attributes. If one cell stretches across multiple columns or rows, then you omit the `<td>` cells that it is replacing. Note that spanning rows or columns is not common in tabular data (since a datum won't span multiple features or multiple observations), and can make it difficult for people using screen readers to understand the structure of the data. Better practice is to organize the data so that it doesn't need to do such spanning.
 
 <!-- could add example here... -->
 
 As with any other elements, tables are primarily styled using CSS; HTML attribute should only be used for the _structure_ of the table. Note that CSS rules will usually apply to the _cells_ (`<td>`, `<th>`) in a table, and not to the rows or sections&mdash;many properties are unintutively _not_ inherited from rows, and so need to be applied directly to the cells. There are also some specific CSS properties that apply only to table elements, such as `border-collapse` and `border-spacing` (which are used to style the spacing between cells).
 
-<p class="alert alert-warning">Never use a `<table>` element to structure documents and position content. The `<table>` element should **only** be used for content that is semantically a table (e.g., a data table). If you want to lay out content on your page in columns or a grid, use CSS properties such as a [flexbox](#flexbox) or grid. Remember that HTML is for semantic annotation, not for appearance!</p>
+```{admonition} Page Formatting
+Never use a `<table>` element to structure documents and position content. The `<table>` element should **only** be used for content that is semantically a table (e.g., a data table). If you want to layout content on your page in columns or a grid, use CSS properties such as a [flexbox](7-css-properties.md#flexbox) or grid. Remember that HTML is for semantic annotation, not for appearance!
+``` 
 
 ### Forms {-}
 In web pages, a **form** is a part of a web page which enables a user to _interact_ with the page by providing information. Users are able to enter _input_ data (in the form of written text, boxes selected, etc) which is then _submitted_ to the web server. Forms are a common part of web pages that you've likely used every day&mdash;and it's possible some of your interactions have been through forms without realizing it! Similar to tables, forms are complex sturctures in HTML; this section describes how to create basic forms and how to make them _accessible_. For more examples and guidance see [MDN's guide to web forms](https://developer.mozilla.org/en-US/docs/Learn/Forms).
@@ -603,7 +627,7 @@ One of the most important steps to making a form accessible is to provide labels
 By default, when a user clicks on the `<label>` text, the associated form control element will gain **focus** (be selected, with the cursor moved there and ready to receive input). This makes it easier for users to select the relevant input, and is particularly helpful for smaller input elements such as checkboxes that may be harder for a user to target (because of [Fitts' Law](https://en.wikipedia.org/wiki/Fitts%27s_law)).
 
 
-All form controls should be labeled to support screenreaders and other assistive technology. If you don't want any descriptive text for sighted users (due to other visual context clues), you can use CSS to visually hide the `<label>`, but it should always be included.
+All form controls should be labeled to support screen readers and other assistive technology. If you don't want any descriptive text for sighted users (due to other visual context clues), you can use CSS to visually hide the `<label>`, but it should always be included.
 
 It is also possible to implicitly associate a `<label>` and an `<input>` by making the `<input>` a _child element_ of the `<label>`. This can be useful for dynamically generated content when you may not be able to specify an `id` for the `<input>` (e.g., a form where the user can dynamically add more textboxes). However, explicit association with the `for` attribute is better supported by assistive technology so should be used whenever possible.
 
@@ -730,13 +754,11 @@ Different interactive widgets and patterns may require other ARIA attributes to 
 <p class="alert alert-danger">The WAI strongly states that [_No ARIA is better than Bad ARIA_](https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/). Misusing ARIA attributes can grossly misinform users of assistive technologies, making it harder for them to understand the page&mdash;instead of semantics being unclear, they may be wrong. Good semantic HTML usage will go far in making web pages accessible; ARIA can and should be used only to fill in explicit gaps where the semantic HTML falls short.</p>
 
 
-## Resources {-}
+## Resources
 Most details on specific HTML elements can be found in the resources noted in previous chapters (e.g., [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML)). Some additional resources for writing _accessible_ HTML are listed below.
 
-<div class="list-condensed">
 - [Teach Access Tutorial](https://teachaccess.github.io/tutorial/) for creating accessible web pages. Provides lost of examples and details. Be sure and check out the [code checklist](https://teachaccess.github.io/tutorial/#/12) and the [design checklist](https://teachaccess.github.io/tutorial/#/19).
 - [UW Accessibility Checklist](http://www.washington.edu/accessibility/checklist/) a thorough and detailed list of considerations for developing accessible systems put together by UW. See also their [complete list of tools and resources](http://www.washington.edu/accessibility/web/tools-and-resources/).
 - [Using ARIA (w3c)](https://w3c.github.io/using-aria/) official guidance for using the ARIA specification
 - [ARIA Resources (MDN)](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA)
 - [WAVE Accessibility Evaluation Service](http://wave.webaim.org/)
-</div>
