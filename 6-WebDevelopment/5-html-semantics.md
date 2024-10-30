@@ -1,6 +1,6 @@
 # Semantic HTML
 
-As explained in previous chapters, the purpose of HTML markup is to **semantically** annotate text. When we say that HTML is "semantic", we mean that it is used to describe the meaning, structure, or purpose of text&mdash;_not_ to describe that content's visual appearance. Using HTML only for semantics helps follow the _separation of concerns_ principle (making your code more flexible and easier to modify and maintain). It also helps to make web pages more **accessible**, as they can be better understood and navigated by assistive technology such as screen readers.
+As explained in previous chapters, the purpose of HTML markup is to **semantically** annotate text. When we say that HTML is "semantic", we mean that it is used to describe the meaning, structure, or purpose of text - _not_ to describe that content's visual appearance. Using HTML only for semantics helps follow the _separation of concerns_ principle (making your code more flexible and easier to modify and maintain). It also helps to make web pages more **accessible**, as they can be better understood and navigated by assistive technology such as screen readers.
 
 Un-semantic HTML is HTML that doesn't actually describe the meaning of some content but may have a visual appearance that suggests that meaning through CSS. For example, an `<h1>` element is used to indicate a top-level heading, such as the page's title. But by default, browsers will give `<h1>` elements a different visual appearance than unmarked content (usually by making it larger and bold). It is possible to achieve a similar visual effect just through CSS:
 
@@ -352,14 +352,14 @@ Common sectioning elements are described below.
 - A [**`<header>`**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/header) represents introductory content, such as heading elements, titles, or banner images. It may also include common page elements such as navigation or search bars.
 
 ```{admonition} "Head" Confusion
-Be careful not to confuse a `<header>` with a head**ing** (`<h1>`) element or the `<head>` element. A `<header>` is a sectioning element for introductory content that is shown on the page and can contain multiple child elements. The `<head>` is an element that is NOT part of the `<body>` (so is not shown in the web page), and contains _metadata_ about that page.
+Be careful not to confuse a `<header>` with a head**ing** (`<h1>`) element or the `<head>` element. A `<header>` is a sectioning element for introductory content shown on the page and can contain multiple child elements. The `<head>` is an element that is NOT part of the `<body>` (so is not shown in the web page), and contains _metadata_ about that page.
 ```
 
-  A page almost always should contain a `<header>` element that has introductory content for that page, such as the `<h1>` and banner images. This usages implies the `role="banner"` landmark role (see [ARIA for Accessibility](#aria-for-accessibility) below). In addition, specific `<section>` elements may include a `<header>` to contain the introductory content for that section.
+  A page almost always should contain a `<header>` element that has introductory content for that page, such as the `<h1>` and banner images. This usage implies the `role="banner"` landmark role (see [ARIA for Accessibility](#aria-for-accessibility) below). In addition, specific `<section>` elements may include a `<header>` to contain the introductory content for that section.
 
   ```html
   <body>
-    <!-- this is is the header ("banner") for the entire page -->
+    <!-- this is the header ("banner") for the entire page -->
     <header>
       <h1>Page Title</h1>
     </header>
@@ -372,11 +372,13 @@ Be careful not to confuse a `<header>` with a head**ing** (`<h1>`) element or th
   </body>
   ```
 
-  While it's possible to provide a `<header>` for every section (and every `<section>` _should_ have a heading), in practice a `<section>` with limited introductory content&mdash;such as just a single heading element&mdash;won't have a separate `<header>` defined since it doesn't provide a lot of additional information about the page structure. It can be useful but is not required.
+  While it's possible to provide a `<header>` for every section (and every `<section>` _should_ have a heading), in practice, a `<section>` with limited introductory 
+  content - such as just a single heading element - won't have a separate `<header>` defined since it doesn't provide a lot of additional information about the 
+  page structure. It can be helpful but is not required.
 
 - A [**`<footer>`**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/footer) usually contains information about the author or source of the page's content, including copyright information. This element implies the `role="contentinfo"` landmark role (see [ARIA for Accessibility](#aria-for-accessibility) below).
 
-  A `<footer>` still contains visible page content, so it goes inside of the `<body>`! Typically pages will have a single `<footer>` element&mdash;this is placed at the bottom of the page as the last element of the `<body>`, but not always (using this sectioning element can help with page navigation if the `<footer>` is elsewhere!) The `<footer>` contains page-visible information about the content, such as the author and copyright information. It does _not_ contain the "conclusion" section of a page (that would be a normal `<section>`)! Author information is often placed within an [`<address>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/address) element, which represents contact information.
+  A `<footer>` still contains visible page content, so it goes inside the `<body>` element! Typically pages will have a single `<footer>` element - this is placed at the bottom of the page as the last element of the `<body>`, but not always (using this sectioning element can help with page navigation if the `<footer>` is elsewhere!) The `<footer>` contains page-visible information about the content, such as the author and copyright information. It does _not_ contain the "conclusion" section of a page (that would be a normal `<section>`)! Author information is often placed within an [`<address>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/address) element, which represents contact information.
 
   ```html
   <footer>
@@ -385,11 +387,11 @@ Be careful not to confuse a `<header>` with a head**ing** (`<h1>`) element or th
   </footer>
   ```
 
-  Individual `<section>` elements can also have their own `<footer>`, but this isn't common since sections rarely have different author information than the rest of the page. It is more common for an `<article>` element to have its own `<footer>`.
+  Individual `<section>` elements can also have their own `<footer>`.  However, this practice rarely occurs as sections typically do not have authors different from those on the rest of the page. It is more common for an `<article>` element to have its own `<footer>`.
 
 - The [**`<main>`**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/main) element represents the "main" or central content of the document. A web page can only have a single `<main>` element. This element implies the `role="main"` landmark role (see [ARIA for Accessibility](#aria-for-accessibility) below).
 
-  Most all pages will have a `<main>` element. It usually comes _after_ the `<header>` (but not inside&mdash;in fact, `<main>` _cannot_ be a descendant of `<header>`). The `<main>` element will then contain any `<section>` elements of the page, and be followed by the `<footer>`:
+  Most all pages will have a `<main>` element. It usually comes _after_ the `<header>` (but not inside - in fact, `<main>` _cannot_ be a descendant of `<header>`). The `<main>` element will then contain any `<section>` elements of the page, and be followed by the `<footer>`:
 
   ```html
   <body>
@@ -414,32 +416,53 @@ Be careful not to confuse a `<header>` with a head**ing** (`<h1>`) element or th
   The above is a typical structure for an HTML document.
 
 
-- A [**`<nav>`**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/nav) represents the part of a page that provides navigation links, such as a navigation bar or table of contents. Not all links need to be in a `<nav>`; this element represents a section of the webpage that are purely navigational (think of it as a specialized `<section>`). This element implies the `role="navigation"` landmark role (see [ARIA for Accessibility](#aria-for-accessibility) below). A `<nav>` element will often be found in the `<header>` (for the nav bar at the top of the page), though that is not required&mdash;a page may have multiple `<nav>` sections.
+- A [**`<nav>`**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/nav) represents the part of a page that provides navigation links, such as a navigation bar or table of contents. Not all links need to be in a `<nav>`; this element represents a section of the webpage that is purely navigational (think of it as a specialized `<section>`). This element implies the `role="navigation"` landmark role (see [ARIA for Accessibility](#aria-for-accessibility) below). A `<nav>` element will often be found in the `<header>` (for the nav bar at the top of the page), though that is not required - a page may have multiple `<nav>` sections.
 
-- An [**`<article>`**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/article) is similar to a `<section>`, but represents standalone content that could be published independently&mdash;such as a news article or a blog post. If a section would likely be published as its own document, then it may be an `<article>`. Note that a `<section>` may group together multiple `<article>` elements (such as a blog roll), and an `<article>` might contain more than one `<section>`. This mirrors how a newspaper is structured (e.g., with a "Sports Section" that contains articles, which may themselves have different sections).
+- An [**`<article>`**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/article) is similar to a `<section>`, but represents standalone content  
+  that could be published independently - such as a news article or a blog post. If a section would likely be published as its own document, then it may
+  be an `<article>`. Note that a `<section>` may group together multiple `<article>` elements (such as a blog roll), and an `<article>` might contain more
+  than one `<section>`. This mirrors how a newspaper is structured (e.g., with a "Sports Section" that contains articles, which may themselves have different sections).
 
-Overall, using semantic sectioning elements can help make the content by clearly structured, as well as organize the content for screen readers and make it more accessible for users to navigate the page. Most every page should have a `<header>`, `<main>`, and `<footer>`; pages with more content will be broken up into `<section>` elements; and sites with multiple pages will organization navigation through a `<nav>`.
-
-
-<!-- ### Lists {-}
-//does this need to be here, since I'm not trying to be comprehensive?
-
-//types of lists
-  //ul, ol, dl
-
-//note that lists can only contain list items (which may contain other lists)
-//lists can also be used for inline content with CSS, though this may be less common -->
+Overall, using semantic sectioning elements can help make the content clearly structured, as well as organize the content for screen readers and make it more accessible for users to navigate the page. Most every page should have a `<header>`, `<main>`, and `<footer>`; pages with more content will be broken up into `<section>` elements; and sites with multiple pages will organization navigation through a `<nav>`.
 
 
+### Lists
+Lists in HTML help structure content as grouped, related items. Semantic HTML uses `<ul>` (unordered list) and `<ol>` (ordered list) elements to convey meaning. An `<ul>` is used for items without a specific sequence, like feature lists, while an `<ol>` is ideal for ordered steps or rankings. Inside these lists, `<li>` (list item) tags contain individual items. Using semantic lists improves accessibility, making screen readers identify and interpret the content structure more effectively.
 
-### Tables {-}
+An unordered list is useful for non-sequential items, like key features of an investment portfolio:
+```html
+<ul>
+  <li>Diversification across multiple sectors</li>
+  <li>Focus on long-term growth</li>
+  <li>Low management fees</li>
+</ul>
+```
+
+Ordered lists communicate a specific sequence, such as steps for calculating return on investment (ROI):
+```
+<ol>
+  <li>Determine initial investment</li>
+  <li>Calculate net profit
+    <ol>
+      <li>Subtract initial investment from total earnings</li>
+      <li>Adjust for any additional expenses</li>
+    </ol>
+  </li>
+  <li>Divide net profit by initial investment</li>
+  <li>Multiply by 100 to get ROI percentage</li>
+</ol>
+```
+Notice how we can include sublists as an item in the list.
+
+
+### Tables
 The [**`<table>`**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/table) element represents tabular data, such as for a data table like you might find in a spreadsheet program. Tables are one of the more complex structures in HTML, requiring several different elements and attributes. This section provides a brief example of making simple and accessible tables; for more examples and guidance see [MDN's documentation for the `<table>` element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/table) as well as the [MDN's Learn HTML tables guide](https://developer.mozilla.org/en-US/docs/Learn/HTML/Tables).
 
-In HTML, a table is made up of **rows**, each of which contains a number of **cells**. Corresponding cells across rows imply a **column**, though such columns are not explicitly noted in HTML.
+In HTML, a table is made up of **rows**, each containing a number of **cells**. Corresponding cells across rows imply a **column**, though such columns are not explicitly noted in HTML.
 
 ![A diagram showing the rows, columns, and cells of a table.](img/html-semantics/table-structure.png)
 
-Tables are encoded in HTML by using the `<table>` element. A `<table>` contains multiple **`<tr>`** (**t**able **r**ow) elements representing the rows of the data. Each `<tr>` row contains multiple **`<td>`** (**t**able **d**atum) elements representing the individual data cells.
+Tables are encoded in HTML using the `<table>` element. A `<table>` contains multiple **`<tr>`** (**t**able **r**ow) elements representing the rows of the data. Each `<tr>` row contains multiple **`<td>`** (**t**able **d**atum) elements representing the individual data cells.
 
 <div class="row">
 <div class="column col2">
@@ -482,7 +505,7 @@ A **`<th>`** (**t**able **h**eader) element represents a _cell_ that is in the "
 </table>
 ```
 
-Tables can also be made more accessible by including _table sectioning_ elements (similar in concept to the sectioning elements `<header>`, `<main>`, and `<footer>`). The **`<thead>`** element groups rows that are the head of the table with information about the columns (usually filled with `<th>` cells); the **`<tbody>`** element groups rows that include the main body of the table, and the **`<tfoot>`** element groups rows that are at the bottom of the table with information about the columns (e.g., summary data). These elements have no appearance impact, but do help with organizing and presenting and organizing the table. They are also the closest you can get to using a `<div>` to style different sections of the table!
+Tables can also be made more accessible by including _table sectioning_ elements (similar in concept to the sectioning elements `<header>`, `<main>`, and `<footer>`). The **`<thead>`** element groups rows that are the head of the table with information about the columns (usually filled with `<th>` cells); the **`<tbody>`** element groups rows that include the main body of the table, and the **`<tfoot>`** element groups rows that are at the bottom of the table with information about the columns (e.g., summary data). These elements have no appearance impact but do help with organizing and presenting the table. They are also the closest to using a `<div>` to style different table sections!
 
 ```html
 <table>
@@ -503,22 +526,30 @@ Tables can also be made more accessible by including _table sectioning_ elements
 </table>
 ```
 
-Cell elenents (`<td>` or `<tr>`) can be made to stretch across multiple rows or columns by specifying the `colspan` and `rowspan` attributes. If one cell stretches across multiple columns or rows, then you omit the `<td>` cells that it is replacing. Note that spanning rows or columns is not common in tabular data (since a datum won't span multiple features or multiple observations), and can make it difficult for people using screen readers to understand the structure of the data. Better practice is to organize the data so that it doesn't need to do such spanning.
+Cell elements (`<td>` or `<tr>`) can be made to stretch across multiple rows or columns by specifying the `colspan` and `rowspan` attributes. If one cell stretches across multiple columns or rows, omit the `<td>` cells it spans. Note that spanning rows or columns is not common in tabular data (since a datum won't span multiple features or multiple observations) and can make it difficult for people using screen readers to understand the data structure. The better practice is to organize the data so that it doesn't need to do such spanning.
 
 <!-- could add example here... -->
 
-As with any other elements, tables are primarily styled using CSS; HTML attribute should only be used for the _structure_ of the table. Note that CSS rules will usually apply to the _cells_ (`<td>`, `<th>`) in a table, and not to the rows or sections&mdash;many properties are unintutively _not_ inherited from rows, and so need to be applied directly to the cells. There are also some specific CSS properties that apply only to table elements, such as `border-collapse` and `border-spacing` (which are used to style the spacing between cells).
+As with any other elements, tables are primarily styled using CSS; HTML attributes should only be used for the _structure_ of the table. Note that CSS rules will usually apply to the _cells_ (`<td>`, `<th>`) in a table and not to the rows or sections.  Unfortunately, many properties are _not_ inherited from rows; those properties need to be applied directly to the cells. Some specific CSS properties apply only to table elements, such as `border-collapse` and `border-spacing` (which are used to style the spacing between cells).
 
 ```{admonition} Page Formatting
-Never use a `<table>` element to structure documents and position content. The `<table>` element should **only** be used for content that is semantically a table (e.g., a data table). If you want to layout content on your page in columns or a grid, use CSS properties such as a [flexbox](7-css-properties.md#flexbox) or grid. Remember that HTML is for semantic annotation, not for appearance!
+Never use a `<table>` element to structure documents and position content. The `<table>` element should **only** be used for content that is semantically a table (e.g., a data table). If you want to lay out content on your page in columns or a grid, use CSS properties such as a [flexbox](7-css-properties.md#flexbox) or grid. Remember that HTML is for semantic annotation, not for appearance!
 ``` 
 
-### Forms {-}
-In web pages, a **form** is a part of a web page which enables a user to _interact_ with the page by providing information. Users are able to enter _input_ data (in the form of written text, boxes selected, etc) which is then _submitted_ to the web server. Forms are a common part of web pages that you've likely used every day&mdash;and it's possible some of your interactions have been through forms without realizing it! Similar to tables, forms are complex sturctures in HTML; this section describes how to create basic forms and how to make them _accessible_. For more examples and guidance see [MDN's guide to web forms](https://developer.mozilla.org/en-US/docs/Learn/Forms).
+### Forms
+In web pages, a **form** is a part of a web page that enables a user to _interact_ with the page by providing information. Users can 
+enter _input_ data (in the form of written text, boxes selected, etc), which is then _submitted_ to the web server. Forms are a common 
+part of web pages that you've likely used every day - and it's possible some of your interactions have been through forms without 
+realizing it! Similar to tables, forms are complex structures in HTML; this section describes how to create basic forms and how to make 
+them _accessible_. For more examples and guidance, see [MDN's guide to web forms](https://developer.mozilla.org/en-US/docs/Learn/Forms).
 
-Web forms are defined by using the [**`<form>`**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form) element. This block element annotes a part of the page that will accept data inputted by the user (though `<input>` elements, described below), and specifies what should be done with that data when the form is submitted.
+Web forms are defined by using the [**`<form>`**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form) element. This block element 
+annotates a part of the page that will accept data inputted by the user (though `<input>` elements, described below) and specifies what should 
+be done with that data when the form is submitted.
 
-When a form is submitted (such as by the user clicking a `submit`-type `<button>`), the browser collects the data the user has entered and sends that data to a server through an HTTP request&mdash;similar to the request sent when a user clicks on a hyperlink (this means that submitting a form loads a new page!) Where and how that data is sent depends on two attributes on the `<form>` element: the `action` and the `method`.
+When a form is submitted (such as by the user clicking a `submit`-type `<button>`), the browser collects the data the user has entered and sends 
+that data to a server through an HTTP request -similar to the request sent when a user clicks on a hyperlink (this means that submitting a form 
+loads a new page!) Where and how that data is sent depends on two attributes on the `<form>` element: the `action` and the `method`.
 
 ```html
 <!-- a very simple form -->
@@ -534,15 +565,18 @@ When a form is submitted (such as by the user clicking a `submit`-type `<button>
 </form>
 ```
 
-The `action` attribute specifies the URL where the user data will be sent to when the form is submitted. Most commonly this will be a URL on the same domain as the current page, and so only a relative path is provided. So in the above example, the submitted form data will be sent to the server to the `result.html` URL; the server will handle that submitted data and then return a response for that URL (in effect loading that page). Note that servers may do all kinds of things with the submitted data including _redirecting_ the users, so that the page that loads for the user won't necessarily be the same one as specified in the `action.`
+The `action` attribute specifies the URL where the user data will be sent when the form is submitted. This will most likely be a URL on the same domain as the current page, so only a relative path is provided. In the above example, the submitted form data will be sent to the server to the `result.html` URL; the server will handle that submitted data and then return a response for that URL (in effect, loading that page). Note that servers may do all kinds of things with the submitted data, including _redirecting_ the users so that the page that loads for the user won't necessarily be the same one as specified in the `action.`
 
-The `method` attribute indicates which [HTTP Method](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods) the resulting HTTP request will use. Valid options are `"GET"` (for `GET` requests&mdash;used when the request is only retrieving data from the server) or `"POST"` (for `POST` requests&mdash;used when the request is adding or updating the data stored by the server). Forms that send `GET` requests will transmit the user-entered data as **query parameters** (one for each `<input>`) appended to the `action` URL&mdash;for example, submitting the above form with the user-entered message `"Hello"` would send an HTTP request to `result.html?greeting=Hello`. Forms that send `POST` requests will include the user data in the HTTP request's body (where it can be accessed by the server).
+The `method` attribute indicates which [HTTP Method](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods) the resulting HTTP request will use. Valid options are `"GET"` (for `GET` requests - used when the request is only retrieving data from the server) or `"POST"` (for `POST` requests - used when the request is adding or updating the data stored by the server). Forms that send `GET` requests will transmit the user-entered data as **query parameters** (one for each `<input>`) appended to the `action` URL - for example, submitting the above form with the user-entered message `"Hello"` would send an HTTP request to `result.html?greeting=Hello`. Forms that send `POST` requests include the user data in the HTTP request's body (where the server accesses that data). Through web browsers, users can bookmark URLs with query parameters.
 
-<p class="alert alert-info">React apps and similar systems often handle form data on the client-side; thus the `action` and `method` attributes are _omitted_ since they aren't actually used. You can prevent a form from sending a new HTTP request using the `event.preventDefault()` method in JavaScript; see [DOM Manipulation](#dom) for more details.</p>
+```{admonition} React Apps
+React apps and similar systems often handle form data on the client side; thus, the `action` and `method` attributes are _omitted_ since they aren't used. 
+You can prevent a form from sending a new HTTP request using the `event.preventDefault()` method in JavaScript; see [DOM Manipulation](12-dom.md) for more details.
+```
 
 
-#### `<input>` elements {-}
-Users provide data for forms to send through [**`<input>`**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input) elements. An `<input>` provides an interactive control, such as a text area or a box to check. `<input>` elements are inline, _empty_ elements&mdash;similar to an `<img>`, they have no text content of their own.
+#### `<input>` elements
+Users provide data for forms to send through [**`<input>`**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input) elements. An `<input>` provides an interactive control, such as a text area or a box to check. `<input>` elements are inline, _empty_ elements - similar to an `<img>`, they have no text content of their own.
 
 ```html
 <!-- example input elements -->
@@ -557,16 +591,20 @@ There are many different kinds of `<input>` elements, specified with the `type` 
 
 - `text`: a single-line text field for users to type into. This is the default `type` for an `<input>`.
 - `password`: like a `text` input, but whatever the user types is obscured (e.g., shown as dots or stars) so that others can't see it.
-- `checkbox`: A box that the user can check or uncheck. Note that there is no text associated with the input; you need to use a `<label>` to tell the user what they're checking!
-- `radio`: A button that the user can select out of a set of (the "circle" checkbox). It is called a "radio button" because like with a radio you can only select a single channel. Radio buttons are noted as a group by giving them all the same `name` attribute.
+- `checkbox`: A box that the user can check or uncheck. Note that no text is associated with the input; you need to use a `<label>` to tell the user what they're checking!
+- `radio`: A button the user can select from a set of (the "circle" checkbox). It is called a "radio button" because, like with a radio, you can only select a single channel. Radio buttons are noted as a group by giving them all the same `name` attribute.
 - `number`: A field in which the user can enter a numeric value
-- `date`: An input where the user can select a calendar date. Most browsers will provide a calendar drop-down interface, while also allowing users to type in the date. A `time` input works similarly, but for selecting the time of day, and a `datetime-local` input will let users select both at once.
-- `file`: An input where the user can choose a file from their operating system. By default this looks like a button, which when clicked will provide an operating-system dependent interface for choosing the file.
-- `hidden`: An input that is not shown to the user, though its data values will still be submitted along with the form. `hidden` inputs are used to data values that are not directly specified or modified by the user, but may be dynamically generated by the web page or system (e.g., through JavaScript).
+- `date`: An input where the user can select a calendar date. Most browsers will provide a calendar drop-down interface, while also allowing users to type in the date. A `time` input works similarly, but for selecting the time of day, a `datetime-local` input will let users select both at once.
+- `file`: An input where the user can choose a file from their operating system. By default, this looks like a button that will provide an operating-system-dependent interface for choosing the file when clicked. Note: uploading files requires special handling on the server side, beyond what is required for most form data. Multiple files can be sent at once.
+- `hidden`: An input that is not shown to the user, though its data values will still be submitted along with the form. `hidden` inputs are used for data values that are not directly specified or modified by the user, but may be dynamically generated by the web page or system (e.g., through JavaScript).
 
-Each `<input>` element may support additional attributes depending on its type. For example, a `number` input supports `min` and `max` attributes that can limit which numbers are allowed. Such attributes can also be used for built-in client-side [form validation](https://developer.mozilla.org/en-US/docs/Learn/Forms/Form_validation), informing users if the values they've enetred are invalid.
+Each `<input>` element may support additional attributes depending on its type. For example, a `number` input supports `min` and `max` attributes 
+that limit which numbers are allowed. Such attributes can also be used for built-in client-side 
+[form validation](https://developer.mozilla.org/en-US/docs/Learn/Forms/Form_validation), informing users if the values they've enetred are invalid.
 
-While `<input>` is the most common element for collecting user input in a `<form>`, there are others as well. A [**`<textarea>`**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea) provide a larger text box where users can write and format multiple lines of text. A [**`<select>`**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select) element provides a drop-down menu; each item in the menu is specified through a child `<option>` element:
+While `<input>` is the most common element for collecting user input in a `<form>`, a couple of others exists:
+- A [**`<textarea>`**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea) provides a larger text box where users can write and format multiple lines of text.
+- A [**`<select>`**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select) element provides a drop-down menu; each item in the menu is specified through a child `<option>` element:
 
 ```html
 <!-- A simple select dropdown -->
@@ -581,9 +619,14 @@ While `<input>` is the most common element for collecting user input in a `<form
 See the documentation for more options when using these elements. Collectively, `<input>`, `<select>`, and similar are referred to as _form control elements_.
 
 
-As in the above examples, all form controls and inputs support and expect a `name` attribute. This attributes provide an identifier for the input in order to distinguish it from others in the form (the form itself doesn't know what descriptive text is around or labeling the inputs). Note that the `name` is distinct from the `id` attribute&mdash;a `name` is used to identify the _user-entered value_ within the form's data, while the `id` is used to identify the `<input>` element itself (regardless of what data has been entered). Because `id` attributes are used with `<label>` elements for accessibility, most `<input>` elements will have both attributes&mdash;they may even use the same identifier making it look redundant, but the attributes do serve different purposes.
+All form controls and inputs support and expect a `name` attribute as in the above examples. This attribute provides an identifier for the input 
+to distinguish it from others in the form (the form itself doesn't know what descriptive text is around or labeling the inputs). Note that the `name` 
+is distinct from the `id` attribute - a `name` is used to identify the _user-entered value_ within the form's data, while the `id` is used to identify 
+the `<input>` element itself (regardless of what data has been entered). Because `id` attributes are used with `<label>` elements for accessibility, 
+most `<input>` elements will have both attributes - often, they will have the same identifier making it look redundant, but the attributes serve different purposes.
 
-All inputs also support a `value` attribute. This attribute stores whatever value the user has inputted or selected. You can use it to provide a "default" value for an input that the user can replace.
+All inputs also support a `value` attribute. This attribute stores whatever value the user has inputted or selected. You can use it to provide a "default" 
+value for an input that the user can replace.
 
 ```html
 <!-- example inputs with different names and default values -->
@@ -608,15 +651,25 @@ Checkboxes, radio buttons, and select dropdowns also use the `value` attribute t
 <input type="radio" id="largeRadio" name="size" value="large">
 ```
 
-When the form is submitted, the data the user has entered is encoded with the `name` attribute of each input as the identifier or "key", and the `value` attribute as the value. This can be seen in the query parameter's of a `GET` request's target URL. For example, without any changes by the user, the above `firstname` and `lastname` inputs in the above example would produce a query parameter list that looks like: `?firstname=Joel;lastname=Ross`&mdash;the keys (before the `=`) are the `name` attributes, and the values (after the `=`) are the `value` attributes. As such the `name` attributes are often named and structured to produce an data identifiers that are easy for a server to consume.
+When the form is submitted, the data the user has entered is encoded with the `name` attribute of each input as the identifier or "key", 
+and the `value` attribute as the value. This can be seen in the query parameters of a `GET` request's target URL. For example, without 
+any changes by the user, the above `firstname` and `lastname` inputs in the above example would produce a query parameter list that 
+looks like: `?firstname=Joel;lastname=Ross` - the keys (before the `=`) are the `name` attributes, and the values (after the `=`) are 
+the `value` attributes. As such, the `name` attributes are often named and structured to produce data identifiers that are easy for a server to consume.
 
-In addition to `<input>` and related elements, a `<form>` will often contain [**`<button>`**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button) elements. In particular a `<button type="submit">` will submit its parent form when clicked. It is best practice to have an explicit submit button (including for things like search forms) and not just rely on the user hitting "enter"&mdash;this makes the form more accessible.
+In addition to `<input>` and related elements, a `<form>` will often contain [**`<button>`**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button) 
+elements. In particular, a `<button type="submit">` will submit its parent form when clicked. It is best practice to have an explicit submit 
+button (including search forms) and not just rely on the user hitting "enter" - this makes the form more accessible.
 
 
-#### Labels and Accessibility {-}
-As complex structures in HTML that are also key to user interaction, you need to take particular care to ensure that forms are _accessible_.
+#### Labels and Accessibility
+Forms can be quite complex structures in HTML; they are also key to user interaction, so you need to take particular care to ensure that forms are _accessible_.
 
-One of the most important steps to making a form accessible is to provide labels for all form controls and inputs. Labels are specified by using the [**`<label>`**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/label) element (which you can see used in previous examples). The text content inside a `<label>` element is the text that the user sees that describes the input (which are often instructions for what data the user enters). You explicitly associate a `<label>` with a particular input using the `<label>`'s' **`for`** attribute&mdash;this attribute takes a value that is the input element's `id` (the `id` is used to uniquely identify an element on the page):
+One of the most important steps to making a form accessible is to provide labels for all form controls and inputs. Labels are specified by
+using the [**`<label>`**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/label) element (which you can see used in previous examples). 
+The text content inside a `<label>` element is the text the user sees that describes the input (which are often instructions for what data 
+the user enters). You explicitly associate a `<label>` with a particular input using the `<label>`'s' **`for`** attribute - this attribute takes a 
+value that is the input element's `id` (the `id` is used to identify an element on the page uniquely):
 
 ```html
 <!-- this label is a description for the element with the `nameInput` id -->
@@ -624,12 +677,17 @@ One of the most important steps to making a form accessible is to provide labels
 <input type="text" id="nameInput" name="name">
 ```
 
-By default, when a user clicks on the `<label>` text, the associated form control element will gain **focus** (be selected, with the cursor moved there and ready to receive input). This makes it easier for users to select the relevant input, and is particularly helpful for smaller input elements such as checkboxes that may be harder for a user to target (because of [Fitts' Law](https://en.wikipedia.org/wiki/Fitts%27s_law)).
+By default, when a user clicks on the `<label>` text, the associated form control element will gain **focus** (be selected, with the cursor moved 
+there and ready to receive input). This makes it easier for users to select the relevant input and is particularly helpful for smaller input elements 
+such as checkboxes that may be harder for a user to target (because of [Fitts' Law](https://en.wikipedia.org/wiki/Fitts%27s_law)).
 
 
-All form controls should be labeled to support screen readers and other assistive technology. If you don't want any descriptive text for sighted users (due to other visual context clues), you can use CSS to visually hide the `<label>`, but it should always be included.
+All form controls should be labeled to support screen readers and other assistive technology. If you don't want any descriptive text for sighted users 
+(due to other visual context clues), you can use CSS to hide the `<label> visually`, but it should always be included.
 
-It is also possible to implicitly associate a `<label>` and an `<input>` by making the `<input>` a _child element_ of the `<label>`. This can be useful for dynamically generated content when you may not be able to specify an `id` for the `<input>` (e.g., a form where the user can dynamically add more textboxes). However, explicit association with the `for` attribute is better supported by assistive technology so should be used whenever possible.
+It is also possible to implicitly associate a `<label>` and an `<input>` by making the `<input>` a _child element_ of the `<label>`. This can be useful 
+for dynamically generated content when you may not be able to specify an `id` for the `<input>` (e.g., a form where the user can dynamically add more 
+textboxes). However, explicit association with the `for` attribute is better supported by assistive technology, so it should be used whenever possible.
 
 ```html
 <!-- implicitly labeling an input, used only when `id` cannot be specified -->
@@ -639,7 +697,10 @@ It is also possible to implicitly associate a `<label>` and an `<input>` by maki
 </label>
 ```
 
-Keeping forms short and simple (with as few inputs as possible) is good for both accessibility and overall usability&mdash;generally users prefer small forms. For more complex forms, you can also group inputs by putting them together inside of a [**`<fieldset>`**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/fieldset) element. This is particularly helpful for radio buttons. The `<legend>` element is used to give a "title" to a `<fieldset>`.
+Keeping forms short and simple (with as few inputs as possible) is good for both accessibility and overall usability - generally, users prefer small 
+forms. For more complex forms, you can also group inputs by putting them together inside of a 
+[**`<fieldset>`**](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/fieldset) element. This is particularly helpful for radio buttons. 
+The `<legend>` element is used to give a "title" to a `<fieldset>`.
 
 ```html
 <fieldset>
@@ -659,33 +720,43 @@ For more guidance on making accessible forms, see [WAI's Forms Tutorial](https:/
 
 
 ## ARIA for Accessibility
-As noted in [Client-Side-Development]{#web-accessibility}, making web pages accessible involves conforming to the W3c's [Web Content Accessibility Guidelines (WCAG)](https://www.w3.org/WAI/intro/wcag), which was developed by the [**Web Accessibility Initiative (WAI)**](https://www.w3.org/WAI/) (a part of the W3c). The WAI has also authored an additional web standard for supporting accessibility. This standard is called the [**A**ccessible **R**ich **I**nternet **A**pplications Suite](https://w3c.github.io/aria/), or **ARIA**. ARIA specifies an _extension_ to HTML, defining additional HTML attributes that can be included in elements in order to provide additional support for screen readers and other assistive technology. These attributes help screen readers navigate through a page (for people who can't just visually scroll), as well as providing a mechanism by which "rich" interactive web apps (such as those you will create with JavaScript) can communicate their behavior to screen readers.
+As noted in [Client-Side-Development]{#web-accessibility}, making web pages accessible involves conforming to the W3c's [Web Content Accessibility Guidelines (WCAG)](https://www.w3.org/WAI/intro/wcag), which was developed by the [**Web Accessibility Initiative (WAI)**](https://www.w3.org/WAI/) (a part of the W3c). The WAI has also authored an additional web standard for supporting accessibility. This standard is called the [**A**ccessible **R**ich **I**nternet **A**pplications Suite](https://w3c.github.io/aria/), or **ARIA**. ARIA specifies an _extension_ to HTML, defining additional HTML attributes that can be included in elements to provide additional support for screen readers and other assistive technology. These attributes help screen readers navigate through a page (for people who can't just visually scroll), as well as provide a mechanism by which "rich" interactive web apps (such as those you will create with JavaScript) can communicate their behavior to screen readers.
 
-This section describe some of the most common ARIA-defined attributes that you may use in assuring that web pages are accessible to all users. You will notice that many ARIA attributes are made redundant by semantic HTML usage&mdash;HTML as a standard has evolved to better support accessibility since the ARIA standard was created. That said, there are still places that HTML falls short, and so ARIA needs to step in.
+This section describes some of the most common ARIA-defined attributes that you may use to ensure that web pages are accessible to all users. You will notice that semantic HTML usage makes many ARIA attributes redundant - HTML as a standard has evolved to support accessibility better since the ARIA standard was created. That said, there are still places where HTML falls short, and so ARIA needs to step in.
 
-### ARIA Labeling {-}
-A fundamental step in making web pages accessible is to ensure they are **perceivable** to screen readers. This means that content cannot _just_ be presented visually. The most common example is including `alt` attributes for `<img>` elements, which allows those visual elements to be perceived and understood by assistive technology.
+### ARIA Labeling
+A fundamental step in making web pages accessible is to ensure they are **perceivable** to screen readers. This means that content 
+cannot _just_ be presented visually. The most common example is including `alt` attributes for `<img>` elements, which allows those 
+visual elements to be perceived and understood by assistive technology.
 
-But the `alt` attribute is only supported by the `<img>` element, even though other element types may also be used for purely visual information (e.g., a `<div>` that is styled to contain a certain backgound image, or an `<svg>` containing graphics). ARIA allow you to provide "alternate text" for these other element by using the **`aria-label`** attribute, whcih specifies what text should be read _in place of the normal content_.
+But the `alt` attribute is only supported by the `<img>` element, even though other element types may also be used for purely visual information 
+(e.g., a `<div>` that is styled to contain a certain background image, or an `<svg>` containing graphics). ARIA allows you to provide "alternate text" 
+for these other elements by using the **`aria-label`** attribute, which specifies what text should be read _in place of the normal content_.
 
 ```html
 <div class="green-rect" aria-label="a giant green rectangle"></div>
 ```
 
-Note that `aria-label` is only needed for element that are purely visual (with no textual content); you don't need to put an `aria-label` on every `<div>` or on any `<p>`. If the element contains text content&mdash;even if that text is nested within multiple child elements&mdash;it probably doesn't need an `aria-label`.
+Note that `aria-label` is only needed for purely visual elements (with no textual content); you don't need to put an `aria-label` on every `<div>` or on any `<p>`. If the element contains text content - even if that text is nested within multiple child elements - it probably doesn't need an `aria-label`.
 
-For longer (multiple sentence) descriptions, you can alternatively include the **`aria-describedby`** attribute with a reference to the `id` of a different element _on the same page_ that contains the textual description. `aria-describedby` takes as a value a fragment reference (similar to a bookmark hyperlink) to the element containing the description.
+For longer (multiple sentences) descriptions, you can alternatively include the **`aria-describedby`** attribute with reference to the `id` of a different element _on the same page_ that contains the textual description. `aria-describedby` takes as a value a fragment reference (similar to a bookmark hyperlink) to the element containing the description.
 
   ```html
   <div class="green-rect" aria-describedby="#rectDetail"></div>
   <p id="rectDetail">The above rectangle is giant and green.</p>
   ```
 
-The descriptive text can be anywhere else on the page; it's fine to have a visual element separated from its description by multiple other elements. As with bookmark links, notice that the `aria-describedby` value starts with the `#` fragment symbol, but the target element's `id` does not. Additionally, note that while `aria-label` attributes _replaces_ its elements content, the `aria-describedby` attribute will be read _after_ the element's content, as it provides more information (also compare this to the similar [`aria-labelledby`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-labelledby) attribute).
+The descriptive text can be anywhere else on the page; having a visual element separated from its description by multiple other elements is fine. 
+As with bookmark links, notice that the `aria-describedby` value starts with the `#` fragment symbol, but the target element's `id` does not. 
+Additionally, note that while `aria-label` attributes _replaces_ its elements content, the `aria-describedby` attribute will be read _after_ 
+the element's content, as it provides more information (also compare this to the similar 
+[`aria-labelledby`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-labelledby) attribute).
 
-<p class="alert alert-warning">Overall, the best way to make purely visual information accessible is to _not have purely visual information_ in the first place! A pages content should always be supportive of non-visual users and browsers: include textual descriptions and captions for images, use text labels instead of icons for buttons, etc. This is the best way to support universal design.</p>
+```{note}
+Overall, the best way to make purely visual information accessible is to _not have purely visual information_ in the first place! A page's content should always support non-visual users and browsers: include textual descriptions and captions for images, use text labels instead of icons for buttons, etc. This is the best way to support universal design.
+```
 
-While `alt` attributes and `aria-label` will let you make visual elements perceivable, there are some images (or other elements) that are purely decorative: company logos, icons that accompany text descriptions on buttons, etc. You can make this content more accessible and cause a screen reader to "skip" reading these decorative elements by using another ARIA attribute **`aria-hidden="true"`**. An element with this attribute will still appear on the rendered page, it just will be ignored by screen readers. (This attribute is an exception to the general rule that boolean attributes don't take values).
+While `alt` attributes and `aria-label` will let you make visual elements perceivable, some images (or other elements) are purely decorative: company logos, icons accompanying text descriptions on buttons, etc. You can make this content more accessible and cause a screen reader to "skip" reading these decorative elements by using another ARIA attribute **`aria-hidden="true"`**. An element with this attribute will still appear on the rendered page; it will just be ignored by screen readers. (This attribute is an exception to the general rule that boolean attributes don't take values).
 
 ```html
 <!-- a search button with an icon -->
@@ -696,10 +767,10 @@ While `alt` attributes and `aria-label` will let you make visual elements percei
 </button>
 ```
 
-Note that elements that are hidden through CSS (e.g., using `display:none`) are already removed from what is read by a screen reader so do not need the additional ARIA attribute.
+Note that elements hidden through CSS (e.g., using `display:none`) are already removed from what a screen reader reads, so they do not need the additional ARIA attribute.
 
 ### ARIA Roles and Landmarks {-}
-The ARIA specification defines a [**`role`**](https://www.w3.org/TR/wai-aria/roles) attribute that details the _semantic purpose_ of an elements for screen readers in case that purpose is only clear through visual styling.
+The ARIA specification defines a [**`role`**](https://www.w3.org/TR/wai-aria/roles) attribute that details the _semantic purpose_ of an element for screen readers in case that purpose is only clear through visual styling.
 
 For example, A page may have a `<div>` or an `<svg>` that has been styled to look and act like button; the ARIA attribute helps screen readers understand that this element can be pressed to cause an action:
 
@@ -707,26 +778,37 @@ For example, A page may have a `<div>` or an `<svg>` that has been styled to loo
 <div class="btn" role="button">Submit</div>
 ```
 
-From the screenreader's perspective, this element acts like a `<button>`, even if it's actually a different element type for some reason.
+From the screen reader's perspective, this element acts like a `<button>`, even if it's actually a different element type for some reason.
 
-There are a [large number of different ARIA roles](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles) of different roles, including roles for structure and for interactive widgets such as a popup `dialog`, a `switch`, or a `menu`. Some of these, such as `button` in the above example, are redundant with semantic elements that were added after the ARIA standard was created. It best to always use elements that best reflect their semantic purpose instead of falling back to ARIA roles. If an element is going to be clicked to cause an action, you should use a `<button>` instead of `role="button"`&mdash;then just style it to look how you want with CSS.
+There are a [large number of different ARIA roles](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles) of different roles, 
+including roles for structure and interactive widgets such as a popup `dialog`, a `switch`, or a `menu`. Some of these, such as `button` in the
+above example, are redundant with semantic elements added after the ARIA standard was created. It best to always use elements that reflect
+their semantic purpose instead of using ARIA roles. If an element will be clicked to cause an action, you should use a `<button>` instead of 
+`role="button"` - then style it to look how you want with CSS.
 
-In addition the ARIA `role` attribute can be used to indicate [**landmark regions**](https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/). A landmark role indicates specific locations in the document, and allows a screen reader to easily "jump" to that section of content. This helps ensure that the page is **navigable**. Landmark roles include:
+In addition, the ARIA `role` attribute can indicate [**landmark regions**](https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/). 
+A landmark role indicates specific locations in the document and allows a screen reader to easily "jump" to that section of content. 
+This helps ensure that the page is **navigable**. Landmark roles include:
 
-- [`banner`](https://w3c.github.io/aria/#banner): content that is related to the website as a whole, rather than to the specific page itself (named after the "banner" often found at the top of a page). The `<header>` sectioning element implies this role.
+- [`banner`](https://w3c.github.io/aria/#banner): content that is related to the website as a whole rather than to the specific page itself (named after the "banner" often found at the top of a page). The `<header>` sectioning element implies this role.
 - [`main`](https://w3c.github.io/aria/#main): the "main" content. This is useful for allowing the screen reader to jump to the meat of the page, past e.g., the banner and navigation sections. The `<main>` sectioning element implies this role.
 - [`contentinfo`](https://w3c.github.io/aria/#contentinfo): a section that contains information about the webpage, such as author contact info and copyright information. This is usually found at the bottom of the page. The `<dooter>` sectioning element implies this role.
-- [`navigation`](https://w3c.github.io/aria/#navigation): a section of links for moving around the page, such as a navigation bar. This allows screen readers to jump to the "quick links" and move around the page as rapidly as possible. Note though that listening to all of the links read can be time consuming, so allowing the user to jump to the rest of the content is also important (using a technique called a ["skip link"](https://webaim.org/techniques/skipnav/)). The `<nav>` sectioning element implies this role.
+- [`navigation`](https://w3c.github.io/aria/#navigation): a section of links for moving around the page, such as a navigation bar. This allows screen readers to jump to the "quick links" and move around the page as rapidly as possible. Note, though, that listening to all of the links read can be time-consuming, so allowing the user to jump to the rest of the content is also important (using a technique called a ["skip link"](https://webaim.org/techniques/skipnav/)). The `<nav>` sectioning element implies this role.
 
-As noted, these landmark roles are also implied by [sectioning elements](#sectioning-elements); you do not need to also include a `role` on these elements, and it is best practice to use the explicit elements themselves rather than the landmark roles!
+As noted, these landmark roles are also implied by [sectioning elements](#sectioning-elements); you do not need to include a `role` on these elements, and it is best practice to use the explicit elements themselves rather than the landmark roles!
 
-<p class="alert alert-success">Considering your content in terms of these roles can be a good design trick for figuring out how to organize your page in a way that will be understandable and accessible to all users!</p>
+```{tip}
+Considering your content in terms of these roles can be a good design trick for figuring out how to organize your page in a way that will be understandable and accessible to all users!
+```
 
 
-### ARIA and Interactivity {-}
-ARIA also provides accessibility support for _interactive_ web pages, where the displayed content may change as the page is being used, by providing attributes that explicitly note the _state_ of the web application.
+### ARIA and Interactivity
+ARIA also provides accessibility support for _interactive_ web pages, where the displayed content may change as the page is being used, by providing 
+attributes that explicitly note the _state_ of the web application.
 
-For example, consider a page with a [hamburger menu](https://en.wikipedia.org/wiki/Hamburger_button)) or similar dropdown or "slide-out" content. Assistive technologies need to inform the users about whether or not the hamburger menu is expanded or whether the sliding content is visible. This can be managed through [ARIA state attributes](https://w3c.github.io/aria/#states_and_properties) such as `aria-expanded`:
+For example, consider a page with a [hamburger menu](https://en.wikipedia.org/wiki/Hamburger_button)) or similar dropdown or "slide-out" content. 
+Assistive technologies need to inform the users about whether or not the hamburger menu is expanded or whether the sliding content is visible. 
+This can be managed through [ARIA state attributes](https://w3c.github.io/aria/#states_and_properties) such as `aria-expanded`:
 
 ```html
 <!-- an example hamburger menu with ARIA attributes -->
@@ -741,17 +823,19 @@ For example, consider a page with a [hamburger menu](https://en.wikipedia.org/wi
 </ul>
 ```
 
-In the above example, the `<button>` element controls whether or not the `<ul>` is expanded or not&mdash;in the current HTML, the `<ul>` is collapsed (hidden) through a CSS class. By using JavaScript (see [DOM Manipulation](#dom)), clicking the button can cause the CSS styling of the `<ul>` to change so that it is no longer collapsed and is instead visible.
+In the above example, the `<button>` element controls whether or not the `<ul>` is expanded or not - in the current HTML, the `<ul>` is collapsed (hidden) through a CSS class. By using JavaScript (see [DOM Manipulation](12-dom.md)), clicking the button can cause the CSS styling of the `<ul>` to change so that it is no longer collapsed and is instead visible.
 
-The ARIA attribute `aria-expanded` is placed on the the button to indicate to assistive technologies that this button is (a) an interactive control for part of the page, and (b) that it's current state is that it is _not_ collapsed. When the button is pressed, the JavaScript would also change the `aria-expanded` attribute to have a value of `"true"`, now indicating to screen readers that the menu is open. The `aria-controls` references the `id` of the element which the button is adjusting (telling screen readers what element has been modified and controlled).
+The ARIA attribute `aria-expanded` is placed on the the button to indicate to assistive technologies that this button is (a) an interactive control 
+for part of the page and (b) that it's current state is that it is _not_ collapsed. When the button is pressed, the JavaScript would also change 
+the `aria-expanded` attribute to have a value of `"true"`, now indicating to screen readers that the menu is open. The `aria-controls` references 
+the `id` of the element that the button is adjusting (telling screen readers what element has been modified and controlled).
 
 Different interactive widgets and patterns may require other ARIA attributes to best support assistive technologies. When looking at examples of such widgets (e.g., those provided by [Bootstrap](https://getbootstrap.com/)), be sure to check for appropriate ARIA attributes and consult [ARIA documentation](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA) for best practices.
 
-<!--
-//`aria-live` for parts of the page that will fill with content later -->
 
-
-<p class="alert alert-danger">The WAI strongly states that [_No ARIA is better than Bad ARIA_](https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/). Misusing ARIA attributes can grossly misinform users of assistive technologies, making it harder for them to understand the page&mdash;instead of semantics being unclear, they may be wrong. Good semantic HTML usage will go far in making web pages accessible; ARIA can and should be used only to fill in explicit gaps where the semantic HTML falls short.</p>
+```{important}
+The WAI strongly states that [_No ARIA is better than Bad ARIA_](https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/). Misusing ARIA attributes can grossly misinform users of assistive technologies, making it harder for them to understand the page - instead of unclear semantics, they may be wrong. Good semantic HTML usage will go far in making web pages accessible; ARIA can and should be used only to fill in explicit gaps where the semantic HTML falls short.
+```
 
 
 ## Resources
