@@ -14,7 +14,7 @@ checking your understanding of the selector syntax and confirming that the rule 
 ## Basic Selectors
 Almost all CSS selectors consist of the most basic types: **type selectors**, **class selectors**, or **id selectors**. Type and class selectors were introduced in [CSS Fundamentals](4-css-fundamentals.md); those explanations are repeated here for ease of reference.
 
-### Type Selector {-}
+### Type Selector
 The most basic selector is the **type selector**, which selects elements by their type (tag name). For example, the below rule will apply to all `<p>` elements, regardless of where they appear on the page:
 
 ```css
@@ -86,7 +86,7 @@ It is common for HTML elements to be given many classes, particularly under a _m
 
 Class selectors are the best way to style a particular element (give it a `class` and then write a rule to refer to that), as well as one of the clearest and most effective ways of styling large _portions_ of the page.
 
-### Id Selector {-}
+### ID Selector
 It is also possible to select HTML elements by their `id` attribute by using an **id selector**. Every HTML element can have an `id` attribute, but unlike the `class` attribute the value of the `id` must be _unique within the page_. That is, no two elements can have the same value for their `id` attributes. (While technically an id selector will apply to _all_ elements with that id, it's invalid HTML for two elements to share the same `id`).
 
 The **id selectors** is written with a **`#`** character, followed by the value of the `id`:
@@ -109,9 +109,9 @@ The `id` attribute is more specific (it's always just one element!) but less fle
 
 
 ## Complex Selectors
-The _type selector_, _class selector_, and _id selector_ are the core types of selectors used in CSS. However, it is also possible to _combined_ these basic types into more complex selectors in order to specify rules that apply only to particular elements or groups of elements. This section describes different syntax used to combine basic selectors.
+The _type selector_, _class selector_, and _id selector_ are the core types of selectors used in CSS. However, it is also possible to _combine_ these basic types into more complex selectors in order to specify rules that apply only to particular elements or groups of elements. This section describes different syntax used to combine basic selectors.
 
-### Grouping Selector {-}
+### Grouping Selector
 The **grouping selector** allows you to have a single rule apply to elements matched by lots of different selectors. Technically this isn't a distinct complex selector: rather it is just a _"short-cut syntax"_ for writing multiple multiples rules with different selectors (but the same properties) at once.
 
 The grouping selector combines each component selector with a comma (**`,`**) separating them:
@@ -172,7 +172,7 @@ h2 {
 ```
 
 
-### Compound Selector {-}
+### Compound Selector
 A **compound selector** combines element, class, and id selectors together to be more specific about where a rule applies. You do this by simply putting a class or id selector _immediately after_ the previous selector, without a space or comma or anything between them. The selector will apply to elements that match _all_ of the component parts.
 
 ```css
@@ -214,7 +214,7 @@ p.highlighted, li.marked {
 A compound selector adds additional specificity to a selector, allowing you to reuse class names (e.g., for shared semantics and readability purposes) but have those classes apply different styles to different elements. For example, a compound selector would allow a "highlighted" paragraph `p.highlighted` to look different from a "highlighted" heading `h1.highlighted`. It also allows you to combine modular classes to produce customizations: a successful alert (`.alert.success`) can look different from a warning alert (`.alert.warning`), which can have specialized changes that wouldn't apply to general `.warning` elements.
 
 
-### Descendant Selector {-}
+### Descendant Selector
 The selectors mentioned so far will apply to matching elements regardless of where they are in the HTML element tree. But sometimes you want to be more specific and style only a set of elements that exist within a particular parent or ancestor element, and not all the other matching elements elsewhere in the page. You can do this form of targeted selecting using a **descendant selector**. This is written by putting a blank space (**<code>&nbsp;</code>**) between selector components. The rule will apply to elements that match the final component only if they have parents that match the preceding selector components:
 
 ```html
@@ -297,7 +297,7 @@ img ~ p { }
 img + p {  }
 ```
 
-### Pseudo-classes {-}
+### Pseudo-classes
 A **pseudo-class** is a selector component that is used to select elements depending on their current _state_ of use, rather than their explicit identity such as element type or class. You can almost think of these as pre-defined classes built into the browser, that are added and removed as you interact with the page. This allows you to define styles based on user interactions (among other things). Pseudo-classes are written with a colon (**`:`**) and the name of the pseudo-class immediately after a selector component (whether basic or complex):
 
 ```css
@@ -339,7 +339,7 @@ input:checked {
 Some additional common types of pseudoclasses are described in the following sections.
 
 
-#### Styling Hyperlinks {-}
+#### Styling Hyperlinks
 Hyperlink (`<a>`) elements come with their own browser-dependent default styling behavior - such as making links blue and underlined, and then purple if they've been visited previously. CSS can be used to override these styles, and additional psuedo-classes can be used to specify the style based on the state of the link:
 
 ```css
@@ -370,7 +370,7 @@ a:link, a:visited, a:hover, a:focus, a:active {
 <p class="alert alert-warning">Remember to always set both `hover` _and_ `focus`, to support accessibility for people who cannot use a mouse!</p>
 
 
-#### Tree Structure Pseudo-classes {-}
+#### Tree Structure Pseudo-classes
 Another helpful type of pseudo-class are those that [select elements based on their location within the document's tree of elements](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes#tree-structural_pseudo-classes). These can serve a similar purpose to the descendant, child, or sibling selectors, but with more capabilities.
 
 For example, pseudo-classes can be used to select a single element of a particular type based on which child it is:
@@ -427,12 +427,12 @@ Pseudo-classes and other complex selectors are _not required_ when writing CSS. 
 There are [many other pseudo-classes](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes), some of which expect arguments, that can be useful when needing to style a particular element. Refer to the documentation for more details.
 
 
-### Additional Selectors {-}
+### Additional Selectors
 While this is not a comprehensive list of all CSS selectors and options (see e.g., [MDN's documentation](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference) for that!), there are a few additional selector types that are worth mentioning. These are not as commonly used, but it is helpful to be aware of them in case them come up in examples or existing sites you are modifying.
 
 <p class="alert alert-success">If you ever find a symbol or a selector in CSS that you don't understand, look it up!</p>
 
-#### Attribute Selectors {-}
+#### Attribute Selectors
 The **attribute selector** selects elements that have a particular attribute. Attribute selectors are written by placing brackets **`[]`** after a basic selector; inside the brackets you list the attribute and value you want to select for using `attribute=value` syntax:
 
 ```css
@@ -457,7 +457,7 @@ input[type=checkbox]:checked {
 Do not use attribute selectors to style based on the `class` or `id` attributes - that's what class and id selectors are for! Attribute selectors should only be used when the _presence of the attribute_ is the characteristic that prompts a particular styling, such as the `type` for an `<input>`. Do not use attribute selectors for specific values of general attributes, such as to style an `<img>` with a particular `src` or an `<a>` with a particular `<href>` Those values are highly "fragile" in that they may change often, and thus would require you to change the selector. Write CSS rules based on information about the semantic meaning of elements (including those semantics defined by attributes), not based on the contents of a particular element. If you want to style a very particular element, give it a class!
 
 
-#### Universal Selector {-}
+#### Universal Selector
 Although very rarely used, it is possible to select **all** elements on the page using the **universal selector**. Written as a **`*`** (like a wildcard from the command line), this selector refers to "any" element:
 
 ```css
@@ -571,9 +571,12 @@ If you notice that one of your style rules is not being applied, despite your sy
 //do I want to write this out?
 //add this when time... -->
 
-## Resources {-}
+## Resources
 More details about CSS selectors can be found in the documention (e.g., [MDN's CSS Selector reference](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_selectors)). Some additional learning resources are noted below.
 
 <div class="list-condensed">
 - [CSS Diner](https://flukeout.github.io/) a fun game for practicing with different CSS selectors
 </div>
+
+## Original Info 340 Acknowledgements
+Chapter was originally authored by [Joel Ross](https://faculty.washington.edu/joelross/) and [Mike Freeman](http://mfviz.com/#/). Some content was originally adapted from [tutorials](https://drstearns.github.io/tutorials/) by [David Stearns](https://www.linkedin.com/in/david-stearns-09a27319/). Some structure and explanations inspired by [Learning Web Design](https://learningwebdesign.com/) by Jennifer Robbins.

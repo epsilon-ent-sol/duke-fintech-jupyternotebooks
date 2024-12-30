@@ -769,7 +769,7 @@ While `alt` attributes and `aria-label` will let you make visual elements percei
 
 Note that elements hidden through CSS (e.g., using `display:none`) are already removed from what a screen reader reads, so they do not need the additional ARIA attribute.
 
-### ARIA Roles and Landmarks {-}
+### ARIA Roles and Landmarks
 The ARIA specification defines a [**`role`**](https://www.w3.org/TR/wai-aria/roles) attribute that details the _semantic purpose_ of an element for screen readers in case that purpose is only clear through visual styling.
 
 For example, A page may have a `<div>` or an `<svg>` that has been styled to look and act like button; the ARIA attribute helps screen readers understand that this element can be pressed to cause an action:
@@ -846,3 +846,6 @@ Most details on specific HTML elements can be found in the resources noted in pr
 - [Using ARIA (w3c)](https://w3c.github.io/using-aria/) official guidance for using the ARIA specification
 - [ARIA Resources (MDN)](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA)
 - [WAVE Accessibility Evaluation Service](http://wave.webaim.org/)
+
+## Original Info 340 Acknowledgements
+Chapter was originally authored by [Joel Ross](https://faculty.washington.edu/joelross/) and [Mike Freeman](http://mfviz.com/#/). Some content was originally adapted from [tutorials](https://drstearns.github.io/tutorials/) by [David Stearns](https://www.linkedin.com/in/david-stearns-09a27319/). Some structure and explanations inspired by [Learning Web Design](https://learningwebdesign.com/) by Jennifer Robbins.

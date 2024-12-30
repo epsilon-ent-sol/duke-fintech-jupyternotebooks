@@ -5,8 +5,9 @@ This section will cover and use various tools and techniques common to modern we
 If you have not yet done so, follow the instructions in the Preliminaries section on [Establishing your Environment](../0-Preliminaries/01-Environment.md) to ensure you have 
 [Python](https://www.python.org/) and [Visual Studio Code](https://code.visualstudio.com/) installed.
 
-While not directly covered in this section, you will need to utilize the [terminal/shell](../8-The Tools/1-Bash-Basics.md), [git](../8-The Tools/4-Git-Introduction.html),
-and [Python virtual environments](../8-The Tools/6-PythonVirtualEnvironments.md).  Refer to those sections as needed.
+While not directly covered in this section, you will need to utilize the 
+[terminal/shell](../8-The%20Tools/1-Bash-Basics.md), [git](../8-The%20Tools/4-Git-Introduction.md),
+and [Python virtual environments](../8-The%20Tools/6-PythonVirtualEnvironments.md).  Refer to those sections as needed.
 
 
 ## Web Browser
@@ -16,7 +17,6 @@ We recommend Google Chrome for several reasons:
 - According to [statcounter](https://gs.statcounter.com/browser-market-share), Chrome holds a ~65% market share on all platforms as of September 2024.
 - Its rendering engine, [Blink](https://en.wikipedia.org/wiki/Blink_(browser_engine) is also used by Microsoft's Edge browser.
 - Its Javascript engine, [V8](https://en.wikipedia.org/wiki/V8_(JavaScript_engine) has widely been adopted and is the core of the Node.js runtime environment.
-- One of the course instructors favors this browser.
 
 You can access the Chrome Developer tools by selecting **View > Developer > Developer Tools** from Chrome's main menu (<span class="keys"><kbd class="key">Command(⌘)</kbd>+
 <kbd class="key">Option(⌥)</kbd>+<kbd class="key">i</kbd></span> on a Mac, 
@@ -69,3 +69,5 @@ Python command was executed.
 
 Within VS Code, you can install the [LiveServer](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) extension.
 
+## Original Info 340 Acknowledgements
+Chapter was originally authored by [Joel Ross](https://faculty.washington.edu/joelross/) and [Mike Freeman](http://mfviz.com/#/). Some content was originally adapted from [tutorials](https://drstearns.github.io/tutorials/) by [David Stearns](https://www.linkedin.com/in/david-stearns-09a27319/). Some structure and explanations inspired by [Learning Web Design](https://learningwebdesign.com/) by Jennifer Robbins.

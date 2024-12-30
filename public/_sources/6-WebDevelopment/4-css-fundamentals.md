@@ -64,8 +64,11 @@ It is both possible and common for a webpage to include _multiple_ stylesheets, 
 Note that the `<link>` element is _not_ a hyperlink; it is different from the `<a>` element used to create navigational links! When someone says "add a link to a page", you'll need to determine from context if they mean a hyperlink (`<a>`) or a stylesheet link (`<link>`).
 
 ```{note}
-If your styling isn't showing up in your page, double-check that the CSS file is linked 
-correctly - especially the correct path to the file!
+1. If your styling isn't showing up in your page, double-check that the CSS file 
+   is linked correctly - especially the correct path to the file!
+2. By including the css at the start of the web page, the corresponding
+   resources (files) are loaded before those referenced later on the page.  This
+   allows the rendering agent (browser) 
 ```
 
 While using a separate stylesheet is the best practice for keeping your code separated and organized, it is also possible to include CSS code directly in your HTML. You can do this by putting that code inside of a **`<style>`** element (usually inside of the `<head>`):
@@ -85,6 +88,7 @@ It is also possible to specify CSS styling for a particular element by giving th
 ```{tip}
 Always define CSS code in separate stylesheet files!
 ```
+
 
 
 ## CSS Rules
@@ -392,3 +396,5 @@ Some useful references and documentation for CSS (in general); more specific res
 - [Getting started with CSS (MDN)](https://developer.mozilla.org/en-US/docs/Web/Guide/CSS/Getting_started) - an MDN guide for learning CSS
 - [CSS-Tricks](https://css-tricks.com/) a blog about tips for using CSS in all kinds of ways. Contains many different useful guides and explanations.
 
+## Original Info 340 Acknowledgements
+Chapter was originally authored by [Joel Ross](https://faculty.washington.edu/joelross/) and [Mike Freeman](http://mfviz.com/#/). Some content was originally adapted from [tutorials](https://drstearns.github.io/tutorials/) by [David Stearns](https://www.linkedin.com/in/david-stearns-09a27319/). Some structure and explanations inspired by [Learning Web Design](https://learningwebdesign.com/) by Jennifer Robbins.
