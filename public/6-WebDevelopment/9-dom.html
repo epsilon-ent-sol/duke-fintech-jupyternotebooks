@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>9. Document Object Model (DOM) {#dom} &#8212; Programming for Financial Technology</title>
+    <title>9. Document Object Model (DOM) &#8212; Programming for Financial Technology</title>
   
   
   
@@ -61,7 +61,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = '6-WebDevelopment/9-dom';</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="The Basics of the Unix Shell" href="../8-The%20Tools/1-Bash-Basics.html" />
+    <link rel="next" title="10. Accessing Web APIs {#apis}" href="10-apis.html" />
     <link rel="prev" title="8. Functional Programming in JS" href="8-functional-programming.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -262,7 +262,9 @@
 <li class="toctree-l1"><a class="reference internal" href="6-css-selectors.html">6. CSS Selectors</a></li>
 <li class="toctree-l1"><a class="reference internal" href="7-javascript.html">7. JavaScript Fundamentals</a></li>
 <li class="toctree-l1"><a class="reference internal" href="8-functional-programming.html">8. Functional Programming in JS</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">9. Document Object Model (DOM) {#dom}</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">9. Document Object Model (DOM)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10-apis.html">10. Accessing Web APIs {#apis}</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11-ajax.html">11. AJAX Requests {#ajax}</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">The Tools</span></p>
 <ul class="nav bd-sidenav">
@@ -529,7 +531,7 @@ document.write(`
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Document Object Model (DOM) {#dom}</h1>
+    <h1>Document Object Model (DOM)</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -540,19 +542,19 @@ document.write(`
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-dom-api">9.1. The DOM API</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#global-variables">9.1.1. Global Variables {-}</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#global-variables">9.1.1. Global Variables</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dom-manipulation">9.2. DOM Manipulation</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#referencing-html-elements">9.2.1. Referencing HTML Elements {-}</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modifying-html-elements">9.2.2. Modifying HTML Elements {-}</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#changing-content">9.2.2.1. Changing Content {-}</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#changing-attributes">9.2.2.2. Changing Attributes {-}</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#changing-element-css">9.2.2.3. Changing Element CSS {-}</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#changing-content">9.2.2.1. Changing Content</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#changing-attributes">9.2.2.2. Changing Attributes</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#changing-element-css">9.2.2.3. Changing Element CSS</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modifying-the-dom-tree">9.2.3. Modifying the DOM Tree {-}</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#accessibility">9.2.4. Accessibility {-}</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modifying-the-dom-tree">9.2.3. Modifying the DOM Tree</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#accessibility">9.2.4. Accessibility</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#listening-for-events">9.3. Listening for Events</a><ul class="nav section-nav flex-column">
@@ -573,35 +575,38 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="document-object-model-dom-dom">
-<h1><span class="section-number">9. </span>Document Object Model (DOM) {#dom}<a class="headerlink" href="#document-object-model-dom-dom" title="Link to this heading">#</a></h1>
-<p>The primary purpose of using JavaScript in a web page is to make that page <strong>interactive</strong>: the JavaScript language is used to program logical decisions that will effect what is shown on the page. It does this primarily by <em>changing the HTML rendered by the browser</em>. For example, JavaScript can be used to change the text inside a <code class="docutils literal notranslate"><span class="pre">&lt;p&gt;</span></code>, add addition <code class="docutils literal notranslate"><span class="pre">&lt;li&gt;</span></code> elements to a list, or to give a <code class="docutils literal notranslate"><span class="pre">&lt;div&gt;</span></code> a new CSS <code class="docutils literal notranslate"><span class="pre">class</span></code> attribute. The programmatic representation of the HTML elements currently being shown by the browser is known as the <strong>Document Object Model (DOM)</strong>. In web programming JavaScript code is used to modify the DOM (HTML elements currently being shown by the browser) in response to user input, thereby making the page interactive. This chapter introduces the Document Object Model and how to use JavaScript to manipulate it through user-driven interaction.</p>
+  <section class="tex2jax_ignore mathjax_ignore" id="document-object-model-dom">
+<h1><span class="section-number">9. </span>Document Object Model (DOM)<a class="headerlink" href="#document-object-model-dom" title="Link to this heading">#</a></h1>
+<p>The primary purpose of using JavaScript in a web page is to make that page <strong>interactive</strong>: the JavaScript language is used to program logical decisions that will affect what is shown on the page. It does this primarily by <em>changing the HTML rendered by the browser</em>. For example, JavaScript can be used to change the text inside a <code class="docutils literal notranslate"><span class="pre">&lt;p&gt;</span></code>, add additional <code class="docutils literal notranslate"><span class="pre">&lt;li&gt;</span></code> elements to a list, or to give a <code class="docutils literal notranslate"><span class="pre">&lt;div&gt;</span></code> a new CSS <code class="docutils literal notranslate"><span class="pre">class</span></code> attribute. The programmatic representation of the browser’s current HTML elements is known as the <strong>Document Object Model (DOM)</strong>. In web programming JavaScript code is used to modify the DOM (HTML elements currently being shown by the browser) in response to user input, thereby making the page interactive. This chapter introduces the Document Object Model and how to use JavaScript to manipulate it through user-driven interaction.</p>
 <section id="the-dom-api">
 <h2><span class="section-number">9.1. </span>The DOM API<a class="headerlink" href="#the-dom-api" title="Link to this heading">#</a></h2>
 <p>As you should recall from <a class="reference internal" href="#html"><span class="xref myst">Chapter 3</span></a>, HTML elements can be nested, allowing us to consider a webpage as a <a href="https://en.wikipedia.org/wiki/Tree_(data_structure)"><strong>”tree”</strong></a> of elements:</p>
 <p><img alt="An example DOM tree (a tree of HTML elements)." src="../_images/dom-tree.jpg" /></p>
 <ul class="simple">
-<li><p>A <strong>tree</strong> is a hierarchical data structure, where each element (called a <em>node</em>) contains references to <em>child</em> elements. Following the arboreal metaphor, the “start” of the tree is called the <em>root note</em>, hierarchical sequences of nodes are called <em>branches</em>, and a <em>node</em> that does not have any children is called a <em>leaf</em>.</p></li>
+<li><p>A <strong>tree</strong> is a hierarchical data structure where each element (called a <em>node</em>) contains references to <em>child</em> elements. Following the arboreal metaphor, the “start” of the tree is called the <em>root note</em>, hierarchical sequences of nodes are called <em>branches</em>, and a <em>node</em> that does not have any children is called a <em>leaf</em>.</p></li>
 </ul>
-<p>Considering a web page’s content to be a tree of HTML elements is one way to <em>model</em> (represent) the structure of that information. This particular model of a web <em>document</em> (as a tree of <em>object</em> nodes) is called the <strong>Document Object Model</strong>, or <strong>DOM</strong> for short. In many ways the DOM <em>is</em> the HTML (though the HTML rendered in the browser, not the <code class="docutils literal notranslate"><span class="pre">.html</span></code> source code you’ve written)! Thus we can refer to the web page’s content as “the DOM”, and an HTML element as a “DOM element”.</p>
+<p>Considering a web page’s content to be a tree of HTML elements is one way to <em>model</em> (represent) the structure of that information. This model of a web <em>document</em> (as a tree of <em>object</em> nodes) is called the <strong>Document Object Model</strong>, or <strong>DOM</strong> for short. In many ways, the DOM <em>is</em> the HTML (though the HTML rendered in the browser, not the <code class="docutils literal notranslate"><span class="pre">.html</span></code> source code you’ve written)! Thus we can refer to the web page’s content as “the DOM”, and an HTML element as a “DOM element”.</p>
 <ul class="simple">
-<li><p>Note that even “plain text” content (e.g., what is inside a <code class="docutils literal notranslate"><span class="pre">&lt;p&gt;</span></code> tag) are considered nodes in the DOM tree—they are “text content” nodes (instead of “element nodes”).</p></li>
+<li><p>Note that even “plain text” content (e.g., what is inside a <code class="docutils literal notranslate"><span class="pre">&lt;p&gt;</span></code> tag) are considered nodes in the DOM tree — they are “text content” nodes (instead of “element nodes”).</p></li>
 </ul>
-<p>Moreover, the DOM also provides an <strong>Application Programming Interface (API)</strong> which allows computer <em>applications</em> to <em>programmatically</em> (e.g., through JavaScript code) <em>interact</em> with it: accessing and manipulating the tree of elements. As you may recall from <a class="reference external" href="https://info201.github.io/apis.html">previous courses</a>, an API is often a set of <em>functions</em> and <em>variables</em> that can be used give instructions to a program. The DOM API is no different: it is a group of functions you can call and variables (usually Object properties) you can adjust to change the rendered web content. You write code to call these functions in order to make a page interactive.</p>
+<p>Moreover, the DOM also provides an <strong>Application Programming Interface (API)</strong> which allows computer <em>applications</em> to <em>programmatically</em> (e.g., through JavaScript code) <em>interact</em> with it: accessing and manipulating the tree of elements. As you may recall from <a class="reference external" href="https://info201.github.io/apis.html">previous courses</a>, an API is often a set of <em>functions</em> and <em>variables</em> that can be used to give instructions to a program. The DOM API is no different: it is a group of functions you can call and variables (usually Object properties) you can adjust to change the rendered web content. You write code to call these functions to make a page interactive.</p>
 <section id="global-variables">
-<h3><span class="section-number">9.1.1. </span>Global Variables {-}<a class="headerlink" href="#global-variables" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">9.1.1. </span>Global Variables<a class="headerlink" href="#global-variables" title="Link to this heading">#</a></h3>
 <p>You can programmatically access the API in JavaScript by utilizing a set of global variables. <strong>Global variables</strong> are variables that are “globally” scoped: they are available anywhere in the program (not just within a particular function).</p>
-<p class="alert alert-warning">An important programming style rule is to **minimize** the use of global variables. Try to avoid creating too many new globals yourself!</p>
-<p>Global variables in JavaScript are almost always <em>Objects</em> that have methods as their values. For example, the JavaScript language itself provides a global <a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math"><strong><code class="docutils literal notranslate"><span class="pre">Math</span></code></strong></a> object that has includes a number of function properties (e.g., <code class="docutils literal notranslate"><span class="pre">sqrt()</span></code>, <code class="docutils literal notranslate"><span class="pre">floor()</span></code>, etc.).</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>An important programming style rule is to <strong>minimize</strong> the use of global variables. Try to avoid creating too many new globals yourself!</p>
+</div>
+<p>Global variables in JavaScript are almost always <em>objects</em> with methods as their values. For example, the JavaScript language itself provides a global <a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math"><strong><code class="docutils literal notranslate"><span class="pre">Math</span></code></strong></a> object that includes a number of function properties (e.g., <code class="docutils literal notranslate"><span class="pre">sqrt()</span></code>, <code class="docutils literal notranslate"><span class="pre">floor()</span></code>, etc.).</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="w"> </span><span class="ow">typeof</span><span class="w"> </span><span class="nb">Math</span><span class="w"> </span><span class="p">);</span><span class="w">  </span><span class="c1">//=&gt; &#39;object&#39;</span>
 <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="w"> </span><span class="ow">typeof</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">sqrt</span><span class="w"> </span><span class="p">);</span><span class="w">  </span><span class="c1">//=&gt; &#39;function&#39;</span>
 <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">sqrt</span><span class="p">(</span><span class="mf">25</span><span class="p">)</span><span class="w"> </span><span class="p">);</span><span class="w"> </span><span class="c1">//=&gt; 5</span>
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>In fact, the <code class="docutils literal notranslate"><span class="pre">console</span></code> object is <em>another</em> global variable provided by the JavaScript runtime (whether inside the browser or inside Node.js)!</p></li>
+<li><p>In fact, the <code class="docutils literal notranslate"><span class="pre">console</span></code> object is <em>another</em> global variable provided by the JavaScript runtime (whether inside the browser or Node.js)!</p></li>
 </ul>
-<p>The <em>web browser</em> also provides a number of global variables that you can use. For example <a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/API/Window"><strong><code class="docutils literal notranslate"><span class="pre">window</span></code></strong></a> is a global object that represents the browser itself. You can use this object to get information about the browser:</p>
+<p>The <em>web browser</em> also provides several global variables that you can use. For example, <a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/API/Window"><strong><code class="docutils literal notranslate"><span class="pre">window</span></code></strong></a> is a global object that represents the browser itself. You can use this object to get information about the browser:</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="cm">/* example properties */</span>
 <span class="kd">let</span><span class="w"> </span><span class="nx">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">window</span><span class="p">.</span><span class="nx">innerWidth</span><span class="p">;</span><span class="w">   </span><span class="c1">//viewport width</span>
 <span class="kd">let</span><span class="w"> </span><span class="nx">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">window</span><span class="p">.</span><span class="nx">innerHeight</span><span class="p">;</span><span class="w"> </span><span class="c1">//viewport height</span>
@@ -614,15 +619,18 @@ document.write(`
 <span class="nb">window</span><span class="p">.</span><span class="nx">setInterval</span><span class="p">(</span><span class="nx">callback</span><span class="p">,</span><span class="w"> </span><span class="mf">1000</span><span class="p">);</span><span class="w"> </span><span class="c1">//execute callback repeatedly after interval</span>
 </pre></div>
 </div>
-<p class="alert alert-warning">While these examples are included for completeness, most `window` functions are rarely used and should be avoided. Popups with the `window.alert()` function are inelegant, interrupt the user's actions, and produce a bad user experience&mdash;you should instead use in-window alerting options instead (such as showing a `<p class="alert">`). Browser control functions such as `scrollTo()` are non-standard and can vary drastically across systems and platforms. Proceed with caution when using `window` functions!</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>While these examples are included for completeness, most <code class="docutils literal notranslate"><span class="pre">window</span></code> functions are rarely used and should be avoided. Popups with the <code class="docutils literal notranslate"><span class="pre">window.alert()</span></code> function are inelegant, interrupt the user’s actions, and produce a lousy user experience — you should instead use in-window alerting options instead (such as showing a <code class="docutils literal notranslate"><span class="pre">&lt;p</span> <span class="pre">class=&quot;alert&quot;&gt;</span></code>). Browser control functions such as <code class="docutils literal notranslate"><span class="pre">scrollTo()</span></code> are non-standard and can vary drastically across systems and platforms. Proceed with caution when using <code class="docutils literal notranslate"><span class="pre">window</span></code> functions!</p>
+</div>
 </section>
 </section>
 <section id="dom-manipulation">
 <h2><span class="section-number">9.2. </span>DOM Manipulation<a class="headerlink" href="#dom-manipulation" title="Link to this heading">#</a></h2>
-<p>While <code class="docutils literal notranslate"><span class="pre">window</span></code> represents the Browser, the <strong>DOM</strong> itself is represented by the <a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/API/Document"><strong><code class="docutils literal notranslate"><span class="pre">document</span></code></strong></a> global object—<code class="docutils literal notranslate"><span class="pre">document</span></code> <em>is</em> the DOM (the <em>current</em> HTML rendered in the browser). You access properties and call methods of this object in order to manipulate the content displayed in the browser!</p>
+<p>While <code class="docutils literal notranslate"><span class="pre">window</span></code> represents the Browser, the <strong>DOM</strong> itself is represented by the <a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/API/Document"><strong><code class="docutils literal notranslate"><span class="pre">document</span></code></strong></a> global object — <code class="docutils literal notranslate"><span class="pre">document</span></code> <em>is</em> the DOM (the <em>current</em> HTML rendered in the browser). You access properties and call methods of this object to manipulate the content displayed in the browser!</p>
 <section id="referencing-html-elements">
 <h3><span class="section-number">9.2.1. </span>Referencing HTML Elements {-}<a class="headerlink" href="#referencing-html-elements" title="Link to this heading">#</a></h3>
-<p>In order to manipulate the DOM elements in a page, you first need to get a <em>reference</em> to the element you want to change—that is, you need a variable that refers to that element. You can get these variable references by using one of the <code class="docutils literal notranslate"><span class="pre">document</span></code> “selector” functions:</p>
+<p>To manipulate the DOM elements in a page, you first need to get a <em>reference</em> to the element you want to change — that is, you need a variable that refers to that element. You can get these variable references by using one of the <code class="docutils literal notranslate"><span class="pre">document</span></code> “selector” functions:</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="c1">//element with id=&quot;foo&quot;</span>
 <span class="kd">let</span><span class="w"> </span><span class="nx">fooElem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">&#39;foo&#39;</span><span class="p">);</span>
 
@@ -644,15 +652,18 @@ document.write(`
 </div>
 <ul class="simple">
 <li><p>The <code class="docutils literal notranslate"><span class="pre">document.querySelector()</span></code> is <em>by far</em> the most flexible and easy to use of these methods: it can easily do the same as all the other methods (just put in an id, class, or element selector). <strong>You should always use <code class="docutils literal notranslate"><span class="pre">querySelector()</span></code></strong>.</p></li>
-<li><p>Note that the methods that return multiple nodes (e.g., <code class="docutils literal notranslate"><span class="pre">querySelectorAll</span></code>) return a <a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/API/NodeList"><code class="docutils literal notranslate"><span class="pre">NodeList</span></code></a> object. While this is like an array (you can access elements via index through bracket notation and it has a <code class="docutils literal notranslate"><span class="pre">.length</span></code> property), it is <strong>not</strong> an array: meaning it doesn’t support methods like <code class="docutils literal notranslate"><span class="pre">forEach()</span></code> and <code class="docutils literal notranslate"><span class="pre">map()</span></code> across all browsers. If you need to iterate through a <code class="docutils literal notranslate"><span class="pre">NodeList</span></code>, you should use a regular <code class="docutils literal notranslate"><span class="pre">for</span></code> loop. But in practice, you’re much more likely to only work with single elements at a time.</p></li>
+<li><p>Note that the methods that return multiple nodes (e.g., <code class="docutils literal notranslate"><span class="pre">querySelectorAll</span></code>) return a <a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/API/NodeList"><code class="docutils literal notranslate"><span class="pre">NodeList</span></code></a> object. While this is like an array (you can access elements via index through bracket notation and it has a <code class="docutils literal notranslate"><span class="pre">.length</span></code> property), it is <strong>not</strong> an array - meaning it doesn’t support methods like <code class="docutils literal notranslate"><span class="pre">forEach()</span></code> and <code class="docutils literal notranslate"><span class="pre">map()</span></code> across all browsers. If you need to iterate through a <code class="docutils literal notranslate"><span class="pre">NodeList</span></code>, you should use a regular <code class="docutils literal notranslate"><span class="pre">for</span></code> loop. But in practice, you’re much more likely to only work with one element at a time.</p></li>
 </ul>
 </section>
 <section id="modifying-html-elements">
 <h3><span class="section-number">9.2.2. </span>Modifying HTML Elements {-}<a class="headerlink" href="#modifying-html-elements" title="Link to this heading">#</a></h3>
-<p>Once you have a reference to an element, you access properties and call methods on that object in order to modify its state in the DOM—which will in turn modify how it <em>currently</em> is displayed on the page. Thus by modifying these objects, you are dynamically changing the web page’s content!</p>
-<p class="alert alert-warning">**Important**: setting these properties do not change the `.html` source code file! Instead, they just change the _rendered DOM elements_ (think: the content stored in the computer's memory rather than in a file). If you refresh the page, the content will go back to how the `.html` source code file specifies it should appear&mdash;unless that also loads the script that modifies the DOM. What is shown on the page is the HTML with the JavaScript modifications added in.</p>
+<p>Once you have a reference to an element, you access properties and call methods on that object in order to modify its state in the DOM &amp;mdash, which will, in turn, modify how it <em>currently</em> is displayed on the page. Thus, by modifying these objects, you are dynamically changing the web page’s content!</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Setting these properties does not change the <code class="docutils literal notranslate"><span class="pre">.html</span></code> source code file! Instead, they just change the <em>rendered DOM elements</em> (think: the content stored in the computer’s memory rather than in a file). If you refresh the page, the content will go back to how the <code class="docutils literal notranslate"><span class="pre">.html</span></code> source code file specifies it should appear — unless that also loads the script that modifies the DOM. What is shown on the page is the HTML with the JavaScript modifications added in.</p>
+</div>
 <section id="changing-content">
-<h4><span class="section-number">9.2.2.1. </span>Changing Content {-}<a class="headerlink" href="#changing-content" title="Link to this heading">#</a></h4>
+<h4><span class="section-number">9.2.2.1. </span>Changing Content<a class="headerlink" href="#changing-content" title="Link to this heading">#</a></h4>
 <p>You can use JavaScript to access and modify the <strong>content</strong> of a DOM element (e.g., the stuff between the start and close tags):</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="c1">//get a reference to the FIRST &lt;p&gt; element</span>
 <span class="kd">let</span><span class="w"> </span><span class="nx">elem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">&#39;p&#39;</span><span class="p">);</span>
@@ -666,10 +677,11 @@ document.write(`
 <span class="nx">elem</span><span class="p">.</span><span class="nx">innerHTML</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;This is &lt;em&gt;different&lt;/em&gt; content!&quot;</span><span class="p">;</span><span class="w"> </span><span class="c1">//interpreted as HTML</span>
 </pre></div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">textContent</span></code> property of the element refers to <em>all</em> of the content, but considered as “plain text” this means that it is considered a “safe” property: you can assign strings that contain’s HTML code (e.g., <code class="docutils literal notranslate"><span class="pre">&lt;em&gt;Hello&lt;/em&gt;</span></code>), but that code will be escaped and not interpreted as HTML (instead the <code class="docutils literal notranslate"><span class="pre">&lt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&gt;</span></code> will be written out as if you had used <a class="reference external" href="https://www.w3schools.com/html/html_entities.asp">HTML entities</a>). The <code class="docutils literal notranslate"><span class="pre">.innerHTML</span></code> property, on the other hand, is “not safe”: any HTML included in the String you assign to it will be converted into DOM elements. This makes it not a great property to use unless unless you are absolutely certain the content came from a trusted source.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">textContent</span></code> property of the element refers to <em>all</em> of the content, but considered as “plain text”; this means that it is considered a “safe” property. You can assign strings that contain HTML code (e.g., <code class="docutils literal notranslate"><span class="pre">&lt;em&gt;Hello&lt;/em&gt;</span></code>), but that code will be escaped and not interpreted as HTML (instead, the <code class="docutils literal notranslate"><span class="pre">&lt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&gt;</span></code> will be written out as if you had used <a class="reference external" href="https://www.w3schools.com/html/html_entities.asp">HTML entities</a>). On the other hand, the <code class="docutils literal notranslate"><span class="pre">.innerHTML</span></code> property is “not safe”: any HTML included in the String you assign to it will be converted into DOM elements. This makes it not a great property unless you are absolutely sure the content came from a trusted source.  Such vulnerabilities lead to
+<a class="reference external" href="https://en.wikipedia.org/wiki/Code_injection">code injection</a> attacks.</p>
 <ul>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">innerHTML</span></code> property should be used primarily for including <em>inline</em> elements such as <code class="docutils literal notranslate"><span class="pre">&lt;em&gt;</span></code> or <code class="docutils literal notranslate"><span class="pre">&lt;strong&gt;</span></code>. For more complex HTML content, it is cleaner code (separation of concerns!) to explicitly create new elements—see below for details.</p></li>
-<li><p>You can “clear” the content of an element by setting it’s content to be an empty string (<code class="docutils literal notranslate"><span class="pre">''</span></code>):</p>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">innerHTML</span></code> property should be used primarily for including <em>inline</em> elements such as <code class="docutils literal notranslate"><span class="pre">&lt;em&gt;</span></code> or <code class="docutils literal notranslate"><span class="pre">&lt;strong&gt;</span></code>. For more complex HTML content, it is cleaner code (separation of concerns!) to explicitly create new elements — see below for details.</p></li>
+<li><p>You can “clear” the content of an element by setting its content to be an empty string (<code class="docutils literal notranslate"><span class="pre">''</span></code>):</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="kd">let</span><span class="w"> </span><span class="nx">alertElem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">&#39;.alert&#39;</span><span class="p">);</span>
 <span class="nx">alertElem</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="p">;</span><span class="w"> </span><span class="c1">//no more alert!</span>
 </pre></div>
@@ -678,7 +690,7 @@ document.write(`
 </ul>
 </section>
 <section id="changing-attributes">
-<h4><span class="section-number">9.2.2.2. </span>Changing Attributes {-}<a class="headerlink" href="#changing-attributes" title="Link to this heading">#</a></h4>
+<h4><span class="section-number">9.2.2.2. </span>Changing Attributes<a class="headerlink" href="#changing-attributes" title="Link to this heading">#</a></h4>
 <p>You can also change the <strong>attributes</strong> of individual elements. Each attribute defined in the HTML specification is typically exposed as a <em>property</em> of the element object:</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="c1">//get a reference to the `#picture` element</span>
 <span class="kd">let</span><span class="w"> </span><span class="nx">imgElem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">&#39;#picture&#39;</span><span class="p">);</span>
@@ -702,11 +714,11 @@ document.write(`
 <span class="w">                      </span><span class="p">.</span><span class="nx">hasAttribute</span><span class="p">(</span><span class="s1">&#39;stroke-width&#39;</span><span class="p">);</span><span class="w"> </span><span class="c1">//chained anonymous variables</span>
 </pre></div>
 </div>
-<p>These methods will let you interact with attributes that are <em>not</em> defined by the HTML spec, such as <code class="docutils literal notranslate"><span class="pre">data-</span></code> attribute. However, they <em>don’t</em> work with certain element attributes (such as the <code class="docutils literal notranslate"><span class="pre">value</span></code> attribute of an <code class="docutils literal notranslate"><span class="pre">&lt;input&gt;</span></code> element). Other elements may have their own special DOM properties: see the <a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model">DOM Documentation</a> for a list of <a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model#HTML_interfaces">HTML interfaces</a>.</p>
+<p>These methods will let you interact with attributes that are <em>not</em> defined by the HTML spec, such as <code class="docutils literal notranslate"><span class="pre">data-</span></code> attribute. However, they <em>don’t</em> work with specific element attributes (such as the <code class="docutils literal notranslate"><span class="pre">value</span></code> attribute of an <code class="docutils literal notranslate"><span class="pre">&lt;input&gt;</span></code> element). Other elements may have their own special DOM properties: see the <a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model">DOM Documentation</a> for a list of <a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model#HTML_interfaces">HTML interfaces</a>.</p>
 </section>
 <section id="changing-element-css">
-<h4><span class="section-number">9.2.2.3. </span>Changing Element CSS {-}<a class="headerlink" href="#changing-element-css" title="Link to this heading">#</a></h4>
-<p>It is possible to modify the <strong>CSS classes</strong> (and even inline styling) of an element. But rather than using the <code class="docutils literal notranslate"><span class="pre">class</span></code> property like with other attributes, you instead access the <strong><code class="docutils literal notranslate"><span class="pre">classList</span></code></strong> property. On modern browsers (IE 10 or later), this property supports methods <code class="docutils literal notranslate"><span class="pre">.add()</span></code> and <code class="docutils literal notranslate"><span class="pre">.remove()</span></code> for adding and removing classes from the list:</p>
+<h4><span class="section-number">9.2.2.3. </span>Changing Element CSS<a class="headerlink" href="#changing-element-css" title="Link to this heading">#</a></h4>
+<p>It is possible to modify an element’s <strong>CSS classes</strong> (and even inline styling). But rather than using the <code class="docutils literal notranslate"><span class="pre">class</span></code> property like with other attributes, you access the <strong><code class="docutils literal notranslate"><span class="pre">classList</span></code></strong> property instead. On modern browsers, this property supports methods <code class="docutils literal notranslate"><span class="pre">.add()</span></code> and <code class="docutils literal notranslate"><span class="pre">.remove()</span></code> for adding and removing classes from the list:</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="c1">//access list of classes</span>
 <span class="kd">let</span><span class="w"> </span><span class="nx">classList</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">elem</span><span class="p">.</span><span class="nx">classList</span><span class="p">;</span>
 
@@ -721,28 +733,20 @@ document.write(`
 <span class="nx">elem</span><span class="p">.</span><span class="nx">classList</span><span class="p">.</span><span class="nx">toggle</span><span class="p">(</span><span class="s1">&#39;small&#39;</span><span class="p">);</span>
 </pre></div>
 </div>
-<ul>
-<li><p>While IE 10+ does support these methods, it doesn’t support <em>multiple arguments</em> for them (so you can’t add multiple classes in a single method call). If you need to support older browsers (including any version of IE), you can instead modify the <code class="docutils literal notranslate"><span class="pre">.className</span></code> property as if it were a String:</p>
-<div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="c1">//fallback for IE (all)</span>
-<span class="kd">var</span><span class="w"> </span><span class="nx">classes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">elem</span><span class="p">.</span><span class="nx">className</span><span class="p">;</span>
-<span class="nx">classes</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="s1">&#39; &#39;</span><span class="o">+</span><span class="w"> </span><span class="s1">&#39;sweet sour&#39;</span><span class="p">;</span><span class="w"> </span><span class="c1">//modify the string (append!)</span>
-<span class="nx">elem</span><span class="p">.</span><span class="nx">className</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">classes</span><span class="p">;</span><span class="w">     </span><span class="c1">//reassign</span>
-</pre></div>
-</div>
-<p>The <code class="docutils literal notranslate"><span class="pre">classList</span></code> methods work perfectly on Microsoft Edge.</p>
-</li>
-</ul>
 <p>It is also possible to access and modify individual CSS properties of elements through the DOM element’s <code class="docutils literal notranslate"><span class="pre">style</span></code> property. <code class="docutils literal notranslate"><span class="pre">.style</span></code> references an Object whose keys are the CSS property names (but written in <em>camelCase</em> instead of <em>kabob-case</em>)</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="kd">let</span><span class="w"> </span><span class="nx">h1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">&#39;h1&#39;</span><span class="p">);</span>
 <span class="nx">h1</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;green&#39;</span><span class="p">;</span>
 <span class="nx">h1</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">backgroundColor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;black&#39;</span><span class="p">;</span><span class="w"> </span><span class="c1">//not `.background-color`</span>
 </pre></div>
 </div>
-<p class="alert alert-info">In general, you should modify element CSS by changing the class of the element, rather than specific style properties.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In general, you should modify element CSS by changing the element’s class, rather than specific style properties.</p>
+</div>
 </section>
 </section>
 <section id="modifying-the-dom-tree">
-<h3><span class="section-number">9.2.3. </span>Modifying the DOM Tree {-}<a class="headerlink" href="#modifying-the-dom-tree" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">9.2.3. </span>Modifying the DOM Tree<a class="headerlink" href="#modifying-the-dom-tree" title="Link to this heading">#</a></h3>
 <p>In addition to modifying the individual DOM elements, it is also possible to access and modify the <em>DOM tree itself!</em> That is, you can create new elements and add them to the tree (read: webpage), remove elements from the tree, or pluck them out of the tree and insert them somewhere else!</p>
 <p>First, note that each JavaScript DOM element has <a class="reference external" href="https://www.w3schools.com/js/js_htmldom_navigation.asp"> <em>read-only</em> properties</a> referring to its parent, children, and sibling elements:</p>
 <div class="highlight-html notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">main</span><span class="p">&gt;</span>
@@ -771,12 +775,12 @@ document.write(`
 <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">secondSection</span><span class="p">);</span><span class="w"> </span><span class="c1">//&lt;section id=&quot;second-section&quot;&gt;&lt;/section&gt;</span>
 </pre></div>
 </div>
-<ul>
-<li><p>Note that these properties only deal with <em>HTML elements</em>—text content nodes are ignored. You can instead use equivalent properties <code class="docutils literal notranslate"><span class="pre">parentNode</span></code> and <code class="docutils literal notranslate"><span class="pre">childNodes</span></code> to also consider text content nodes.</p>
+<p>Note that these properties only deal with <em>HTML elements</em> — text content nodes are ignored. Instead, You can use equivalent properties <code class="docutils literal notranslate"><span class="pre">parentNode</span></code> and <code class="docutils literal notranslate"><span class="pre">childNodes</span></code> to consider text content nodes.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
 <p>SVG content doesn’t support <code class="docutils literal notranslate"><span class="pre">parentElement</span></code>, but does support <code class="docutils literal notranslate"><span class="pre">parentNode</span></code>.</p>
-</li>
-</ul>
-<p>You can also call methods to create and add new HTML DOM elements to the tree. The <code class="docutils literal notranslate"><span class="pre">document.createElement()</span></code> function is used to create a new HTML element. However this element is <em>not</em> created as a part of the tree (after all, you haven’t specified where it would put into the page)! Thus you need to also use a method such as <code class="docutils literal notranslate"><span class="pre">appendChild</span></code> to add that new element as a child of another element:</p>
+</div>
+<p>You can also call methods to create and add new HTML DOM elements to the tree. The <code class="docutils literal notranslate"><span class="pre">document.createElement()</span></code> function creates a new HTML element. However, this element is <em>not</em> created as a part of the tree (after all, you haven’t specified where it would be put on the page)! Thus, you need to also use a method such as <code class="docutils literal notranslate"><span class="pre">appendChild</span></code> to add that new element as a child of another element:</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="c1">//create a new &lt;p&gt; (not yet in the tree)</span>
 <span class="kd">let</span><span class="w"> </span><span class="nx">newP</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s1">&#39;p&#39;</span><span class="p">);</span>
 <span class="nx">newP</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;I&#39;m new!&quot;</span><span class="p">;</span>
@@ -801,7 +805,7 @@ document.write(`
 <p>The <code class="docutils literal notranslate"><span class="pre">appendChild()</span></code> method is considered a cleaner approach than just modifying the <code class="docutils literal notranslate"><span class="pre">innerHTML</span></code> property, as it allows you to adjust the DOM tree without erasing what was previously there. A common practice is to use <code class="docutils literal notranslate"><span class="pre">document.createElement()</span></code> to create a <em>block</em> element, then set the <code class="docutils literal notranslate"><span class="pre">innerHTML</span></code> of that element to its content (which can include <em>inline</em> elements), and then use <code class="docutils literal notranslate"><span class="pre">appendChild</span></code> to add the new block element to the tree at the desired location.</p>
 </section>
 <section id="accessibility">
-<h3><span class="section-number">9.2.4. </span>Accessibility {-}<a class="headerlink" href="#accessibility" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">9.2.4. </span>Accessibility<a class="headerlink" href="#accessibility" title="Link to this heading">#</a></h3>
 <p>Whenever you learn a new technology, you should ask: <strong>how does this affect accessibility?</strong> With the JavaScript code modifying the rendered DOM, it is possible that the content of a page will change <em>after</em> it has been read by a screen reader. And while a sighted user will likely be able to see the change visually, a screen reader has no way of knowing that something on the page is different unless you tell it.</p>
 <p>You can let screen readers know that an element in a page may have its content change <em>in the future</em> by making that element into an <a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Live_Regions">ARIA Live Region</a>. Live regions are “watched” by assistive technologies, and whenever the content changes they will speak the new content to the reader as if it were being read for the first time.</p>
 <p>You make an element into a live region by giving it the <code class="docutils literal notranslate"><span class="pre">aria-live</span></code> attribute:</p>
@@ -812,14 +816,14 @@ document.write(`
 </div>
 <p>The value assigned to the <code class="docutils literal notranslate"><span class="pre">aria-live</span></code> attribute is the “politeness level”, which specifies the priority by which the screen reader should read the change. The most common option (that you should almost always use) is <code class="docutils literal notranslate"><span class="pre">&quot;polite&quot;</span></code>, which indicates that the changed text will be read only once the user has <em>paused</em> whatever is currently being read. A <code class="docutils literal notranslate"><span class="pre">&quot;polite&quot;</span></code> alert doesn’t interrupt the currently being read text or description, but instead will be injected when there is a break (if the current reading goes on for too long, then the new content will not be spoken).</p>
 <ul class="simple">
-<li><p>The other option is <code class="docutils literal notranslate"><span class="pre">&quot;assertive&quot;</span></code>, which indicates that the new content should be spoken as soon as it changes, possibly interrupting other content. This should only be used for important information (like alerts, warnings, or errors), as it can interrupt the user’s flow in ways that are very disorienting. In short: <em>always be polite!</em></p></li>
+<li><p>The other option is <code class="docutils literal notranslate"><span class="pre">&quot;assertive&quot;</span></code>, which indicates that the new content should be spoken as soon as it changes, possibly interrupting other content. This should only be used for important information (like alerts, warnings, or errors), as it can interrupt the user’s flow in very disorienting ways. In short: <em>always be polite!</em></p></li>
 </ul>
 </section>
 </section>
 <section id="listening-for-events">
 <h2><span class="section-number">9.3. </span>Listening for Events<a class="headerlink" href="#listening-for-events" title="Link to this heading">#</a></h2>
-<p>In order to make a page <strong>interactive</strong> (that is, able to change in response to user actions), you need to be able to respond to <em>user events</em>. Whenever a user interacts with a computer, the operating system announces that interaction as an <strong>event</strong>—the <em>event</em> of a button being clicked, the <em>event</em> of the mouse being moved, the <em>event</em> of a keyboard key being pressed, etc. These events are <strong>broadcast</strong> to the entire system, allowing any application (including the browser) to “respond” the occurrence of the event, such as by executing a particular JavaScript function.</p>
-<p>Thus in order to respond to user actions (and the <em>events</em> those actions generate), we need to define a function that will be executed <strong>when the event occurs</strong>. You will define a function as normal, but the function will not get called by you as a particular step in your script. Instead, the function you specify will be executed <em>by the system</em> when an event occurs, which will be at some indeterminate time in the future. This process is known as <a class="reference external" href="https://en.wikipedia.org/wiki/Event-driven_programming">event-driven programming</a>. It is also an example of <a href="https://en.wikipedia.org/wiki/Asynchrony_(computer_programming)"><strong>asynchronous programming</strong></a>: in which statements are not executed in a single order one after another (“synchronously”), but may occur “out of order” or even at the same time! (For more about working with asynchronous programming, see <a class="reference internal" href="#ajax"><span class="xref myst">Chapter 14</span></a>).</p>
+<p>To make a page <strong>interactive</strong> (that is, able to change in response to user actions), you need to be able to respond to <em>user events</em>. Whenever a user interacts with a computer, the operating system announces that interaction as an <strong>event</strong> — the <em>event</em> of a button clicked, the <em>event</em> of the mouse moved, the <em>event</em> of a keyboard key pressed, etc. These events are <strong>broadcast</strong> to the entire system, allowing any application (including the browser) to “respond” to the occurrence of the event, such as by executing a particular JavaScript function.</p>
+<p>Thus to respond to user actions (and the <em>events</em> those actions generate), we need to define a function that will be executed <strong>when the event occurs</strong>. You will define a function as normal, but the function will not get called by you as a particular step in your script. Instead, the function you specify will be executed <em>by the system</em> when an event occurs, which will be at some indeterminate time in the future. This process is known as <a class="reference external" href="https://en.wikipedia.org/wiki/Event-driven_programming">event-driven programming</a>. It is also an example of <a href="https://en.wikipedia.org/wiki/Asynchrony_(computer_programming)"><strong>asynchronous programming</strong></a>: in which statements are not executed in a single order one after another (“synchronously”), but may occur “out of order” or even at the same time! (For more about working with asynchronous programming, see <a class="reference internal" href="#ajax"><span class="xref myst">Chapter 14</span></a>).</p>
 <p>In order for your script to respond to user events, you need to <em>register an event listener</em>. This is a bit like following someone on social media: you specify that you want to “listen” for updates from that person, as well as what you want to do when you “hear” some news from that person.</p>
 <ul class="simple">
 <li><p>Specifying that you want Slack to notify you when your name is mentioned is another good analogy!</p></li>
@@ -947,7 +951,7 @@ document.write(`
 </section>
 <section id="original-info-340-acknowledgements">
 <h2><span class="section-number">9.5. </span>Original Info 340 Acknowledgements<a class="headerlink" href="#original-info-340-acknowledgements" title="Link to this heading">#</a></h2>
-<p>Chapter was originally authored by <a class="reference external" href="https://faculty.washington.edu/joelross/">Joel Ross</a> and <a class="reference external" href="http://mfviz.com/#/">Mike Freeman</a>. Some content was originally adapted from <a class="reference external" href="https://drstearns.github.io/tutorials/">tutorials</a> by <a class="reference external" href="https://www.linkedin.com/in/david-stearns-09a27319/">David Stearns</a>. Some structure and explanations inspired by <a class="reference external" href="https://learningwebdesign.com/">Learning Web Design</a> by Jennifer Robbins.  Minor wordsmithing to assume students have a Python background.</p>
+<p>This chapter was originally authored by <a class="reference external" href="https://faculty.washington.edu/joelross/">Joel Ross</a> and <a class="reference external" href="http://mfviz.com/#/">Mike Freeman</a>. Some content was originally adapted from <a class="reference external" href="https://drstearns.github.io/tutorials/">tutorials</a> by <a class="reference external" href="https://www.linkedin.com/in/david-stearns-09a27319/">David Stearns</a>. Some structure and explanations inspired by <a class="reference external" href="https://learningwebdesign.com/">Learning Web Design</a> by Jennifer Robbins.  Minor wordsmithing to assume students have a Python background.</p>
 </section>
 </section>
 
@@ -991,11 +995,11 @@ document.write(`
       </div>
     </a>
     <a class="right-next"
-       href="../8-The%20Tools/1-Bash-Basics.html"
+       href="10-apis.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">The Basics of the Unix Shell</p>
+        <p class="prev-next-title"><span class="section-number">10. </span>Accessing Web APIs {#apis}</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1016,19 +1020,19 @@ document.write(`
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-dom-api">9.1. The DOM API</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#global-variables">9.1.1. Global Variables {-}</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#global-variables">9.1.1. Global Variables</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dom-manipulation">9.2. DOM Manipulation</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#referencing-html-elements">9.2.1. Referencing HTML Elements {-}</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modifying-html-elements">9.2.2. Modifying HTML Elements {-}</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#changing-content">9.2.2.1. Changing Content {-}</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#changing-attributes">9.2.2.2. Changing Attributes {-}</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#changing-element-css">9.2.2.3. Changing Element CSS {-}</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#changing-content">9.2.2.1. Changing Content</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#changing-attributes">9.2.2.2. Changing Attributes</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#changing-element-css">9.2.2.3. Changing Element CSS</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modifying-the-dom-tree">9.2.3. Modifying the DOM Tree {-}</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#accessibility">9.2.4. Accessibility {-}</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modifying-the-dom-tree">9.2.3. Modifying the DOM Tree</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#accessibility">9.2.4. Accessibility</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#listening-for-events">9.3. Listening for Events</a><ul class="nav section-nav flex-column">

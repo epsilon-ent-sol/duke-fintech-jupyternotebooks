@@ -1,6 +1,6 @@
-# Document Object Model (DOM) {#dom}
+# Document Object Model (DOM)
 
-The primary purpose of using JavaScript in a web page is to make that page **interactive**: the JavaScript language is used to program logical decisions that will effect what is shown on the page. It does this primarily by _changing the HTML rendered by the browser_. For example, JavaScript can be used to change the text inside a `<p>`, add addition `<li>` elements to a list, or to give a `<div>` a new CSS `class` attribute. The programmatic representation of the HTML elements currently being shown by the browser is known as the **Document Object Model (DOM)**. In web programming JavaScript code is used to modify the DOM (HTML elements currently being shown by the browser) in response to user input, thereby making the page interactive. This chapter introduces the Document Object Model and how to use JavaScript to manipulate it through user-driven interaction.
+The primary purpose of using JavaScript in a web page is to make that page **interactive**: the JavaScript language is used to program logical decisions that will affect what is shown on the page. It does this primarily by _changing the HTML rendered by the browser_. For example, JavaScript can be used to change the text inside a `<p>`, add additional `<li>` elements to a list, or to give a `<div>` a new CSS `class` attribute. The programmatic representation of the browser's current HTML elements is known as the **Document Object Model (DOM)**. In web programming JavaScript code is used to modify the DOM (HTML elements currently being shown by the browser) in response to user input, thereby making the page interactive. This chapter introduces the Document Object Model and how to use JavaScript to manipulate it through user-driven interaction.
 
 
 ## The DOM API
@@ -8,29 +8,31 @@ As you should recall from [Chapter 3](#html), HTML elements can be nested, allow
 
 ![An example DOM tree (a tree of HTML elements).](img/html/dom-tree.jpg)
 
-- A **tree** is a hierarchical data structure, where each element (called a _node_) contains references to _child_ elements. Following the arboreal metaphor, the "start" of the tree is called the _root note_, hierarchical sequences of nodes are called _branches_, and a _node_ that does not have any children is called a _leaf_.
+- A **tree** is a hierarchical data structure where each element (called a _node_) contains references to _child_ elements. Following the arboreal metaphor, the "start" of the tree is called the _root note_, hierarchical sequences of nodes are called _branches_, and a _node_ that does not have any children is called a _leaf_.
 
-Considering a web page's content to be a tree of HTML elements is one way to _model_ (represent) the structure of that information. This particular model of a web _document_ (as a tree of _object_ nodes) is called the **Document Object Model**, or **DOM** for short. In many ways the DOM _is_ the HTML (though the HTML rendered in the browser, not the `.html` source code you've written)! Thus we can refer to the web page's content as "the DOM", and an HTML element as a "DOM element".
+Considering a web page's content to be a tree of HTML elements is one way to _model_ (represent) the structure of that information. This model of a web _document_ (as a tree of _object_ nodes) is called the **Document Object Model**, or **DOM** for short. In many ways, the DOM _is_ the HTML (though the HTML rendered in the browser, not the `.html` source code you've written)! Thus we can refer to the web page's content as "the DOM", and an HTML element as a "DOM element".
 
-- Note that even "plain text" content (e.g., what is inside a `<p>` tag) are considered nodes in the DOM tree&mdash;they are "text content" nodes (instead of "element nodes").
+- Note that even "plain text" content (e.g., what is inside a `<p>` tag) are considered nodes in the DOM tree &mdash; they are "text content" nodes (instead of "element nodes").
 
-Moreover, the DOM also provides an **Application Programming Interface (API)** which allows computer _applications_ to _programmatically_ (e.g., through JavaScript code) _interact_ with it: accessing and manipulating the tree of elements. As you may recall from [previous courses](https://info201.github.io/apis.html), an API is often a set of _functions_ and _variables_ that can be used give instructions to a program. The DOM API is no different: it is a group of functions you can call and variables (usually Object properties) you can adjust to change the rendered web content. You write code to call these functions in order to make a page interactive.
+Moreover, the DOM also provides an **Application Programming Interface (API)** which allows computer _applications_ to _programmatically_ (e.g., through JavaScript code) _interact_ with it: accessing and manipulating the tree of elements. As you may recall from [previous courses](https://info201.github.io/apis.html), an API is often a set of _functions_ and _variables_ that can be used to give instructions to a program. The DOM API is no different: it is a group of functions you can call and variables (usually Object properties) you can adjust to change the rendered web content. You write code to call these functions to make a page interactive.
 
-### Global Variables {-}
+### Global Variables
 You can programmatically access the API in JavaScript by utilizing a set of global variables. **Global variables** are variables that are "globally" scoped: they are available anywhere in the program (not just within a particular function).
 
-<p class="alert alert-warning">An important programming style rule is to **minimize** the use of global variables. Try to avoid creating too many new globals yourself!</p>
+```{warning}
+An important programming style rule is to **minimize** the use of global variables. Try to avoid creating too many new globals yourself!
+```
 
-Global variables in JavaScript are almost always _Objects_ that have methods as their values. For example, the JavaScript language itself provides a global [**`Math`**](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math) object that has includes a number of function properties (e.g., `sqrt()`, `floor()`, etc.).
+Global variables in JavaScript are almost always _objects_ with methods as their values. For example, the JavaScript language itself provides a global [**`Math`**](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math) object that includes a number of function properties (e.g., `sqrt()`, `floor()`, etc.).
 
 ```js
 console.log( typeof Math );  //=> 'object'
 console.log( typeof Math.sqrt );  //=> 'function'
 console.log( Math.sqrt(25) ); //=> 5
 ```
-- In fact, the `console` object is _another_ global variable provided by the JavaScript runtime (whether inside the browser or inside Node.js)!
+- In fact, the `console` object is _another_ global variable provided by the JavaScript runtime (whether inside the browser or Node.js)!
 
-The _web browser_ also provides a number of global variables that you can use. For example [**`window`**](https://developer.mozilla.org/en-US/docs/Web/API/Window) is a global object that represents the browser itself. You can use this object to get information about the browser:
+The _web browser_ also provides several global variables that you can use. For example, [**`window`**](https://developer.mozilla.org/en-US/docs/Web/API/Window) is a global object that represents the browser itself. You can use this object to get information about the browser:
 
 ```js
 /* example properties */
@@ -45,14 +47,16 @@ window.setTimeout(callback, 1000); //execute callback after an delay
 window.setInterval(callback, 1000); //execute callback repeatedly after interval
 ```
 
-<p class="alert alert-warning">While these examples are included for completeness, most `window` functions are rarely used and should be avoided. Popups with the `window.alert()` function are inelegant, interrupt the user's actions, and produce a bad user experience&mdash;you should instead use in-window alerting options instead (such as showing a `<p class="alert">`). Browser control functions such as `scrollTo()` are non-standard and can vary drastically across systems and platforms. Proceed with caution when using `window` functions!</p>
+```{warning}
+While these examples are included for completeness, most `window` functions are rarely used and should be avoided. Popups with the `window.alert()` function are inelegant, interrupt the user's actions, and produce a lousy user experience &mdash; you should instead use in-window alerting options instead (such as showing a `<p class="alert">`). Browser control functions such as `scrollTo()` are non-standard and can vary drastically across systems and platforms. Proceed with caution when using `window` functions!
+```
 
 
 ## DOM Manipulation
-While `window` represents the Browser, the **DOM** itself is represented by the [**`document`**](https://developer.mozilla.org/en-US/docs/Web/API/Document) global object&mdash;`document` _is_ the DOM (the _current_ HTML rendered in the browser). You access properties and call methods of this object in order to manipulate the content displayed in the browser!
+While `window` represents the Browser, the **DOM** itself is represented by the [**`document`**](https://developer.mozilla.org/en-US/docs/Web/API/Document) global object &mdash; `document` _is_ the DOM (the _current_ HTML rendered in the browser). You access properties and call methods of this object to manipulate the content displayed in the browser!
 
 ### Referencing HTML Elements {-}
-In order to manipulate the DOM elements in a page, you first need to get a _reference_ to the element you want to change&mdash;that is, you need a variable that refers to that element. You can get these variable references by using one of the `document` "selector" functions:
+To manipulate the DOM elements in a page, you first need to get a _reference_ to the element you want to change &mdash; that is, you need a variable that refers to that element. You can get these variable references by using one of the `document` "selector" functions:
 
 ```js
 //element with id="foo"
@@ -76,14 +80,16 @@ let elems = document.querySelectorAll(cssSelector);
 
 - The `document.querySelector()` is _by far_ the most flexible and easy to use of these methods: it can easily do the same as all the other methods (just put in an id, class, or element selector). **You should always use `querySelector()`**.
 
-- Note that the methods that return multiple nodes (e.g., `querySelectorAll`) return a [`NodeList`](https://developer.mozilla.org/en-US/docs/Web/API/NodeList) object. While this is like an array (you can access elements via index through bracket notation and it has a `.length` property), it is **not** an array: meaning it doesn't support methods like `forEach()` and `map()` across all browsers. If you need to iterate through a `NodeList`, you should use a regular `for` loop. But in practice, you're much more likely to only work with single elements at a time.
+- Note that the methods that return multiple nodes (e.g., `querySelectorAll`) return a [`NodeList`](https://developer.mozilla.org/en-US/docs/Web/API/NodeList) object. While this is like an array (you can access elements via index through bracket notation and it has a `.length` property), it is **not** an array - meaning it doesn't support methods like `forEach()` and `map()` across all browsers. If you need to iterate through a `NodeList`, you should use a regular `for` loop. But in practice, you're much more likely to only work with one element at a time.
 
 ### Modifying HTML Elements {-}
-Once you have a reference to an element, you access properties and call methods on that object in order to modify its state in the DOM&mdash;which will in turn modify how it _currently_ is displayed on the page. Thus by modifying these objects, you are dynamically changing the web page's content!
+Once you have a reference to an element, you access properties and call methods on that object in order to modify its state in the DOM &mdash, which will, in turn, modify how it _currently_ is displayed on the page. Thus, by modifying these objects, you are dynamically changing the web page's content!
 
-<p class="alert alert-warning">**Important**: setting these properties do not change the `.html` source code file! Instead, they just change the _rendered DOM elements_ (think: the content stored in the computer's memory rather than in a file). If you refresh the page, the content will go back to how the `.html` source code file specifies it should appear&mdash;unless that also loads the script that modifies the DOM. What is shown on the page is the HTML with the JavaScript modifications added in.</p>
+```{note}
+Setting these properties does not change the `.html` source code file! Instead, they just change the _rendered DOM elements_ (think: the content stored in the computer's memory rather than in a file). If you refresh the page, the content will go back to how the `.html` source code file specifies it should appear &mdash; unless that also loads the script that modifies the DOM. What is shown on the page is the HTML with the JavaScript modifications added in.
+```
 
-#### Changing Content {-}
+#### Changing Content
 You can use JavaScript to access and modify the **content** of a DOM element (e.g., the stuff between the start and close tags):
 
 ```js
@@ -99,18 +105,19 @@ let html = elem.innerHTML; //content including HTML
 elem.innerHTML = "This is <em>different</em> content!"; //interpreted as HTML
 ```
 
-The `textContent` property of the element refers to _all_ of the content, but considered as "plain text" this means that it is considered a "safe" property: you can assign strings that contain's HTML code (e.g., `<em>Hello</em>`), but that code will be escaped and not interpreted as HTML (instead the `<` and `>` will be written out as if you had used [HTML entities](https://www.w3schools.com/html/html_entities.asp)). The `.innerHTML` property, on the other hand, is "not safe": any HTML included in the String you assign to it will be converted into DOM elements. This makes it not a great property to use unless unless you are absolutely certain the content came from a trusted source.
+The `textContent` property of the element refers to _all_ of the content, but considered as "plain text"; this means that it is considered a "safe" property. You can assign strings that contain HTML code (e.g., `<em>Hello</em>`), but that code will be escaped and not interpreted as HTML (instead, the `<` and `>` will be written out as if you had used [HTML entities](https://www.w3schools.com/html/html_entities.asp)). On the other hand, the `.innerHTML` property is "not safe": any HTML included in the String you assign to it will be converted into DOM elements. This makes it not a great property unless you are absolutely sure the content came from a trusted source.  Such vulnerabilities lead to 
+[code injection](https://en.wikipedia.org/wiki/Code_injection) attacks.
 
-- The `innerHTML` property should be used primarily for including _inline_ elements such as `<em>` or `<strong>`. For more complex HTML content, it is cleaner code (separation of concerns!) to explicitly create new elements&mdash;see below for details.
+- The `innerHTML` property should be used primarily for including _inline_ elements such as `<em>` or `<strong>`. For more complex HTML content, it is cleaner code (separation of concerns!) to explicitly create new elements &mdash; see below for details.
 
-- You can "clear" the content of an element by setting it's content to be an empty string (`''`):
+- You can "clear" the content of an element by setting its content to be an empty string (`''`):
 
     ```js
     let alertElem = document.querySelector('.alert');
     alertElem.textContent = ''; //no more alert!
     ```
 
-#### Changing Attributes {-}
+#### Changing Attributes
 You can also change the **attributes** of individual elements. Each attribute defined in the HTML specification is typically exposed as a _property_ of the element object:
 
 ```js
@@ -139,10 +146,10 @@ let isThick = document.querySelector('svg rect')
                       .hasAttribute('stroke-width'); //chained anonymous variables
 ```
 
-These methods will let you interact with attributes that are _not_ defined by the HTML spec, such as `data-` attribute. However, they _don't_ work with certain element attributes (such as the `value` attribute of an `<input>` element). Other elements may have their own special DOM properties: see the [DOM Documentation](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model) for a list of [HTML interfaces](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model#HTML_interfaces).
+These methods will let you interact with attributes that are _not_ defined by the HTML spec, such as `data-` attribute. However, they _don't_ work with specific element attributes (such as the `value` attribute of an `<input>` element). Other elements may have their own special DOM properties: see the [DOM Documentation](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model) for a list of [HTML interfaces](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model#HTML_interfaces).
 
-#### Changing Element CSS {-}
-It is possible to modify the **CSS classes** (and even inline styling) of an element. But rather than using the `class` property like with other attributes, you instead access the **`classList`** property. On modern browsers (IE 10 or later), this property supports methods `.add()` and `.remove()` for adding and removing classes from the list:
+#### Changing Element CSS
+It is possible to modify an element's **CSS classes** (and even inline styling). But rather than using the `class` property like with other attributes, you access the **`classList`** property instead. On modern browsers, this property supports methods `.add()` and `.remove()` for adding and removing classes from the list:
 
 ```js
 //access list of classes
@@ -159,16 +166,6 @@ elem.classList.remove('small');
 elem.classList.toggle('small');
 ```
 
-- While IE 10+ does support these methods, it doesn't support _multiple arguments_ for them (so you can't add multiple classes in a single method call). If you need to support older browsers (including any version of IE), you can instead modify the `.className` property as if it were a String:
-
-    ```js
-    //fallback for IE (all)
-    var classes = elem.className;
-    classes += ' '+ 'sweet sour'; //modify the string (append!)
-    elem.className = classes;     //reassign
-    ```
-
-    The `classList` methods work perfectly on Microsoft Edge.
 
 It is also possible to access and modify individual CSS properties of elements through the DOM element's `style` property. `.style` references an Object whose keys are the CSS property names (but written in _camelCase_ instead of _kabob-case_)
 
@@ -178,10 +175,12 @@ h1.style.color = 'green';
 h1.style.backgroundColor = 'black'; //not `.background-color`
 ```
 
-<p class="alert alert-info">In general, you should modify element CSS by changing the class of the element, rather than specific style properties.</p>
+```{note}
+In general, you should modify element CSS by changing the element's class, rather than specific style properties.
+```
 
 
-### Modifying the DOM Tree {-}
+### Modifying the DOM Tree
 In addition to modifying the individual DOM elements, it is also possible to access and modify the _DOM tree itself!_ That is, you can create new elements and add them to the tree (read: webpage), remove elements from the tree, or pluck them out of the tree and insert them somewhere else!
 
 First, note that each JavaScript DOM element has [ _read-only_ properties](https://www.w3schools.com/js/js_htmldom_navigation.asp) referring to its parent, children, and sibling elements:
@@ -214,11 +213,13 @@ let sectionSection = firstSection.nextElementSibling;
 console.log(secondSection); //<section id="second-section"></section>
 ```
 
-- Note that these properties only deal with _HTML elements_&mdash;text content nodes are ignored. You can instead use equivalent properties `parentNode` and `childNodes` to also consider text content nodes.
+Note that these properties only deal with _HTML elements_ &mdash; text content nodes are ignored. Instead, You can use equivalent properties `parentNode` and `childNodes` to consider text content nodes.
 
-    SVG content doesn't support `parentElement`, but does support `parentNode`.
+```{warning}
+SVG content doesn't support `parentElement`, but does support `parentNode`.
+```
 
-You can also call methods to create and add new HTML DOM elements to the tree. The `document.createElement()` function is used to create a new HTML element. However this element is _not_ created as a part of the tree (after all, you haven't specified where it would put into the page)! Thus you need to also use a method such as `appendChild` to add that new element as a child of another element:
+You can also call methods to create and add new HTML DOM elements to the tree. The `document.createElement()` function creates a new HTML element. However, this element is _not_ created as a part of the tree (after all, you haven't specified where it would be put on the page)! Thus, you need to also use a method such as `appendChild` to add that new element as a child of another element:
 
 ```js
 //create a new <p> (not yet in the tree)
@@ -244,7 +245,7 @@ main.removeChild(main.querySelector('p'));
 
 The `appendChild()` method is considered a cleaner approach than just modifying the `innerHTML` property, as it allows you to adjust the DOM tree without erasing what was previously there. A common practice is to use `document.createElement()` to create a _block_ element, then set the `innerHTML` of that element to its content (which can include _inline_ elements), and then use `appendChild` to add the new block element to the tree at the desired location.
 
-### Accessibility {-}
+### Accessibility
 Whenever you learn a new technology, you should ask: **how does this affect accessibility?** With the JavaScript code modifying the rendered DOM, it is possible that the content of a page will change _after_ it has been read by a screen reader. And while a sighted user will likely be able to see the change visually, a screen reader has no way of knowing that something on the page is different unless you tell it.
 
 You can let screen readers know that an element in a page may have its content change _in the future_ by making that element into an [ARIA Live Region](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Live_Regions). Live regions are "watched" by assistive technologies, and whenever the content changes they will speak the new content to the reader as if it were being read for the first time.
@@ -259,13 +260,13 @@ You make an element into a live region by giving it the `aria-live` attribute:
 
 The value assigned to the `aria-live` attribute is the "politeness level", which specifies the priority by which the screen reader should read the change. The most common option (that you should almost always use) is `"polite"`, which indicates that the changed text will be read only once the user has _paused_ whatever is currently being read. A `"polite"` alert doesn't interrupt the currently being read text or description, but instead will be injected when there is a break (if the current reading goes on for too long, then the new content will not be spoken).
 
-- The other option is `"assertive"`, which indicates that the new content should be spoken as soon as it changes, possibly interrupting other content. This should only be used for important information (like alerts, warnings, or errors), as it can interrupt the user's flow in ways that are very disorienting. In short: _always be polite!_
+- The other option is `"assertive"`, which indicates that the new content should be spoken as soon as it changes, possibly interrupting other content. This should only be used for important information (like alerts, warnings, or errors), as it can interrupt the user's flow in very disorienting ways. In short: _always be polite!_
 
 
 ## Listening for Events
-In order to make a page **interactive** (that is, able to change in response to user actions), you need to be able to respond to _user events_. Whenever a user interacts with a computer, the operating system announces that interaction as an **event**&mdash;the _event_ of a button being clicked, the _event_ of the mouse being moved, the _event_ of a keyboard key being pressed, etc. These events are **broadcast** to the entire system, allowing any application (including the browser) to "respond" the occurrence of the event, such as by executing a particular JavaScript function.
+To make a page **interactive** (that is, able to change in response to user actions), you need to be able to respond to _user events_. Whenever a user interacts with a computer, the operating system announces that interaction as an **event** &mdash; the _event_ of a button clicked, the _event_ of the mouse moved, the _event_ of a keyboard key pressed, etc. These events are **broadcast** to the entire system, allowing any application (including the browser) to "respond" to the occurrence of the event, such as by executing a particular JavaScript function.
 
-Thus in order to respond to user actions (and the _events_ those actions generate), we need to define a function that will be executed **when the event occurs**. You will define a function as normal, but the function will not get called by you as a particular step in your script. Instead, the function you specify will be executed _by the system_ when an event occurs, which will be at some indeterminate time in the future. This process is known as [event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming). It is also an example of <a href="https://en.wikipedia.org/wiki/Asynchrony_(computer_programming)">**asynchronous programming**</a>: in which statements are not executed in a single order one after another ("synchronously"), but may occur "out of order" or even at the same time! (For more about working with asynchronous programming, see [Chapter 14](#ajax)).
+Thus to respond to user actions (and the _events_ those actions generate), we need to define a function that will be executed **when the event occurs**. You will define a function as normal, but the function will not get called by you as a particular step in your script. Instead, the function you specify will be executed _by the system_ when an event occurs, which will be at some indeterminate time in the future. This process is known as [event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming). It is also an example of <a href="https://en.wikipedia.org/wiki/Asynchrony_(computer_programming)">**asynchronous programming**</a>: in which statements are not executed in a single order one after another ("synchronously"), but may occur "out of order" or even at the same time! (For more about working with asynchronous programming, see [Chapter 14](#ajax)).
 
 In order for your script to respond to user events, you need to _register an event listener_. This is a bit like following someone on social media: you specify that you want to "listen" for updates from that person, as well as what you want to do when you "hear" some news from that person.
 
@@ -406,4 +407,4 @@ document.querySelector('button').addEventListener('click', function() {
 - [Introduction to Events (MDN)](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Building_blocks/Events)
 
 ## Original Info 340 Acknowledgements
-Chapter was originally authored by [Joel Ross](https://faculty.washington.edu/joelross/) and [Mike Freeman](http://mfviz.com/#/). Some content was originally adapted from [tutorials](https://drstearns.github.io/tutorials/) by [David Stearns](https://www.linkedin.com/in/david-stearns-09a27319/). Some structure and explanations inspired by [Learning Web Design](https://learningwebdesign.com/) by Jennifer Robbins.  Minor wordsmithing to assume students have a Python background.
+This chapter was originally authored by [Joel Ross](https://faculty.washington.edu/joelross/) and [Mike Freeman](http://mfviz.com/#/). Some content was originally adapted from [tutorials](https://drstearns.github.io/tutorials/) by [David Stearns](https://www.linkedin.com/in/david-stearns-09a27319/). Some structure and explanations inspired by [Learning Web Design](https://learningwebdesign.com/) by Jennifer Robbins.  Minor wordsmithing to assume students have a Python background.

@@ -4,7 +4,7 @@ Despite the name, the JavaScript language was based more on <a href="https://en.
 
 
 ## Functions ARE Variables
-Normally you've considered functions as "named sequences of instructions", or groupings of lines of code that are given a name. But in a functional programming paradigm, functions are [first-class citizens](https://en.wikipedia.org/wiki/First-class_function)&mdash; that is, they are "things" (values) that can be organized and manipulated _just like variables_.
+Typically, functions are considered as "named sequences of instructions", or groupings of lines of code that are given a name. But in a functional programming paradigm, functions are [first-class citizens](https://en.wikipedia.org/wiki/First-class_function) &mdash; that is, they are "things" (values) that can be organized and manipulated _just like variables_.
 
 In JavaScript, **functions ARE variables**:
 
@@ -18,13 +18,16 @@ function sayHello(name) {
 console.log(typeof sayHello);  //=> 'function'
 ```
 
-Just like `let x = 3` defines a variable for a value of type `number`, or `let msg = "hello"` defines a variable for a value of type `string`, the above `sayHello` function is actually a variable for a _value_ of type `function`!
+Just like `let x = 3` defines a variable for a value of type `number`, or `let msg = "hello"` defines a variable for a value of type `string`, the above `sayHello` is a variable for a _value_ of type `function`!  Remember - Python does this as well.
 
-<p class="alert alert-warning">**Important**: we refer to a function by it's name _without_ the parentheses!</p>
+
+```{note}
+We refer to a function by its name _without_ the parentheses!
+```
 
 The fact that functions **are** variables is the core realization to make when programming in a functional style. You need to be able to think about functions as **things** (nouns), rather than as **behaviors** (verbs). If you imagine that functions are "recipes", then you need to think about them as _pages from the cookbook_ (that can be bound together or handed to a friend), rather than just the sequence of actions that they tell you to perform.
 
-And because functions are just another variable type, they can be used **anywhere** that a "regular" variable can be used. For example, functions are values so that they can be assigned to other variables!
+And because functions are just another variable type, they can be used **anywhere** that a "regular" variable can be used. For example, functions are values that can be assigned to other variables!
 
 ```js
 //create a function called `sayHello`
@@ -39,9 +42,9 @@ let greet = sayHello;
 greet("world");  //logs "Hello world"
 ```
 
-- It helps to think of functions as just a special kind of array. Just as _arrays_ have a special syntax `[]` (bracket notation) that can be used to "get" a value from the list, _functions_ have a special syntax `()` (parentheses) that can be used to "run" the function.
+Remember that the `()` syntax allows us to "run" a function.
 
-### Anonymous Functions {-}
+### Anonymous Functions
 Functions are values, just like arrays and objects. And just as arrays and objects can be written as literals which can be _anonymously_ passed into functions, JavaScript supports **anonymous functions**:
 
 ```js
@@ -70,9 +73,9 @@ let sayHello = function(person) {
 }
 ```
 
-- You can think of this structure as equivalent to declaring and assigning an array `let myVar = [1,2,3]`... just in this case instead of taking the anonymous array (right-hand side) and giving it a name, we're taking an _anonymous function_ and giving it a name!
+Think of this structure as equivalent to declaring and assigning an array `let myVar = [1,2,3]`. Instead of taking the anonymous array (right-hand side) and giving it a name, we're taking an _anonymous function_ and giving it a name!
 
-Thus you can define named functions in one of to ways: either by making an explicitly named function or by assigning an anonymous function to a variable:
+You can define named functions in one of two ways: either by making an explicitly named function or by assigning an anonymous function to a variable:
 
 ```js
 //these produce the same function
@@ -117,11 +120,11 @@ dog.bark = function(){
 dog.bark(); //logs "woof!"
 ```
 
-- Again, this is just like how you can assign an array as an object's property. With an array value you would use bracket notation to use it's "special power"; with a function value you use parentheses!
+Again, this is just like how you can assign an array as an object's property. With an array value, you would use bracket notation to use its "special power"; with a function value, you use parentheses!
 
 This is how we can create an equivalent of "member functions" (or methods) for individual objects: the `dog` object now has a function `bark()`!
 
-- Similar to Java, you can refer to the _object on which a function is called_ using the keyword `this`. Note that the manner in which the `this` variable is assigned can lead to some subtle errors when using callback functions (below). For more details, see [the chapter on ES6 features](#es6). As a brief example:
+Similar to the `self` convention in Python, you can refer to the _object on which a function is called_ using the keyword `this`. Note that how the `this` variable is assigned can lead to subtle errors when using callback functions (below). As a brief example:
 
 
 ```js
@@ -166,7 +169,7 @@ doWithWorld(sayHello);  //logs "Hello world";
 
 In this case, the `doWithWorld` function will _execute_ whatever function it is given, passing in a value of `"world"`.
 
-- **Important note**: when we pass `sayHello` as an argument, we don't put any parentheses after it! Putting the parentheses after the function name _executes_ the function, causing it to perform the lines of code it defines. This will cause the expression containing the function to _resolve_ to its returned value, rather than being the function value itself. It's like passing in the baked cake rather than the recipe page.
+- **Important note**: when we pass `sayHello` as an argument, we don't put any parentheses after it! Putting the parentheses after the function name _executes_ the function, causing it to perform the lines of code it defines. This will cause the expression containing the function to _resolve_ to its returned value rather than being the function value itself. It's like passing in the baked cake rather than the recipe page.
 
     ```js
     function greet() {  //version with no args for clarity
@@ -179,7 +182,7 @@ In this case, the `doWithWorld` function will _execute_ whatever function it is 
     console.log(greet());  //logs "Hello", which is what `sayHello()` resolves to
     ```
 
-A function that is passed into another is commonly referred to as a **callback function**: it is an argument that the other function will "call back to" and execute when needed.
+A function passed into another is commonly called a **callback function**: it is an argument that the other function will "call back to" and execute when needed.
 
 ```js
 function doLater(callback) {
@@ -217,12 +220,12 @@ function rubBelly() {
 doTogether(patHead, rubBelly);
 ```
 
-This idea of _passing functions are arguments to other functions_ is at the heart of functional programming, and is what gives it expressive power: we can define program behavior primarily in terms of the behaviors that are run, and less in terms of the data variables used. Moreover, callback functions are vital for supporting **interactivity**: many built-in JavaScript functions take in a callback function that specifies what should occur at some specific time (e.g., when the user clicks a button).
+This idea of _passing functions as arguments to other functions_ is at the heart of functional programming and is what gives it expressive power: we can define program behavior primarily in terms of the behaviors that are run and less in terms of the data variables used. Moreover, callback functions are vital for supporting **interactivity**: many built-in JavaScript functions take in a callback function that specifies what should occur at some specific time (e.g., when the user clicks a button).
 
-Often a callback function will be defined just to be passed into a single other function. This makes naming the callback somewhat redundant, and so it is more common to utilize **anonymous callback functions**:
+Often, a callback function will be defined just to be passed into a single other function. This makes naming the callback somewhat redundant, and so it is more common to utilize **anonymous callback functions**:
 
 ```js
-//name anonymous function by assigning to variable
+//name an anonymous function by assigning to a variable
 let sayHello = function(name){
     console.log("Hello, "+name);
 }
@@ -240,13 +243,15 @@ doWithWorld(function(name){
 });
 ```
 
-- In a way, we've just "copy-and-pasted" the anonymous value (which happens to be a function) into the `doWithWorld()` call&mdash;just as you would do with any other anonymous variable type.
+In a way, we've just "copy-and-pasted" the anonymous value (which happens to be a function) into the `doWithWorld()` call &mdash; just as you would do with any other anonymous variable type.
 
-- Look carefully at the location of the closing brace `}` and parenthesis `)` on the last line. The brace ends the definition of the anonymous function value (the first and only parameter to `doWithWorld`), and the parenthesis ends _the parameter list_ of the `doWithWorld` function. You need to include both for the syntax to be valid!
+Look carefully at the location of the closing brace `}` and parenthesis `)` on the last line. The brace ends the definition of the anonymous function value (the first and only parameter to `doWithWorld`), and the parenthesis ends _the parameter list_ of the `doWithWorld` function. You need to include both for the syntax to be valid!
 
-    - And since anonymous functions can be defined within other anonymous functions, it is not unusual to have lots of `})` lines in your code.
+```{warning}
+Since anonymous functions can be defined within other anonymous functions, it is not unusual to have lots of `})` lines in your code.
+```
 
-### Closures {-}
+### Closures
 Functions are values, so not only can then be passed as parameters to other functions, they can also be _returned as results_ of other functions!
 
 <!-- https://slides.com/joelross/arch-w17-typescript/edit #26-->
@@ -277,16 +282,16 @@ sayHowdy('world'); //"Howdy wold"
 sayHowdy('partner'); //"Howdy partner"
 ```
 
-- In this example, we've defined a function `makeGreeterFunc` that takes in some information (a greeting) as a parameter. It uses that information to create a new function `aGreeterFunc`&mdash;this function will have different behavior depending on the parameter (e.g., it can say "Hello" or "Howdy" or any other greeting given). We then return this new `aGreeterFunc` so that it can be used later (outside of the "maker" function).
+In this example, we've defined a function `makeGreeterFunc` that takes in some information (a greeting) as a parameter. It uses that information to create a new function `aGreeterFunc`&mdash; this function will have different behavior depending on the parameter (e.g., it can say "Hello" or "Howdy" or any other greeting given). We then return this new `aGreeterFunc` so that it can be used later (outside of the "maker" function).
 
-    When we then call the `makeGreeterFunc()`, the result (a function) is assigned to a variable (e.g., `sayHello`). And because that result is a function, we can call it with a parameter! Thus `makeGreeterFunc` acts a bit like a "factory" for making other functions, which can then be used where needed.
+When we then call the `makeGreeterFunc()`, the result (a function) is assigned to a variable (e.g., `sayHello`). And because that result is a function, we can call it with a parameter! Thus, `makeGreeterFunc` acts a bit like a "factory" for making other functions, which can then be used where needed.
 
-The most significant part of this example is the _scoping_ of the `greeting` variable (and its `localGreeting` alias). Normally, you would think about `localGreeting` as being scoped to `makeGreeterFunc`&mdash;once the maker function is finished, then the `localGreeting` variable should be lost. However, the `greeting` variable was in scope when the `aGreeterFunc` was created, and thus _remains in scope_ (available) for that `aGreeteFunc` even after the maker function has returned!
+The most significant part of this example is the _scoping_ of the `greeting` variable (and its `localGreeting` alias). Normally, you would think about `localGreeting` as being scoped to `makeGreeterFunc`&mdash; once the maker function is finished, then the `localGreeting` variable should be lost. However, the `greeting` variable was in scope when the `aGreeterFunc` was created, and thus _remains in scope_ (available) for that `aGreeteFunc` even after the maker function has returned!
 
 This structure in which a function "remembers" its context (the in-scope variables around it) is called a [**closure**](https://github.com/getify/You-Dont-Know-JS/blob/master/scope%20%26%20closures/ch5.md). Even though the `localGreeting` variable was scoped outside of the `aGreeterFunc`, it has been _enclosed_ by that function so it continues to be available later. Closures are one of the most powerful yet confusing techniques in JavaScript, and are a highly effective way of saving data in variables (instead of relying on global variables or other poor programming styles). They will also be useful when dealing with some problems introduced by [Asynchronous Programming](#ajax)
 
 ## Functional Looping
-Another way that functional programming and callback functions specifically are utilized is to _replace loops with function calls_. For a number of common looping patterns, this can make the code more _expressive_&mdash;more clearly indicative of what it is doing and thus easier to understand. Functional looping was introduced in `ES5`.
+Another way that functional programming and callback functions specifically are utilized is to _replace loops with function calls_. For a number of common looping patterns, this can make the code more _expressive_&mdash; more clearly indicative of what it is doing and thus easier to understand. Functional looping was introduced in `ES5`.
 
 To understand functional looping, first consider the common for loop used to iterate through an array of objects:
 
@@ -317,21 +322,26 @@ function printItem(currentItem){
 array.forEach(printItem);
 ```
 
-The `forEach()` method goes through each item in the array and executes the given _callback function_, passing that item as a parameter to the callback. In effect, it lets you specify "what to do with each element" in the array as a separate function, and then "apply" that function to each elements.
+The `forEach()` method goes through each item in the array and executes the given _callback function_, passing that item as a parameter to the callback. In effect, it lets you specify "what to do with each element" in the array as a separate function and then "apply" that function to each element.
 
-- `forEach()` is a _built-in_ method for Arrays&mdash;similar to `push()` or `indexOf()`. For reference, the "implementation" of the `forEach()` function looks something like:
+`forEach()` is a _built-in_ method for Arrays &mdash; similar to `push()` or `indexOf()`. For reference, the "implementation" of the `forEach()` function looks something like:
 
-    ```js
-    Array.forEach = function(callback) { //define the Array's forEach method
-        for(let i=0; i<this.length; i++) {
-            callback(this[i], i, this);
-        }
+```js
+Array.forEach = function(callback) { //define the Array's forEach method
+    for(let i=0; i<this.length; i++) {
+        callback(this[i], i, this);
     }
-    ```
+}
+```
 
-    In effect, the method does the job of managing the loop and the loop control variable for you, allowing you to just focus on what you want to do for each item.
+In effect, the method does the job of managing the loop and the loop control variable for you, allowing you to focus on what you want to do for each item.
 
-- The _callback function_ give to the `forEach()` will be executed with up to three argument (in order): (1) the _current item_ in the array, (2) the _index_ of the item in the array, and (3) the _array itself_. This means that your callback can contain up to three arguments, but since all arguments are optional in JavaScript, it can also be used with fewer&mdash;you don't need to include an argument for the index or array if you aren't utilizing them!
+The _callback function_ give to the `forEach()` will be executed with up to three arguments (in order): 
+1. the _current item_ in the array
+2. the _index_ of the item in the array
+3. the _array itself_
+   
+This means that your callback can contain up to three arguments, but since all arguments are optional in JavaScript, it can also be used with fewer &mdash; you don't need to include an argument for the index or array if you aren't utilizing them!
 
 While it is possible to make a named callback function for `forEach()`, it is _much_ more common to use an **anonymous callback function**:
 
@@ -342,13 +352,12 @@ array.forEach(function(item){
 })
 ```
 
-- This code can almost be read as: "take the `array` and `forEach` thing execute the `function` on that `item`".
+This code can almost be read as: "take the `array` and `forEach` thing execute the `function` on that `item`".
 
-- This is similar in usage to the [enhanced for loop](https://docs.oracle.com/javase/1.5.0/docs/guide/language/foreach.html) in Java.
+This is similar in usage to the `for` loop in Python.
 
-
-### Map {-}
-JavaScript provides a number of other functional loop methods. For example, consider the following "regular" loop:
+### Map
+JavaScript provides several other functional loop methods. For example, consider the following "regular" loop:
 
 ```js
 function square(n) { //a function that squares a number
@@ -365,7 +374,7 @@ for(let i=0; i<numbers.length; i++){
 console.log(squares); // [1, 4, 9, 16, 25]
 ```
 
-This loop represents a **mapping** operation: it takes an original array (e.g., of numbers 1 to 5) and produces a _new_ array with each of the original elements transformed in a certain way (e.g., squared). This is a common operation to apply: maybe you want to "transform" an array so that all the values are rounded or lowercase, or you want to _map_ an array of words to an array of their lengths, or you want to _map_ an array of values to an array of `<li>` HTML strings. It is possible to make all these changes using the above code pattern: create a new empty array, then loop through the original array and `push` the transformed values onto that new array.
+This loop represents a **mapping** operation: it takes an original array (e.g., of numbers 1 to 5) and produces a _new_ array with each of the original elements transformed in a certain way (e.g., squared). This is a typical operation to apply: maybe you want to "transform" an array so that all the values are rounded or lowercase, or you want to _map_ an array of words to an array of their lengths, or you want to _map_ an array of values to an array of `<li>` HTML strings. It is possible to make all these changes using the above code pattern: create a new empty array, then loop through the original array and `push` the transformed values onto that new array.
 
 However, JavaScript also provides a _built-in array method_ called [**`map()`**](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map) that directly performs this kind of mapping operation on an array without needing to use a loop:
 
@@ -382,9 +391,9 @@ let squares = numbers.map(square);
 console.log(squares); // [1, 4, 9, 16, 25]
 ```
 
-The array's `map()` function produces a **new** array with each of the elements transformed. The `map()` function takes as an argument _a callback function_ that will do the transformation. The callback function should take as an argument the element to transform, and **return** a value (the transformed element).
+The array's `map()` function produces a **new** array with each element transformed. The `map()` function takes as an argument _a callback function_ that will do the transformation. The callback function should take the element to transform as an argument and **return** a value (the transformed element).
 
-- Callback functions for `map()` will be passed the same three arguments as the callback functions for `forEach()`: the element, the index, and the array.
+Callback functions for `map()` will be passed the same three arguments as the callback functions for `forEach()`: the element, the index, and the array.
 
 And again, the `map()` callback function (e.g., `square()` in the above example) is more commonly written as an anonymous callback function:
 
@@ -395,10 +404,10 @@ let squares = numbers.map(function(item){
 });
 ```
 
-**Note**: the major difference between the `.forEach` method and the `.map` method is that the `.map` method will **return** each element. If you need to create a new array, you should use `.map`. If you simply need to _do something_ for each element in an array, use `.forEach`.
+**Note**: the major difference between the `.forEach` method and the `.map` method is that the `.map` method will **return** each element. If you need to create a new array, use `.map`. If you simply need to _do something_ for each element in an array, use `.forEach`.
 
-### Filter {-}
-A second common operation is to **filter** a list of elements, removing elements that we don't want (or more accurately: only keeping elements that we _DO_ want). For example, consider the following loop:
+### Filter
+A second common operation is to **filter** a list of elements, removing elements that we don't want (or, more accurately, only keeping elements that we _DO_ want). For example, consider the following loop:
 
 ```js
 function isEven(n) { //a function that determines if a number is even
@@ -439,12 +448,12 @@ The array's `filter()` function produces a **new** array that contains only the 
 
 - And again, we usually use _anonymous callback functions_ for `filter()`:
 
-    ```js
-    let numbers = [2,7,1,8,3];  //an initial array
-    let evens = numbers.filter(function(n) { return (n%2)==0; }); //one-liner!
-    ```
+```js
+let numbers = [2,7,1,8,3];  //an initial array
+let evens = numbers.filter(function(n) { return (n%2)==0; }); //one-liner!
+```
 
-    (Since JavaScript ignores whitespace, we can compact simple callbacks onto a single line. [ES6 and Beyond](#es6) describes an even more compact syntax for such functions).
+(Since JavaScript ignores whitespace, we can compact simple callbacks onto a single line. [ES6 and Beyond](#es6) describes an even more compact syntax for such functions).
 
 Because `map()` and `filter()` are both called on and produce arrays, it is possible **chain** them together, calling subsequent methods on each returned value:
 
@@ -466,10 +475,10 @@ console.log(squares); //[4, 16, 36]
 This structure can potentially make it easier to understand the code's intent than using a set of nested loops or conditionals: we are taking `numbers` and then _filtering_ for the evens and _mapping_ to squares!
 
 
-### Reduce {-}
-The third important operation in functional programming (besides _mapping_ and _filtering_) is **reducing** an array. Reducing an array means to _aggregate_ that array's values together, transforming the array elements into a single value. For example, summing an array is a _reducing_ operation (and in fact, the most common one!): it reduces an array of numbers to a single summed value.
+### Reduce
+The third important operation in functional programming (besides _mapping_ and _filtering_) is **reducing** an array. Reducing an array means to _aggregate_ that array's values together, transforming the array elements into a single value. For example, summing an array is a _reducing_ operation (and, in fact, the most common one!): it reduces an array of numbers to a single summed value.
 
-- You can think of `reduce()` as a _generalization_ of the `sum()` function found in many other languages&mdash;but rather than just adding (`+`) the values together, `reduce()` allows you to specify what operation to perform when aggregating (e.g., [multiplication](https://en.wikipedia.org/wiki/Factorial)).
+You can think of `reduce()` as a _generalization_ of the `sum()` function found in many other languages &mdash; but rather than just adding (`+`) the values together, `reduce()` allows you to specify what operation to perform when aggregating (e.g., [multiplication](https://en.wikipedia.org/wiki/Factorial)).
 
 To understand how a _reduce_ operation works, consider the following basic loop:
 
@@ -552,7 +561,7 @@ If you are interested in doing more serious functional programming in JavaScript
 - [Ramda](http://ramdajs.com/)
 - [Lazy.js](http://danieltao.com/lazy.js/)
 
-There are also many languages that were designed to be functional from the get-go, but can be compiled down into JavaScript to run on web browsers. These include [Clojure](https://clojure.org/) (via [ClojureScript](https://github.com/clojure/clojurescript)) and [Elm](http://elm-lang.org/).
+Many languages were designed to be functional from the get-go, but can be compiled down into JavaScript to run on web browsers. These include [Clojure](https://clojure.org/) (via [ClojureScript](https://github.com/clojure/clojurescript)) and [Elm](http://elm-lang.org/).
 
 
 ## Resources
@@ -561,4 +570,4 @@ There are also many languages that were designed to be functional from the get-g
 - [Scope & Closures](https://github.com/getify/You-Dont-Know-JS/blob/master/scope%20&%20closures/README.md#you-dont-know-js-scope--closures) an online textbook with an extremely detailed explanation of scoping in JavaScript
 
 ## Original Info 340 Acknowledgements
-Chapter was originally authored by [Joel Ross](https://faculty.washington.edu/joelross/) and [Mike Freeman](http://mfviz.com/#/). Some content was originally adapted from [tutorials](https://drstearns.github.io/tutorials/) by [David Stearns](https://www.linkedin.com/in/david-stearns-09a27319/). Some structure and explanations inspired by [Learning Web Design](https://learningwebdesign.com/) by Jennifer Robbins.  Minor wordsmithing to assume students have a Python background.
+This chapter was originally authored by [Joel Ross](https://faculty.washington.edu/joelross/) and [Mike Freeman](http://mfviz.com/#/). Some content was originally adapted from [tutorials](https://drstearns.github.io/tutorials/) by [David Stearns](https://www.linkedin.com/in/david-stearns-09a27319/). Some structure and explanations inspired by [Learning Web Design](https://learningwebdesign.com/) by Jennifer Robbins.  Minor wordsmithing to assume students have a Python background.

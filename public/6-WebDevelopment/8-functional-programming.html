@@ -61,7 +61,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = '6-WebDevelopment/8-functional-programming';</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="9. Document Object Model (DOM) {#dom}" href="9-dom.html" />
+    <link rel="next" title="9. Document Object Model (DOM)" href="9-dom.html" />
     <link rel="prev" title="7. JavaScript Fundamentals" href="7-javascript.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -262,7 +262,9 @@
 <li class="toctree-l1"><a class="reference internal" href="6-css-selectors.html">6. CSS Selectors</a></li>
 <li class="toctree-l1"><a class="reference internal" href="7-javascript.html">7. JavaScript Fundamentals</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">8. Functional Programming in JS</a></li>
-<li class="toctree-l1"><a class="reference internal" href="9-dom.html">9. Document Object Model (DOM) {#dom}</a></li>
+<li class="toctree-l1"><a class="reference internal" href="9-dom.html">9. Document Object Model (DOM)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10-apis.html">10. Accessing Web APIs {#apis}</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11-ajax.html">11. AJAX Requests {#ajax}</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">The Tools</span></p>
 <ul class="nav bd-sidenav">
@@ -540,18 +542,18 @@ document.write(`
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions-are-variables">8.1. Functions ARE Variables</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#anonymous-functions">8.1.1. Anonymous Functions {-}</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#anonymous-functions">8.1.1. Anonymous Functions</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#object-functions">8.2. Object Functions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#callback-functions">8.3. Callback Functions</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#closures">8.3.1. Closures {-}</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#closures">8.3.1. Closures</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functional-looping">8.4. Functional Looping</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#map">8.4.1. Map {-}</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#filter">8.4.2. Filter {-}</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reduce">8.4.3. Reduce {-}</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#map">8.4.1. Map</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#filter">8.4.2. Filter</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reduce">8.4.3. Reduce</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pure-functions">8.5. Pure Functions</a></li>
@@ -573,7 +575,7 @@ document.write(`
 <p>Despite the name, the JavaScript language was based more on <a href="https://en.wikipedia.org/wiki/Scheme_(programming_language)">Scheme</a> than it was on Java. Scheme is a <strong>functional programming language</strong>, which means it follows a programming paradigm centered on <em>functions</em> rather than on <em>variables</em>, objects, and statements as you’ve done before (known as <em>imperative programming</em>). An alternative to object-oriented programming, functional programming provides a framework for thinking about how to give instructions to a computer. While JavaScript is not a fully functional language, it does support a number of functional programming features that are vital to developing effective and interactive systems. This chapter introduces these functional concepts.</p>
 <section id="functions-are-variables">
 <h2><span class="section-number">8.1. </span>Functions ARE Variables<a class="headerlink" href="#functions-are-variables" title="Link to this heading">#</a></h2>
-<p>Normally you’ve considered functions as “named sequences of instructions”, or groupings of lines of code that are given a name. But in a functional programming paradigm, functions are <a class="reference external" href="https://en.wikipedia.org/wiki/First-class_function">first-class citizens</a>— that is, they are “things” (values) that can be organized and manipulated <em>just like variables</em>.</p>
+<p>Typically, functions are considered as “named sequences of instructions”, or groupings of lines of code that are given a name. But in a functional programming paradigm, functions are <a class="reference external" href="https://en.wikipedia.org/wiki/First-class_function">first-class citizens</a> — that is, they are “things” (values) that can be organized and manipulated <em>just like variables</em>.</p>
 <p>In JavaScript, <strong>functions ARE variables</strong>:</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="c1">//create a function called `sayHello`</span>
 <span class="kd">function</span><span class="w"> </span><span class="nx">sayHello</span><span class="p">(</span><span class="nx">name</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -584,10 +586,13 @@ document.write(`
 <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="ow">typeof</span><span class="w"> </span><span class="nx">sayHello</span><span class="p">);</span><span class="w">  </span><span class="c1">//=&gt; &#39;function&#39;</span>
 </pre></div>
 </div>
-<p>Just like <code class="docutils literal notranslate"><span class="pre">let</span> <span class="pre">x</span> <span class="pre">=</span> <span class="pre">3</span></code> defines a variable for a value of type <code class="docutils literal notranslate"><span class="pre">number</span></code>, or <code class="docutils literal notranslate"><span class="pre">let</span> <span class="pre">msg</span> <span class="pre">=</span> <span class="pre">&quot;hello&quot;</span></code> defines a variable for a value of type <code class="docutils literal notranslate"><span class="pre">string</span></code>, the above <code class="docutils literal notranslate"><span class="pre">sayHello</span></code> function is actually a variable for a <em>value</em> of type <code class="docutils literal notranslate"><span class="pre">function</span></code>!</p>
-<p class="alert alert-warning">**Important**: we refer to a function by it's name _without_ the parentheses!</p>
+<p>Just like <code class="docutils literal notranslate"><span class="pre">let</span> <span class="pre">x</span> <span class="pre">=</span> <span class="pre">3</span></code> defines a variable for a value of type <code class="docutils literal notranslate"><span class="pre">number</span></code>, or <code class="docutils literal notranslate"><span class="pre">let</span> <span class="pre">msg</span> <span class="pre">=</span> <span class="pre">&quot;hello&quot;</span></code> defines a variable for a value of type <code class="docutils literal notranslate"><span class="pre">string</span></code>, the above <code class="docutils literal notranslate"><span class="pre">sayHello</span></code> is a variable for a <em>value</em> of type <code class="docutils literal notranslate"><span class="pre">function</span></code>!  Remember - Python does this as well.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>We refer to a function by its name <em>without</em> the parentheses!</p>
+</div>
 <p>The fact that functions <strong>are</strong> variables is the core realization to make when programming in a functional style. You need to be able to think about functions as <strong>things</strong> (nouns), rather than as <strong>behaviors</strong> (verbs). If you imagine that functions are “recipes”, then you need to think about them as <em>pages from the cookbook</em> (that can be bound together or handed to a friend), rather than just the sequence of actions that they tell you to perform.</p>
-<p>And because functions are just another variable type, they can be used <strong>anywhere</strong> that a “regular” variable can be used. For example, functions are values so that they can be assigned to other variables!</p>
+<p>And because functions are just another variable type, they can be used <strong>anywhere</strong> that a “regular” variable can be used. For example, functions are values that can be assigned to other variables!</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="c1">//create a function called `sayHello`</span>
 <span class="kd">function</span><span class="w"> </span><span class="nx">sayHello</span><span class="p">(</span><span class="nx">name</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Hello, &quot;</span><span class="o">+</span><span class="nx">name</span><span class="p">);</span>
@@ -600,11 +605,9 @@ document.write(`
 <span class="nx">greet</span><span class="p">(</span><span class="s2">&quot;world&quot;</span><span class="p">);</span><span class="w">  </span><span class="c1">//logs &quot;Hello world&quot;</span>
 </pre></div>
 </div>
-<ul class="simple">
-<li><p>It helps to think of functions as just a special kind of array. Just as <em>arrays</em> have a special syntax <code class="docutils literal notranslate"><span class="pre">[]</span></code> (bracket notation) that can be used to “get” a value from the list, <em>functions</em> have a special syntax <code class="docutils literal notranslate"><span class="pre">()</span></code> (parentheses) that can be used to “run” the function.</p></li>
-</ul>
+<p>Remember that the <code class="docutils literal notranslate"><span class="pre">()</span></code> syntax allows us to “run” a function.</p>
 <section id="anonymous-functions">
-<h3><span class="section-number">8.1.1. </span>Anonymous Functions {-}<a class="headerlink" href="#anonymous-functions" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">8.1.1. </span>Anonymous Functions<a class="headerlink" href="#anonymous-functions" title="Link to this heading">#</a></h3>
 <p>Functions are values, just like arrays and objects. And just as arrays and objects can be written as literals which can be <em>anonymously</em> passed into functions, JavaScript supports <strong>anonymous functions</strong>:</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="kd">var</span><span class="w"> </span><span class="nx">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">1</span><span class="p">,</span><span class="mf">2</span><span class="p">,</span><span class="mf">3</span><span class="p">];</span><span class="w"> </span><span class="c1">//named variable (not anonymous)</span>
 <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">array</span><span class="p">);</span><span class="w"> </span><span class="c1">//pass in named var</span>
@@ -630,10 +633,8 @@ document.write(`
 <span class="p">}</span>
 </pre></div>
 </div>
-<ul class="simple">
-<li><p>You can think of this structure as equivalent to declaring and assigning an array <code class="docutils literal notranslate"><span class="pre">let</span> <span class="pre">myVar</span> <span class="pre">=</span> <span class="pre">[1,2,3]</span></code>… just in this case instead of taking the anonymous array (right-hand side) and giving it a name, we’re taking an <em>anonymous function</em> and giving it a name!</p></li>
-</ul>
-<p>Thus you can define named functions in one of to ways: either by making an explicitly named function or by assigning an anonymous function to a variable:</p>
+<p>Think of this structure as equivalent to declaring and assigning an array <code class="docutils literal notranslate"><span class="pre">let</span> <span class="pre">myVar</span> <span class="pre">=</span> <span class="pre">[1,2,3]</span></code>. Instead of taking the anonymous array (right-hand side) and giving it a name, we’re taking an <em>anonymous function</em> and giving it a name!</p>
+<p>You can define named functions in one of two ways: either by making an explicitly named function or by assigning an anonymous function to a variable:</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="c1">//these produce the same function</span>
 <span class="kd">function</span><span class="w"> </span><span class="nx">foo</span><span class="p">(</span><span class="nx">bar</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
 <span class="kd">let</span><span class="w"> </span><span class="nx">foo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">function</span><span class="p">(</span><span class="nx">bar</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
@@ -673,13 +674,9 @@ let sayHello = function(name) { console.log("Hello, "+name); }
 <span class="nx">dog</span><span class="p">.</span><span class="nx">bark</span><span class="p">();</span><span class="w"> </span><span class="c1">//logs &quot;woof!&quot;</span>
 </pre></div>
 </div>
-<ul class="simple">
-<li><p>Again, this is just like how you can assign an array as an object’s property. With an array value you would use bracket notation to use it’s “special power”; with a function value you use parentheses!</p></li>
-</ul>
+<p>Again, this is just like how you can assign an array as an object’s property. With an array value, you would use bracket notation to use its “special power”; with a function value, you use parentheses!</p>
 <p>This is how we can create an equivalent of “member functions” (or methods) for individual objects: the <code class="docutils literal notranslate"><span class="pre">dog</span></code> object now has a function <code class="docutils literal notranslate"><span class="pre">bark()</span></code>!</p>
-<ul class="simple">
-<li><p>Similar to Java, you can refer to the <em>object on which a function is called</em> using the keyword <code class="docutils literal notranslate"><span class="pre">this</span></code>. Note that the manner in which the <code class="docutils literal notranslate"><span class="pre">this</span></code> variable is assigned can lead to some subtle errors when using callback functions (below). For more details, see <a class="reference internal" href="#es6"><span class="xref myst">the chapter on ES6 features</span></a>. As a brief example:</p></li>
-</ul>
+<p>Similar to the <code class="docutils literal notranslate"><span class="pre">self</span></code> convention in Python, you can refer to the <em>object on which a function is called</em> using the keyword <code class="docutils literal notranslate"><span class="pre">this</span></code>. Note that how the <code class="docutils literal notranslate"><span class="pre">this</span></code> variable is assigned can lead to subtle errors when using callback functions (below). As a brief example:</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="c1">// An object representing a Dog</span>
 <span class="kd">let</span><span class="w"> </span><span class="nx">fido</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Fido&quot;</span><span class="p">,</span>
@@ -720,7 +717,7 @@ let sayHello = function(name) { console.log("Hello, "+name); }
 </div>
 <p>In this case, the <code class="docutils literal notranslate"><span class="pre">doWithWorld</span></code> function will <em>execute</em> whatever function it is given, passing in a value of <code class="docutils literal notranslate"><span class="pre">&quot;world&quot;</span></code>.</p>
 <ul>
-<li><p><strong>Important note</strong>: when we pass <code class="docutils literal notranslate"><span class="pre">sayHello</span></code> as an argument, we don’t put any parentheses after it! Putting the parentheses after the function name <em>executes</em> the function, causing it to perform the lines of code it defines. This will cause the expression containing the function to <em>resolve</em> to its returned value, rather than being the function value itself. It’s like passing in the baked cake rather than the recipe page.</p>
+<li><p><strong>Important note</strong>: when we pass <code class="docutils literal notranslate"><span class="pre">sayHello</span></code> as an argument, we don’t put any parentheses after it! Putting the parentheses after the function name <em>executes</em> the function, causing it to perform the lines of code it defines. This will cause the expression containing the function to <em>resolve</em> to its returned value rather than being the function value itself. It’s like passing in the baked cake rather than the recipe page.</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="kd">function</span><span class="w"> </span><span class="nx">greet</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="c1">//version with no args for clarity</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="s2">&quot;Hello&quot;</span><span class="p">;</span>
 <span class="p">}</span>
@@ -733,7 +730,7 @@ let sayHello = function(name) { console.log("Hello, "+name); }
 </div>
 </li>
 </ul>
-<p>A function that is passed into another is commonly referred to as a <strong>callback function</strong>: it is an argument that the other function will “call back to” and execute when needed.</p>
+<p>A function passed into another is commonly called a <strong>callback function</strong>: it is an argument that the other function will “call back to” and execute when needed.</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="kd">function</span><span class="w"> </span><span class="nx">doLater</span><span class="p">(</span><span class="nx">callback</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;I&#39;m waiting a bit...&quot;</span><span class="p">);</span>
 <span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Okay, time to work!&quot;</span><span class="p">);</span>
@@ -766,9 +763,9 @@ let sayHello = function(name) { console.log("Hello, "+name); }
 <span class="nx">doTogether</span><span class="p">(</span><span class="nx">patHead</span><span class="p">,</span><span class="w"> </span><span class="nx">rubBelly</span><span class="p">);</span>
 </pre></div>
 </div>
-<p>This idea of <em>passing functions are arguments to other functions</em> is at the heart of functional programming, and is what gives it expressive power: we can define program behavior primarily in terms of the behaviors that are run, and less in terms of the data variables used. Moreover, callback functions are vital for supporting <strong>interactivity</strong>: many built-in JavaScript functions take in a callback function that specifies what should occur at some specific time (e.g., when the user clicks a button).</p>
-<p>Often a callback function will be defined just to be passed into a single other function. This makes naming the callback somewhat redundant, and so it is more common to utilize <strong>anonymous callback functions</strong>:</p>
-<div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="c1">//name anonymous function by assigning to variable</span>
+<p>This idea of <em>passing functions as arguments to other functions</em> is at the heart of functional programming and is what gives it expressive power: we can define program behavior primarily in terms of the behaviors that are run and less in terms of the data variables used. Moreover, callback functions are vital for supporting <strong>interactivity</strong>: many built-in JavaScript functions take in a callback function that specifies what should occur at some specific time (e.g., when the user clicks a button).</p>
+<p>Often, a callback function will be defined just to be passed into a single other function. This makes naming the callback somewhat redundant, and so it is more common to utilize <strong>anonymous callback functions</strong>:</p>
+<div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="c1">//name an anonymous function by assigning to a variable</span>
 <span class="kd">let</span><span class="w"> </span><span class="nx">sayHello</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">function</span><span class="p">(</span><span class="nx">name</span><span class="p">){</span>
 <span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;Hello, &quot;</span><span class="o">+</span><span class="nx">name</span><span class="p">);</span>
 <span class="p">}</span>
@@ -786,16 +783,14 @@ let sayHello = function(name) { console.log("Hello, "+name); }
 <span class="p">});</span>
 </pre></div>
 </div>
-<ul class="simple">
-<li><p>In a way, we’ve just “copy-and-pasted” the anonymous value (which happens to be a function) into the <code class="docutils literal notranslate"><span class="pre">doWithWorld()</span></code> call—just as you would do with any other anonymous variable type.</p></li>
-<li><p>Look carefully at the location of the closing brace <code class="docutils literal notranslate"><span class="pre">}</span></code> and parenthesis <code class="docutils literal notranslate"><span class="pre">)</span></code> on the last line. The brace ends the definition of the anonymous function value (the first and only parameter to <code class="docutils literal notranslate"><span class="pre">doWithWorld</span></code>), and the parenthesis ends <em>the parameter list</em> of the <code class="docutils literal notranslate"><span class="pre">doWithWorld</span></code> function. You need to include both for the syntax to be valid!</p>
-<ul>
-<li><p>And since anonymous functions can be defined within other anonymous functions, it is not unusual to have lots of <code class="docutils literal notranslate"><span class="pre">})</span></code> lines in your code.</p></li>
-</ul>
-</li>
-</ul>
+<p>In a way, we’ve just “copy-and-pasted” the anonymous value (which happens to be a function) into the <code class="docutils literal notranslate"><span class="pre">doWithWorld()</span></code> call — just as you would do with any other anonymous variable type.</p>
+<p>Look carefully at the location of the closing brace <code class="docutils literal notranslate"><span class="pre">}</span></code> and parenthesis <code class="docutils literal notranslate"><span class="pre">)</span></code> on the last line. The brace ends the definition of the anonymous function value (the first and only parameter to <code class="docutils literal notranslate"><span class="pre">doWithWorld</span></code>), and the parenthesis ends <em>the parameter list</em> of the <code class="docutils literal notranslate"><span class="pre">doWithWorld</span></code> function. You need to include both for the syntax to be valid!</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Since anonymous functions can be defined within other anonymous functions, it is not unusual to have lots of <code class="docutils literal notranslate"><span class="pre">})</span></code> lines in your code.</p>
+</div>
 <section id="closures">
-<h3><span class="section-number">8.3.1. </span>Closures {-}<a class="headerlink" href="#closures" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">8.3.1. </span>Closures<a class="headerlink" href="#closures" title="Link to this heading">#</a></h3>
 <p>Functions are values, so not only can then be passed as parameters to other functions, they can also be <em>returned as results</em> of other functions!</p>
 <!-- https://slides.com/joelross/arch-w17-typescript/edit #26-->
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="c1">//This function produces ANOTHER FUNCTION</span>
@@ -824,18 +819,15 @@ let sayHello = function(name) { console.log("Hello, "+name); }
 <span class="nx">sayHowdy</span><span class="p">(</span><span class="s1">&#39;partner&#39;</span><span class="p">);</span><span class="w"> </span><span class="c1">//&quot;Howdy partner&quot;</span>
 </pre></div>
 </div>
-<ul>
-<li><p>In this example, we’ve defined a function <code class="docutils literal notranslate"><span class="pre">makeGreeterFunc</span></code> that takes in some information (a greeting) as a parameter. It uses that information to create a new function <code class="docutils literal notranslate"><span class="pre">aGreeterFunc</span></code>—this function will have different behavior depending on the parameter (e.g., it can say “Hello” or “Howdy” or any other greeting given). We then return this new <code class="docutils literal notranslate"><span class="pre">aGreeterFunc</span></code> so that it can be used later (outside of the “maker” function).</p>
-<p>When we then call the <code class="docutils literal notranslate"><span class="pre">makeGreeterFunc()</span></code>, the result (a function) is assigned to a variable (e.g., <code class="docutils literal notranslate"><span class="pre">sayHello</span></code>). And because that result is a function, we can call it with a parameter! Thus <code class="docutils literal notranslate"><span class="pre">makeGreeterFunc</span></code> acts a bit like a “factory” for making other functions, which can then be used where needed.</p>
-</li>
-</ul>
-<p>The most significant part of this example is the <em>scoping</em> of the <code class="docutils literal notranslate"><span class="pre">greeting</span></code> variable (and its <code class="docutils literal notranslate"><span class="pre">localGreeting</span></code> alias). Normally, you would think about <code class="docutils literal notranslate"><span class="pre">localGreeting</span></code> as being scoped to <code class="docutils literal notranslate"><span class="pre">makeGreeterFunc</span></code>—once the maker function is finished, then the <code class="docutils literal notranslate"><span class="pre">localGreeting</span></code> variable should be lost. However, the <code class="docutils literal notranslate"><span class="pre">greeting</span></code> variable was in scope when the <code class="docutils literal notranslate"><span class="pre">aGreeterFunc</span></code> was created, and thus <em>remains in scope</em> (available) for that <code class="docutils literal notranslate"><span class="pre">aGreeteFunc</span></code> even after the maker function has returned!</p>
+<p>In this example, we’ve defined a function <code class="docutils literal notranslate"><span class="pre">makeGreeterFunc</span></code> that takes in some information (a greeting) as a parameter. It uses that information to create a new function <code class="docutils literal notranslate"><span class="pre">aGreeterFunc</span></code>— this function will have different behavior depending on the parameter (e.g., it can say “Hello” or “Howdy” or any other greeting given). We then return this new <code class="docutils literal notranslate"><span class="pre">aGreeterFunc</span></code> so that it can be used later (outside of the “maker” function).</p>
+<p>When we then call the <code class="docutils literal notranslate"><span class="pre">makeGreeterFunc()</span></code>, the result (a function) is assigned to a variable (e.g., <code class="docutils literal notranslate"><span class="pre">sayHello</span></code>). And because that result is a function, we can call it with a parameter! Thus, <code class="docutils literal notranslate"><span class="pre">makeGreeterFunc</span></code> acts a bit like a “factory” for making other functions, which can then be used where needed.</p>
+<p>The most significant part of this example is the <em>scoping</em> of the <code class="docutils literal notranslate"><span class="pre">greeting</span></code> variable (and its <code class="docutils literal notranslate"><span class="pre">localGreeting</span></code> alias). Normally, you would think about <code class="docutils literal notranslate"><span class="pre">localGreeting</span></code> as being scoped to <code class="docutils literal notranslate"><span class="pre">makeGreeterFunc</span></code>— once the maker function is finished, then the <code class="docutils literal notranslate"><span class="pre">localGreeting</span></code> variable should be lost. However, the <code class="docutils literal notranslate"><span class="pre">greeting</span></code> variable was in scope when the <code class="docutils literal notranslate"><span class="pre">aGreeterFunc</span></code> was created, and thus <em>remains in scope</em> (available) for that <code class="docutils literal notranslate"><span class="pre">aGreeteFunc</span></code> even after the maker function has returned!</p>
 <p>This structure in which a function “remembers” its context (the in-scope variables around it) is called a <a class="reference external" href="https://github.com/getify/You-Dont-Know-JS/blob/master/scope%20%26%20closures/ch5.md"><strong>closure</strong></a>. Even though the <code class="docutils literal notranslate"><span class="pre">localGreeting</span></code> variable was scoped outside of the <code class="docutils literal notranslate"><span class="pre">aGreeterFunc</span></code>, it has been <em>enclosed</em> by that function so it continues to be available later. Closures are one of the most powerful yet confusing techniques in JavaScript, and are a highly effective way of saving data in variables (instead of relying on global variables or other poor programming styles). They will also be useful when dealing with some problems introduced by <a class="reference internal" href="#ajax"><span class="xref myst">Asynchronous Programming</span></a></p>
 </section>
 </section>
 <section id="functional-looping">
 <h2><span class="section-number">8.4. </span>Functional Looping<a class="headerlink" href="#functional-looping" title="Link to this heading">#</a></h2>
-<p>Another way that functional programming and callback functions specifically are utilized is to <em>replace loops with function calls</em>. For a number of common looping patterns, this can make the code more <em>expressive</em>—more clearly indicative of what it is doing and thus easier to understand. Functional looping was introduced in <code class="docutils literal notranslate"><span class="pre">ES5</span></code>.</p>
+<p>Another way that functional programming and callback functions specifically are utilized is to <em>replace loops with function calls</em>. For a number of common looping patterns, this can make the code more <em>expressive</em>— more clearly indicative of what it is doing and thus easier to understand. Functional looping was introduced in <code class="docutils literal notranslate"><span class="pre">ES5</span></code>.</p>
 <p>To understand functional looping, first consider the common for loop used to iterate through an array of objects:</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="kd">let</span><span class="w"> </span><span class="nx">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[{...},</span><span class="w"> </span><span class="p">{...},</span><span class="w"> </span><span class="p">{...}];</span>
 
@@ -860,9 +852,8 @@ let sayHello = function(name) { console.log("Hello, "+name); }
 <span class="nx">array</span><span class="p">.</span><span class="nx">forEach</span><span class="p">(</span><span class="nx">printItem</span><span class="p">);</span>
 </pre></div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">forEach()</span></code> method goes through each item in the array and executes the given <em>callback function</em>, passing that item as a parameter to the callback. In effect, it lets you specify “what to do with each element” in the array as a separate function, and then “apply” that function to each elements.</p>
-<ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">forEach()</span></code> is a <em>built-in</em> method for Arrays—similar to <code class="docutils literal notranslate"><span class="pre">push()</span></code> or <code class="docutils literal notranslate"><span class="pre">indexOf()</span></code>. For reference, the “implementation” of the <code class="docutils literal notranslate"><span class="pre">forEach()</span></code> function looks something like:</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">forEach()</span></code> method goes through each item in the array and executes the given <em>callback function</em>, passing that item as a parameter to the callback. In effect, it lets you specify “what to do with each element” in the array as a separate function and then “apply” that function to each element.</p>
+<p><code class="docutils literal notranslate"><span class="pre">forEach()</span></code> is a <em>built-in</em> method for Arrays — similar to <code class="docutils literal notranslate"><span class="pre">push()</span></code> or <code class="docutils literal notranslate"><span class="pre">indexOf()</span></code>. For reference, the “implementation” of the <code class="docutils literal notranslate"><span class="pre">forEach()</span></code> function looks something like:</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="nb">Array</span><span class="p">.</span><span class="nx">forEach</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">function</span><span class="p">(</span><span class="nx">callback</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">//define the Array&#39;s forEach method</span>
 <span class="w">    </span><span class="k">for</span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">i</span><span class="o">=</span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">&lt;</span><span class="k">this</span><span class="p">.</span><span class="nx">length</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="nx">callback</span><span class="p">(</span><span class="k">this</span><span class="p">[</span><span class="nx">i</span><span class="p">],</span><span class="w"> </span><span class="nx">i</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">);</span>
@@ -870,10 +861,14 @@ let sayHello = function(name) { console.log("Hello, "+name); }
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>In effect, the method does the job of managing the loop and the loop control variable for you, allowing you to just focus on what you want to do for each item.</p>
-</li>
-<li><p>The <em>callback function</em> give to the <code class="docutils literal notranslate"><span class="pre">forEach()</span></code> will be executed with up to three argument (in order): (1) the <em>current item</em> in the array, (2) the <em>index</em> of the item in the array, and (3) the <em>array itself</em>. This means that your callback can contain up to three arguments, but since all arguments are optional in JavaScript, it can also be used with fewer—you don’t need to include an argument for the index or array if you aren’t utilizing them!</p></li>
-</ul>
+<p>In effect, the method does the job of managing the loop and the loop control variable for you, allowing you to focus on what you want to do for each item.</p>
+<p>The <em>callback function</em> give to the <code class="docutils literal notranslate"><span class="pre">forEach()</span></code> will be executed with up to three arguments (in order):</p>
+<ol class="arabic simple">
+<li><p>the <em>current item</em> in the array</p></li>
+<li><p>the <em>index</em> of the item in the array</p></li>
+<li><p>the <em>array itself</em></p></li>
+</ol>
+<p>This means that your callback can contain up to three arguments, but since all arguments are optional in JavaScript, it can also be used with fewer — you don’t need to include an argument for the index or array if you aren’t utilizing them!</p>
 <p>While it is possible to make a named callback function for <code class="docutils literal notranslate"><span class="pre">forEach()</span></code>, it is <em>much</em> more common to use an <strong>anonymous callback function</strong>:</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="c1">//print each item in the array</span>
 <span class="nx">array</span><span class="p">.</span><span class="nx">forEach</span><span class="p">(</span><span class="kd">function</span><span class="p">(</span><span class="nx">item</span><span class="p">){</span>
@@ -881,13 +876,11 @@ let sayHello = function(name) { console.log("Hello, "+name); }
 <span class="p">})</span>
 </pre></div>
 </div>
-<ul class="simple">
-<li><p>This code can almost be read as: “take the <code class="docutils literal notranslate"><span class="pre">array</span></code> and <code class="docutils literal notranslate"><span class="pre">forEach</span></code> thing execute the <code class="docutils literal notranslate"><span class="pre">function</span></code> on that <code class="docutils literal notranslate"><span class="pre">item</span></code>”.</p></li>
-<li><p>This is similar in usage to the <a class="reference external" href="https://docs.oracle.com/javase/1.5.0/docs/guide/language/foreach.html">enhanced for loop</a> in Java.</p></li>
-</ul>
+<p>This code can almost be read as: “take the <code class="docutils literal notranslate"><span class="pre">array</span></code> and <code class="docutils literal notranslate"><span class="pre">forEach</span></code> thing execute the <code class="docutils literal notranslate"><span class="pre">function</span></code> on that <code class="docutils literal notranslate"><span class="pre">item</span></code>”.</p>
+<p>This is similar in usage to the <code class="docutils literal notranslate"><span class="pre">for</span></code> loop in Python.</p>
 <section id="map">
-<h3><span class="section-number">8.4.1. </span>Map {-}<a class="headerlink" href="#map" title="Link to this heading">#</a></h3>
-<p>JavaScript provides a number of other functional loop methods. For example, consider the following “regular” loop:</p>
+<h3><span class="section-number">8.4.1. </span>Map<a class="headerlink" href="#map" title="Link to this heading">#</a></h3>
+<p>JavaScript provides several other functional loop methods. For example, consider the following “regular” loop:</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="kd">function</span><span class="w"> </span><span class="nx">square</span><span class="p">(</span><span class="nx">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">//a function that squares a number</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">n</span><span class="o">*</span><span class="nx">n</span><span class="p">;</span>
 <span class="p">}</span>
@@ -902,7 +895,7 @@ let sayHello = function(name) { console.log("Hello, "+name); }
 <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">squares</span><span class="p">);</span><span class="w"> </span><span class="c1">// [1, 4, 9, 16, 25]</span>
 </pre></div>
 </div>
-<p>This loop represents a <strong>mapping</strong> operation: it takes an original array (e.g., of numbers 1 to 5) and produces a <em>new</em> array with each of the original elements transformed in a certain way (e.g., squared). This is a common operation to apply: maybe you want to “transform” an array so that all the values are rounded or lowercase, or you want to <em>map</em> an array of words to an array of their lengths, or you want to <em>map</em> an array of values to an array of <code class="docutils literal notranslate"><span class="pre">&lt;li&gt;</span></code> HTML strings. It is possible to make all these changes using the above code pattern: create a new empty array, then loop through the original array and <code class="docutils literal notranslate"><span class="pre">push</span></code> the transformed values onto that new array.</p>
+<p>This loop represents a <strong>mapping</strong> operation: it takes an original array (e.g., of numbers 1 to 5) and produces a <em>new</em> array with each of the original elements transformed in a certain way (e.g., squared). This is a typical operation to apply: maybe you want to “transform” an array so that all the values are rounded or lowercase, or you want to <em>map</em> an array of words to an array of their lengths, or you want to <em>map</em> an array of values to an array of <code class="docutils literal notranslate"><span class="pre">&lt;li&gt;</span></code> HTML strings. It is possible to make all these changes using the above code pattern: create a new empty array, then loop through the original array and <code class="docutils literal notranslate"><span class="pre">push</span></code> the transformed values onto that new array.</p>
 <p>However, JavaScript also provides a <em>built-in array method</em> called <a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map"><strong><code class="docutils literal notranslate"><span class="pre">map()</span></code></strong></a> that directly performs this kind of mapping operation on an array without needing to use a loop:</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="kd">function</span><span class="w"> </span><span class="nx">square</span><span class="p">(</span><span class="nx">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">//a function that squares a number</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">n</span><span class="o">*</span><span class="nx">n</span><span class="p">;</span>
@@ -916,10 +909,8 @@ let sayHello = function(name) { console.log("Hello, "+name); }
 <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">squares</span><span class="p">);</span><span class="w"> </span><span class="c1">// [1, 4, 9, 16, 25]</span>
 </pre></div>
 </div>
-<p>The array’s <code class="docutils literal notranslate"><span class="pre">map()</span></code> function produces a <strong>new</strong> array with each of the elements transformed. The <code class="docutils literal notranslate"><span class="pre">map()</span></code> function takes as an argument <em>a callback function</em> that will do the transformation. The callback function should take as an argument the element to transform, and <strong>return</strong> a value (the transformed element).</p>
-<ul class="simple">
-<li><p>Callback functions for <code class="docutils literal notranslate"><span class="pre">map()</span></code> will be passed the same three arguments as the callback functions for <code class="docutils literal notranslate"><span class="pre">forEach()</span></code>: the element, the index, and the array.</p></li>
-</ul>
+<p>The array’s <code class="docutils literal notranslate"><span class="pre">map()</span></code> function produces a <strong>new</strong> array with each element transformed. The <code class="docutils literal notranslate"><span class="pre">map()</span></code> function takes as an argument <em>a callback function</em> that will do the transformation. The callback function should take the element to transform as an argument and <strong>return</strong> a value (the transformed element).</p>
+<p>Callback functions for <code class="docutils literal notranslate"><span class="pre">map()</span></code> will be passed the same three arguments as the callback functions for <code class="docutils literal notranslate"><span class="pre">forEach()</span></code>: the element, the index, and the array.</p>
 <p>And again, the <code class="docutils literal notranslate"><span class="pre">map()</span></code> callback function (e.g., <code class="docutils literal notranslate"><span class="pre">square()</span></code> in the above example) is more commonly written as an anonymous callback function:</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="kd">let</span><span class="w"> </span><span class="nx">numbers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">1</span><span class="p">,</span><span class="mf">2</span><span class="p">,</span><span class="mf">3</span><span class="p">,</span><span class="mf">4</span><span class="p">,</span><span class="mf">5</span><span class="p">];</span><span class="w">  </span><span class="c1">//an initial array</span>
 <span class="kd">let</span><span class="w"> </span><span class="nx">squares</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">numbers</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="kd">function</span><span class="p">(</span><span class="nx">item</span><span class="p">){</span>
@@ -927,11 +918,11 @@ let sayHello = function(name) { console.log("Hello, "+name); }
 <span class="p">});</span>
 </pre></div>
 </div>
-<p><strong>Note</strong>: the major difference between the <code class="docutils literal notranslate"><span class="pre">.forEach</span></code> method and the <code class="docutils literal notranslate"><span class="pre">.map</span></code> method is that the <code class="docutils literal notranslate"><span class="pre">.map</span></code> method will <strong>return</strong> each element. If you need to create a new array, you should use <code class="docutils literal notranslate"><span class="pre">.map</span></code>. If you simply need to <em>do something</em> for each element in an array, use <code class="docutils literal notranslate"><span class="pre">.forEach</span></code>.</p>
+<p><strong>Note</strong>: the major difference between the <code class="docutils literal notranslate"><span class="pre">.forEach</span></code> method and the <code class="docutils literal notranslate"><span class="pre">.map</span></code> method is that the <code class="docutils literal notranslate"><span class="pre">.map</span></code> method will <strong>return</strong> each element. If you need to create a new array, use <code class="docutils literal notranslate"><span class="pre">.map</span></code>. If you simply need to <em>do something</em> for each element in an array, use <code class="docutils literal notranslate"><span class="pre">.forEach</span></code>.</p>
 </section>
 <section id="filter">
-<h3><span class="section-number">8.4.2. </span>Filter {-}<a class="headerlink" href="#filter" title="Link to this heading">#</a></h3>
-<p>A second common operation is to <strong>filter</strong> a list of elements, removing elements that we don’t want (or more accurately: only keeping elements that we <em>DO</em> want). For example, consider the following loop:</p>
+<h3><span class="section-number">8.4.2. </span>Filter<a class="headerlink" href="#filter" title="Link to this heading">#</a></h3>
+<p>A second common operation is to <strong>filter</strong> a list of elements, removing elements that we don’t want (or, more accurately, only keeping elements that we <em>DO</em> want). For example, consider the following loop:</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="kd">function</span><span class="w"> </span><span class="nx">isEven</span><span class="p">(</span><span class="nx">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">//a function that determines if a number is even</span>
 <span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">remainder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mf">2</span><span class="p">;</span><span class="w"> </span><span class="c1">//get remainder when dividing by 2 (modulo operator)</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">remainder</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="c1">//true if no remainder, false otherwise</span>
@@ -962,15 +953,14 @@ let sayHello = function(name) { console.log("Hello, "+name); }
 </pre></div>
 </div>
 <p>The array’s <code class="docutils literal notranslate"><span class="pre">filter()</span></code> function produces a <strong>new</strong> array that contains only the elements that <em>do match</em> a specific criteria. The <code class="docutils literal notranslate"><span class="pre">filter()</span></code> function takes as an argument <em>a callback function</em> that will make this decision. The callback function takes in the same arguments as <code class="docutils literal notranslate"><span class="pre">forEach()</span></code> and <code class="docutils literal notranslate"><span class="pre">map()</span></code>, and should return <code class="docutils literal notranslate"><span class="pre">true</span></code> if the given element should be included in the filtered array (or <code class="docutils literal notranslate"><span class="pre">false</span></code> if it should not).</p>
-<ul>
-<li><p>And again, we usually use <em>anonymous callback functions</em> for <code class="docutils literal notranslate"><span class="pre">filter()</span></code>:</p>
+<ul class="simple">
+<li><p>And again, we usually use <em>anonymous callback functions</em> for <code class="docutils literal notranslate"><span class="pre">filter()</span></code>:</p></li>
+</ul>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="kd">let</span><span class="w"> </span><span class="nx">numbers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">2</span><span class="p">,</span><span class="mf">7</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">8</span><span class="p">,</span><span class="mf">3</span><span class="p">];</span><span class="w">  </span><span class="c1">//an initial array</span>
 <span class="kd">let</span><span class="w"> </span><span class="nx">evens</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">numbers</span><span class="p">.</span><span class="nx">filter</span><span class="p">(</span><span class="kd">function</span><span class="p">(</span><span class="nx">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="nx">n</span><span class="o">%</span><span class="mf">2</span><span class="p">)</span><span class="o">==</span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="p">});</span><span class="w"> </span><span class="c1">//one-liner!</span>
 </pre></div>
 </div>
 <p>(Since JavaScript ignores whitespace, we can compact simple callbacks onto a single line. <a class="reference internal" href="#es6"><span class="xref myst">ES6 and Beyond</span></a> describes an even more compact syntax for such functions).</p>
-</li>
-</ul>
 <p>Because <code class="docutils literal notranslate"><span class="pre">map()</span></code> and <code class="docutils literal notranslate"><span class="pre">filter()</span></code> are both called on and produce arrays, it is possible <strong>chain</strong> them together, calling subsequent methods on each returned value:</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="kd">let</span><span class="w"> </span><span class="nx">numbers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">1</span><span class="p">,</span><span class="mf">2</span><span class="p">,</span><span class="mf">3</span><span class="p">,</span><span class="mf">4</span><span class="p">,</span><span class="mf">5</span><span class="p">];</span><span class="w">  </span><span class="c1">//an initial array</span>
 
@@ -988,11 +978,9 @@ let sayHello = function(name) { console.log("Hello, "+name); }
 <p>This structure can potentially make it easier to understand the code’s intent than using a set of nested loops or conditionals: we are taking <code class="docutils literal notranslate"><span class="pre">numbers</span></code> and then <em>filtering</em> for the evens and <em>mapping</em> to squares!</p>
 </section>
 <section id="reduce">
-<h3><span class="section-number">8.4.3. </span>Reduce {-}<a class="headerlink" href="#reduce" title="Link to this heading">#</a></h3>
-<p>The third important operation in functional programming (besides <em>mapping</em> and <em>filtering</em>) is <strong>reducing</strong> an array. Reducing an array means to <em>aggregate</em> that array’s values together, transforming the array elements into a single value. For example, summing an array is a <em>reducing</em> operation (and in fact, the most common one!): it reduces an array of numbers to a single summed value.</p>
-<ul class="simple">
-<li><p>You can think of <code class="docutils literal notranslate"><span class="pre">reduce()</span></code> as a <em>generalization</em> of the <code class="docutils literal notranslate"><span class="pre">sum()</span></code> function found in many other languages—but rather than just adding (<code class="docutils literal notranslate"><span class="pre">+</span></code>) the values together, <code class="docutils literal notranslate"><span class="pre">reduce()</span></code> allows you to specify what operation to perform when aggregating (e.g., <a class="reference external" href="https://en.wikipedia.org/wiki/Factorial">multiplication</a>).</p></li>
-</ul>
+<h3><span class="section-number">8.4.3. </span>Reduce<a class="headerlink" href="#reduce" title="Link to this heading">#</a></h3>
+<p>The third important operation in functional programming (besides <em>mapping</em> and <em>filtering</em>) is <strong>reducing</strong> an array. Reducing an array means to <em>aggregate</em> that array’s values together, transforming the array elements into a single value. For example, summing an array is a <em>reducing</em> operation (and, in fact, the most common one!): it reduces an array of numbers to a single summed value.</p>
+<p>You can think of <code class="docutils literal notranslate"><span class="pre">reduce()</span></code> as a <em>generalization</em> of the <code class="docutils literal notranslate"><span class="pre">sum()</span></code> function found in many other languages — but rather than just adding (<code class="docutils literal notranslate"><span class="pre">+</span></code>) the values together, <code class="docutils literal notranslate"><span class="pre">reduce()</span></code> allows you to specify what operation to perform when aggregating (e.g., <a class="reference external" href="https://en.wikipedia.org/wiki/Factorial">multiplication</a>).</p>
 <p>To understand how a <em>reduce</em> operation works, consider the following basic loop:</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="kd">function</span><span class="w"> </span><span class="nx">add</span><span class="p">(</span><span class="nx">x</span><span class="p">,</span><span class="w"> </span><span class="nx">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">//a function that adds two numbers</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">x</span><span class="o">+</span><span class="nx">y</span><span class="p">;</span>
@@ -1060,7 +1048,7 @@ let sayHello = function(name) { console.log("Hello, "+name); }
 <li><p><a class="reference external" href="http://ramdajs.com/">Ramda</a></p></li>
 <li><p><a class="reference external" href="http://danieltao.com/lazy.js/">Lazy.js</a></p></li>
 </ul>
-<p>There are also many languages that were designed to be functional from the get-go, but can be compiled down into JavaScript to run on web browsers. These include <a class="reference external" href="https://clojure.org/">Clojure</a> (via <a class="reference external" href="https://github.com/clojure/clojurescript">ClojureScript</a>) and <a class="reference external" href="http://elm-lang.org/">Elm</a>.</p>
+<p>Many languages were designed to be functional from the get-go, but can be compiled down into JavaScript to run on web browsers. These include <a class="reference external" href="https://clojure.org/">Clojure</a> (via <a class="reference external" href="https://github.com/clojure/clojurescript">ClojureScript</a>) and <a class="reference external" href="http://elm-lang.org/">Elm</a>.</p>
 </section>
 <section id="resources">
 <h2><span class="section-number">8.6. </span>Resources<a class="headerlink" href="#resources" title="Link to this heading">#</a></h2>
@@ -1072,7 +1060,7 @@ let sayHello = function(name) { console.log("Hello, "+name); }
 </section>
 <section id="original-info-340-acknowledgements">
 <h2><span class="section-number">8.7. </span>Original Info 340 Acknowledgements<a class="headerlink" href="#original-info-340-acknowledgements" title="Link to this heading">#</a></h2>
-<p>Chapter was originally authored by <a class="reference external" href="https://faculty.washington.edu/joelross/">Joel Ross</a> and <a class="reference external" href="http://mfviz.com/#/">Mike Freeman</a>. Some content was originally adapted from <a class="reference external" href="https://drstearns.github.io/tutorials/">tutorials</a> by <a class="reference external" href="https://www.linkedin.com/in/david-stearns-09a27319/">David Stearns</a>. Some structure and explanations inspired by <a class="reference external" href="https://learningwebdesign.com/">Learning Web Design</a> by Jennifer Robbins.  Minor wordsmithing to assume students have a Python background.</p>
+<p>This chapter was originally authored by <a class="reference external" href="https://faculty.washington.edu/joelross/">Joel Ross</a> and <a class="reference external" href="http://mfviz.com/#/">Mike Freeman</a>. Some content was originally adapted from <a class="reference external" href="https://drstearns.github.io/tutorials/">tutorials</a> by <a class="reference external" href="https://www.linkedin.com/in/david-stearns-09a27319/">David Stearns</a>. Some structure and explanations inspired by <a class="reference external" href="https://learningwebdesign.com/">Learning Web Design</a> by Jennifer Robbins.  Minor wordsmithing to assume students have a Python background.</p>
 </section>
 </section>
 
@@ -1120,7 +1108,7 @@ let sayHello = function(name) { console.log("Hello, "+name); }
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">9. </span>Document Object Model (DOM) {#dom}</p>
+        <p class="prev-next-title"><span class="section-number">9. </span>Document Object Model (DOM)</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1141,18 +1129,18 @@ let sayHello = function(name) { console.log("Hello, "+name); }
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions-are-variables">8.1. Functions ARE Variables</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#anonymous-functions">8.1.1. Anonymous Functions {-}</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#anonymous-functions">8.1.1. Anonymous Functions</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#object-functions">8.2. Object Functions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#callback-functions">8.3. Callback Functions</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#closures">8.3.1. Closures {-}</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#closures">8.3.1. Closures</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functional-looping">8.4. Functional Looping</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#map">8.4.1. Map {-}</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#filter">8.4.2. Filter {-}</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reduce">8.4.3. Reduce {-}</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#map">8.4.1. Map</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#filter">8.4.2. Filter</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reduce">8.4.3. Reduce</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pure-functions">8.5. Pure Functions</a></li>
