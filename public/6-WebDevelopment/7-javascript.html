@@ -61,7 +61,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = '6-WebDevelopment/7-javascript';</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="The Basics of the Unix Shell" href="../8-The%20Tools/1-Bash-Basics.html" />
+    <link rel="next" title="8. Functional Programming in JS" href="8-functional-programming.html" />
     <link rel="prev" title="6. CSS Selectors" href="6-css-selectors.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -261,6 +261,8 @@
 <li class="toctree-l1"><a class="reference internal" href="5-html-semantics.html">5. Semantic HTML</a></li>
 <li class="toctree-l1"><a class="reference internal" href="6-css-selectors.html">6. CSS Selectors</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">7. JavaScript Fundamentals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="8-functional-programming.html">8. Functional Programming in JS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="9-dom.html">9. Document Object Model (DOM) {#dom}</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">The Tools</span></p>
 <ul class="nav bd-sidenav">
@@ -541,31 +543,30 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#history-and-versions">7.1.1. History and Versions</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#todo-check-on-browser-support">7.2. TODO - CHECK ON BROWSER SUPPORT</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#running-javascript">7.3. Running JavaScript</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#in-the-browser">7.3.1. In the Browser</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#on-the-command-line-with-node-js">7.3.2. On the Command-line with Node.js</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#running-javascript">7.2. Running JavaScript</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#in-the-browser">7.2.1. In the Browser</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#on-the-command-line-with-node-js">7.2.2. On the Command-line with Node.js</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#writing-scripts">7.4. Writing Scripts</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#strict-mode">7.4.1. Strict Mode {-}</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#writing-scripts">7.3. Writing Scripts</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#strict-mode">7.3.1. Strict Mode</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variables">7.5. Variables</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-data-types">7.5.1. Basic Data Types {-}</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#arrays">7.5.2. Arrays {-}</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#objects">7.5.3. Objects {-}</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#accessing-objects">7.5.3.1. Accessing Objects {-}</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#arrays-of-objects">7.5.3.2. Arrays of Objects {-}</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variables">7.4. Variables</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-data-types">7.4.1. Basic Data Types</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#arrays">7.4.2. Arrays</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#objects">7.4.3. Objects</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#accessing-objects">7.4.3.1. Accessing Objects</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#arrays-of-objects">7.4.3.2. Arrays of Objects</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#type-coercion">7.5.4. Type Coercion {-}</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#type-coercion">7.4.4. Type Coercion</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#control-structures">7.6. Control Structures</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">7.7. Functions</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resources">7.8. Resources {-}</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#original-info-340-acknowledgements">7.9. Original Info 340 Acknowledgements</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#control-structures">7.5. Control Structures</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">7.6. Functions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resources">7.7. Resources</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#original-info-340-acknowledgements">7.8. Original Info 340 Acknowledgements</a></li>
 </ul>
             </nav>
         </div>
@@ -579,15 +580,15 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="javascript-fundamentals">
 <h1><span class="section-number">7. </span>JavaScript Fundamentals<a class="headerlink" href="#javascript-fundamentals" title="Link to this heading">#</a></h1>
-<p>HTML and CSS are <em>markup languages</em>, used to annotate websites to describe their meaning and appearance. But they are not “full” (i.e., <a class="reference external" href="https://en.wikipedia.org/wiki/Turing_completeness">Turing Complete</a>) programming languages—they don’t have variables, control structures, or other features required for the computer to execute an <em>algorithm</em>. So to make <em>interactive</em> websites or complex web applications, you need a complete programming language. And the language used by browsers is <strong>JavaScript</strong>. This chapter introduces the fundamentals of the JavaScript language as used in web development, focusing on variables, data types, and basic control structures. Functions are introduced, but addressed in more detail in the next chapter.</p>
+<p>HTML and CSS are <em>markup languages</em>, used to annotate websites to describe their meaning and appearance. But they are not “full” (i.e., <a class="reference external" href="https://en.wikipedia.org/wiki/Turing_completeness">Turing Complete</a>) programming languages—they don’t have variables, control structures, or other features required for the computer to execute an <em>algorithm</em>. So to make <em>interactive</em> websites or complex web applications, you need a complete programming language. And the language used by browsers is <strong>JavaScript</strong>. This chapter introduces the fundamentals of the JavaScript language as used in web development, focusing on variables, data types, and basic control structures. Functions are introduced but addressed in more detail in the next chapter.</p>
 <section id="programming-with-javascript">
 <h2><span class="section-number">7.1. </span>Programming with JavaScript<a class="headerlink" href="#programming-with-javascript" title="Link to this heading">#</a></h2>
 <p>JavaScript is a <strong>high-level, general-purpose programming language</strong>, allowing you to declare instructions for the computer in an almost-human readable way (similar to Java). JavaScript is an <em>imperative</em> language, so you write algorithms as step-by-step instructions (lines of code) using JavaScript’s syntax, and the computer will interpret these instructions in order to execute the algorithm. Browsers are able to download scripts written in JavaScript, executing them line-by-line and using those instructions to manipulate what content is displayed.</p>
-<p>As with Python, JavaScript is an <strong>interpreted language</strong>, in that the computer (specifically a <em>JavaScript Interpreter</em>) translates the high-level language into machine language <em>on the fly at runtime</em>. The interpreter will read and execute one line of code at a time, executing that line before it even begins to consider the next. This is in contrast with <em>compiled languages</em> like C or Java that have the computer perform the translation (at compile-time), and then only execute the program after the whole thing is converted to machine language.</p>
+<p>As with Python, JavaScript is an <strong>interpreted language</strong>, in that the computer (specifically a <em>JavaScript Interpreter</em>) translates the high-level language into machine language <em>on the fly at runtime</em>. The interpreter will read and execute one line of code at a time, executing that line before it even begins to consider the next. This contrasts with <em>compiled languages</em> like C or Java that have the computer perform the translation (at compile-time), and then only execute the program after the whole thing is converted to machine language.</p>
 <p>This on-the-fly translation means that interpreted languages like JavaScript are usually slower
 than compiled languages, but not enough that we’ll notice (web browsers include <em>highly</em> optimized
-interpreters). The bigger drawback is that without the compile step, program errors appear at runtime
-rather than compile time, making them more difficult to catch and fix. As such, JavaScript developers
+interpreters). The more significant drawback is that without the compile step, program errors appear at runtime
+rather than compile time, making them more challenging to catch and fix. As such, JavaScript developers
 make heavy use of various <a class="reference external" href="https://en.wikipedia.org/wiki/Lint_%28software%29">linting</a> tools (which flag
 common problems that can lead to runtime errors), as well as
 <a class="reference external" href="https://facebook.github.io/jest/">automated testing</a> systems to check against a variety of inputs.
@@ -599,26 +600,22 @@ code inorder to catch common mistakes (e.g., variable names).</p>
 <h3><span class="section-number">7.1.1. </span>History and Versions<a class="headerlink" href="#history-and-versions" title="Link to this heading">#</a></h3>
 <p>The JavaScript language was developed by <a class="reference external" href="https://en.wikipedia.org/wiki/Brendan_Eich">Brendan Eich</a> (the co-founder of Mozilla) in 1995 while he was working for Netscape. The original prototype of the language was created in 10 days… a fact which may help explain some of the quirks in the language.</p>
 <ul class="simple">
-<li><p>Despite the names, <em>JavaScript</em> and the <em>Java</em> language have nothing to do with one another (and are in fact totally separate programming languages used in drastically different contexts). JavaScript was named after Java as a marketing ploy to cash in on the popularity of the latter. It is the programming equivalent of the <a class="reference external" href="https://www.rottentomatoes.com/m/transmorphers_2007/">Transmorphers</a> movie.</p></li>
-<li><p>The JavaScript language is officially an implementation of <a class="reference external" href="https://en.wikipedia.org/wiki/ECMAScript">ECMAScript</a> (named for the European Computer Manufacturers Association) specification. Hence versions of JavaScript are labeled with the prefix “ES”. For example, this chapter describes <code class="docutils literal notranslate"><span class="pre">ES5</span></code> (JavaScript 5) syntax.</p></li>
+<li><p>Despite the names, <em>JavaScript</em> and the <em>Java</em> language have nothing to do with one another (and are separate programming languages used in drastically different contexts). JavaScript was named after Java as a marketing ploy to cash in on the popularity of the latter. It is the programming equivalent of the <a class="reference external" href="https://www.rottentomatoes.com/m/transmorphers_2007/">Transmorphers</a> movie.</p></li>
+<li><p>The JavaScript language is officially an implementation of <a class="reference external" href="https://en.wikipedia.org/wiki/ECMAScript">ECMAScript</a> (named for the European Computer Manufacturers Association) specification. Hence, versions of JavaScript are labeled with the prefix “ES”. For example, this chapter describes <code class="docutils literal notranslate"><span class="pre">ES5</span></code> (JavaScript 5) syntax.</p></li>
 </ul>
-<p>Like HTML and CSS, the JavaScript language continues to be developed and refined through new versions. Each new version of JavaScript includes additional syntax shorts, specialized keywords, and additional core functions, but otherwise are compatible with previous code. The main limitation on utilizing new JavaScript features is whether the <em>interpreters</em> found in web browsers are able to support them.</p>
-</section>
-</section>
-<section id="todo-check-on-browser-support">
-<h2><span class="section-number">7.2. </span>TODO - CHECK ON BROWSER SUPPORT<a class="headerlink" href="#todo-check-on-browser-support" title="Link to this heading">#</a></h2>
-<p>This course primarily utilizes syntax and features for <code class="docutils literal notranslate"><span class="pre">ES5</span></code>, which was introduced in 2009 and today is supported by <a class="reference external" href="http://caniuse.com/#feat=es5">all modern browsers</a> (i.e., IE 10 or later). Later chapters will describe features of <code class="docutils literal notranslate"><span class="pre">ES6</span></code> (also called <code class="docutils literal notranslate"><span class="pre">ES2015</span></code>), which was introduced in 2015 and works on <a class="reference external" href="http://kangax.github.io/compat-table/es6/">many browsers</a> (e.g., Microsoft Edge but not IE 11). <code class="docutils literal notranslate"><span class="pre">ES7</span></code> was finalized in 2016 but is still not <a class="reference external" href="http://kangax.github.io/compat-table/esnext/">reliably supported</a>.</p>
+<p>Like HTML and CSS, the JavaScript language continues to be developed and refined through new versions. Each new version of JavaScript includes additional syntax shorts, specialized keywords, and additional core functions, but otherwise are compatible with previous code. The main limitation on utilizing new JavaScript features is whether the <em>interpreters</em> found in web browsers can support them. For the most part, Chrome, Edge, FireFox, and Safari support most current features in JavaScript: <a class="reference external" href="https://compat-table.github.io/compat-table/es2016plus/">https://compat-table.github.io/compat-table/es2016plus/</a></p>
+<p>This course primarily utilizes syntax and features for <code class="docutils literal notranslate"><span class="pre">ES5</span></code>, which was introduced in 2009 and today is supported by <a class="reference external" href="https://compat-table.github.io/compat-table/es2016plus/">all modern browsers</a> .  <code class="docutils literal notranslate"><span class="pre">ES15</span></code> was finalized in 2024.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>As you evaluate different HTML, CSS, and JavaScript features, ensure your target platforms
-(i.e., browsers) support those features.</p>
+<p>As you evaluate different HTML, CSS, and JavaScript features, ensure your target platforms (i.e., browsers) support those features.</p>
 </div>
 </section>
+</section>
 <section id="running-javascript">
-<h2><span class="section-number">7.3. </span>Running JavaScript<a class="headerlink" href="#running-javascript" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">7.2. </span>Running JavaScript<a class="headerlink" href="#running-javascript" title="Link to this heading">#</a></h2>
 <p>There are two primary ways of executing code written in JavaScript:</p>
 <section id="in-the-browser">
-<h3><span class="section-number">7.3.1. </span>In the Browser<a class="headerlink" href="#in-the-browser" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">7.2.1. </span>In the Browser<a class="headerlink" href="#in-the-browser" title="Link to this heading">#</a></h3>
 <p>JavaScript scripts are most commonly executed in a web browser as part of the browser rendering a web page. Since browsers render HTML content (in <code class="docutils literal notranslate"><span class="pre">.html</span></code> files), JavaScript scripts are included in that HTML by using a <code class="docutils literal notranslate"><span class="pre">&lt;script&gt;</span></code> tag and specifying the <em>relative</em> path to the a file containing the code (usually a <strong><code class="docutils literal notranslate"><span class="pre">.js</span></code></strong> file) to execute. When the browser renders the HTML (reading top to bottom) and gets to that tag, it will download and execute the specified script file using the JavaScript interpreter:</p>
 <div class="highlight-html notranslate"><div class="highlight"><pre><span></span><span class="cm">&lt;!-- execute the script.js file --&gt;</span>
 <span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;path/to/my/script.js&quot;</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
@@ -650,7 +647,7 @@ code inorder to catch common mistakes (e.g., variable names).</p>
 <p>While JavaScript most commonly is used to manipulate the web page content and is thus pretty obvious to the user, it <em>also</em> can produce “terminal-like” output—including printed text and <strong>error messages</strong>. This output can be viewed through the <strong>JavaScript Console</strong> included as a <em>developer tool</em> in the Chrome browser (other browsers include similar tools):</p>
 <p><img alt="Accessing the developer console in Chrome." src="../_images/chrome-dev-console.png" /></p>
 <div class="tip admonition">
-<p class="admonition-title">Default Web Page</p>
+<p class="admonition-title">JavaScript Console</p>
 <p>You should <em><strong>always</strong></em> have the JavaScript Console open when developing JavaScript code, since this is where any error messages will appear!</p>
 </div>
 <div class="admonition note">
@@ -662,7 +659,7 @@ code inorder to catch common mistakes (e.g., variable names).</p>
 </div>
 </section>
 <section id="on-the-command-line-with-node-js">
-<h3><span class="section-number">7.3.2. </span>On the Command-line with Node.js<a class="headerlink" href="#on-the-command-line-with-node-js" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">7.2.2. </span>On the Command-line with Node.js<a class="headerlink" href="#on-the-command-line-with-node-js" title="Link to this heading">#</a></h3>
 <p>It is also possible to execute JavaScript code on the command line using <a class="reference external" href="https://nodejs.org/en/">Node.js</a>. Node is a <strong>command line runtime environment</strong>—that is, a JavaScript interpreter that can be run on the command line.</p>
 <p>With Node installed on your machine, you can use the <strong><code class="docutils literal notranslate"><span class="pre">node</span></code></strong> terminal command to start an <em>interactive Node session</em>. This will allow you to type JavaScript code directly in the terminal, and your computer will interpret and execute each line of code:</p>
 <p><img alt="An interactive Node session." src="../_images/node-interactive-session.png" /></p>
@@ -679,7 +676,7 @@ code inorder to catch common mistakes (e.g., variable names).</p>
 </section>
 </section>
 <section id="writing-scripts">
-<h2><span class="section-number">7.4. </span>Writing Scripts<a class="headerlink" href="#writing-scripts" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">7.3. </span>Writing Scripts<a class="headerlink" href="#writing-scripts" title="Link to this heading">#</a></h2>
 <p>Similar to Python, JavaScript has no <code class="docutils literal notranslate"><span class="pre">main()</span></code> method that “starts” the program.</p>
 <p>A JavaScript script (a <code class="docutils literal notranslate"><span class="pre">.js</span></code> file) contains a sequence of <strong>statements</strong> (instructions) that the interpreter executes <em>in order, one at a time, top to bottom</em>—just as if you had typed them into an interactive session one after another. Each line can declare a variable or function, which will then be available to the next statement to use or call. Thus with a JavaScript program, you should think of the <em>sequence</em> of steps you want to be performed, and write lines of code in that order.</p>
 <ul class="simple">
@@ -692,17 +689,17 @@ code inorder to catch common mistakes (e.g., variable names).</p>
 <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;I&#39;m doing JavaScript!&quot;</span><span class="p">);</span><span class="w">  </span><span class="c1">//this is executed second</span>
 </pre></div>
 </div>
-<p>The above example code demonstrates the <a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/API/Console/log"><strong><code class="docutils literal notranslate"><span class="pre">console.log()</span></code></strong></a> function, which is JavaScript’s equivalent to Java’s <code class="docutils literal notranslate"><span class="pre">System.out.println()</span></code>—the output will be shown in the JavaScript console (in the Developer Tools). Thus we talk about “logging out” values in JavaScript, instead of “printing” values in Java.</p>
+<p>The above example code demonstrates the <a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/API/Console/log"><strong><code class="docutils literal notranslate"><span class="pre">console.log()</span></code></strong></a> function, which is JavaScript’s equivalent to Pythons’s <code class="docutils literal notranslate"><span class="pre">print()</span></code>—the output will be shown in the JavaScript console (in the Developer Tools). Thus we talk about “logging out” values in JavaScript, instead of “printing” values in Python.</p>
 <ul class="simple">
 <li><p>The <code class="docutils literal notranslate"><span class="pre">console.log()</span></code> function is technically a <code class="docutils literal notranslate"><span class="pre">log()</span></code> method belonging being called on a <em>global</em> <code class="docutils literal notranslate"><span class="pre">console</span></code> object. Globals and objects will be discussed in more detail below.</p></li>
 </ul>
 <div style="float:right;margin-left:1em;">
 ![Don't forget the semicolons!](img/javascript/hunting-semicolons.jpg)
 </div>
-<p>As in Java, each statement should end with a semicolon (<strong><code class="docutils literal notranslate"><span class="pre">;</span></code></strong>) marking the end of that statement. But unlike Java, JavaScript can be forgiving if you forget a semicolon. The JavaScript interpreter tries to be “helpful” and will often assume that statements end at the end of a line if the next line “looks like” a new statement. However, it occasionally screws up in horrible ways—and so best practice as a developer is to <strong>always include the semicolons</strong>.</p>
+<p>Differing from Python, each statement should end with a semicolon (<strong><code class="docutils literal notranslate"><span class="pre">;</span></code></strong>) marking the end of that statement. By default, Python uses new lines to separate statements. JavaScript can be forgiving if you forget a semicolon as the JavaScript interpreter tries to be “helpful” and will often assume that statements end at the end of a line if the next line “looks like” a new statement. However, as a best practice, you should <strong>always include the semicolons</strong>.</p>
 <section id="strict-mode">
-<h3><span class="section-number">7.4.1. </span>Strict Mode {-}<a class="headerlink" href="#strict-mode" title="Link to this heading">#</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">ES5</span></code> includes the ability for JavaScript to be interpreted in <a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode"><strong>strict mode</strong></a>. Strict mode is more “strict” about how the interpreter understands the syntax: it is less likely to assume that certain programmer mistakes were intentional (and so try to run the code anyway). For example, in <em>strict mode</em> the interpreter will produce an <em>Error</em> if you try and use a variable that has not yet been defined, while without strict mode the code will just use an <code class="docutils literal notranslate"><span class="pre">undefined</span></code> value. Thus working in strict mode can help catch a lot of silly mistakes.</p>
+<h3><span class="section-number">7.3.1. </span>Strict Mode<a class="headerlink" href="#strict-mode" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">ES5</span></code> includes the ability for JavaScript to be interpreted in <a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode"><strong>strict mode</strong></a>. Strict mode is more “strict” about how the interpreter understands the syntax: it is less likely to assume that certain programmer mistakes were intentional (and so try to run the code anyway). For example, in <em>strict mode</em>, the interpreter will produce an <em>Error</em> if you try to use a variable that has not yet been defined, while without strict mode the code will just use an <code class="docutils literal notranslate"><span class="pre">undefined</span></code> value. Thus, working in strict mode can help catch a lot of silly mistakes.</p>
 <p>You declare that a script or function should be executed in strict mode by putting an <em>interpreter declaration</em> at the top:</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="s1">&#39;use strict&#39;</span><span class="p">;</span>
 </pre></div>
@@ -710,11 +707,14 @@ code inorder to catch common mistakes (e.g., variable names).</p>
 <ul class="simple">
 <li><p>This is not a String (or even JavaScript code!), but rather a <em>declaration</em> to the interpreter about how that interpreter should behave.</p></li>
 </ul>
-<p class="alert alert-warning">**ALWAYS USE STRICT MODE!** It will help avoid typo-based bugs, as well as enable your code to run more efficiently.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>ALWAYS USE STRICT MODE!</strong> It will help avoid typo-based bugs, as well as enable your code to run more efficiently.</p>
+</div>
 </section>
 </section>
 <section id="variables">
-<h2><span class="section-number">7.5. </span>Variables<a class="headerlink" href="#variables" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">7.4. </span>Variables<a class="headerlink" href="#variables" title="Link to this heading">#</a></h2>
 <p>Variables in JavaScript are <strong>dynamically typed</strong>. This means that variables are <em>not</em> declared as a particular type (e.g., <code class="docutils literal notranslate"><span class="pre">int</span></code> or <code class="docutils literal notranslate"><span class="pre">String</span></code>), but instead take on the data type (<code class="docutils literal notranslate"><span class="pre">Number</span></code>, <code class="docutils literal notranslate"><span class="pre">String</span></code>, etc.) of the <em>value</em> currently assigned to that variable. As we don’t specify the data type, JavaScript variables are declared using the <code class="docutils literal notranslate"><span class="pre">let</span></code> keyword:</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="kd">let</span><span class="w"> </span><span class="nx">message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Hello World&#39;</span><span class="p">;</span><span class="w">  </span><span class="c1">//a String</span>
 <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="ow">typeof</span><span class="w"> </span><span class="nx">message</span><span class="p">);</span><span class="w">  </span><span class="c1">//=&gt; `string`</span>
@@ -725,26 +725,29 @@ code inorder to catch common mistakes (e.g., variable names).</p>
 </div>
 <ul class="simple">
 <li><p>The <code class="docutils literal notranslate"><span class="pre">typeof</span></code> operator will return the data type of a variable. It is not widely used outside of debugging.</p></li>
-<li><p>As in Java, JavaScript variables should be given descriptive names using <a class="reference external" href="https://en.wikipedia.org/wiki/Camel_case">camelCase</a>.</p></li>
+<li><p>As in Python, JavaScript variables should be given descriptive names.  However, JavaScript
+developers typically use <a class="reference external" href="https://en.wikipedia.org/wiki/Camel_case">camelCase</a> rather than snake case
+in specifying names.</p></li>
 </ul>
-<p class="alert alert-info">**Pro Tip:** Even though variables in JavaScript loosely typed, the data type of a value is still important! In order to help keep track of the type of each variable in JavaScript, include the type in the variable name. For example: `textString`, `wordsArray`, `totalNum`, `itemStr`, etc..</p>
-<p>Declared variables have a default value of <code class="docutils literal notranslate"><span class="pre">undefined</span></code>—a value representing that the variable has no value. This is somewhat similar to <code class="docutils literal notranslate"><span class="pre">null</span></code> in Java (though JavaScript <em>also</em> as an <code class="docutils literal notranslate"><span class="pre">null</span></code> value that is not commonly used):</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Even though variables in JavaScript loosely typed, the data type of a value is still important!
+In order to help keep track of the type of each variable in JavaScript, you should make the type obvious within the variable name: <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">words</span></code>, <code class="docutils literal notranslate"><span class="pre">uniqueWords</span></code>, <code class="docutils literal notranslate"><span class="pre">orderNumber</span></code>, <code class="docutils literal notranslate"><span class="pre">priceList</span></code>, etc..</p>
+</div>
+<p>Declared variables have a default value of <code class="docutils literal notranslate"><span class="pre">undefined</span></code> — a value representing that the variable has no value. This is somewhat similar to <code class="docutils literal notranslate"><span class="pre">None</span></code> in Python (though JavaScript <em>also</em> as an <code class="docutils literal notranslate"><span class="pre">null</span></code> value that is not commonly used):</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="c1">//create a variable (not assigned)</span>
 <span class="kd">let</span><span class="w"> </span><span class="nx">hoursSlept</span><span class="p">;</span>
 <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">hoursSlept</span><span class="p">);</span><span class="w">  </span><span class="c1">//=&gt; undefined</span>
 </pre></div>
 </div>
-<p>Note that the <code class="docutils literal notranslate"><span class="pre">let</span></code> keyword is in fact new syntax introduced with <code class="docutils literal notranslate"><span class="pre">ES6</span></code>: older versions of JavaScript used the <code class="docutils literal notranslate"><span class="pre">var</span></code> keyword instead (and you will see <code class="docutils literal notranslate"><span class="pre">var</span></code> in most existing examples and tutorials). The difference is that variables declared with <code class="docutils literal notranslate"><span class="pre">let</span></code> are <strong>“block scoped”</strong>, meaning they are only available within the <em>block</em> (the <code class="docutils literal notranslate"><span class="pre">{}</span></code>) in which they are defined. This is the same way variables are scoped in Java. Variables declared with <code class="docutils literal notranslate"><span class="pre">var</span></code>, on the other hand, are “functionally scoped” so are available anywhere within the <em>function</em> in which they are defined. This means that you could declare a variable within an <code class="docutils literal notranslate"><span class="pre">if</span></code> block, and that variable would continue to be available outside that block! Thus <code class="docutils literal notranslate"><span class="pre">let</span></code> allows for cleaner, more efficient code, and with less bugs.</p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">let</span></code> is the one <code class="docutils literal notranslate"><span class="pre">ES6</span></code> feature supported by IE 11, meaning it can be used with <a class="reference external" href="http://caniuse.com/#search=let">most current browsers</a>. However, if you do need to support an older browser (e.g., IE 10, Safari 9.3, Android 4.4), you should transpile your code or stick to using <code class="docutils literal notranslate"><span class="pre">var</span></code></p></li>
-</ul>
-<p>Along with <code class="docutils literal notranslate"><span class="pre">let</span></code>, JavaScript variables can also be declared using the <code class="docutils literal notranslate"><span class="pre">const</span></code> keyword to indicate that they are <em>constant</em> (similar to what the <code class="docutils literal notranslate"><span class="pre">final</span></code> keyword does in Java). A <code class="docutils literal notranslate"><span class="pre">const</span></code> variable is block scoped, but can only be assigned once:</p>
-<div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="nx">ISCHOOL_URL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;https://ischool.uw.edu&#39;</span><span class="p">;</span><span class="w"> </span><span class="c1">//declare constant</span>
-<span class="nx">ISCHOOL_URL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;https://example.com&#39;</span><span class="p">;</span><span class="w"> </span><span class="c1">//TypeError: Assignment to constant variable.</span>
+<p>Note that the <code class="docutils literal notranslate"><span class="pre">let</span></code> keyword was introduced with <code class="docutils literal notranslate"><span class="pre">ES6</span></code>: older versions of JavaScript used the <code class="docutils literal notranslate"><span class="pre">var</span></code> keyword instead (and you will see <code class="docutils literal notranslate"><span class="pre">var</span></code> in most existing examples and tutorials). The difference is that variables declared with <code class="docutils literal notranslate"><span class="pre">let</span></code> are <strong>block-scoped</strong>, meaning they are only available within the <em>block</em> (the <code class="docutils literal notranslate"><span class="pre">{}</span></code>) in which they are defined. This is the same way variables are scoped in Java. Variables declared with <code class="docutils literal notranslate"><span class="pre">var</span></code>, on the other hand, are “functionally scoped” so they are available anywhere within the <em>function</em> in which they are defined. This means that you could declare a variable within an <code class="docutils literal notranslate"><span class="pre">if</span></code> block, which would continue to be available outside that block! Thus, <code class="docutils literal notranslate"><span class="pre">let</span></code> allows for cleaner, more efficient code and with fewer bugs.</p>
+<p>Besides <code class="docutils literal notranslate"><span class="pre">let</span></code>, JavaScript variables can also be declared using the <code class="docutils literal notranslate"><span class="pre">const</span></code> keyword to indicate that they are <em>constant</em> (similar to what the <code class="docutils literal notranslate"><span class="pre">final</span></code> keyword does in Java). A <code class="docutils literal notranslate"><span class="pre">const</span></code> variable is block scoped but can only be assigned once:</p>
+<div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="kd">const</span><span class="w"> </span><span class="nx">FINTECH_SCHOOL_URL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;https://fintech.duke.edu&#39;</span><span class="p">;</span><span class="w"> </span><span class="c1">//declare constant</span>
+<span class="nx">FINTECH_SCHOOL_URL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;https://example.com&#39;</span><span class="p">;</span><span class="w"> </span><span class="c1">//TypeError: Assignment to constant variable.</span>
 </pre></div>
 </div>
 <section id="basic-data-types">
-<h3><span class="section-number">7.5.1. </span>Basic Data Types {-}<a class="headerlink" href="#basic-data-types" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">7.4.1. </span>Basic Data Types<a class="headerlink" href="#basic-data-types" title="Link to this heading">#</a></h3>
 <p>JavaScript supports many of the same basic data types as Java and other languages:</p>
 <ul>
 <li><p><a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number"><strong>Numbers</strong></a> are used to represent numeric data (JavaScript does not distinguish between integers and floats). Numbers support the same <em>mathematical</em> and operators as Java. Common mathematical functions can be accessed through in the built-in <a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math"><code class="docutils literal notranslate"><span class="pre">Math</span></code></a> global (similar to Java’s <code class="docutils literal notranslate"><span class="pre">Math</span></code> class).</p>
@@ -769,14 +772,14 @@ code inorder to catch common mistakes (e.g., variable names).</p>
 <span class="kd">let</span><span class="w"> </span><span class="nx">greeting</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Hello, my name is &#39;</span><span class="o">+</span><span class="nx">name</span><span class="p">;</span><span class="w"> </span><span class="c1">//concatenation</span>
 </pre></div>
 </div>
-<p>Strings also support many <a class="reference external" href="https://www.w3schools.com/jsref/jsref_obj_string.asp">methods</a> for working with them. As with Java, JavaScript strings are <em>immutable</em>, so most string methods return a new, altered string.</p>
+<p>Strings also support many <a class="reference external" href="https://www.w3schools.com/jsref/jsref_obj_string.asp">methods</a> for working with them. As with Python, JavaScript strings are <em>immutable</em>, so most string methods return a new, altered string.</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="kd">let</span><span class="w"> </span><span class="nx">message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Hello World&#39;</span><span class="p">;</span>
 <span class="kd">let</span><span class="w"> </span><span class="nx">shouted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">message</span><span class="p">.</span><span class="nx">toUpperCase</span><span class="p">();</span>
 <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">shouted</span><span class="p">);</span><span class="w">  </span><span class="c1">//=&gt; &#39;HELLO WORLD&#39;</span>
 </pre></div>
 </div>
 </li>
-<li><p><strong>Booleans</strong> (<code class="docutils literal notranslate"><span class="pre">true</span></code> and <code class="docutils literal notranslate"><span class="pre">false</span></code>) in JavaScript work the same way as in Java, can be produced using the same <em>relational operators</em> (e.g., <code class="docutils literal notranslate"><span class="pre">&lt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&gt;=</span></code>, <code class="docutils literal notranslate"><span class="pre">!=</span></code>), and support the same <em>logical operators</em> (e.g., <code class="docutils literal notranslate"><span class="pre">&amp;&amp;</span></code>, <code class="docutils literal notranslate"><span class="pre">||</span></code>, and <code class="docutils literal notranslate"><span class="pre">!</span></code>):</p>
+<li><p><strong>Booleans</strong> (<code class="docutils literal notranslate"><span class="pre">true</span></code> and <code class="docutils literal notranslate"><span class="pre">false</span></code>) in JavaScript work the same way as in Python, can be produced using the same <em>relational operators</em> (e.g., <code class="docutils literal notranslate"><span class="pre">&lt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&gt;=</span></code>, <code class="docutils literal notranslate"><span class="pre">!=</span></code>), and support the same logical operations although with different operators names - <code class="docutils literal notranslate"><span class="pre">&amp;&amp;</span></code>, <code class="docutils literal notranslate"><span class="pre">||</span></code>, and <code class="docutils literal notranslate"><span class="pre">!</span></code>:</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="c1">//conjunction (and)</span>
 <span class="nx">boolOne</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">boolTwo</span>
 
@@ -792,7 +795,7 @@ code inorder to catch common mistakes (e.g., variable names).</p>
 </ul>
 </section>
 <section id="arrays">
-<h3><span class="section-number">7.5.2. </span>Arrays {-}<a class="headerlink" href="#arrays" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">7.4.2. </span>Arrays<a class="headerlink" href="#arrays" title="Link to this heading">#</a></h3>
 <p>JavaScript also supports <strong>arrays</strong>, which are <em>ordered, one-dimensional sequences of values</em>. As in Java, JavaScript Arrays are written as literals inside square brackets <strong><code class="docutils literal notranslate"><span class="pre">[]</span></code></strong>. Individual elements can be accessed by (0-based) <em>index</em> using <strong>bracket notation</strong>.</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="c1">//an array of names</span>
 <span class="kd">let</span><span class="w"> </span><span class="nx">names</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s1">&#39;John&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Paul&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;George&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Ringo&#39;</span><span class="p">];</span>
@@ -845,7 +848,7 @@ code inorder to catch common mistakes (e.g., variable names).</p>
 </div>
 </section>
 <section id="objects">
-<h3><span class="section-number">7.5.3. </span>Objects {-}<a class="headerlink" href="#objects" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">7.4.3. </span>Objects<a class="headerlink" href="#objects" title="Link to this heading">#</a></h3>
 <p>The most generic and useful data type in JavaScript is the Object data type. An <strong>Object</strong> is a lot like an array in that it is in that it is a (one-dimensional) sequence of values that are all stored in a single variable. However, rather than using <em>integers</em> as the index for each element, an Object uses <em>Strings</em>. Thus Objects are <em>unordered</em> sequences of <strong>key-value pairs</strong>, where the keys (called <strong>“properties”</strong>) are arbitrary Strings and the values are any data type—each property can be used to <em>look up</em> (reference) the value associated with it.</p>
 <ul class="simple">
 <li><p>This is a lot like a real-world dictionary or encyclopedia, in which the words (keys) are used to look up the definitions (values). A phone book works the same way (the names are the keys, the phone numbers are the values). A JavaScript Object provides a <em>mapping</em> from properties to values.</p></li>
@@ -897,7 +900,7 @@ code inorder to catch common mistakes (e.g., variable names).</p>
 </pre></div>
 </div>
 <section id="accessing-objects">
-<h4><span class="section-number">7.5.3.1. </span>Accessing Objects {-}<a class="headerlink" href="#accessing-objects" title="Link to this heading">#</a></h4>
+<h4><span class="section-number">7.4.3.1. </span>Accessing Objects<a class="headerlink" href="#accessing-objects" title="Link to this heading">#</a></h4>
 <p>Similar to arrays, Object values can be access via <strong>bracket notation</strong>, specifying the <em>property name</em> as the index. If an object does not explicitly have a property value, accessing that key produces <code class="docutils literal notranslate"><span class="pre">undefined</span></code> (the property’s value is <code class="docutils literal notranslate"><span class="pre">undefined</span></code>).</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="kd">let</span><span class="w"> </span><span class="nx">favorites</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nx">music</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;jazz&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">food</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;pizza&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">numbers</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="mf">12</span><span class="p">,</span><span class="w"> </span><span class="mf">42</span><span class="p">]};</span>
 
@@ -948,7 +951,7 @@ code inorder to catch common mistakes (e.g., variable names).</p>
 </div>
 </section>
 <section id="arrays-of-objects">
-<h4><span class="section-number">7.5.3.2. </span>Arrays of Objects {-}<a class="headerlink" href="#arrays-of-objects" title="Link to this heading">#</a></h4>
+<h4><span class="section-number">7.4.3.2. </span>Arrays of Objects<a class="headerlink" href="#arrays-of-objects" title="Link to this heading">#</a></h4>
 <p>As noted above, both arrays and objects can have values of any type—including other arrays or objects! The ability to nest objects inside of objects is incredibly powerful, and allows us to define arbitrarily complex information structurings (schemas). Indeed, most data in computer programs—as well as public information available on the web—is structured as a set of nested maps like this (though possibly with some level of abstraction).</p>
 <p>One of the most common forms of nesting you’ll see is to have an <strong>array of objects</strong> where each object has <em>the same properties</em> (but different values). For example:</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="c1">//an arbitrary list of people&#39;s names, heights, and weights</span>
@@ -967,7 +970,7 @@ code inorder to catch common mistakes (e.g., variable names).</p>
 </section>
 </section>
 <section id="type-coercion">
-<h3><span class="section-number">7.5.4. </span>Type Coercion {-}<a class="headerlink" href="#type-coercion" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">7.4.4. </span>Type Coercion<a class="headerlink" href="#type-coercion" title="Link to this heading">#</a></h3>
 <p>As mentioned above, variables in JavaScript are <em>dynamically typed</em>, and thus have a data type of the value <strong>currently</strong> assigned to that variable. JavaScript variables are able to “change type” by having a different type of data assignment to them:</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="kd">let</span><span class="w"> </span><span class="nx">myVariable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;hello&#39;</span><span class="p">;</span><span class="w"> </span><span class="c1">//value is a String</span>
 <span class="nx">myVariable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">42</span><span class="p">;</span><span class="w"> </span><span class="c1">//value is now a Number</span>
@@ -1005,7 +1008,7 @@ code inorder to catch common mistakes (e.g., variable names).</p>
 </section>
 </section>
 <section id="control-structures">
-<h2><span class="section-number">7.6. </span>Control Structures<a class="headerlink" href="#control-structures" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">7.5. </span>Control Structures<a class="headerlink" href="#control-structures" title="Link to this heading">#</a></h2>
 <p>JavaScript control structures have a similar syntax to those in Java or C. For example, a JavaScript <strong><code class="docutils literal notranslate"><span class="pre">if</span></code> statement</strong> is written as:</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="k">if</span><span class="p">(</span><span class="nx">condition</span><span class="p">){</span>
 <span class="w">  </span><span class="c1">//statements</span>
@@ -1057,7 +1060,7 @@ code inorder to catch common mistakes (e.g., variable names).</p>
 </ul>
 </section>
 <section id="functions">
-<h2><span class="section-number">7.7. </span>Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">7.6. </span>Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h2>
 <p>And of course, JavaScript includes <strong>functions</strong> (named sequences of statements used to <em>abstract</em> code). JavaScript functions are written using the following syntax:</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="c1">//A function named `makeFullName` that takes two arguments</span>
 <span class="c1">//and returns the &quot;full name&quot; made from them</span>
@@ -1099,20 +1102,20 @@ code inorder to catch common mistakes (e.g., variable names).</p>
 <p>In addition to this basic structure, JavaScript functions are frequently used for <em>functional programming</em>, as described in the next chapter.</p>
 </section>
 <section id="resources">
-<h2><span class="section-number">7.8. </span>Resources {-}<a class="headerlink" href="#resources" title="Link to this heading">#</a></h2>
-<p>As the language used for web programming, JavaScript may have more freely available online learning resources than any other language! Some of my favorites include:</p>
-<div class="list-condensed">
-- [A Re-Introduction to JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/A_re-introduction_to_JavaScript) a focused tutorial on the primary language features
-- [You Don't Know JS](https://github.com/getify/You-Dont-Know-JS) a free textbook covering all aspects of the JavaScript language. Very readable and thorough, with lots of good examples.
-- [JavaScript for Cats](http://jsforcats.com/) a gentler introduction for "Scaredy-Cats"
-- [MDN JavaScript Reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript) a complete documentation of JavaScript, including tutorials
-- [w3Schools JavaScript Reference](https://www.w3schools.com/js/) a slightly more friendly reference for the language
-- [Google's JavaScript Style Guide](https://google.github.io/styleguide/jsguide.html)
-</div>
+<h2><span class="section-number">7.7. </span>Resources<a class="headerlink" href="#resources" title="Link to this heading">#</a></h2>
+<p>As the language used for web programming, JavaScript may have more freely available online learning resources than any other language!</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/A_re-introduction_to_JavaScript">A Re-Introduction to JavaScript</a> a focused tutorial on the primary language features</p></li>
+<li><p><a class="reference external" href="https://github.com/getify/You-Dont-Know-JS">You Don’t Know JS</a> a free textbook covering all aspects of the JavaScript language. Very readable and thorough, with lots of good examples.</p></li>
+<li><p><a class="reference external" href="http://jsforcats.com/">JavaScript for Cats</a> a gentler introduction for “Scaredy-Cats”</p></li>
+<li><p><a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript">MDN JavaScript Reference</a> a complete documentation of JavaScript, including tutorials</p></li>
+<li><p><a class="reference external" href="https://www.w3schools.com/js/">w3Schools JavaScript Reference</a> a slightly more friendly reference for the language</p></li>
+<li><p><a class="reference external" href="https://google.github.io/styleguide/jsguide.html">Google’s JavaScript Style Guide</a></p></li>
+</ul>
 </section>
 <section id="original-info-340-acknowledgements">
-<h2><span class="section-number">7.9. </span>Original Info 340 Acknowledgements<a class="headerlink" href="#original-info-340-acknowledgements" title="Link to this heading">#</a></h2>
-<p>Chapter was originally authored by <a class="reference external" href="https://faculty.washington.edu/joelross/">Joel Ross</a> and <a class="reference external" href="http://mfviz.com/#/">Mike Freeman</a>. Some content was originally adapted from <a class="reference external" href="https://drstearns.github.io/tutorials/">tutorials</a> by <a class="reference external" href="https://www.linkedin.com/in/david-stearns-09a27319/">David Stearns</a>. Some structure and explanations inspired by <a class="reference external" href="https://learningwebdesign.com/">Learning Web Design</a> by Jennifer Robbins.</p>
+<h2><span class="section-number">7.8. </span>Original Info 340 Acknowledgements<a class="headerlink" href="#original-info-340-acknowledgements" title="Link to this heading">#</a></h2>
+<p>Chapter was originally authored by <a class="reference external" href="https://faculty.washington.edu/joelross/">Joel Ross</a> and <a class="reference external" href="http://mfviz.com/#/">Mike Freeman</a>. Some content was originally adapted from <a class="reference external" href="https://drstearns.github.io/tutorials/">tutorials</a> by <a class="reference external" href="https://www.linkedin.com/in/david-stearns-09a27319/">David Stearns</a>. Some structure and explanations inspired by <a class="reference external" href="https://learningwebdesign.com/">Learning Web Design</a> by Jennifer Robbins.  Minor wordsmithing to assume students have a Python background.</p>
 </section>
 </section>
 
@@ -1156,11 +1159,11 @@ code inorder to catch common mistakes (e.g., variable names).</p>
       </div>
     </a>
     <a class="right-next"
-       href="../8-The%20Tools/1-Bash-Basics.html"
+       href="8-functional-programming.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">The Basics of the Unix Shell</p>
+        <p class="prev-next-title"><span class="section-number">8. </span>Functional Programming in JS</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1184,31 +1187,30 @@ code inorder to catch common mistakes (e.g., variable names).</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#history-and-versions">7.1.1. History and Versions</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#todo-check-on-browser-support">7.2. TODO - CHECK ON BROWSER SUPPORT</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#running-javascript">7.3. Running JavaScript</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#in-the-browser">7.3.1. In the Browser</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#on-the-command-line-with-node-js">7.3.2. On the Command-line with Node.js</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#running-javascript">7.2. Running JavaScript</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#in-the-browser">7.2.1. In the Browser</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#on-the-command-line-with-node-js">7.2.2. On the Command-line with Node.js</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#writing-scripts">7.4. Writing Scripts</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#strict-mode">7.4.1. Strict Mode {-}</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#writing-scripts">7.3. Writing Scripts</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#strict-mode">7.3.1. Strict Mode</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variables">7.5. Variables</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-data-types">7.5.1. Basic Data Types {-}</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#arrays">7.5.2. Arrays {-}</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#objects">7.5.3. Objects {-}</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#accessing-objects">7.5.3.1. Accessing Objects {-}</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#arrays-of-objects">7.5.3.2. Arrays of Objects {-}</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variables">7.4. Variables</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-data-types">7.4.1. Basic Data Types</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#arrays">7.4.2. Arrays</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#objects">7.4.3. Objects</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#accessing-objects">7.4.3.1. Accessing Objects</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#arrays-of-objects">7.4.3.2. Arrays of Objects</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#type-coercion">7.5.4. Type Coercion {-}</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#type-coercion">7.4.4. Type Coercion</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#control-structures">7.6. Control Structures</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">7.7. Functions</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resources">7.8. Resources {-}</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#original-info-340-acknowledgements">7.9. Original Info 340 Acknowledgements</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#control-structures">7.5. Control Structures</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">7.6. Functions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resources">7.7. Resources</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#original-info-340-acknowledgements">7.8. Original Info 340 Acknowledgements</a></li>
 </ul>
   </nav></div>
 

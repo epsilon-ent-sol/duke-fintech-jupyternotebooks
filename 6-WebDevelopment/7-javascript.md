@@ -1,16 +1,16 @@
 # JavaScript Fundamentals
 
-HTML and CSS are _markup languages_, used to annotate websites to describe their meaning and appearance. But they are not "full" (i.e., [Turing Complete](https://en.wikipedia.org/wiki/Turing_completeness)) programming languages&mdash;they don't have variables, control structures, or other features required for the computer to execute an _algorithm_. So to make _interactive_ websites or complex web applications, you need a complete programming language. And the language used by browsers is **JavaScript**. This chapter introduces the fundamentals of the JavaScript language as used in web development, focusing on variables, data types, and basic control structures. Functions are introduced, but addressed in more detail in the next chapter.
+HTML and CSS are _markup languages_, used to annotate websites to describe their meaning and appearance. But they are not "full" (i.e., [Turing Complete](https://en.wikipedia.org/wiki/Turing_completeness)) programming languages&mdash;they don't have variables, control structures, or other features required for the computer to execute an _algorithm_. So to make _interactive_ websites or complex web applications, you need a complete programming language. And the language used by browsers is **JavaScript**. This chapter introduces the fundamentals of the JavaScript language as used in web development, focusing on variables, data types, and basic control structures. Functions are introduced but addressed in more detail in the next chapter.
 
 ## Programming with JavaScript
 JavaScript is a **high-level, general-purpose programming language**, allowing you to declare instructions for the computer in an almost-human readable way (similar to Java). JavaScript is an _imperative_ language, so you write algorithms as step-by-step instructions (lines of code) using JavaScript's syntax, and the computer will interpret these instructions in order to execute the algorithm. Browsers are able to download scripts written in JavaScript, executing them line-by-line and using those instructions to manipulate what content is displayed.
 
-As with Python, JavaScript is an **interpreted language**, in that the computer (specifically a _JavaScript Interpreter_) translates the high-level language into machine language _on the fly at runtime_. The interpreter will read and execute one line of code at a time, executing that line before it even begins to consider the next. This is in contrast with _compiled languages_ like C or Java that have the computer perform the translation (at compile-time), and then only execute the program after the whole thing is converted to machine language.
+As with Python, JavaScript is an **interpreted language**, in that the computer (specifically a _JavaScript Interpreter_) translates the high-level language into machine language _on the fly at runtime_. The interpreter will read and execute one line of code at a time, executing that line before it even begins to consider the next. This contrasts with _compiled languages_ like C or Java that have the computer perform the translation (at compile-time), and then only execute the program after the whole thing is converted to machine language.
 
 This on-the-fly translation means that interpreted languages like JavaScript are usually slower
 than compiled languages, but not enough that we'll notice (web browsers include _highly_ optimized
-interpreters). The bigger drawback is that without the compile step, program errors appear at runtime
-rather than compile time, making them more difficult to catch and fix. As such, JavaScript developers
+interpreters). The more significant drawback is that without the compile step, program errors appear at runtime
+rather than compile time, making them more challenging to catch and fix. As such, JavaScript developers
 make heavy use of various [linting](https://en.wikipedia.org/wiki/Lint_%28software%29) tools (which flag
 common problems that can lead to runtime errors), as well as
 [automated testing](https://facebook.github.io/jest/) systems to check against a variety of inputs.
@@ -25,22 +25,17 @@ Although JavaScript was designed for and is most commonly used within web browse
 ### History and Versions
 The JavaScript language was developed by [Brendan Eich](https://en.wikipedia.org/wiki/Brendan_Eich) (the co-founder of Mozilla) in 1995 while he was working for Netscape. The original prototype of the language was created in 10 days... a fact which may help explain some of the quirks in the language.
 
-- Despite the names, _JavaScript_ and the _Java_ language have nothing to do with one another (and are in fact totally separate programming languages used in drastically different contexts). JavaScript was named after Java as a marketing ploy to cash in on the popularity of the latter. It is the programming equivalent of the [Transmorphers](https://www.rottentomatoes.com/m/transmorphers_2007/) movie.
+- Despite the names, _JavaScript_ and the _Java_ language have nothing to do with one another (and are separate programming languages used in drastically different contexts). JavaScript was named after Java as a marketing ploy to cash in on the popularity of the latter. It is the programming equivalent of the [Transmorphers](https://www.rottentomatoes.com/m/transmorphers_2007/) movie.
 
-- The JavaScript language is officially an implementation of [ECMAScript](https://en.wikipedia.org/wiki/ECMAScript) (named for the European Computer Manufacturers Association) specification. Hence versions of JavaScript are labeled with the prefix "ES". For example, this chapter describes `ES5` (JavaScript 5) syntax.
+- The JavaScript language is officially an implementation of [ECMAScript](https://en.wikipedia.org/wiki/ECMAScript) (named for the European Computer Manufacturers Association) specification. Hence, versions of JavaScript are labeled with the prefix "ES". For example, this chapter describes `ES5` (JavaScript 5) syntax.
 
-Like HTML and CSS, the JavaScript language continues to be developed and refined through new versions. Each new version of JavaScript includes additional syntax shorts, specialized keywords, and additional core functions, but otherwise are compatible with previous code. The main limitation on utilizing new JavaScript features is whether the _interpreters_ found in web browsers are able to support them.
+Like HTML and CSS, the JavaScript language continues to be developed and refined through new versions. Each new version of JavaScript includes additional syntax shorts, specialized keywords, and additional core functions, but otherwise are compatible with previous code. The main limitation on utilizing new JavaScript features is whether the _interpreters_ found in web browsers can support them. For the most part, Chrome, Edge, FireFox, and Safari support most current features in JavaScript: https://compat-table.github.io/compat-table/es2016plus/ 
 
-## TODO - CHECK ON BROWSER SUPPORT 
-## WHICH VERSION OF JAVASCRIPT is CURRENTLY USED?
-
-This course primarily utilizes syntax and features for `ES5`, which was introduced in 2009 and today is supported by [all modern browsers](http://caniuse.com/#feat=es5) (i.e., IE 10 or later). Later chapters will describe features of `ES6` (also called `ES2015`), which was introduced in 2015 and works on [many browsers](http://kangax.github.io/compat-table/es6/) (e.g., Microsoft Edge but not IE 11). `ES7` was finalized in 2016 but is still not [reliably supported](http://kangax.github.io/compat-table/esnext/).
+This course primarily utilizes syntax and features for `ES5`, which was introduced in 2009 and today is supported by [all modern browsers](https://compat-table.github.io/compat-table/es2016plus/) .  `ES15` was finalized in 2024.
 
 ```{tip}
-As you evaluate different HTML, CSS, and JavaScript features, ensure your target platforms 
-(i.e., browsers) support those features.
+As you evaluate different HTML, CSS, and JavaScript features, ensure your target platforms (i.e., browsers) support those features.
 ```
-
 
 
 ## Running JavaScript
@@ -141,13 +136,10 @@ The above example code demonstrates the [**`console.log()`**](https://developer.
 ![Don't forget the semicolons!](img/javascript/hunting-semicolons.jpg)
 </div>
 
-## THIS ISN'T NECESSARY CORRECT - Javascript uses both if I rememeber correctlys
-
-
-As in Java, each statement should end with a semicolon (**`;`**) marking the end of that statement. But unlike Java, JavaScript can be forgiving if you forget a semicolon. The JavaScript interpreter tries to be "helpful" and will often assume that statements end at the end of a line if the next line "looks like" a new statement. However, it occasionally screws up in horrible ways&mdash;and so best practice as a developer is to **always include the semicolons**.
+Differing from Python, each statement should end with a semicolon (**`;`**) marking the end of that statement. By default, Python uses new lines to separate statements. JavaScript can be forgiving if you forget a semicolon as the JavaScript interpreter tries to be "helpful" and will often assume that statements end at the end of a line if the next line "looks like" a new statement. However, as a best practice, you should **always include the semicolons**.
 
 ### Strict Mode
-`ES5` includes the ability for JavaScript to be interpreted in [**strict mode**](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode). Strict mode is more "strict" about how the interpreter understands the syntax: it is less likely to assume that certain programmer mistakes were intentional (and so try to run the code anyway). For example, in _strict mode_ the interpreter will produce an _Error_ if you try and use a variable that has not yet been defined, while without strict mode the code will just use an `undefined` value. Thus working in strict mode can help catch a lot of silly mistakes.
+`ES5` includes the ability for JavaScript to be interpreted in [**strict mode**](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode). Strict mode is more "strict" about how the interpreter understands the syntax: it is less likely to assume that certain programmer mistakes were intentional (and so try to run the code anyway). For example, in _strict mode_, the interpreter will produce an _Error_ if you try to use a variable that has not yet been defined, while without strict mode the code will just use an `undefined` value. Thus, working in strict mode can help catch a lot of silly mistakes.
 
 You declare that a script or function should be executed in strict mode by putting an _interpreter declaration_ at the top:
 
@@ -181,12 +173,10 @@ console.log(typeof shoeSize);  //=> 'number'
   
 ```{note}
 Even though variables in JavaScript loosely typed, the data type of a value is still important! 
-In order to help keep track of the type of each variable in JavaScript, you can include the 
-type in the  variable name. For example: `textString`, `wordsArray`, `totalNum`, `itemStr`, etc..
+In order to help keep track of the type of each variable in JavaScript, you should make the type obvious within the variable name: `name`, `words`, `uniqueWords`, `orderNumber`, `priceList`, etc..
 ```
-## TODO - Include hungarian naming convention??
 
-Declared variables have a default value of `undefined`&mdash;a value representing that the variable has no value. This is somewhat similar to `None` in Python (though JavaScript _also_ as an `null` value that is not commonly used):
+Declared variables have a default value of `undefined` &mdash; a value representing that the variable has no value. This is somewhat similar to `None` in Python (though JavaScript _also_ as an `null` value that is not commonly used):
 
 ```js
 //create a variable (not assigned)
@@ -194,9 +184,9 @@ let hoursSlept;
 console.log(hoursSlept);  //=> undefined
 ```
 
-Note that the `let` keyword is in fact new syntax introduced with `ES6`: older versions of JavaScript used the `var` keyword instead (and you will see `var` in most existing examples and tutorials). The difference is that variables declared with `let` are **"block scoped"**, meaning they are only available within the _block_ (the `{}`) in which they are defined. This is the same way variables are scoped in Java. Variables declared with `var`, on the other hand, are "functionally scoped" so are available anywhere within the _function_ in which they are defined. This means that you could declare a variable within an `if` block, and that variable would continue to be available outside that block! Thus `let` allows for cleaner, more efficient code, and with less bugs.
+Note that the `let` keyword was introduced with `ES6`: older versions of JavaScript used the `var` keyword instead (and you will see `var` in most existing examples and tutorials). The difference is that variables declared with `let` are **block-scoped**, meaning they are only available within the _block_ (the `{}`) in which they are defined. This is the same way variables are scoped in Java. Variables declared with `var`, on the other hand, are "functionally scoped" so they are available anywhere within the _function_ in which they are defined. This means that you could declare a variable within an `if` block, which would continue to be available outside that block! Thus, `let` allows for cleaner, more efficient code and with fewer bugs.
 
-Along with `let`, JavaScript variables can also be declared using the `const` keyword to indicate that they are _constant_ (similar to what the `final` keyword does in Java). A `const` variable is block scoped, but can only be assigned once:
+Besides `let`, JavaScript variables can also be declared using the `const` keyword to indicate that they are _constant_ (similar to what the `final` keyword does in Java). A `const` variable is block scoped but can only be assigned once:
 
 ```js
 const FINTECH_SCHOOL_URL = 'https://fintech.duke.edu'; //declare constant
@@ -240,8 +230,7 @@ JavaScript supports many of the same basic data types as Java and other language
     console.log(shouted);  //=> 'HELLO WORLD'
     ```
 
-- **Booleans** (`true` and `false`) in JavaScript work the same way as in Python, can be produced using the same _relational operators_ (e.g., `<`, `>=`, `!=`), and support the same logical operations (with different operators names): `&&`, `||`, and `!`:
-## TODO DOES JAVASCRIPT AND OR NOT???
+- **Booleans** (`true` and `false`) in JavaScript work the same way as in Python, can be produced using the same _relational operators_ (e.g., `<`, `>=`, `!=`), and support the same logical operations although with different operators names - `&&`, `||`, and `!`:
     ```js
     //conjunction (and)
     boolOne && boolTwo
@@ -609,4 +598,4 @@ As the language used for web programming, JavaScript may have more freely availa
 - [Google's JavaScript Style Guide](https://google.github.io/styleguide/jsguide.html)
 
 ## Original Info 340 Acknowledgements
-Chapter was originally authored by [Joel Ross](https://faculty.washington.edu/joelross/) and [Mike Freeman](http://mfviz.com/#/). Some content was originally adapted from [tutorials](https://drstearns.github.io/tutorials/) by [David Stearns](https://www.linkedin.com/in/david-stearns-09a27319/). Some structure and explanations inspired by [Learning Web Design](https://learningwebdesign.com/) by Jennifer Robbins.  Minor wordsmithing to assume students havea Python background.
+Chapter was originally authored by [Joel Ross](https://faculty.washington.edu/joelross/) and [Mike Freeman](http://mfviz.com/#/). Some content was originally adapted from [tutorials](https://drstearns.github.io/tutorials/) by [David Stearns](https://www.linkedin.com/in/david-stearns-09a27319/). Some structure and explanations inspired by [Learning Web Design](https://learningwebdesign.com/) by Jennifer Robbins.  Minor wordsmithing to assume students have a Python background.
