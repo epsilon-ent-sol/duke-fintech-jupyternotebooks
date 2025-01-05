@@ -55,7 +55,7 @@ While these examples are included for completeness, most `window` functions are 
 ## DOM Manipulation
 While `window` represents the Browser, the **DOM** itself is represented by the [**`document`**](https://developer.mozilla.org/en-US/docs/Web/API/Document) global object &mdash; `document` _is_ the DOM (the _current_ HTML rendered in the browser). You access properties and call methods of this object to manipulate the content displayed in the browser!
 
-### Referencing HTML Elements {-}
+### Referencing HTML Elements
 To manipulate the DOM elements in a page, you first need to get a _reference_ to the element you want to change &mdash; that is, you need a variable that refers to that element. You can get these variable references by using one of the `document` "selector" functions:
 
 ```js
@@ -82,7 +82,7 @@ let elems = document.querySelectorAll(cssSelector);
 
 - Note that the methods that return multiple nodes (e.g., `querySelectorAll`) return a [`NodeList`](https://developer.mozilla.org/en-US/docs/Web/API/NodeList) object. While this is like an array (you can access elements via index through bracket notation and it has a `.length` property), it is **not** an array - meaning it doesn't support methods like `forEach()` and `map()` across all browsers. If you need to iterate through a `NodeList`, you should use a regular `for` loop. But in practice, you're much more likely to only work with one element at a time.
 
-### Modifying HTML Elements {-}
+### Modifying HTML Elements
 Once you have a reference to an element, you access properties and call methods on that object in order to modify its state in the DOM &mdash, which will, in turn, modify how it _currently_ is displayed on the page. Thus, by modifying these objects, you are dynamically changing the web page's content!
 
 ```{note}
@@ -268,7 +268,7 @@ To make a page **interactive** (that is, able to change in response to user acti
 
 Thus to respond to user actions (and the _events_ those actions generate), we need to define a function that will be executed **when the event occurs**. You will define a function as normal, but the function will not get called by you as a particular step in your script. Instead, the function you specify will be executed _by the system_ when an event occurs, which will be at some indeterminate time in the future. This process is known as [event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming). It is also an example of <a href="https://en.wikipedia.org/wiki/Asynchrony_(computer_programming)">**asynchronous programming**</a>: in which statements are not executed in a single order one after another ("synchronously"), but may occur "out of order" or even at the same time! 
 
-For your script to respond to user events, you need to _register an event listener_. This is a bit like following someone on social media: you specify that you want to "listen" for updates from that person, as well as what you want to do when you "hear" some news from that person. Specifying that you want Slack or Teams to notify you when your name is mentioned is another good analogy!
+For your script to respond to user events, you must _register an event listener_. This is a bit like following someone on social media: you specify that you want to "listen" for updates from that person, as well as what you want to do when you "hear" some news from that person. Specifying that you want Slack or Teams to notify you when your name is mentioned is another good analogy!
 
 The DOM API allows you to register an event listener by calling the **`.addEventListener()`** on a selected element (e.g., on the element that you want to listen to). This method takes two arguments: a string representing what kind of event you want to listen for, and a _callback function_ to execute when you hear that event:
 

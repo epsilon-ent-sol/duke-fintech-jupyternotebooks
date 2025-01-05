@@ -546,8 +546,8 @@ document.write(`
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dom-manipulation">9.2. DOM Manipulation</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#referencing-html-elements">9.2.1. Referencing HTML Elements {-}</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modifying-html-elements">9.2.2. Modifying HTML Elements {-}</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#referencing-html-elements">9.2.1. Referencing HTML Elements</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modifying-html-elements">9.2.2. Modifying HTML Elements</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#changing-content">9.2.2.1. Changing Content</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#changing-attributes">9.2.2.2. Changing Attributes</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#changing-element-css">9.2.2.3. Changing Element CSS</a></li>
@@ -629,7 +629,7 @@ document.write(`
 <h2><span class="section-number">9.2. </span>DOM Manipulation<a class="headerlink" href="#dom-manipulation" title="Link to this heading">#</a></h2>
 <p>While <code class="docutils literal notranslate"><span class="pre">window</span></code> represents the Browser, the <strong>DOM</strong> itself is represented by the <a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/API/Document"><strong><code class="docutils literal notranslate"><span class="pre">document</span></code></strong></a> global object — <code class="docutils literal notranslate"><span class="pre">document</span></code> <em>is</em> the DOM (the <em>current</em> HTML rendered in the browser). You access properties and call methods of this object to manipulate the content displayed in the browser!</p>
 <section id="referencing-html-elements">
-<h3><span class="section-number">9.2.1. </span>Referencing HTML Elements {-}<a class="headerlink" href="#referencing-html-elements" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">9.2.1. </span>Referencing HTML Elements<a class="headerlink" href="#referencing-html-elements" title="Link to this heading">#</a></h3>
 <p>To manipulate the DOM elements in a page, you first need to get a <em>reference</em> to the element you want to change — that is, you need a variable that refers to that element. You can get these variable references by using one of the <code class="docutils literal notranslate"><span class="pre">document</span></code> “selector” functions:</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="c1">//element with id=&quot;foo&quot;</span>
 <span class="kd">let</span><span class="w"> </span><span class="nx">fooElem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">&#39;foo&#39;</span><span class="p">);</span>
@@ -656,7 +656,7 @@ document.write(`
 </ul>
 </section>
 <section id="modifying-html-elements">
-<h3><span class="section-number">9.2.2. </span>Modifying HTML Elements {-}<a class="headerlink" href="#modifying-html-elements" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">9.2.2. </span>Modifying HTML Elements<a class="headerlink" href="#modifying-html-elements" title="Link to this heading">#</a></h3>
 <p>Once you have a reference to an element, you access properties and call methods on that object in order to modify its state in the DOM &amp;mdash, which will, in turn, modify how it <em>currently</em> is displayed on the page. Thus, by modifying these objects, you are dynamically changing the web page’s content!</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -822,7 +822,7 @@ document.write(`
 <h2><span class="section-number">9.3. </span>Listening for Events<a class="headerlink" href="#listening-for-events" title="Link to this heading">#</a></h2>
 <p>To make a page <strong>interactive</strong> (that is, able to change in response to user actions), you need to be able to respond to <em>user events</em>. Whenever a user interacts with a computer, the operating system announces that interaction as an <strong>event</strong> — the <em>event</em> of a button clicked, the <em>event</em> of the mouse moved, the <em>event</em> of a keyboard key pressed, etc. These events are <strong>broadcast</strong> to the entire system, allowing any application (including the browser) to “respond” to the occurrence of the event, such as by executing a particular JavaScript function.</p>
 <p>Thus to respond to user actions (and the <em>events</em> those actions generate), we need to define a function that will be executed <strong>when the event occurs</strong>. You will define a function as normal, but the function will not get called by you as a particular step in your script. Instead, the function you specify will be executed <em>by the system</em> when an event occurs, which will be at some indeterminate time in the future. This process is known as <a class="reference external" href="https://en.wikipedia.org/wiki/Event-driven_programming">event-driven programming</a>. It is also an example of <a href="https://en.wikipedia.org/wiki/Asynchrony_(computer_programming)"><strong>asynchronous programming</strong></a>: in which statements are not executed in a single order one after another (“synchronously”), but may occur “out of order” or even at the same time!</p>
-<p>For your script to respond to user events, you need to <em>register an event listener</em>. This is a bit like following someone on social media: you specify that you want to “listen” for updates from that person, as well as what you want to do when you “hear” some news from that person. Specifying that you want Slack or Teams to notify you when your name is mentioned is another good analogy!</p>
+<p>For your script to respond to user events, you must <em>register an event listener</em>. This is a bit like following someone on social media: you specify that you want to “listen” for updates from that person, as well as what you want to do when you “hear” some news from that person. Specifying that you want Slack or Teams to notify you when your name is mentioned is another good analogy!</p>
 <p>The DOM API allows you to register an event listener by calling the <strong><code class="docutils literal notranslate"><span class="pre">.addEventListener()</span></code></strong> on a selected element (e.g., on the element that you want to listen to). This method takes two arguments: a string representing what kind of event you want to listen for, and a <em>callback function</em> to execute when you hear that event:</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="c1">//a (named) callback function</span>
 <span class="kd">function</span><span class="w"> </span><span class="nx">onClickCallback</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
@@ -1023,8 +1023,8 @@ that it will do is run the specified callback function.</p>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dom-manipulation">9.2. DOM Manipulation</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#referencing-html-elements">9.2.1. Referencing HTML Elements {-}</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modifying-html-elements">9.2.2. Modifying HTML Elements {-}</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#referencing-html-elements">9.2.1. Referencing HTML Elements</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modifying-html-elements">9.2.2. Modifying HTML Elements</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#changing-content">9.2.2.1. Changing Content</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#changing-attributes">9.2.2.2. Changing Attributes</a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#changing-element-css">9.2.2.3. Changing Element CSS</a></li>

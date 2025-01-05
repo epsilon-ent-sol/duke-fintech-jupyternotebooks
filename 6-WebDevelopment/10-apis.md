@@ -260,107 +260,46 @@ JSON can also be structured as _arrays_ of _objects_, such as a list of data abo
 ]
 ```
 
-The latter format is incredibly common in web API data: as long as each _object_ in the _array_ has the same set of keys, then you can easily consider this as a data table where each _object_ (keyed list) represents an **observation** (row), and each key represents a **feature** (column) of that observation.
+The latter format is widespread in web API data: as long as each _object_ in the _array_ has the same set of keys, then you can easily consider this as a dataframe (aka, spreadsheet) where each _object_ (keyed list) represents an **observation** (row), and each key represents a **feature** (column) of that observation.
 
-### Parsing JSON  TODO FIX FOR PYTHON
-When working with a web API, the usual goal is to take the JSON data contained in the _response_ and convert it into an `R` data structure you can use, such as _list_ or _data frame_. While the `httr` package is able to parse the JSON body of a response into a _list_, it doesn't do a very clean job of it (particularly for complex data structures).
+With `pandas`, you can easily convert this into a data frame: 
+```python
+import pandas as pd
 
-A more effective solution is to use _another_ library called [`jsonlite`](https://cran.r-project.org/web/packages/jsonlite/jsonlite.pdf). This library provides helpful methods to convert JSON data into R data, and does a much more effective job of converting content into data frames that you can use.
+games = [
+  { "opponent": "Dolphins", "sea_score": 12, "opp_score": 10 },
+  { "opponent": "Rams", "sea_score": 3, "opp_score": 9 },
+  { "opponent": "49ers", "sea_score": 37, "opp_score": 18 },
+  { "opponent": "Jets", "sea_score": 27, "opp_score": 17 },
+  { "opponent": "Falcons", "sea_score": 26, "opp_score": 24 }
+]
 
-
-
-`jsonlite` provides a function called **`fromJSON()`** that allows you to convert a JSON string into a list &mdash; or even a data frame if the columns have the right lengths!
-
-```r
-# send request for albums by David Bowie
-<<<<<<< HEAD
-query.params <- list(q = "d3", sort = "forks")
-response <- GET("https://api.github.com/search/repositories", query = query.params)
-=======
-query_params <- list(q = "d3", sort = "forks")
-response <- GET("https://api.github.com", query = query_params)
->>>>>>> 112475b2d49fb2adbcb635aef504ee74c89a9a15
-body <- content(response, "text")  # extract the body JSON
-parsed_data <- fromJSON(body)  # convert the JSON string to a list
+df = pd.DataFrame(games)
+print(df)
 ```
-
-The `parsed_data` will contain a _list_ built out of the JSON. Depending on the complexity of the JSON, this may already be a data frame you can `View()`... but more likely you'll need to _explore_ the list more to locate the "main" data you are interested in. Good strategies for this include:
-
-- You can `print()` the data, but that is often hard to read (it requires a lot of scrolling).
-- The `str()` method will produce a more organized printed list, though it can still be hard to read.
-- The `names()` method will let you see a list of the what keys the list has, which is good for delving into the data.
-
-As an example continuing the above code:
-
-```r
-is.data.frame(parsed_data)  # FALSE; not a data frame you can work with
-names(parsed_data)  # "href" "items" "limit" "next" "offset" "previous" "total"
-  # looking at the JSON data itself (e.g., in the browser), `items` is the
-  # key that contains the value we want
-
-items <- parsed_data$items  # extract that element from the list
-is.data.frame(items)  # TRUE; you can work with that!
+Output:
 ```
-
-### Flattening Data
-Because JSON supports &mdash; and in fact encourages &mdash; nested lists (lists within lists), parsing a JSON string is likely to produce a data frame whose columns _are themselves data frames_. As an example:
-
-```r
-# A somewhat contrived example
-people <- data.frame(names = c("Spencer", "Jessica", "Keagan")) # a data frame with one column
-
-favorites <- data.frame( # a data frame with two columns
-  food = c("Pizza", "Pasta", "salad"),
-  music = c("Bluegrass", "Indie", "Electronic")
-)
-# Store second dataframe as column of first
-people$favorites <- favorites # the `favorites` column is a data frame!
-
-# This prints nicely...
-print(people)
-#     names favorites.food favorites.music
-# 1 Spencer          Pizza       Bluegrass
-# 2 Jessica          Pasta           Indie
-# 3  Keagan          salad      Electronic
-
-# but doesn't actually work like you expect!
-people$favorites.food # NULL
-people$favorites$food # [1] Pizza Pasta salad
+   opponent  sea_score  opp_score
+0  Dolphins         12         10
+1      Rams          3          9
+2     49ers         37         18
+3      Jets         27         17
+4   Falcons         26         24
 ```
-
-Nested data frames make it hard to work with the data using previously established techniques. Luckily, the `jsonlite` package provides a helpful function for addressing this called **`flatten()`**. This function takes the columns of each _nested_ data frame and converts them into appropriately named columns in the "outer" data frame:
-
-```r
-people <- flatten(people)
-people$favorites.food  # this just got created! Woo!
-```
-
-Note that `flatten()` only works on values that are _already data frames_; thus you may need to find the appropriate element inside of the list (that is, the item which is the data frame you want to flatten).
-
-In practice, you will almost always want to flatten the data returned from a web API. Thus your "algorithm" for downloading web data is as follows:
-
-1. Use `GET()` to download the data, specifying the URI (and any query parameters).
-2. Use `content()` to extract the data as a JSON string.
-3. Use `fromJSON()` to convert the JSON string into a list.
-4. Find which element in that list is your data frame of interest. You may need to go "multiple levels" deep.
-5. Use `flatten()` to flatten that data frame.
-6. ...
-7. Profit!
 
 ```{tip}
-JSON data can be quite messy when viewed in your web-browser. Installing a browser extension such as
-[JSONView](https://chrome.google.com/webstore/detail/jsonview/chklaanhfefbnpoihckbnefhakgolnmc) will format JSON responses in a more readable way, and even enable you to interactively explore the data structure.
+JSON data can be quite messy when viewed in your web browser. Installing a browser extension such as
+[JSONView](https://chrome.google.com/webstore/detail/jsonview/chklaanhfefbnpoihckbnefhakgolnmc) will format JSON responses in a more readable way, and even enable you to explore the data structure interactively.
 ```
 
-## Resources {-}
+## Resources
 - [URIs (Wikipedia)](https://en.wikipedia.org/wiki/Uniform_Resource_Identifier)
 - [HTTP Protocol Tutorial](https://code.tutsplus.com/tutorials/http-the-protocol-every-web-developer-must-know-part-1--net-31177)
 - [Programmable Web](http://www.programmableweb.com/) (list of web APIs; may be out of date)
 - [RESTful Architecture](https://www.ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm) (original specification; not for beginners)
 - [JSON View Extension](https://chrome.google.com/webstore/detail/jsonview/chklaanhfefbnpoihckbnefhakgolnmc?hl=en)
-- [`httr` documentation](https://cran.r-project.org/web/packages/httr/vignettes/quickstart.html)
-- [`jsonlite` documentation](https://cran.r-project.org/web/packages/jsonlite/jsonlite.pdf)
+- [`requests` documentation](https://requests.readthedocs.io/en/latest/)
 
 ## Acknowledgement
 This chapter was from the INFO 201: Technical Foundations in Informatics book at https://github.com/info201/book under a 
- under a [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License](http://creativecommons.org/licenses/by-nc-sa/4.0/).
+ under a [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License](http://creativecommons.org/licenses/by-nc-sa/4.0/). Adapted for Python by John Slankas

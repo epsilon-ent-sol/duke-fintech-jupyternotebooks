@@ -545,20 +545,22 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#restful-requests">10.2. RESTful Requests</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uris">10.2.1. URIs</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#query-parameters">10.2.1.1. Query Parameters</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#access-tokens-and-api-keys">10.2.1.2. Access Tokens and API Keys</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#todo-fix-this-section-for-python">10.2.1.3. TODO: FIX THIS  SECTION FOR PYTHON</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#http-verbs">10.2.2. HTTP Verbs</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#access-tokens-and-api-keys">10.2.2. Access Tokens and API Keys</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-tokens-and-keys">10.2.3. Managing Tokens and Keys</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#environment-variables">10.2.3.1. Environment Variables</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-files">10.2.3.2. Configuration Files</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#key-management-systems">10.2.3.3. Key Management Systems</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accessing-web-apis-todo-fix-for-python">10.3. Accessing Web APIs (TODO - FIX FOR PYTHON)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#json-data">10.4. JSON Data</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#parsing-json-todo-fix-for-python">10.4.1. Parsing JSON  TODO FIX FOR PYTHON</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#flattening-data">10.4.2. Flattening Data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#best-practices-for-tokens-and-keys">10.2.4. Best Practices for Tokens and Keys</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#http-verbs">10.2.5. HTTP Verbs</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resources">10.5. Resources {-}</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">10.3. Accessing Web APIs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#json-data">10.4. JSON Data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resources">10.5. Resources</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acknowledgement">10.6. Acknowledgement</a></li>
 </ul>
             </nav>
@@ -574,33 +576,33 @@ document.write(`
   <section class="tex2jax_ignore mathjax_ignore" id="accessing-web-apis">
 <h1><span class="section-number">10. </span>Accessing Web APIs<a class="headerlink" href="#accessing-web-apis" title="Link to this heading">#</a></h1>
 <p>Most programming languages can load data from locally-saved <code class="docutils literal notranslate"><span class="pre">.csv</span></code> files.  Moreover, they can also download data directly from
-websites on the internet. This allows scripts to always work with the latest data available, performing analysis on data that may
+websites on the internet. This allows scripts to always work with the latest data available, analyzing data that may
 be changing rapidly (such as from social networks or other live events). Web services may make their data easily accessible to
 computer programs by offering an <strong>Application Programming Interface (API)</strong>. A web service’s API specifies <em>where</em> and <em>how</em>
 particular data may be accessed, and many web services follow a particular style known as <em>Representational State Transfer (REST)</em>.
 This chapter will cover how to access and work with data from these <em>RESTful APIs</em>.</p>
 <section id="what-is-a-web-api">
 <h2><span class="section-number">10.1. </span>What is a Web API?<a class="headerlink" href="#what-is-a-web-api" title="Link to this heading">#</a></h2>
-<p>An <strong>interface</strong> is the point at which two different systems meet and <em>communicate</em>: exchanging informations and instructions. An <strong>Application Programming Interface (API)</strong> thus represents a way of communicating with a computer application by writing a computer program (a set of formal instructions understandable by a machine). APIs commonly take the form of <strong>functions</strong> that can be called to give instructions to programs — the set of functions provided by a library like <code class="docutils literal notranslate"><span class="pre">numpy</span></code> make up the API for that library.</p>
-<p>While most APIs provide an interface for utilizing <em>functionality</em>, other APIs provide an interface for accessing <em>data</em>. One of the most common sources of these data apis are <strong>web services</strong>: websites that offer an interface for accessing their data.</p>
-<p>With web services, the interface (the set of “functions” you can call to access the data) takes the form of <strong>HTTP Requests</strong> — a <em>request</em> for data sent following the <em><strong>H</strong>yper<strong>T</strong>ext <strong>T</strong>ransfer <strong>P</strong>rotocol</em>. This is the same protocol (way of communicating) used by your browser to view a web page! An HTTP Request represents a message that your computer sends to a web server (another computer on the internet which “serves”, or provides, information). That server, upon receiving the request, will determine what data to include in the <strong>response</strong> it sends <em>back</em> to the requesting computer. With a web browser, the response data takes the form of HTML files that the browser can <em>render</em> as web pages. With data APIs, the response data will be structured data that you can convert into R structures such as lists or data frames.</p>
-<p>In short, loading data from a Web API involves sending an <strong>HTTP Request</strong> to a server for a particular piece of data, and then receiving and parsing the <strong>response</strong> to that request.</p>
+<p>An <strong>interface</strong> is the point at which two different systems meet and <em>communicate</em>: exchanging information and instructions. An <strong>Application Programming Interface (API)</strong> thus represents a way of communicating with a computer application by writing a computer program (a set of formal instructions understandable by a machine). APIs commonly take the form of <strong>functions</strong> that can be called to give instructions to programs — the set of functions provided by a library like <code class="docutils literal notranslate"><span class="pre">numpy</span></code> make up the API for that library.</p>
+<p>While most APIs provide an interface for utilizing <em>functionality</em>, others provide an interface for accessing <em>data</em>. One of the most common sources of these data APIs is <strong>web services</strong>, which are websites that offer an interface for accessing their data or even services. For example, <a class="reference external" href="https://www.alphavantage.co/">Alpha Vantage</a> offers several financially related APIs to get stock quotes and news.  <a class="reference external" href="https://openai.com/">OpenAI</a> offers APIs to access the <a class="reference external" href="https://platform.openai.com/docs/overview">ChatGPT service</a>.</p>
+<p>With web services, the interface (the set of “functions” you can call to access the data) takes the form of <strong>HTTP Requests</strong> — a <em>request</em> for data sent following the <em><strong>H</strong>yper<strong>T</strong>ext <strong>T</strong>ransfer <strong>P</strong>rotocol</em>. Your browser uses this same protocol (way of communicating) to access a web page! An HTTP Request represents a message that your computer sends to a web server (another computer on the internet which “serves”, or provides, information). Upon receiving the request, that server determines what data to include in the <strong>response</strong> and sends that data <em>back</em> to the requesting computer. With a web browser, the response data takes the form of HTML files that the browser can <em>render</em> as web pages. With data APIs, the response data will be structured data you can process within your application.</p>
+<p>In short, loading data from a Web API involves sending an <strong>HTTP Request</strong> to a server for a particular piece of data, receiving the <strong>response</strong>, parsing that response, and then processing it.</p>
 </section>
 <section id="restful-requests">
 <h2><span class="section-number">10.2. </span>RESTful Requests<a class="headerlink" href="#restful-requests" title="Link to this heading">#</a></h2>
-<p>There are two parts to a request sent to an API: the name of the <strong>resource</strong> (data) that you wish to access, and a <strong>verb</strong> indicating what you want to do with that resource. In many ways, the <em>verb</em> is the function you want to call on the API, and the <em>resource</em> is an argument to that function.</p>
+<p>There are two parts to a request sent to an API: the name of the <strong>resource</strong> (data) you wish to access and a <strong>verb</strong> indicating what you want to do with that resource. In many ways, the <em>verb</em> is the function you want to call on the API, and the <em>resource</em> is an argument to that function.</p>
 <section id="uris">
 <h3><span class="section-number">10.2.1. </span>URIs<a class="headerlink" href="#uris" title="Link to this heading">#</a></h3>
 <p>Which <strong>resource</strong> you want to access is specified with a <strong>Uniform Resource Identifier (URI)</strong>. A URI is a generalization of a URL (Uniform Resource Locator) — what you commonly think of as “web addresses”. URIs act a lot like the <em>address</em> on a postal letter sent within a large organization such as a university: you indicate the business address as well as the department and the person, and will get a different response (and different data) from Alice in Accounting than from Sally in Sales.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The URI is the <strong>identifier</strong> (think: variable name) for the resource, while the <strong>resource</strong> is the actual <em>data</em> value that you want to access.</p>
+<p>The URI is the <strong>identifier</strong> (think: variable name) for the resource, while the <strong>resource</strong> is the actual <em>data</em> value you want to access.</p>
 </div>
-<p>Like postal letter addresses, URIs have a very specific format used to direct the request to the right resource.</p>
+<p>Like postal letter addresses, URIs have a specific format to direct the request to the right resource.</p>
 <p><img alt="The format (schema) of a URI." src="../_images/uri-schema.png" /></p>
-<p>Not all parts of the format are required — for example, you don’t need a <code class="docutils literal notranslate"><span class="pre">port</span></code>, <code class="docutils literal notranslate"><span class="pre">query</span></code>, or <code class="docutils literal notranslate"><span class="pre">fragment</span></code>. Important parts of the format include:</p>
+<p>Not all parts of the format are required — for example, you don’t need a <code class="docutils literal notranslate"><span class="pre">port</span></code>, <code class="docutils literal notranslate"><span class="pre">query</span></code>, or <code class="docutils literal notranslate"><span class="pre">fragment</span></code>. Essential parts of the format include:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">scheme</span></code> (<code class="docutils literal notranslate"><span class="pre">protocol</span></code>): the “language” that the computer will use to communicate the request to this resource. With web services this is normally <code class="docutils literal notranslate"><span class="pre">https</span></code> (<strong>s</strong>ecure HTTP)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scheme</span></code> (<code class="docutils literal notranslate"><span class="pre">protocol</span></code>): the “language” the computer will use to communicate the request to this resource. With web services, this is normally <code class="docutils literal notranslate"><span class="pre">https</span></code> (<strong>s</strong>ecure HTTP)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">domain</span></code>: the address of the web server to request information from</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">path</span></code>: which resource on that web server you wish to access. This may be the name of a file with an extension if you’re trying to access a particular file, but with web services it often just looks like a folder path!</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">query</span></code>: extra <strong>parameters</strong> (arguments) about what resource to access.</p></li>
@@ -613,55 +615,89 @@ This chapter will cover how to access and work with data from these <em>RESTful 
 <p>For example, GitHub includes endpoints such as:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">/users/{user}</span></code> to get information about a specific <code class="docutils literal notranslate"><span class="pre">:user:</span></code> <code class="docutils literal notranslate"><span class="pre">id</span></code> (the <code class="docutils literal notranslate"><span class="pre">{}</span></code> indicate a “variable”, in that you can put any username in there in place of the string <code class="docutils literal notranslate"><span class="pre">&quot;{user}&quot;</span></code>). Check out this <a class="reference external" href="https://api.github.com/users/slankas">example</a> in your browser.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">/orgs/{organization}/repos</span></code> to get the repositories that are on an organization page. See an <a class="reference external" href="https://api.github.com/orgs/info201a-au17/repos">example</a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/orgs/{organization}/repos</span></code> to get the repositories that are on an organization page. See an <a class="reference external" href="https://api.github.com/orgs/duke-libraries/repos">example</a>.</p></li>
 </ul>
 </li>
 </ul>
-<p>Thus you can equivalently talk about accessing a particular <strong>resource</strong> and sending a request to a particular <strong>endpoint</strong>. The <strong>endpoint</strong> is appended to the end of the <strong>Base URI</strong>, so you could access a GitHub user by combining the <strong>Base URI</strong> (<code class="docutils literal notranslate"><span class="pre">https://api.github.com</span></code>) and <strong>endpoint</strong> (<code class="docutils literal notranslate"><span class="pre">/users/slankas</span></code>) into a single string: <code class="docutils literal notranslate"><span class="pre">https://api.github.com/users/slankas</span></code>. That URL will return a data structure of new releases, which you can request from your R program or simply view in your web-browser.</p>
+<p>Thus, you can equivalently talk about accessing a particular <strong>resource</strong> and sending a request to a particular <strong>endpoint</strong>. The <strong>endpoint</strong> is appended to the end of the <strong>Base URI</strong>, so you could access a GitHub user by combining the <strong>Base URI</strong> (<code class="docutils literal notranslate"><span class="pre">https://api.github.com</span></code>) and <strong>endpoint</strong> (<code class="docutils literal notranslate"><span class="pre">/users/slankas</span></code>) into a single string: <code class="docutils literal notranslate"><span class="pre">https://api.github.com/users/slankas</span></code>. That URL will return a data structure of new releases, which you can request from your program or simply view in your web browser.</p>
 <section id="query-parameters">
 <h4><span class="section-number">10.2.1.1. </span>Query Parameters<a class="headerlink" href="#query-parameters" title="Link to this heading">#</a></h4>
-<p>Often in order to access only partial sets of data from a resource (e.g., to only get some users) you also include a set of <strong>query parameters</strong>. These are like extra arguments that are given to the request function. Query parameters are listed after a question mark <strong><code class="docutils literal notranslate"><span class="pre">?</span></code></strong> in the URI, and are formed as key-value pairs similar to how you named items in <em>lists</em>. The <strong>key</strong> (<em>parameter name</em>) is listed first, followed by an equal sign <strong><code class="docutils literal notranslate"><span class="pre">=</span></code></strong>, followed by the <strong>value</strong> (<em>parameter value</em>); note that you can’t include any spaces in URIs! You can include multiple query parameters by putting an ampersand <strong><code class="docutils literal notranslate"><span class="pre">&amp;</span></code></strong> between each key-value pair:</p>
+<p>To access only partial data sets from a resource (e.g., to only get some users), you also include a set of <strong>query parameters</strong>. These are like extra arguments that are given to the request function. Query parameters are listed after a question mark <strong><code class="docutils literal notranslate"><span class="pre">?</span></code></strong> in the URI and are formed as key-value pairs similar to how you named items in <em>lists</em>. The <strong>key</strong> (<em>parameter name</em>) is listed first, followed by an equal sign <strong><code class="docutils literal notranslate"><span class="pre">=</span></code></strong>, followed by the <strong>value</strong> (<em>parameter value</em>); note to include spaces and other special characters in the URIs, you have to <a class="reference external" href="https://en.wikipedia.org/wiki/Percent-encoding">percent encode</a> those characters.  For example, <code class="docutils literal notranslate"><span class="pre">%20</span></code> represents a space. You can include multiple query parameters by putting an ampersand <strong><code class="docutils literal notranslate"><span class="pre">&amp;</span></code></strong> between each key-value pair:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>?firstParam=firstValue&amp;secondParam=secondValue&amp;thirdParam=thirdValue
 </pre></div>
 </div>
-<p>Exactly what parameter names you need to include (and what are legal values to assign to that name) depends on the particular web service. Common examples include having parameters named <code class="docutils literal notranslate"><span class="pre">q</span></code> or <code class="docutils literal notranslate"><span class="pre">query</span></code> for searching, with a value being whatever term you want to search for: in <a class="reference external" href="https://www.google.com/search?q=informatics"><code class="docutils literal notranslate"><span class="pre">https://www.google.com/search?q=informatics</span></code></a>, the <strong>resource</strong> at the <code class="docutils literal notranslate"><span class="pre">/search</span></code> <strong>endpoint</strong> takes a query parameter <code class="docutils literal notranslate"><span class="pre">q</span></code> with the term you want to search for!</p>
+<p>What parameter names you need to include (and what legal values to assign to that name) depends on the particular web service. Common examples include having parameters named <code class="docutils literal notranslate"><span class="pre">q</span></code> or <code class="docutils literal notranslate"><span class="pre">query</span></code> for searching, with a value being whatever term you want to search for: in <a class="reference external" href="https://www.google.com/search?q=informatics"><code class="docutils literal notranslate"><span class="pre">https://www.google.com/search?q=informatics</span></code></a>, the <strong>resource</strong> at the <code class="docutils literal notranslate"><span class="pre">/search</span></code> <strong>endpoint</strong> takes a query parameter <code class="docutils literal notranslate"><span class="pre">q</span></code> with the term you want to search for!  You will need to view the service’s documentation.  Similarly, writing server-side endpoints requires you to provide that documentation to your users.</p>
+</section>
 </section>
 <section id="access-tokens-and-api-keys">
-<h4><span class="section-number">10.2.1.2. </span>Access Tokens and API Keys<a class="headerlink" href="#access-tokens-and-api-keys" title="Link to this heading">#</a></h4>
-<p>Many web services require you to register with them in order to send them requests. This allows them to limit access to the data, as well as to keep track of who is asking for what data (usually so that if someone starts “spamming” the service, they can be blocked).</p>
-<p>To facilitate this tracking, many services provide <strong>Access Tokens</strong> (also called <strong>API Keys</strong>). These are unique strings of letters and numbers that identify a particular developer (like a secret password that only works for you). Web services will require you to include your <em>access token</em> as a query parameter in the request; the exact name of the parameter varies, but it often looks like <code class="docutils literal notranslate"><span class="pre">access_token</span></code> or <code class="docutils literal notranslate"><span class="pre">api_key</span></code>. When exploring a web service, keep an eye out for whether they require such tokens.</p>
-<p><em>Access tokens</em> act a lot like passwords; you will want to keep them secret and not share them with others. This means that you <strong>should not include them in your committed files</strong>, so that the passwords don’t get pushed to GitHub and shared with the world. The best way to get around this in R is to create a separate script file in your repo (e.g., <code class="docutils literal notranslate"><span class="pre">api-keys.R</span></code>) which includes exactly one line: assigning the key to a variable:</p>
+<h3><span class="section-number">10.2.2. </span>Access Tokens and API Keys<a class="headerlink" href="#access-tokens-and-api-keys" title="Link to this heading">#</a></h3>
+<p>Many web services require you to register with them to send them requests. This allows them to limit access to the data and keep track of who is asking for what data (usually so that if someone starts “spamming” the service, they can be blocked). These keys also allow them to charge their users!</p>
+<p>Many services provide <strong>Access Tokens</strong> (also called <strong>API Keys</strong>) to facilitate this tracking. These are unique strings of letters and numbers that identify a particular developer (like a secret password that only works for you). Web services will require you to include your <em>access token</em> as a query parameter in the request; the exact name of the parameter varies, but it often looks like <code class="docutils literal notranslate"><span class="pre">access_token</span></code> or <code class="docutils literal notranslate"><span class="pre">api_key</span></code>. When exploring a web service, watch for whether they require such tokens.</p>
+<p><em>Access tokens</em> act a lot like passwords; you will want to keep them secret and not share them with others. This means that you <strong>should not include them in your committed files</strong> so that the passwords don’t get pushed to GitHub and shared with the world.</p>
 </section>
-<section id="todo-fix-this-section-for-python">
-<h4><span class="section-number">10.2.1.3. </span>TODO: FIX THIS  SECTION FOR PYTHON<a class="headerlink" href="#todo-fix-this-section-for-python" title="Link to this heading">#</a></h4>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># in `api-keys.R`</span>
-<span class="n">api_key</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">&quot;123456789abcdefg&quot;</span>
+<section id="managing-tokens-and-keys">
+<h3><span class="section-number">10.2.3. </span>Managing Tokens and Keys<a class="headerlink" href="#managing-tokens-and-keys" title="Link to this heading">#</a></h3>
+<p>Several approaches exist to manage and store these “secrets”:</p>
+<section id="environment-variables">
+<h4><span class="section-number">10.2.3.1. </span>Environment Variables<a class="headerlink" href="#environment-variables" title="Link to this heading">#</a></h4>
+<p>Your programs can read secret variables placed in environment variables.  These variables be set in the shell:
+<code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">API_TOKEN=some</span> <span class="pre">value</span></code>. They can also be set in programs that call other programs (technically, this is the same as shell).  This allows continuous integration pipelines to function. <a class="reference external" href="https://en.wikipedia.org/wiki/Docker_(software)">Docker</a> can set these variables as well when starting containers — a common approach for configuring different environments for images. Cloud providers, such as
+<a class="reference external" href="https://aws.amazon.com/">AWS</a>, provide configuration pages for environment variables for services such as <a class="reference external" href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html">Lambda</a>.</p>
+<p>Within Python, you’ll use the <code class="docutils literal notranslate"><span class="pre">os</span></code> library to read these variables:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">os</span>
+
+<span class="n">api_token</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s1">&#39;API_TOKEN&#39;</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>You can then include this file_name_ in a <strong><code class="docutils literal notranslate"><span class="pre">.gitignore</span></code></strong> file in your repo; that will keep it from even possibly being committed with your code!</p>
-<p>In order to access this variable in your “main” script, you can use the <code class="docutils literal notranslate"><span class="pre">source()</span></code> function to load and run your <code class="docutils literal notranslate"><span class="pre">api-keys.R</span></code> script. This will execute the line of code that assigns the <code class="docutils literal notranslate"><span class="pre">api_key</span></code> variable, making it available in your environment for your use:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># in `my-script.R`</span>
-
-<span class="c1"># (make sure working directory is set)</span>
-
-<span class="nf">source</span><span class="p">(</span><span class="s">&#39;api-keys.R&#39;</span><span class="p">)</span><span class="w">  </span><span class="c1"># load the script</span>
-<span class="nf">print</span><span class="p">(</span><span class="n">api_key</span><span class="p">)</span><span class="w">  </span><span class="c1"># key is now available!</span>
+</section>
+<section id="configuration-files">
+<h4><span class="section-number">10.2.3.2. </span>Configuration Files<a class="headerlink" href="#configuration-files" title="Link to this heading">#</a></h4>
+<p>API keys can be stored in configuration files, such as <code class="docutils literal notranslate"><span class="pre">.env</span></code>, <code class="docutils literal notranslate"><span class="pre">.json</span></code>, or <code class="docutils literal notranslate"><span class="pre">.yaml</span></code> files, to separate sensitive information from source code. This approach organizes API keys and allows developers to manage configuration settings without hardcoding them into the program. Tools like <code class="docutils literal notranslate"><span class="pre">python-dotenv</span></code> can load environment variables from <code class="docutils literal notranslate"><span class="pre">.env</span></code> files into the application, while libraries like json or PyYAML can parse other file formats. It’s essential to restrict access to these files (i.e., only allowing a specific user to read the file) as well as to prevent these configuration files from being committed to a version control system (e.g., use .gitignore).</p>
+</section>
+<section id="key-management-systems">
+<h4><span class="section-number">10.2.3.3. </span>Key Management Systems<a class="headerlink" href="#key-management-systems" title="Link to this heading">#</a></h4>
+<p>Key management systems (KMS) provide a secure and centralized way to store and manage API keys and other sensitive credentials. These systems, such as AWS Secrets Manager, HashiCorp Vault, or Azure Key Vault, encrypt stored keys and provide access control mechanisms to ensure that only authorized applications or users can retrieve them. API keys can be securely retrieved during runtime through SDKs, APIs, or environment variable injection, reducing the risk of hardcoding keys in source code. Many KMS solutions also support automated key rotation, versioning, and audit logging to track access and maintain compliance.</p>
+<p>Store the configuration values in a <code class="docutils literal notranslate"><span class="pre">.env</span></code> file: (note the similarity to using environment variables)</p>
+<div class="highlight-makefile notranslate"><div class="highlight"><pre><span></span><span class="nv">API_KEY</span><span class="o">=</span>your_api_ke_here
 </pre></div>
 </div>
-<p>Anyone else who runs the script will simply need to provide an <code class="docutils literal notranslate"><span class="pre">api_key</span></code> variable to access the API using their key, keeping everyone’s account separate!</p>
+<p>Then, load and use the API key:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">os</span>
+<span class="kn">from</span> <span class="nn">dotenv</span> <span class="kn">import</span> <span class="n">load_dotenv</span>
+
+<span class="c1"># Load environment variables from .env file</span>
+<span class="n">load_dotenv</span><span class="p">()</span>
+
+<span class="c1"># Retrieve the API key</span>
+<span class="n">api_key</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s1">&#39;API_KEY&#39;</span><span class="p">)</span>
+
+<span class="c1"># Use the API key</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Using API Key: </span><span class="si">{</span><span class="n">api_key</span><span class="p">[:</span><span class="mi">4</span><span class="p">]</span><span class="si">}</span><span class="s2">...&quot;</span><span class="p">)</span>  <span class="c1"># Mask the key in logs for security</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="best-practices-for-tokens-and-keys">
+<h3><span class="section-number">10.2.4. </span>Best Practices for Tokens and Keys<a class="headerlink" href="#best-practices-for-tokens-and-keys" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Place tokens in a secure location with limited permissions.</p></li>
+<li><p>Limit the scope of tokens. Use tokens with the least privilege required for your use case and limit the token’s lifetime.</p></li>
+<li><p>Rotate tokens regularly to reduce the image of accidental exposure</p></li>
+<li><p>Avoid hardcoding tokens.  Do not directly include tokens in source code or print them in log files.</p></li>
+<li><p>Handle tokens securely in memory by removing their value (setting to <code class="docutils literal notranslate"><span class="pre">null</span></code>) once they are no longer needed.</p></li>
+</ol>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>For client-side JavaScript, properly securing API keys is practically impossible. Assume local users can always view and modify these script files.</p>
+<p>For client-side JavaScript, properly securing API keys is practically impossible. Assume local users can always view and modify these script files. In such situations, a server-side endpoint is often used as a proxy to access remote APIs.</p>
 <p>As an alternative, many advanced client pages will use <a class="reference external" href="https://en.wikipedia.org/wiki/OAuth">OAuth</a> to access remote resources.
 OAuth is a system for performing <strong>authentification</strong> — that is, letting someone log into a website from your application
 (like what a “Log in with Facebook” button does). OAuth systems require more than one access key, and these keys <em><strong>must</strong></em> be
 kept secret and usually require you to run a web server to utilize them correctly.</p>
 </div>
 </section>
-</section>
 <section id="http-verbs">
-<h3><span class="section-number">10.2.2. </span>HTTP Verbs<a class="headerlink" href="#http-verbs" title="Link to this heading">#</a></h3>
-<p>When you send a request to a particular resource, you need to indicate what you want to <em>do</em> with that resource. When you load web content, you are typically sending a request to retrieve information (logically, this is a <code class="docutils literal notranslate"><span class="pre">GET</span></code> request). However, there are other actions you can perform to modify the data structure on the server. This is done by specifying an <strong>HTTP Verb</strong> in the request. The HTTP protocol supports the following verbs:</p>
+<h3><span class="section-number">10.2.5. </span>HTTP Verbs<a class="headerlink" href="#http-verbs" title="Link to this heading">#</a></h3>
+<p>When you send a request to a particular resource, you need to indicate what you want to <em>do</em> with that resource. When you load web content, you typically send a request to retrieve information (logically, this is a <code class="docutils literal notranslate"><span class="pre">GET</span></code> request). However, there are other actions you can perform to modify the data structure on the server. This is done by specifying an <strong>HTTP Verb</strong> in the request. The HTTP protocol supports the following verbs:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">GET</span></code>	Return a representation of the current state of the resource</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">POST</span></code>	Add a new subresource (e.g., insert a record)</p></li>
@@ -670,28 +706,28 @@ kept secret and usually require you to run a web server to utilize them correctl
 <li><p><code class="docutils literal notranslate"><span class="pre">DELETE</span></code>	Remove the resource</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">OPTIONS</span></code>	Return the set of methods that can be performed on the resource</p></li>
 </ul>
-<p>By far the most common verb is <code class="docutils literal notranslate"><span class="pre">GET</span></code>, which is used to “get” (download) data from a web service. Depending on how you connect to your API (i.e., which programming language you are using), you’ll specify the verb of interest to indicate what we want to do to a particular resource.</p>
-<p>Overall, this structure of treating each datum on the web as a <strong>resource</strong> which we can interact with via <strong>HTTP Requests</strong> is referred to as the <strong>REST Architecture</strong> (REST stands for <em>REpresentational State Transfer</em>). This is a standard way of structuring computer applications that allows them to be interacted with in the same way as everyday websites. Thus a web service that enabled data access through named resources and responds to HTTP requests is known as a <strong>RESTful</strong> service, with a <em>RESTful API</em>.</p>
+<p>The most common verb is <code class="docutils literal notranslate"><span class="pre">GET</span></code>, used to “get” (download) data from a web service. Depending on how you connect to your API (i.e., which programming language you use), you’ll specify the verb of interest to indicate what you want to do to a particular resource.</p>
+<p>Overall, this structure of treating data on the web as a <strong>resource</strong> which we can interact with via <strong>HTTP Requests</strong> is referred to as the <strong>REST Architecture</strong> (REST stands for <em>REpresentational State Transfer</em>). This is a standard way of structuring computer applications that allows them to be interacted with in the same way as everyday websites. Thus, a web service that enables data access through named resources and responds to HTTP requests is known as a <strong>RESTful</strong> service with a <em>RESTful API</em>.</p>
 </section>
 </section>
-<section id="accessing-web-apis-todo-fix-for-python">
-<h2><span class="section-number">10.3. </span>Accessing Web APIs (TODO - FIX FOR PYTHON)<a class="headerlink" href="#accessing-web-apis-todo-fix-for-python" title="Link to this heading">#</a></h2>
-<p>To access a Web API, you just need to send an HTTP Request to a particular URI. You can easily do this with the browser: simply navigate to a particular address (base URI + endpoint), and that will cause the browser to send a <code class="docutils literal notranslate"><span class="pre">GET</span></code> request and display the resulting data. For example, you can send a request to search GitHub for repositories named <code class="docutils literal notranslate"><span class="pre">d3</span></code> by visiting:</p>
+<section id="id1">
+<h2><span class="section-number">10.3. </span>Accessing Web APIs<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<p>To access a Web API, you must send an HTTP Request to a particular URI. You can easily do this with the browser: navigate to a particular address (base URI + endpoint), and that will cause the browser to send a <code class="docutils literal notranslate"><span class="pre">GET</span></code> request and display the resulting data. For example, you can send a request to search GitHub for repositories named <code class="docutils literal notranslate"><span class="pre">d3</span></code> by visiting:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>https://api.github.com/search/repositories?q=d3&amp;sort=forks
 </pre></div>
 </div>
-<p>This query accesses the <code class="docutils literal notranslate"><span class="pre">/search/repositories/</span></code> endpoint, and also specifies 2 query parameters:</p>
+<p>This query accesses the <code class="docutils literal notranslate"><span class="pre">/search/repositories/</span></code> endpoint, specifying two query parameters:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">q</span></code>: The term(s) you are searching for, and</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">sort</span></code>: The attribute of each repository that you would like to use to sort the results</p></li>
 </ul>
 <p>(Note that the data you’ll get back is structured in JSON format. See <a class="reference internal" href="#json"><span class="xref myst">below</span></a> for details).</p>
 <p>In <code class="docutils literal notranslate"><span class="pre">Python</span></code> you can send GET requests using the <a class="reference external" href="https://requests.readthedocs.io/en/latest/"><code class="docutils literal notranslate"><span class="pre">requests</span></code></a> library.  As with other libraries
-not includes with the Python distribution, you will need to install the package (library):</p>
+not included with the Python distribution, you will need to install the package (library):</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>requests
 </pre></div>
 </div>
-<p>This library provides a number of functions that reflect HTTP verbs. For example, the <strong><code class="docutils literal notranslate"><span class="pre">GET()</span></code></strong> function will send an HTTP GET Request to the URI specified as an argument:</p>
+<p>This library provides several functions that reflect HTTP verbs. For example, the <strong><code class="docutils literal notranslate"><span class="pre">GET()</span></code></strong> function will send an HTTP GET Request to the URI specified as an argument:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Get search results for repositories named &quot;d3&quot;</span>
 <span class="kn">import</span> <span class="nn">requests</span>
 
@@ -707,25 +743,25 @@ not includes with the Python distribution, you will need to install the package 
 </pre></div>
 </div>
 <p>While it is possible to include <em>query parameters</em> in the URI string, <code class="docutils literal notranslate"><span class="pre">requests</span></code> also allows you to include them
-as a <em>list</em>, making it easy to set and change variables (instead of needing to do a complex <code class="docutils literal notranslate"><span class="pre">paste0()</span></code> operation to produce the correct string):</p>
+as a <em>dictionary</em>, making it easy to set and change variables (instead of formatting the string):</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Equivalent to the above, but easier to read and change</span>
 <span class="n">query_params</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">&quot;q&quot;</span><span class="p">:</span> <span class="s2">&quot;d3&quot;</span><span class="p">,</span> <span class="s2">&quot;sort&quot;</span><span class="p">:</span> <span class="s2">&quot;forks&quot;</span> <span class="p">}</span>
 <span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;https://api.github.com/search/repositories&quot;</span>
-<span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">,</span><span class="n">query_params</span><span class="p">)</span>
+<span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">query_params</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>A server’s response contains two parts: the <strong>header</strong>, and the <strong>body</strong>. You can think of the response as a envelope: the <em>header</em> contains metadata like the address and postage date, while the <em>body</em> contains the actual contents of the letter (the data).</p>
-<p>In Python, <code class="docutils literal notranslate"><span class="pre">respones.headers</span></code> is a specialized dictionary that contains the metadata.</p>
+<p>A server’s response contains two parts: the <strong>header</strong>, and the <strong>body</strong>. You can think of the response as an envelope: the <em>header</em> contains metadata like the address and postage date, while the <em>body</em> contains the actual contents of the letter (the data).</p>
+<p>In Python, <code class="docutils literal notranslate"><span class="pre">response.headers</span></code> is a specialized dictionary that contains the metadata.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">json</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">headers</span><span class="p">),</span><span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">))</span>
 </pre></div>
 </div>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-    <span class="s2">&quot;Date&quot;</span><span class="p">:</span> <span class="s2">&quot;Thu, 02 Jan 2025 19:41:45 GMT&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;Content-Type&quot;</span><span class="p">:</span> <span class="s2">&quot;application/json; charset=utf-8&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;Cache-Control&quot;</span><span class="p">:</span> <span class="s2">&quot;no-cache&quot;</span><span class="p">,</span>
-    <span class="o">...</span>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;Date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Thu, 02 Jan 2025 19:41:45 GMT&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;Content-Type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;application/json; charset=utf-8&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;Cache-Control&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;no-cache&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="err">...</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -733,13 +769,20 @@ as a <em>list</em>, making it easy to set and change variables (instead of needi
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">body</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">text</span>
 </pre></div>
 </div>
-<p>Note the second argument <code class="docutils literal notranslate"><span class="pre">&quot;text&quot;</span></code>; this is needed to keep <code class="docutils literal notranslate"><span class="pre">httr</span></code> from doing it’s own processing on the body data, since we’ll be using other methods to handle that; keep reading for details!</p>
-<p class="alert alert-info">_Pro-tip_: The URI shown when you print out the `response` is a good way to check exactly what URI you were sending the request to: copy that into your browser to make sure it goes where you expected!</p>
+<p>More commonly, we’ll use the data sent back in a particular format than just text.  To access the response as a JSON object and convert to a Python dictionary, use:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">answer</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+</pre></div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">response.url</span></code> to check exactly what URI you sent the request to: copy that into your browser to make sure it goes where you expected!</p>
+</div>
 </section>
 <section id="json-data">
 <h2><span class="section-number">10.4. </span>JSON Data<a class="headerlink" href="#json-data" title="Link to this heading">#</a></h2>
-<p>Most APIs will return data in <strong>JavaScript Object Notation (JSON)</strong> format. Like CSV, this is a format for writing down structured data — but while <code class="docutils literal notranslate"><span class="pre">.csv</span></code> files organize data into rows and columns (like a data frame), JSON allows you to organize elements into <strong>key-value pairs</strong> similar to a Python <em>dictionary</em>! This allows the data to have much more complex structure, which is useful for web services.</p>
-<p>In JSON, lists of key-value pairs (called <em>objects</em>) are put inside braces (<strong><code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">}</span></code></strong>), with the key and value separated by a colon (<strong><code class="docutils literal notranslate"><span class="pre">:</span></code></strong>) and each pair separated by a comma (<strong><code class="docutils literal notranslate"><span class="pre">,</span></code></strong>). Key-value pairs are often written on separate lines for readability, but this isn’t required. Note that keys need to be character strings (so in quotes), while values can either be character strings, numbers, booleans (written in lower-case as <code class="docutils literal notranslate"><span class="pre">true</span></code> and <code class="docutils literal notranslate"><span class="pre">false</span></code>), arrays, or even other objects! For example:</p>
+<p>Most APIs will return data in <strong>JavaScript Object Notation (JSON)</strong> format. Like CSV, this is a format for writing down structured data — but while <code class="docutils literal notranslate"><span class="pre">.csv</span></code> files organize data into rows and columns (like a data frame), JSON allows you to organize elements into <strong>key-value pairs</strong> similar to a Python <em>dictionary</em>! This allows the data to have a more complex structure, which is useful for web services.</p>
+<p>In JSON, lists of key-value pairs (called <em>objects</em>) are put inside braces (<strong><code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">}</span></code></strong>), with the key and value separated by a colon (<strong><code class="docutils literal notranslate"><span class="pre">:</span></code></strong>) and each pair separated by a comma (<strong><code class="docutils literal notranslate"><span class="pre">,</span></code></strong>). Key-value pairs are often written on separate lines for readability, but this isn’t required. Note that keys need to be character strings (so in quotes), while values can either be character strings, numbers, booleans (written in lower-case as <code class="docutils literal notranslate"><span class="pre">true</span></code> and <code class="docutils literal notranslate"><span class="pre">false</span></code>), arrays, or even other objects! JSON also supports <em>arrays</em> of data.</p>
+<p>For example:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">&quot;first_name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Ada&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">&quot;job&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Programmer&quot;</span><span class="p">,</span>
@@ -753,26 +796,12 @@ as a <em>list</em>, making it easy to set and change variables (instead of needi
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>(In JavaScript the period <code class="docutils literal notranslate"><span class="pre">.</span></code> has special meaning, so it is not used in key names; hence the underscores <code class="docutils literal notranslate"><span class="pre">_</span></code>).</p>
-<p>Additionally, JSON supports what are called <em>arrays</em> of data. These are like lists without keys (and so are only accessed by index). Key-less arrays are written in square brackets (<strong><code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">]</span></code></strong>), with values separated by commas. For example:</p>
-<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="s2">&quot;Aardvark&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Baboon&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Camel&quot;</span><span class="p">]</span>
-</pre></div>
+<p>(In JavaScript, the period <code class="docutils literal notranslate"><span class="pre">.</span></code> has special meaning, so it is not used in key names; hence the underscores <code class="docutils literal notranslate"><span class="pre">_</span></code>).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Just as Python allows you to have nested dictionaries of dictionaries, JSON can have any form of nested <em>objects</em> and <em>arrays</em>.</p>
 </div>
-<p>(Like <em>objects</em> , array elements may or may not be written on separate lines).</p>
-<p>Just as R allows you to have nested lists of lists, and those lists may or may not have keys, JSON can have any form of nested <em>objects</em> and <em>arrays</em>. This can be arrays (unkeyed lists) within objects (keyed lists), such as a more complex set of data about Ada:</p>
-<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;first_name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Ada&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;job&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Programmer&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;pets&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;rover&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;fluffy&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;mittens&quot;</span><span class="p">],</span>
-<span class="w">  </span><span class="nt">&quot;favorites&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;music&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;jazz&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;food&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;pizza&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;numbers&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="mi">42</span><span class="p">]</span>
-<span class="w">  </span><span class="p">}</span>
-<span class="p">}</span>
-</pre></div>
-</div>
-<p>JSON can also be structured as <em>arrays</em> of <em>objects</em> (unkeyed lists of keyed lists), such as a list of data about Seahawks games:</p>
+<p>JSON can also be structured as <em>arrays</em> of <em>objects</em>, such as a list of data about Seahawks games:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">[</span>
 <span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;opponent&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Dolphins&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;sea_score&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;opp_score&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="p">},</span>
 <span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;opponent&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Rams&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;sea_score&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;opp_score&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">9</span><span class="w"> </span><span class="p">},</span>
@@ -782,105 +811,52 @@ as a <em>list</em>, making it easy to set and change variables (instead of needi
 <span class="p">]</span>
 </pre></div>
 </div>
-<p>The latter format is incredibly common in web API data: as long as each <em>object</em> in the <em>array</em> has the same set of keys, then you can easily consider this as a data table where each <em>object</em> (keyed list) represents an <strong>observation</strong> (row), and each key represents a <strong>feature</strong> (column) of that observation.</p>
-<section id="parsing-json-todo-fix-for-python">
-<h3><span class="section-number">10.4.1. </span>Parsing JSON  TODO FIX FOR PYTHON<a class="headerlink" href="#parsing-json-todo-fix-for-python" title="Link to this heading">#</a></h3>
-<p>When working with a web API, the usual goal is to take the JSON data contained in the <em>response</em> and convert it into an <code class="docutils literal notranslate"><span class="pre">R</span></code> data structure you can use, such as <em>list</em> or <em>data frame</em>. While the <code class="docutils literal notranslate"><span class="pre">httr</span></code> package is able to parse the JSON body of a response into a <em>list</em>, it doesn’t do a very clean job of it (particularly for complex data structures).</p>
-<p>A more effective solution is to use <em>another</em> library called <a class="reference external" href="https://cran.r-project.org/web/packages/jsonlite/jsonlite.pdf"><code class="docutils literal notranslate"><span class="pre">jsonlite</span></code></a>. This library provides helpful methods to convert JSON data into R data, and does a much more effective job of converting content into data frames that you can use.</p>
-<p><code class="docutils literal notranslate"><span class="pre">jsonlite</span></code> provides a function called <strong><code class="docutils literal notranslate"><span class="pre">fromJSON()</span></code></strong> that allows you to convert a JSON string into a list — or even a data frame if the columns have the right lengths!</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># send request for albums by David Bowie</span>
-<span class="o">&lt;&lt;&lt;&lt;&lt;&lt;&lt;</span><span class="w"> </span><span class="n">HEAD</span>
-<span class="n">query.params</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="n">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;d3&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">sort</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;forks&quot;</span><span class="p">)</span>
-<span class="n">response</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">GET</span><span class="p">(</span><span class="s">&quot;https://api.github.com/search/repositories&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">query.params</span><span class="p">)</span>
-<span class="o">=======</span>
-<span class="n">query_params</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="n">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;d3&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">sort</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;forks&quot;</span><span class="p">)</span>
-<span class="n">response</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">GET</span><span class="p">(</span><span class="s">&quot;https://api.github.com&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">query_params</span><span class="p">)</span>
-<span class="o">&gt;&gt;&gt;&gt;&gt;&gt;&gt;</span><span class="w"> </span><span class="m">112475</span><span class="n">b2d49fb2adbcb635aef504ee74c89a9a15</span>
-<span class="n">body</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">content</span><span class="p">(</span><span class="n">response</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;text&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1"># extract the body JSON</span>
-<span class="n">parsed_data</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">fromJSON</span><span class="p">(</span><span class="n">body</span><span class="p">)</span><span class="w">  </span><span class="c1"># convert the JSON string to a list</span>
+<p>The latter format is widespread in web API data: as long as each <em>object</em> in the <em>array</em> has the same set of keys, then you can easily consider this as a dataframe (aka, spreadsheet) where each <em>object</em> (keyed list) represents an <strong>observation</strong> (row), and each key represents a <strong>feature</strong> (column) of that observation.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">pandas</span></code>, you can easily convert this into a data frame:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
+
+<span class="n">games</span> <span class="o">=</span> <span class="p">[</span>
+  <span class="p">{</span> <span class="s2">&quot;opponent&quot;</span><span class="p">:</span> <span class="s2">&quot;Dolphins&quot;</span><span class="p">,</span> <span class="s2">&quot;sea_score&quot;</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span> <span class="s2">&quot;opp_score&quot;</span><span class="p">:</span> <span class="mi">10</span> <span class="p">},</span>
+  <span class="p">{</span> <span class="s2">&quot;opponent&quot;</span><span class="p">:</span> <span class="s2">&quot;Rams&quot;</span><span class="p">,</span> <span class="s2">&quot;sea_score&quot;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">&quot;opp_score&quot;</span><span class="p">:</span> <span class="mi">9</span> <span class="p">},</span>
+  <span class="p">{</span> <span class="s2">&quot;opponent&quot;</span><span class="p">:</span> <span class="s2">&quot;49ers&quot;</span><span class="p">,</span> <span class="s2">&quot;sea_score&quot;</span><span class="p">:</span> <span class="mi">37</span><span class="p">,</span> <span class="s2">&quot;opp_score&quot;</span><span class="p">:</span> <span class="mi">18</span> <span class="p">},</span>
+  <span class="p">{</span> <span class="s2">&quot;opponent&quot;</span><span class="p">:</span> <span class="s2">&quot;Jets&quot;</span><span class="p">,</span> <span class="s2">&quot;sea_score&quot;</span><span class="p">:</span> <span class="mi">27</span><span class="p">,</span> <span class="s2">&quot;opp_score&quot;</span><span class="p">:</span> <span class="mi">17</span> <span class="p">},</span>
+  <span class="p">{</span> <span class="s2">&quot;opponent&quot;</span><span class="p">:</span> <span class="s2">&quot;Falcons&quot;</span><span class="p">,</span> <span class="s2">&quot;sea_score&quot;</span><span class="p">:</span> <span class="mi">26</span><span class="p">,</span> <span class="s2">&quot;opp_score&quot;</span><span class="p">:</span> <span class="mi">24</span> <span class="p">}</span>
+<span class="p">]</span>
+
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">games</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">parsed_data</span></code> will contain a <em>list</em> built out of the JSON. Depending on the complexity of the JSON, this may already be a data frame you can <code class="docutils literal notranslate"><span class="pre">View()</span></code>… but more likely you’ll need to <em>explore</em> the list more to locate the “main” data you are interested in. Good strategies for this include:</p>
-<ul class="simple">
-<li><p>You can <code class="docutils literal notranslate"><span class="pre">print()</span></code> the data, but that is often hard to read (it requires a lot of scrolling).</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">str()</span></code> method will produce a more organized printed list, though it can still be hard to read.</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">names()</span></code> method will let you see a list of the what keys the list has, which is good for delving into the data.</p></li>
-</ul>
-<p>As an example continuing the above code:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">is.data.frame</span><span class="p">(</span><span class="n">parsed_data</span><span class="p">)</span><span class="w">  </span><span class="c1"># FALSE; not a data frame you can work with</span>
-<span class="nf">names</span><span class="p">(</span><span class="n">parsed_data</span><span class="p">)</span><span class="w">  </span><span class="c1"># &quot;href&quot; &quot;items&quot; &quot;limit&quot; &quot;next&quot; &quot;offset&quot; &quot;previous&quot; &quot;total&quot;</span>
-<span class="w">  </span><span class="c1"># looking at the JSON data itself (e.g., in the browser), `items` is the</span>
-<span class="w">  </span><span class="c1"># key that contains the value we want</span>
-
-<span class="n">items</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">parsed_data</span><span class="o">$</span><span class="n">items</span><span class="w">  </span><span class="c1"># extract that element from the list</span>
-<span class="nf">is.data.frame</span><span class="p">(</span><span class="n">items</span><span class="p">)</span><span class="w">  </span><span class="c1"># TRUE; you can work with that!</span>
+<p>Output:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>   <span class="n">opponent</span>  <span class="n">sea_score</span>  <span class="n">opp_score</span>
+<span class="mi">0</span>  <span class="n">Dolphins</span>         <span class="mi">12</span>         <span class="mi">10</span>
+<span class="mi">1</span>      <span class="n">Rams</span>          <span class="mi">3</span>          <span class="mi">9</span>
+<span class="mi">2</span>     <span class="mi">49</span><span class="n">ers</span>         <span class="mi">37</span>         <span class="mi">18</span>
+<span class="mi">3</span>      <span class="n">Jets</span>         <span class="mi">27</span>         <span class="mi">17</span>
+<span class="mi">4</span>   <span class="n">Falcons</span>         <span class="mi">26</span>         <span class="mi">24</span>
 </pre></div>
 </div>
-</section>
-<section id="flattening-data">
-<h3><span class="section-number">10.4.2. </span>Flattening Data<a class="headerlink" href="#flattening-data" title="Link to this heading">#</a></h3>
-<p>Because JSON supports — and in fact encourages — nested lists (lists within lists), parsing a JSON string is likely to produce a data frame whose columns <em>are themselves data frames</em>. As an example:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="c1"># A somewhat contrived example</span>
-<span class="n">people</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">data.frame</span><span class="p">(</span><span class="n">names</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;Spencer&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Jessica&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Keagan&quot;</span><span class="p">))</span><span class="w"> </span><span class="c1"># a data frame with one column</span>
-
-<span class="n">favorites</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">data.frame</span><span class="p">(</span><span class="w"> </span><span class="c1"># a data frame with two columns</span>
-<span class="w">  </span><span class="n">food</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;Pizza&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Pasta&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;salad&quot;</span><span class="p">),</span>
-<span class="w">  </span><span class="n">music</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">&quot;Bluegrass&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Indie&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Electronic&quot;</span><span class="p">)</span>
-<span class="p">)</span>
-<span class="c1"># Store second dataframe as column of first</span>
-<span class="n">people</span><span class="o">$</span><span class="n">favorites</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">favorites</span><span class="w"> </span><span class="c1"># the `favorites` column is a data frame!</span>
-
-<span class="c1"># This prints nicely...</span>
-<span class="nf">print</span><span class="p">(</span><span class="n">people</span><span class="p">)</span>
-<span class="c1">#     names favorites.food favorites.music</span>
-<span class="c1"># 1 Spencer          Pizza       Bluegrass</span>
-<span class="c1"># 2 Jessica          Pasta           Indie</span>
-<span class="c1"># 3  Keagan          salad      Electronic</span>
-
-<span class="c1"># but doesn&#39;t actually work like you expect!</span>
-<span class="n">people</span><span class="o">$</span><span class="n">favorites.food</span><span class="w"> </span><span class="c1"># NULL</span>
-<span class="n">people</span><span class="o">$</span><span class="n">favorites</span><span class="o">$</span><span class="n">food</span><span class="w"> </span><span class="c1"># [1] Pizza Pasta salad</span>
-</pre></div>
-</div>
-<p>Nested data frames make it hard to work with the data using previously established techniques. Luckily, the <code class="docutils literal notranslate"><span class="pre">jsonlite</span></code> package provides a helpful function for addressing this called <strong><code class="docutils literal notranslate"><span class="pre">flatten()</span></code></strong>. This function takes the columns of each <em>nested</em> data frame and converts them into appropriately named columns in the “outer” data frame:</p>
-<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="n">people</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">flatten</span><span class="p">(</span><span class="n">people</span><span class="p">)</span>
-<span class="n">people</span><span class="o">$</span><span class="n">favorites.food</span><span class="w">  </span><span class="c1"># this just got created! Woo!</span>
-</pre></div>
-</div>
-<p>Note that <code class="docutils literal notranslate"><span class="pre">flatten()</span></code> only works on values that are <em>already data frames</em>; thus you may need to find the appropriate element inside of the list (that is, the item which is the data frame you want to flatten).</p>
-<p>In practice, you will almost always want to flatten the data returned from a web API. Thus your “algorithm” for downloading web data is as follows:</p>
-<ol class="arabic simple">
-<li><p>Use <code class="docutils literal notranslate"><span class="pre">GET()</span></code> to download the data, specifying the URI (and any query parameters).</p></li>
-<li><p>Use <code class="docutils literal notranslate"><span class="pre">content()</span></code> to extract the data as a JSON string.</p></li>
-<li><p>Use <code class="docutils literal notranslate"><span class="pre">fromJSON()</span></code> to convert the JSON string into a list.</p></li>
-<li><p>Find which element in that list is your data frame of interest. You may need to go “multiple levels” deep.</p></li>
-<li><p>Use <code class="docutils literal notranslate"><span class="pre">flatten()</span></code> to flatten that data frame.</p></li>
-<li><p>…</p></li>
-<li><p>Profit!</p></li>
-</ol>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p>JSON data can be quite messy when viewed in your web-browser. Installing a browser extension such as
-<a class="reference external" href="https://chrome.google.com/webstore/detail/jsonview/chklaanhfefbnpoihckbnefhakgolnmc">JSONView</a> will format JSON responses in a more readable way, and even enable you to interactively explore the data structure.</p>
+<p>JSON data can be quite messy when viewed in your web browser. Installing a browser extension such as
+<a class="reference external" href="https://chrome.google.com/webstore/detail/jsonview/chklaanhfefbnpoihckbnefhakgolnmc">JSONView</a> will format JSON responses in a more readable way, and even enable you to explore the data structure interactively.</p>
 </div>
 </section>
-</section>
 <section id="resources">
-<h2><span class="section-number">10.5. </span>Resources {-}<a class="headerlink" href="#resources" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">10.5. </span>Resources<a class="headerlink" href="#resources" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><a class="reference external" href="https://en.wikipedia.org/wiki/Uniform_Resource_Identifier">URIs (Wikipedia)</a></p></li>
 <li><p><a class="reference external" href="https://code.tutsplus.com/tutorials/http-the-protocol-every-web-developer-must-know-part-1--net-31177">HTTP Protocol Tutorial</a></p></li>
 <li><p><a class="reference external" href="http://www.programmableweb.com/">Programmable Web</a> (list of web APIs; may be out of date)</p></li>
 <li><p><a class="reference external" href="https://www.ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm">RESTful Architecture</a> (original specification; not for beginners)</p></li>
 <li><p><a class="reference external" href="https://chrome.google.com/webstore/detail/jsonview/chklaanhfefbnpoihckbnefhakgolnmc?hl=en">JSON View Extension</a></p></li>
-<li><p><a class="reference external" href="https://cran.r-project.org/web/packages/httr/vignettes/quickstart.html"><code class="docutils literal notranslate"><span class="pre">httr</span></code> documentation</a></p></li>
-<li><p><a class="reference external" href="https://cran.r-project.org/web/packages/jsonlite/jsonlite.pdf"><code class="docutils literal notranslate"><span class="pre">jsonlite</span></code> documentation</a></p></li>
+<li><p><a class="reference external" href="https://requests.readthedocs.io/en/latest/"><code class="docutils literal notranslate"><span class="pre">requests</span></code> documentation</a></p></li>
 </ul>
 </section>
 <section id="acknowledgement">
 <h2><span class="section-number">10.6. </span>Acknowledgement<a class="headerlink" href="#acknowledgement" title="Link to this heading">#</a></h2>
 <p>This chapter was from the INFO 201: Technical Foundations in Informatics book at <a class="github reference external" href="https://github.com/info201/book">info201/book</a> under a
-under a <a class="reference external" href="http://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</a>.</p>
+under a <a class="reference external" href="http://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</a>. Adapted for Python by John Slankas</p>
 </section>
 </section>
 
@@ -952,20 +928,22 @@ under a <a class="reference external" href="http://creativecommons.org/licenses/
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#restful-requests">10.2. RESTful Requests</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uris">10.2.1. URIs</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#query-parameters">10.2.1.1. Query Parameters</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#access-tokens-and-api-keys">10.2.1.2. Access Tokens and API Keys</a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#todo-fix-this-section-for-python">10.2.1.3. TODO: FIX THIS  SECTION FOR PYTHON</a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#http-verbs">10.2.2. HTTP Verbs</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#access-tokens-and-api-keys">10.2.2. Access Tokens and API Keys</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#managing-tokens-and-keys">10.2.3. Managing Tokens and Keys</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#environment-variables">10.2.3.1. Environment Variables</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-files">10.2.3.2. Configuration Files</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#key-management-systems">10.2.3.3. Key Management Systems</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accessing-web-apis-todo-fix-for-python">10.3. Accessing Web APIs (TODO - FIX FOR PYTHON)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#json-data">10.4. JSON Data</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#parsing-json-todo-fix-for-python">10.4.1. Parsing JSON  TODO FIX FOR PYTHON</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#flattening-data">10.4.2. Flattening Data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#best-practices-for-tokens-and-keys">10.2.4. Best Practices for Tokens and Keys</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#http-verbs">10.2.5. HTTP Verbs</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resources">10.5. Resources {-}</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">10.3. Accessing Web APIs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#json-data">10.4. JSON Data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resources">10.5. Resources</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#acknowledgement">10.6. Acknowledgement</a></li>
 </ul>
   </nav></div>

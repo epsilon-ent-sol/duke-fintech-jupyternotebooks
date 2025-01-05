@@ -1,7 +1,7 @@
 # Accessing Web APIs
 
 Most programming languages can load data from locally-saved `.csv` files.  Moreover, they can also download data directly from 
-websites on the internet. This allows scripts to always work with the latest data available, performing analysis on data that may 
+websites on the internet. This allows scripts to always work with the latest data available, analyzing data that may 
 be changing rapidly (such as from social networks or other live events). Web services may make their data easily accessible to 
 computer programs by offering an **Application Programming Interface (API)**. A web service's API specifies _where_ and _how_ 
 particular data may be accessed, and many web services follow a particular style known as _Representational State Transfer (REST)_. 
@@ -9,31 +9,31 @@ This chapter will cover how to access and work with data from these _RESTful API
 
 
 ## What is a Web API?
-An **interface** is the point at which two different systems meet and _communicate_: exchanging informations and instructions. An **Application Programming Interface (API)** thus represents a way of communicating with a computer application by writing a computer program (a set of formal instructions understandable by a machine). APIs commonly take the form of **functions** that can be called to give instructions to programs &mdash; the set of functions provided by a library like `numpy` make up the API for that library.
+An **interface** is the point at which two different systems meet and _communicate_: exchanging information and instructions. An **Application Programming Interface (API)** thus represents a way of communicating with a computer application by writing a computer program (a set of formal instructions understandable by a machine). APIs commonly take the form of **functions** that can be called to give instructions to programs &mdash; the set of functions provided by a library like `numpy` make up the API for that library.
 
-While most APIs provide an interface for utilizing _functionality_, other APIs provide an interface for accessing _data_. One of the most common sources of these data apis are **web services**: websites that offer an interface for accessing their data.
+While most APIs provide an interface for utilizing _functionality_, others provide an interface for accessing _data_. One of the most common sources of these data APIs is **web services**, which are websites that offer an interface for accessing their data or even services. For example, [Alpha Vantage](https://www.alphavantage.co/) offers several financially related APIs to get stock quotes and news.  [OpenAI](https://openai.com/) offers APIs to access the [ChatGPT service](https://platform.openai.com/docs/overview).
 
-With web services, the interface (the set of "functions" you can call to access the data) takes the form of **HTTP Requests** &mdash; a _request_ for data sent following the _**H**yper**T**ext **T**ransfer **P**rotocol_. This is the same protocol (way of communicating) used by your browser to view a web page! An HTTP Request represents a message that your computer sends to a web server (another computer on the internet which "serves", or provides, information). That server, upon receiving the request, will determine what data to include in the **response** it sends _back_ to the requesting computer. With a web browser, the response data takes the form of HTML files that the browser can _render_ as web pages. With data APIs, the response data will be structured data that you can convert into R structures such as lists or data frames.
+With web services, the interface (the set of "functions" you can call to access the data) takes the form of **HTTP Requests** &mdash; a _request_ for data sent following the _**H**yper**T**ext **T**ransfer **P**rotocol_. Your browser uses this same protocol (way of communicating) to access a web page! An HTTP Request represents a message that your computer sends to a web server (another computer on the internet which "serves", or provides, information). Upon receiving the request, that server determines what data to include in the **response** and sends that data _back_ to the requesting computer. With a web browser, the response data takes the form of HTML files that the browser can _render_ as web pages. With data APIs, the response data will be structured data you can process within your application.
 
-In short, loading data from a Web API involves sending an **HTTP Request** to a server for a particular piece of data, and then receiving and parsing the **response** to that request.
+In short, loading data from a Web API involves sending an **HTTP Request** to a server for a particular piece of data, receiving the **response**, parsing that response, and then processing it.
 
 ## RESTful Requests
-There are two parts to a request sent to an API: the name of the **resource** (data) that you wish to access, and a **verb** indicating what you want to do with that resource. In many ways, the _verb_ is the function you want to call on the API, and the _resource_ is an argument to that function.
+There are two parts to a request sent to an API: the name of the **resource** (data) you wish to access and a **verb** indicating what you want to do with that resource. In many ways, the _verb_ is the function you want to call on the API, and the _resource_ is an argument to that function.
 
 ### URIs
 Which **resource** you want to access is specified with a **Uniform Resource Identifier (URI)**. A URI is a generalization of a URL (Uniform Resource Locator) &mdash; what you commonly think of as "web addresses". URIs act a lot like the _address_ on a postal letter sent within a large organization such as a university: you indicate the business address as well as the department and the person, and will get a different response (and different data) from Alice in Accounting than from Sally in Sales.
 
 ```{note}
-The URI is the **identifier** (think: variable name) for the resource, while the **resource** is the actual _data_ value that you want to access.
+The URI is the **identifier** (think: variable name) for the resource, while the **resource** is the actual _data_ value you want to access.
 ```
 
-Like postal letter addresses, URIs have a very specific format used to direct the request to the right resource.
+Like postal letter addresses, URIs have a specific format to direct the request to the right resource.
 
 ![The format (schema) of a URI.](img/client-side/uri-schema.png "URI schema")
 
-Not all parts of the format are required &mdash; for example, you don't need a `port`, `query`, or `fragment`. Important parts of the format include:
+Not all parts of the format are required &mdash; for example, you don't need a `port`, `query`, or `fragment`. Essential parts of the format include:
 
-- `scheme` (`protocol`): the "language" that the computer will use to communicate the request to this resource. With web services this is normally `https` (**s**ecure HTTP)
+- `scheme` (`protocol`): the "language" the computer will use to communicate the request to this resource. With web services, this is normally `https` (**s**ecure HTTP)
 - `domain`: the address of the web server to request information from
 - `path`: which resource on that web server you wish to access. This may be the name of a file with an extension if you're trying to access a particular file, but with web services it often just looks like a folder path!
 - `query`: extra **parameters** (arguments) about what resource to access.
@@ -49,50 +49,76 @@ With an API, the domain and path are often viewed as being broken up into two pa
     For example, GitHub includes endpoints such as:
 
     - `/users/{user}` to get information about a specific `:user:` `id` (the `{}` indicate a "variable", in that you can put any username in there in place of the string `"{user}"`). Check out this [example](https://api.github.com/users/slankas) in your browser.
-    - `/orgs/{organization}/repos` to get the repositories that are on an organization page. See an [example](https://api.github.com/orgs/info201a-au17/repos).
+    - `/orgs/{organization}/repos` to get the repositories that are on an organization page. See an [example](https://api.github.com/orgs/duke-libraries/repos).
 
-Thus you can equivalently talk about accessing a particular **resource** and sending a request to a particular **endpoint**. The **endpoint** is appended to the end of the **Base URI**, so you could access a GitHub user by combining the **Base URI** (`https://api.github.com`) and **endpoint** (`/users/slankas`) into a single string: `https://api.github.com/users/slankas`. That URL will return a data structure of new releases, which you can request from your R program or simply view in your web-browser.
+Thus, you can equivalently talk about accessing a particular **resource** and sending a request to a particular **endpoint**. The **endpoint** is appended to the end of the **Base URI**, so you could access a GitHub user by combining the **Base URI** (`https://api.github.com`) and **endpoint** (`/users/slankas`) into a single string: `https://api.github.com/users/slankas`. That URL will return a data structure of new releases, which you can request from your program or simply view in your web browser.
 
 #### Query Parameters
-Often in order to access only partial sets of data from a resource (e.g., to only get some users) you also include a set of **query parameters**. These are like extra arguments that are given to the request function. Query parameters are listed after a question mark **`?`** in the URI, and are formed as key-value pairs similar to how you named items in _lists_. The **key** (_parameter name_) is listed first, followed by an equal sign **`=`**, followed by the **value** (_parameter value_); note that you can't include any spaces in URIs! You can include multiple query parameters by putting an ampersand **`&`** between each key-value pair:
+To access only partial data sets from a resource (e.g., to only get some users), you also include a set of **query parameters**. These are like extra arguments that are given to the request function. Query parameters are listed after a question mark **`?`** in the URI and are formed as key-value pairs similar to how you named items in _lists_. The **key** (_parameter name_) is listed first, followed by an equal sign **`=`**, followed by the **value** (_parameter value_); note to include spaces and other special characters in the URIs, you have to [percent encode](https://en.wikipedia.org/wiki/Percent-encoding) those characters.  For example, `%20` represents a space. You can include multiple query parameters by putting an ampersand **`&`** between each key-value pair:
 
 ```
 ?firstParam=firstValue&secondParam=secondValue&thirdParam=thirdValue
 ```
 
-Exactly what parameter names you need to include (and what are legal values to assign to that name) depends on the particular web service. Common examples include having parameters named `q` or `query` for searching, with a value being whatever term you want to search for: in [`https://www.google.com/search?q=informatics`](https://www.google.com/search?q=informatics), the **resource** at the `/search` **endpoint** takes a query parameter `q` with the term you want to search for!
+What parameter names you need to include (and what legal values to assign to that name) depends on the particular web service. Common examples include having parameters named `q` or `query` for searching, with a value being whatever term you want to search for: in [`https://www.google.com/search?q=informatics`](https://www.google.com/search?q=informatics), the **resource** at the `/search` **endpoint** takes a query parameter `q` with the term you want to search for!  You will need to view the service's documentation.  Similarly, writing server-side endpoints requires you to provide that documentation to your users.
 
-#### Access Tokens and API Keys
-Many web services require you to register with them in order to send them requests. This allows them to limit access to the data, as well as to keep track of who is asking for what data (usually so that if someone starts "spamming" the service, they can be blocked).
+### Access Tokens and API Keys
+Many web services require you to register with them to send them requests. This allows them to limit access to the data and keep track of who is asking for what data (usually so that if someone starts "spamming" the service, they can be blocked). These keys also allow them to charge their users!
 
-To facilitate this tracking, many services provide **Access Tokens** (also called **API Keys**). These are unique strings of letters and numbers that identify a particular developer (like a secret password that only works for you). Web services will require you to include your _access token_ as a query parameter in the request; the exact name of the parameter varies, but it often looks like `access_token` or `api_key`. When exploring a web service, keep an eye out for whether they require such tokens.
+Many services provide **Access Tokens** (also called **API Keys**) to facilitate this tracking. These are unique strings of letters and numbers that identify a particular developer (like a secret password that only works for you). Web services will require you to include your _access token_ as a query parameter in the request; the exact name of the parameter varies, but it often looks like `access_token` or `api_key`. When exploring a web service, watch for whether they require such tokens.
 
-_Access tokens_ act a lot like passwords; you will want to keep them secret and not share them with others. This means that you **should not include them in your committed files**, so that the passwords don't get pushed to GitHub and shared with the world. The best way to get around this in R is to create a separate script file in your repo (e.g., `api-keys.R`) which includes exactly one line: assigning the key to a variable:
+_Access tokens_ act a lot like passwords; you will want to keep them secret and not share them with others. This means that you **should not include them in your committed files** so that the passwords don't get pushed to GitHub and shared with the world.
 
-#### TODO: FIX THIS  SECTION FOR PYTHON
+### Managing Tokens and Keys
+Several approaches exist to manage and store these "secrets":
 
-```r
-# in `api-keys.R`
-api_key <- "123456789abcdefg"
+#### Environment Variables
+Your programs can read secret variables placed in environment variables.  These variables be set in the shell: 
+`export API_TOKEN=some value`. They can also be set in programs that call other programs (technically, this is the same as shell).  This allows continuous integration pipelines to function. [Docker](https://en.wikipedia.org/wiki/Docker_(software)) can set these variables as well when starting containers &mdash; a common approach for configuring different environments for images. Cloud providers, such as 
+[AWS](https://aws.amazon.com/), provide configuration pages for environment variables for services such as [Lambda](https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html).
+
+Within Python, you'll use the `os` library to read these variables:
+```python
+import os
+
+api_token = os.getenv('API_TOKEN')
 ```
 
-You can then include this file_name_ in a **`.gitignore`** file in your repo; that will keep it from even possibly being committed with your code!
+#### Configuration Files
+API keys can be stored in configuration files, such as `.env`, `.json`, or `.yaml` files, to separate sensitive information from source code. This approach organizes API keys and allows developers to manage configuration settings without hardcoding them into the program. Tools like `python-dotenv` can load environment variables from `.env` files into the application, while libraries like json or PyYAML can parse other file formats. It's essential to restrict access to these files (i.e., only allowing a specific user to read the file) as well as to prevent these configuration files from being committed to a version control system (e.g., use .gitignore).
 
-In order to access this variable in your "main" script, you can use the `source()` function to load and run your `api-keys.R` script. This will execute the line of code that assigns the `api_key` variable, making it available in your environment for your use:
+#### Key Management Systems
+Key management systems (KMS) provide a secure and centralized way to store and manage API keys and other sensitive credentials. These systems, such as AWS Secrets Manager, HashiCorp Vault, or Azure Key Vault, encrypt stored keys and provide access control mechanisms to ensure that only authorized applications or users can retrieve them. API keys can be securely retrieved during runtime through SDKs, APIs, or environment variable injection, reducing the risk of hardcoding keys in source code. Many KMS solutions also support automated key rotation, versioning, and audit logging to track access and maintain compliance. 
 
-```r
-# in `my-script.R`
-
-# (make sure working directory is set)
-
-source('api-keys.R')  # load the script
-print(api_key)  # key is now available!
+Store the configuration values in a `.env` file: (note the similarity to using environment variables)
+```makefile
+API_KEY=your_api_ke_here
 ```
 
-Anyone else who runs the script will simply need to provide an `api_key` variable to access the API using their key, keeping everyone's account separate!
+Then, load and use the API key:
+```python
+import os
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
+
+# Retrieve the API key
+api_key = os.getenv('API_KEY')
+
+# Use the API key
+print(f"Using API Key: {api_key[:4]}...")  # Mask the key in logs for security
+```
+
+### Best Practices for Tokens and Keys
+1. Place tokens in a secure location with limited permissions.
+2. Limit the scope of tokens. Use tokens with the least privilege required for your use case and limit the token's lifetime.
+3. Rotate tokens regularly to reduce the image of accidental exposure
+4. Avoid hardcoding tokens.  Do not directly include tokens in source code or print them in log files.
+5. Handle tokens securely in memory by removing their value (setting to `null`) once they are no longer needed. 
 
 ```{warning}
-For client-side JavaScript, properly securing API keys is practically impossible. Assume local users can always view and modify these script files.
+For client-side JavaScript, properly securing API keys is practically impossible. Assume local users can always view and modify these script files. In such situations, a server-side endpoint is often used as a proxy to access remote APIs.
 
 As an alternative, many advanced client pages will use [OAuth](https://en.wikipedia.org/wiki/OAuth) to access remote resources.
 OAuth is a system for performing **authentification** &mdash; that is, letting someone log into a website from your application 
@@ -101,7 +127,7 @@ kept secret and usually require you to run a web server to utilize them correctl
 ```
 
 ### HTTP Verbs
-When you send a request to a particular resource, you need to indicate what you want to _do_ with that resource. When you load web content, you are typically sending a request to retrieve information (logically, this is a `GET` request). However, there are other actions you can perform to modify the data structure on the server. This is done by specifying an **HTTP Verb** in the request. The HTTP protocol supports the following verbs:
+When you send a request to a particular resource, you need to indicate what you want to _do_ with that resource. When you load web content, you typically send a request to retrieve information (logically, this is a `GET` request). However, there are other actions you can perform to modify the data structure on the server. This is done by specifying an **HTTP Verb** in the request. The HTTP protocol supports the following verbs:
 
 - `GET`	Return a representation of the current state of the resource
 - `POST`	Add a new subresource (e.g., insert a record)
@@ -110,19 +136,19 @@ When you send a request to a particular resource, you need to indicate what you 
 - `DELETE`	Remove the resource
 - `OPTIONS`	Return the set of methods that can be performed on the resource
 
-By far the most common verb is `GET`, which is used to "get" (download) data from a web service. Depending on how you connect to your API (i.e., which programming language you are using), you'll specify the verb of interest to indicate what we want to do to a particular resource.
+The most common verb is `GET`, used to "get" (download) data from a web service. Depending on how you connect to your API (i.e., which programming language you use), you'll specify the verb of interest to indicate what you want to do to a particular resource.
 
-Overall, this structure of treating each datum on the web as a **resource** which we can interact with via **HTTP Requests** is referred to as the **REST Architecture** (REST stands for _REpresentational State Transfer_). This is a standard way of structuring computer applications that allows them to be interacted with in the same way as everyday websites. Thus a web service that enabled data access through named resources and responds to HTTP requests is known as a **RESTful** service, with a _RESTful API_.
+Overall, this structure of treating data on the web as a **resource** which we can interact with via **HTTP Requests** is referred to as the **REST Architecture** (REST stands for _REpresentational State Transfer_). This is a standard way of structuring computer applications that allows them to be interacted with in the same way as everyday websites. Thus, a web service that enables data access through named resources and responds to HTTP requests is known as a **RESTful** service with a _RESTful API_.
 
 
-## Accessing Web APIs (TODO - FIX FOR PYTHON)
-To access a Web API, you just need to send an HTTP Request to a particular URI. You can easily do this with the browser: simply navigate to a particular address (base URI + endpoint), and that will cause the browser to send a `GET` request and display the resulting data. For example, you can send a request to search GitHub for repositories named `d3` by visiting:
+## Accessing Web APIs
+To access a Web API, you must send an HTTP Request to a particular URI. You can easily do this with the browser: navigate to a particular address (base URI + endpoint), and that will cause the browser to send a `GET` request and display the resulting data. For example, you can send a request to search GitHub for repositories named `d3` by visiting:
 
 ```
 https://api.github.com/search/repositories?q=d3&sort=forks
 ```
 
-This query accesses the `/search/repositories/` endpoint, and also specifies 2 query parameters:
+This query accesses the `/search/repositories/` endpoint, specifying two query parameters:
 
 - `q`: The term(s) you are searching for, and
 - `sort`: The attribute of each repository that you would like to use to sort the results
@@ -130,13 +156,13 @@ This query accesses the `/search/repositories/` endpoint, and also specifies 2 q
 (Note that the data you'll get back is structured in JSON format. See [below](#json) for details).
 
 In `Python` you can send GET requests using the [`requests`](https://requests.readthedocs.io/en/latest/) library.  As with other libraries
-not includes with the Python distribution, you will need to install the package (library):
+not included with the Python distribution, you will need to install the package (library):
 
 ```bash
 pip install requests
 ```
 
-This library provides a number of functions that reflect HTTP verbs. For example, the **`GET()`** function will send an HTTP GET Request to the URI specified as an argument:
+This library provides several functions that reflect HTTP verbs. For example, the **`GET()`** function will send an HTTP GET Request to the URI specified as an argument:
 
 ```python
 # Get search results for repositories named "d3"
@@ -154,23 +180,23 @@ else:
 ```
 
 While it is possible to include _query parameters_ in the URI string, `requests` also allows you to include them
-as a _list_, making it easy to set and change variables (instead of needing to do a complex `paste0()` operation to produce the correct string):
+as a _dictionary_, making it easy to set and change variables (instead of formatting the string):
 
 ```python
 # Equivalent to the above, but easier to read and change
 query_params = { "q": "d3", "sort": "forks" }
 url = "https://api.github.com/search/repositories"
-response = requests.get(url,query_params)
+response = requests.get(url, query_params)
 ```
-A server's response contains two parts: the **header**, and the **body**. You can think of the response as a envelope: the _header_ contains metadata like the address and postage date, while the _body_ contains the actual contents of the letter (the data).
+A server's response contains two parts: the **header**, and the **body**. You can think of the response as an envelope: the _header_ contains metadata like the address and postage date, while the _body_ contains the actual contents of the letter (the data).
 
-In Python, `respones.headers` is a specialized dictionary that contains the metadata.
+In Python, `response.headers` is a specialized dictionary that contains the metadata.
 ```python
 import json
 
 print(json.dumps(dict(response.headers),indent=4))
 ```
-```
+```json
 {
     "Date": "Thu, 02 Jan 2025 19:41:45 GMT",
     "Content-Type": "application/json; charset=utf-8",
@@ -184,15 +210,23 @@ As we are almost always interested in working with the _body_, we can extract th
 body = response.text
 ```
 
-Note the second argument `"text"`; this is needed to keep `httr` from doing it's own processing on the body data, since we'll be using other methods to handle that; keep reading for details!
+More commonly, we'll use the data sent back in a particular format than just text.  To access the response as a JSON object and convert to a Python dictionary, use:
+```python
+answer = response.json()
+```
 
-<p class="alert alert-info">_Pro-tip_: The URI shown when you print out the `response` is a good way to check exactly what URI you were sending the request to: copy that into your browser to make sure it goes where you expected!</p>
+
+```{tip}
+Use `response.url` to check exactly what URI you sent the request to: copy that into your browser to make sure it goes where you expected!
+```
 
 
 ## JSON Data 
-Most APIs will return data in **JavaScript Object Notation (JSON)** format. Like CSV, this is a format for writing down structured data &mdash; but while `.csv` files organize data into rows and columns (like a data frame), JSON allows you to organize elements into **key-value pairs** similar to a Python _dictionary_! This allows the data to have much more complex structure, which is useful for web services.
+Most APIs will return data in **JavaScript Object Notation (JSON)** format. Like CSV, this is a format for writing down structured data &mdash; but while `.csv` files organize data into rows and columns (like a data frame), JSON allows you to organize elements into **key-value pairs** similar to a Python _dictionary_! This allows the data to have a more complex structure, which is useful for web services.
 
-In JSON, lists of key-value pairs (called _objects_) are put inside braces (**`{ }`**), with the key and value separated by a colon (**`:`**) and each pair separated by a comma (**`,`**). Key-value pairs are often written on separate lines for readability, but this isn't required. Note that keys need to be character strings (so in quotes), while values can either be character strings, numbers, booleans (written in lower-case as `true` and `false`), arrays, or even other objects! For example:
+In JSON, lists of key-value pairs (called _objects_) are put inside braces (**`{ }`**), with the key and value separated by a colon (**`:`**) and each pair separated by a comma (**`,`**). Key-value pairs are often written on separate lines for readability, but this isn't required. Note that keys need to be character strings (so in quotes), while values can either be character strings, numbers, booleans (written in lower-case as `true` and `false`), arrays, or even other objects! JSON also supports _arrays_ of data.
+
+For example:
 
 ```json
 {
@@ -208,33 +242,13 @@ In JSON, lists of key-value pairs (called _objects_) are put inside braces (**`{
 }
 ```
 
-(In JavaScript the period `.` has special meaning, so it is not used in key names; hence the underscores `_`).
+(In JavaScript, the period `.` has special meaning, so it is not used in key names; hence the underscores `_`).
 
-Additionally, JSON supports what are called _arrays_ of data. These are like lists without keys (and so are only accessed by index). Key-less arrays are written in square brackets (**`[ ]`**), with values separated by commas. For example:
-
-```json
-["Aardvark", "Baboon", "Camel"]
+```{note}
+Just as Python allows you to have nested dictionaries of dictionaries, JSON can have any form of nested _objects_ and _arrays_. 
 ```
 
-
-(Like _objects_ , array elements may or may not be written on separate lines).
-
-Just as R allows you to have nested lists of lists, and those lists may or may not have keys, JSON can have any form of nested _objects_ and _arrays_. This can be arrays (unkeyed lists) within objects (keyed lists), such as a more complex set of data about Ada:
-
-```json
-{
-  "first_name": "Ada",
-  "job": "Programmer",
-  "pets": ["rover", "fluffy", "mittens"],
-  "favorites": {
-    "music": "jazz",
-    "food": "pizza",
-    "numbers": [12, 42]
-  }
-}
-```
-
-JSON can also be structured as _arrays_ of _objects_ (unkeyed lists of keyed lists), such as a list of data about Seahawks games:
+JSON can also be structured as _arrays_ of _objects_, such as a list of data about Seahawks games:
 
 ```json
 [
@@ -246,107 +260,46 @@ JSON can also be structured as _arrays_ of _objects_ (unkeyed lists of keyed lis
 ]
 ```
 
-The latter format is incredibly common in web API data: as long as each _object_ in the _array_ has the same set of keys, then you can easily consider this as a data table where each _object_ (keyed list) represents an **observation** (row), and each key represents a **feature** (column) of that observation.
+The latter format is widespread in web API data: as long as each _object_ in the _array_ has the same set of keys, then you can easily consider this as a dataframe (aka, spreadsheet) where each _object_ (keyed list) represents an **observation** (row), and each key represents a **feature** (column) of that observation.
 
-### Parsing JSON  TODO FIX FOR PYTHON
-When working with a web API, the usual goal is to take the JSON data contained in the _response_ and convert it into an `R` data structure you can use, such as _list_ or _data frame_. While the `httr` package is able to parse the JSON body of a response into a _list_, it doesn't do a very clean job of it (particularly for complex data structures).
+With `pandas`, you can easily convert this into a data frame: 
+```python
+import pandas as pd
 
-A more effective solution is to use _another_ library called [`jsonlite`](https://cran.r-project.org/web/packages/jsonlite/jsonlite.pdf). This library provides helpful methods to convert JSON data into R data, and does a much more effective job of converting content into data frames that you can use.
+games = [
+  { "opponent": "Dolphins", "sea_score": 12, "opp_score": 10 },
+  { "opponent": "Rams", "sea_score": 3, "opp_score": 9 },
+  { "opponent": "49ers", "sea_score": 37, "opp_score": 18 },
+  { "opponent": "Jets", "sea_score": 27, "opp_score": 17 },
+  { "opponent": "Falcons", "sea_score": 26, "opp_score": 24 }
+]
 
-
-
-`jsonlite` provides a function called **`fromJSON()`** that allows you to convert a JSON string into a list &mdash; or even a data frame if the columns have the right lengths!
-
-```r
-# send request for albums by David Bowie
-<<<<<<< HEAD
-query.params <- list(q = "d3", sort = "forks")
-response <- GET("https://api.github.com/search/repositories", query = query.params)
-=======
-query_params <- list(q = "d3", sort = "forks")
-response <- GET("https://api.github.com", query = query_params)
->>>>>>> 112475b2d49fb2adbcb635aef504ee74c89a9a15
-body <- content(response, "text")  # extract the body JSON
-parsed_data <- fromJSON(body)  # convert the JSON string to a list
+df = pd.DataFrame(games)
+print(df)
 ```
-
-The `parsed_data` will contain a _list_ built out of the JSON. Depending on the complexity of the JSON, this may already be a data frame you can `View()`... but more likely you'll need to _explore_ the list more to locate the "main" data you are interested in. Good strategies for this include:
-
-- You can `print()` the data, but that is often hard to read (it requires a lot of scrolling).
-- The `str()` method will produce a more organized printed list, though it can still be hard to read.
-- The `names()` method will let you see a list of the what keys the list has, which is good for delving into the data.
-
-As an example continuing the above code:
-
-```r
-is.data.frame(parsed_data)  # FALSE; not a data frame you can work with
-names(parsed_data)  # "href" "items" "limit" "next" "offset" "previous" "total"
-  # looking at the JSON data itself (e.g., in the browser), `items` is the
-  # key that contains the value we want
-
-items <- parsed_data$items  # extract that element from the list
-is.data.frame(items)  # TRUE; you can work with that!
+Output:
 ```
-
-### Flattening Data
-Because JSON supports &mdash; and in fact encourages &mdash; nested lists (lists within lists), parsing a JSON string is likely to produce a data frame whose columns _are themselves data frames_. As an example:
-
-```r
-# A somewhat contrived example
-people <- data.frame(names = c("Spencer", "Jessica", "Keagan")) # a data frame with one column
-
-favorites <- data.frame( # a data frame with two columns
-  food = c("Pizza", "Pasta", "salad"),
-  music = c("Bluegrass", "Indie", "Electronic")
-)
-# Store second dataframe as column of first
-people$favorites <- favorites # the `favorites` column is a data frame!
-
-# This prints nicely...
-print(people)
-#     names favorites.food favorites.music
-# 1 Spencer          Pizza       Bluegrass
-# 2 Jessica          Pasta           Indie
-# 3  Keagan          salad      Electronic
-
-# but doesn't actually work like you expect!
-people$favorites.food # NULL
-people$favorites$food # [1] Pizza Pasta salad
+   opponent  sea_score  opp_score
+0  Dolphins         12         10
+1      Rams          3          9
+2     49ers         37         18
+3      Jets         27         17
+4   Falcons         26         24
 ```
-
-Nested data frames make it hard to work with the data using previously established techniques. Luckily, the `jsonlite` package provides a helpful function for addressing this called **`flatten()`**. This function takes the columns of each _nested_ data frame and converts them into appropriately named columns in the "outer" data frame:
-
-```r
-people <- flatten(people)
-people$favorites.food  # this just got created! Woo!
-```
-
-Note that `flatten()` only works on values that are _already data frames_; thus you may need to find the appropriate element inside of the list (that is, the item which is the data frame you want to flatten).
-
-In practice, you will almost always want to flatten the data returned from a web API. Thus your "algorithm" for downloading web data is as follows:
-
-1. Use `GET()` to download the data, specifying the URI (and any query parameters).
-2. Use `content()` to extract the data as a JSON string.
-3. Use `fromJSON()` to convert the JSON string into a list.
-4. Find which element in that list is your data frame of interest. You may need to go "multiple levels" deep.
-5. Use `flatten()` to flatten that data frame.
-6. ...
-7. Profit!
 
 ```{tip}
-JSON data can be quite messy when viewed in your web-browser. Installing a browser extension such as
-[JSONView](https://chrome.google.com/webstore/detail/jsonview/chklaanhfefbnpoihckbnefhakgolnmc) will format JSON responses in a more readable way, and even enable you to interactively explore the data structure.
+JSON data can be quite messy when viewed in your web browser. Installing a browser extension such as
+[JSONView](https://chrome.google.com/webstore/detail/jsonview/chklaanhfefbnpoihckbnefhakgolnmc) will format JSON responses in a more readable way, and even enable you to explore the data structure interactively.
 ```
 
-## Resources {-}
+## Resources
 - [URIs (Wikipedia)](https://en.wikipedia.org/wiki/Uniform_Resource_Identifier)
 - [HTTP Protocol Tutorial](https://code.tutsplus.com/tutorials/http-the-protocol-every-web-developer-must-know-part-1--net-31177)
 - [Programmable Web](http://www.programmableweb.com/) (list of web APIs; may be out of date)
 - [RESTful Architecture](https://www.ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm) (original specification; not for beginners)
 - [JSON View Extension](https://chrome.google.com/webstore/detail/jsonview/chklaanhfefbnpoihckbnefhakgolnmc?hl=en)
-- [`httr` documentation](https://cran.r-project.org/web/packages/httr/vignettes/quickstart.html)
-- [`jsonlite` documentation](https://cran.r-project.org/web/packages/jsonlite/jsonlite.pdf)
+- [`requests` documentation](https://requests.readthedocs.io/en/latest/)
 
 ## Acknowledgement
 This chapter was from the INFO 201: Technical Foundations in Informatics book at https://github.com/info201/book under a 
- under a [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License](http://creativecommons.org/licenses/by-nc-sa/4.0/).
+ under a [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License](http://creativecommons.org/licenses/by-nc-sa/4.0/). Adapted for Python by John Slankas
