@@ -61,7 +61,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = '6-WebDevelopment/9-dom';</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="10. Accessing Web APIs {#apis}" href="10-apis.html" />
+    <link rel="next" title="10. Accessing Web APIs" href="10-apis.html" />
     <link rel="prev" title="8. Functional Programming in JS" href="8-functional-programming.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -263,8 +263,8 @@
 <li class="toctree-l1"><a class="reference internal" href="7-javascript.html">7. JavaScript Fundamentals</a></li>
 <li class="toctree-l1"><a class="reference internal" href="8-functional-programming.html">8. Functional Programming in JS</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">9. Document Object Model (DOM)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="10-apis.html">10. Accessing Web APIs {#apis}</a></li>
-<li class="toctree-l1"><a class="reference internal" href="11-ajax.html">11. AJAX Requests {#ajax}</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10-apis.html">10. Accessing Web APIs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11-ajax.html">11. AJAX Requests</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">The Tools</span></p>
 <ul class="nav bd-sidenav">
@@ -558,11 +558,11 @@ document.write(`
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#listening-for-events">9.3. Listening for Events</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#types-of-events">9.3.1. Types of Events {-}</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#event-driven-programming">9.3.2. Event-Driven Programming {-}</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#types-of-events">9.3.1. Types of Events</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#event-driven-programming">9.3.2. Event-Driven Programming</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resources">9.4. Resources {-}</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resources">9.4. Resources</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#original-info-340-acknowledgements">9.5. Original Info 340 Acknowledgements</a></li>
 </ul>
             </nav>
@@ -815,20 +815,15 @@ document.write(`
 </pre></div>
 </div>
 <p>The value assigned to the <code class="docutils literal notranslate"><span class="pre">aria-live</span></code> attribute is the “politeness level”, which specifies the priority by which the screen reader should read the change. The most common option (that you should almost always use) is <code class="docutils literal notranslate"><span class="pre">&quot;polite&quot;</span></code>, which indicates that the changed text will be read only once the user has <em>paused</em> whatever is currently being read. A <code class="docutils literal notranslate"><span class="pre">&quot;polite&quot;</span></code> alert doesn’t interrupt the currently being read text or description, but instead will be injected when there is a break (if the current reading goes on for too long, then the new content will not be spoken).</p>
-<ul class="simple">
-<li><p>The other option is <code class="docutils literal notranslate"><span class="pre">&quot;assertive&quot;</span></code>, which indicates that the new content should be spoken as soon as it changes, possibly interrupting other content. This should only be used for important information (like alerts, warnings, or errors), as it can interrupt the user’s flow in very disorienting ways. In short: <em>always be polite!</em></p></li>
-</ul>
+<p>The other option is <code class="docutils literal notranslate"><span class="pre">&quot;assertive&quot;</span></code>, which indicates that the new content should be spoken as soon as it changes, possibly interrupting other content. This should only be used for important information (like alerts, warnings, or errors), as it can interrupt the user’s flow in very disorienting ways. In short, <em>always be polite!</em></p>
 </section>
 </section>
 <section id="listening-for-events">
 <h2><span class="section-number">9.3. </span>Listening for Events<a class="headerlink" href="#listening-for-events" title="Link to this heading">#</a></h2>
 <p>To make a page <strong>interactive</strong> (that is, able to change in response to user actions), you need to be able to respond to <em>user events</em>. Whenever a user interacts with a computer, the operating system announces that interaction as an <strong>event</strong> — the <em>event</em> of a button clicked, the <em>event</em> of the mouse moved, the <em>event</em> of a keyboard key pressed, etc. These events are <strong>broadcast</strong> to the entire system, allowing any application (including the browser) to “respond” to the occurrence of the event, such as by executing a particular JavaScript function.</p>
-<p>Thus to respond to user actions (and the <em>events</em> those actions generate), we need to define a function that will be executed <strong>when the event occurs</strong>. You will define a function as normal, but the function will not get called by you as a particular step in your script. Instead, the function you specify will be executed <em>by the system</em> when an event occurs, which will be at some indeterminate time in the future. This process is known as <a class="reference external" href="https://en.wikipedia.org/wiki/Event-driven_programming">event-driven programming</a>. It is also an example of <a href="https://en.wikipedia.org/wiki/Asynchrony_(computer_programming)"><strong>asynchronous programming</strong></a>: in which statements are not executed in a single order one after another (“synchronously”), but may occur “out of order” or even at the same time! (For more about working with asynchronous programming, see <a class="reference internal" href="#ajax"><span class="xref myst">Chapter 14</span></a>).</p>
-<p>In order for your script to respond to user events, you need to <em>register an event listener</em>. This is a bit like following someone on social media: you specify that you want to “listen” for updates from that person, as well as what you want to do when you “hear” some news from that person.</p>
-<ul class="simple">
-<li><p>Specifying that you want Slack to notify you when your name is mentioned is another good analogy!</p></li>
-</ul>
-<p>The DOM API allows you to register an event listener by call the <strong><code class="docutils literal notranslate"><span class="pre">.addEventListener()</span></code></strong> on a selected element (e.g., on the element that you want to listen to). This method takes two arguments: a string representing what kind of event you want to listen for, and a <em>callback function</em> to execute when you hear that event:</p>
+<p>Thus to respond to user actions (and the <em>events</em> those actions generate), we need to define a function that will be executed <strong>when the event occurs</strong>. You will define a function as normal, but the function will not get called by you as a particular step in your script. Instead, the function you specify will be executed <em>by the system</em> when an event occurs, which will be at some indeterminate time in the future. This process is known as <a class="reference external" href="https://en.wikipedia.org/wiki/Event-driven_programming">event-driven programming</a>. It is also an example of <a href="https://en.wikipedia.org/wiki/Asynchrony_(computer_programming)"><strong>asynchronous programming</strong></a>: in which statements are not executed in a single order one after another (“synchronously”), but may occur “out of order” or even at the same time!</p>
+<p>For your script to respond to user events, you need to <em>register an event listener</em>. This is a bit like following someone on social media: you specify that you want to “listen” for updates from that person, as well as what you want to do when you “hear” some news from that person. Specifying that you want Slack or Teams to notify you when your name is mentioned is another good analogy!</p>
+<p>The DOM API allows you to register an event listener by calling the <strong><code class="docutils literal notranslate"><span class="pre">.addEventListener()</span></code></strong> on a selected element (e.g., on the element that you want to listen to). This method takes two arguments: a string representing what kind of event you want to listen for, and a <em>callback function</em> to execute when you hear that event:</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="c1">//a (named) callback function</span>
 <span class="kd">function</span><span class="w"> </span><span class="nx">onClickCallback</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;You clicked me!&quot;</span><span class="p">);</span>
@@ -841,20 +836,23 @@ document.write(`
 <span class="nx">button</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">&#39;click&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">onClickCallback</span><span class="p">);</span>
 </pre></div>
 </div>
-<ul>
-<li><p>When the button is clicked by the user, it will “shout” out a <code class="docutils literal notranslate"><span class="pre">'click'</span></code> event (“I was clicked! I was clicked!”). Because you have set up a listener (an alert/notification) for such an occurrence, your script will be able to do something—and that something that it will do is run the specified callback function.</p>
-<p>It’s like you handed someone a recipe and told them “when I call you, bake this cake!”</p>
-</li>
-<li><p>It is <strong>much</strong> more common to use an <em>anonymous function</em> as the callback:</p>
+<p>When the button is clicked by the user, it will “shout” out a <code class="docutils literal notranslate"><span class="pre">'click'</span></code> event (“I was clicked! I was clicked!”). Because you have
+set up a listener (an alert/notification) for such an occurrence, your script will be able to do something—and that something
+that it will do is run the specified callback function.</p>
+<blockquote class="epigraph">
+<div><p>It’s like you handed someone a recipe and told them “when I call you, bake this cake!”</p>
+</div></blockquote>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Use an <em>anonymous function</em> as the callback:</p>
+</div>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="kd">let</span><span class="w"> </span><span class="nx">button</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelect</span><span class="p">.</span><span class="nx">select</span><span class="p">(</span><span class="s1">&#39;button&#39;</span><span class="p">);</span>
 <span class="nx">button</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">&#39;click&#39;</span><span class="p">,</span><span class="w"> </span><span class="kd">function</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&quot;You clicked me!&quot;</span><span class="p">);</span>
 <span class="p">});</span>
 </pre></div>
 </div>
-</li>
-<li><p>Note that this listener <em>only</em> applies to that particular button—if you wanted to respond to a different button, you’d need to register a separate listener! Also, as the method name implies, it is possible to add multiple listeners (callbacks) to the same element for the same event: all of them will be executed “at once”.</p></li>
-</ul>
+<p><strong>Note:</strong> This listener <em>only</em> applies to that particular button — if you wanted to respond to a different button, you’d need to register a separate listener! Also, as the method name implies, it is possible to add multiple listeners (callbacks) to the same element for the same event: all of them will be executed “at once”.</p>
 <p>The event callback will be passed in a single argument: an object representing the <em>“event”</em> that occurred. (Since all parameters are optional in JavaScript, and it wasn’t used in the above example, it wasn’t included in the callback definition). This event includes information such as where the event occurred (in x,y coordinates), what DOM element caused the event, and more:</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="nx">elem</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">&#39;click&#39;</span><span class="p">,</span><span class="w"> </span><span class="kd">function</span><span class="p">(</span><span class="nx">event</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">   </span><span class="c1">//get who was clicked;</span>
@@ -876,7 +874,7 @@ document.write(`
 </pre></div>
 </div>
 <section id="types-of-events">
-<h3><span class="section-number">9.3.1. </span>Types of Events {-}<a class="headerlink" href="#types-of-events" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">9.3.1. </span>Types of Events<a class="headerlink" href="#types-of-events" title="Link to this heading">#</a></h3>
 <p>There are <a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/Events">numerous different events</a> that you can listen for, including:</p>
 <ul>
 <li><p><a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent">Mouse Events</a> such as <strong><code class="docutils literal notranslate"><span class="pre">'click'</span></code></strong>. The <code class="docutils literal notranslate"><span class="pre">event.offsetX</span></code> and <code class="docutils literal notranslate"><span class="pre">event.offsetY</span></code> will provide (x,y) coordinates for the clicks location <em>relative to the target element</em>; you can use <code class="docutils literal notranslate"><span class="pre">clientX/Y</span></code> for coordinates relative to the browser window, or <code class="docutils literal notranslate"><span class="pre">pageX/Y</span></code> for coordinates relative to the document (regardless of scrolling). See <a class="reference external" href="http://www.quirksmode.org/mobile/viewports.html">this post</a> for details, and <a class="reference external" href="http://www.quirksmode.org/m/tests/mouseprops.html">this page</a> for an example.</p>
@@ -909,10 +907,13 @@ document.write(`
 </div>
 </li>
 </ul>
-<p class="alert alert-warning">**Style guideline**: always register event listeners in the JavaScript&mdash;do _not_ utilize the HTML attributes such as `onclick`. This is to help keep concerns separated: the HTML should not need to know anything about the JavaScript that is utilized (since the browser may not even support JavaScript!), but it's okay for the JavaScript to rely on and modify the HTML.</p>
+<div class="tip admonition">
+<p class="admonition-title">Guideline</p>
+<p>Register event listeners in the JavaScript — do <em>not</em> utilize the HTML attributes such as <code class="docutils literal notranslate"><span class="pre">onclick</span></code>. Keep concerns separated! The HTML should not need to know anything about the JavaScript that is utilized (since the browser may not even support JavaScript!), but it’s okay for the JavaScript to rely on and modify the HTML.</p>
+</div>
 </section>
 <section id="event-driven-programming">
-<h3><span class="section-number">9.3.2. </span>Event-Driven Programming {-}<a class="headerlink" href="#event-driven-programming" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">9.3.2. </span>Event-Driven Programming<a class="headerlink" href="#event-driven-programming" title="Link to this heading">#</a></h3>
 <p>In a typical web program event callback functions can occur repeatedly, over and over again (e.g., every time the user clicks a button). This makes them potentially act a bit like the body of a <code class="docutils literal notranslate"><span class="pre">while</span></code> loop. However, because these callbacks are <em>functions</em>, any variables defined within them are <strong>scoped</strong> to that function, and will not be available on subsequent executions. Thus if you want to keep track of some additional information (e.g., how many times the button was clicked), you will need to use a variable declared <em>outside</em> of the function (e.g., a <strong>global</strong> ). Such variables can be used to represent the <strong>state</strong> (situation) of the program, which can then be used to determine what behavior to perform when an event occurs, following the below pattern:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">//</span><span class="n">pseudocode</span>
 <span class="n">WHEN</span> <span class="n">an</span> <span class="n">event</span> <span class="n">occurs</span> <span class="p">{</span>
@@ -935,13 +936,11 @@ document.write(`
 <span class="p">});</span>
 </pre></div>
 </div>
-<ul class="simple">
-<li><p>These “state” variables can be global, or can simply be declared within a containing function as a closure. State variables are often objects, with individual values stored as the properties. This provides a name-spacing feature, and helps to keep the code from being cluttered with many variables.</p></li>
-</ul>
+<p>These “state” variables can be global, or can simply be declared within a containing function as a closure. State variables are often objects, with individual values stored as the properties. This provides a name-spacing feature, and helps to keep the code from being cluttered with many variables.</p>
 </section>
 </section>
 <section id="resources">
-<h2><span class="section-number">9.4. </span>Resources {-}<a class="headerlink" href="#resources" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">9.4. </span>Resources<a class="headerlink" href="#resources" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><a class="reference external" href="https://css-tricks.com/dom/">What is the DOM? (CSS-Tricks)</a></p></li>
 <li><p><a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model">Document Object Model reference (MDN)</a> complete DOM reference</p></li>
@@ -999,7 +998,7 @@ document.write(`
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">10. </span>Accessing Web APIs {#apis}</p>
+        <p class="prev-next-title"><span class="section-number">10. </span>Accessing Web APIs</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1036,11 +1035,11 @@ document.write(`
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#listening-for-events">9.3. Listening for Events</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#types-of-events">9.3.1. Types of Events {-}</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#event-driven-programming">9.3.2. Event-Driven Programming {-}</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#types-of-events">9.3.1. Types of Events</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#event-driven-programming">9.3.2. Event-Driven Programming</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resources">9.4. Resources {-}</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resources">9.4. Resources</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#original-info-340-acknowledgements">9.5. Original Info 340 Acknowledgements</a></li>
 </ul>
   </nav></div>

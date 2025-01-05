@@ -1,17 +1,24 @@
-# AJAX Requests {#ajax}
-JavaScript allows you to dynamically define the content of a web page, generating the DOM at runtime rather than in `.html` source files. One of the primary reasons we would want to dynamically produce a DOM is if the web page's content is based on some **data** that may change over time: for example, the kind of data that is available through a [**Web API**](https://info201.github.io/apis.html#what-is-a-web-api). By using JavaScript to render the DOM, you can quickly produce large amounts of HTML needed to display large data sets, sure that you have up-to-date data each time the page loads, and even _automatically refresh the page content_ without requiring the user to reload!
+# AJAX Requests
+JavaScript allows you to dynamically define the content of a web page, generating the DOM at runtime rather than in `.html` source files. One of the primary reasons we would want to dynamically produce a DOM is if the web page's content is based on some **data** that may change over time: for example, the kind of data that is available through a [**Web API**](10-apis.md#what-is-a-web-api). By using JavaScript to render the DOM, you can quickly produce large amounts of HTML needed to display large data sets, sure that you have up-to-date data each time the page loads, and even _automatically refresh the page content_ without requiring the user to reload!
 
 This chapter describes how to use JavaScript to dynamically send HTTP Requests to download data (without reloading the page!), as well as how to perform the **asynchronous programming** needed when working with web requests and other time-consuming operations.
 
-<p class="alert alert-info">Note that this lecture assumes that you have a basic familiarity with RESTful Web APIS, including how to read and access their endpoints. For a review of some of the terminology used in APIS and RESTful requests, see the [INFO 201 course reader](https://info201.github.io/apis.html#restful-requests).</p>
 
 
 ## AJAX
-As discussed in [Chapter 2](#http-requests-and-servers), you download data from the Internet by sending an **HTTP Request** and then processing the **response**. In everyday usage, HTTP Requests are normally sent by the _browser_ when the user enters a URL or clicks on a link. By default, if you wanted to download new data, you'd need to have the browser send a new request, loading a new page (or reloading the current page) in order to show that result.
+As discussed in the [Overview](1-overview.md), you download data from the Internet by sending an **HTTP Request** and then processing the **response**. In everyday usage, HTTP Requests are normally sent by the _browser_ when the user enters a URL or clicks on a link. By default, if you wanted to download new data, you'd need to have the browser send a new request, loading a new page (or reloading the current page) in order to show that result.
 
-To make modern dynamic web pages that display new data without needing to refresh the browser, we use a technique to send HTTP Requests _from JavaScript code_ rather than from the browser. This allows us to "by-pass" the browser and get new data (and change the webpage) without reloading it! This technique is referred to as **AJAX** (**A**synchronous **J**avaScript **A**nd **X**ML)&mdash;we write code that sends an "request with AJAX" or an "AJAX request".
+To make modern dynamic web pages that display new data without needing to refresh the browser, we use a technique to send HTTP Requests _from JavaScript code_ rather than from the browser. This allows us to "by-pass" the browser and get new data (and change the webpage) without reloading it! This technique is referred to as **AJAX** (**A**synchronous **J**avaScript **A**nd **X**ML) &mdash; we write code that sends an "request with AJAX" or an "AJAX request".
 
-<p class="alert alert-info">_Fun fact_: The technology used to send AJAX requests was originally developed by Microsoft in the late 90s to support their fledgling web version of the Outlook email/calendar app. The JavaScript functions used to send these requests were included in Internet Explorer as a _non-standard_ feature&mdash;an example of a browser adding new functionality that it thinks will be useful but that doesn't work on other platforms. However, AJAX quickly gained popularity (particularly when Google showed off what you could do with it via Gmail and Google Maps), and has since become a standard that is now supported by all browsers. This is how standards come into existence!</p>
+`````{admonition} Fun Fact
+:class: tip
+The technology used to send AJAX requests was originally developed by Microsoft in the late 90s to support their 
+fledgling web version of the Outlook email/calendar app. The JavaScript functions used to send these requests were 
+included in Internet Explorer as a _non-standard_ feature &mdash; an example of a browser adding new functionality 
+that it thinks will be useful but that doesn't work on other platforms. However, AJAX quickly gained popularity 
+(particularly when Google showed off what you could do with it via Gmail and Google Maps), and has since become a 
+standard that is now supported by all browsers. This is how standards come into existence!
+`````
 
 ### XML and JSON {-}
 AJAX is called "AJA**X**" because it was originally designed to request data in XML format. **XML** (E**X**tensible **M**arkup **L**anguage) is a markup language (like HTML) that is used to encode meaning in content in a format that is both human _and_ computer readable. The syntax for XML is _exactly_ the same as HTML: in fact, HTML can be seen as a "subset" of the language. You can think of XML as "HTML, but you get to make up your own element names!"
@@ -32,7 +39,7 @@ AJAX is called "AJA**X**" because it was originally designed to request data in 
 </person>
 ```
 
-- The XML language does not define any particular tags the way HTML does; instead it is up to individual applications to determine what tags it will recognize and interpret (and what tags it would see as gibberish)&mdash;what is referred to as a [XML Schema](https://en.wikipedia.org/wiki/XML_schema).
+- The XML language does not define any particular tags the way HTML does; instead it is up to individual applications to determine what tags it will recognize and interpret (and what tags it would see as gibberish) &mdash; what is referred to as a [XML Schema](https://en.wikipedia.org/wiki/XML_schema).
 
 At the time AJAX was first developed, XML was the most common way of encoding generic data for transmission. And because XML is a tree of elements just like the DOM, similar methods could be used to navigate and extract information from the tree. However, XML is a very _verbose_ language: it requires a lot of characters to encode information (meaning that the amount of data being transferred is larger), and traversing an element tree requires a lot of code. As such, JavaScript developers (led by [Douglas Crockford](https://en.wikipedia.org/wiki/Douglas_Crockford)) developed an alternative language called **JSON** (**J**ava**S**cript **O**bject **N**otation) that is more compact than XML and can be _directly_ parsed into JavaScript objects and arrays:
 
@@ -54,7 +61,7 @@ JSON format uses a syntax that is almost identical to that for defining Object l
 - JSON always defines an Object `{}` at the "top level".
 - JSON object **keys** (which must be strings) _must_ be written in double-quotes.
 - JSON **values** can only be strings, numbers, booleans (`true` or `false`), arrays (`[]`), or other objects. You cannot include a function in JSON.
-- JSON objects and arrays can't have trailing commas or other extraneous symbols&mdash;no comments!
+- JSON objects and arrays can't have trailing commas or other extraneous symbols &mdash; no comments!
 </div>
 
 The JavaScript language provides a global object `JSON` (like the global `Math` object) that can be used to convert from encoded _strings_ of JSON content (e.g., the above code block as a single string variable `'{"firstName":"Alice"}'`) to JavaScript objects, and vice versa:
@@ -75,7 +82,7 @@ console.log(typeof favoritesObj); //=> 'object'
 
 - Note that if your JSON string is not properly formatted (e.g., you're missing a quote), the `JSON.parse()` function will throw a `SyntaxError`. The exact error in the JSON string can be hard to find; [online tools](https://jsonformatter.curiousconcept.com/) can help show the problem.
 
-JSON has replaced XML as the encoding of choice for working with AJAX requests&mdash;however, the technique is still referred as "AJAX" ("AJA*J*" isn't as easy to say!)
+JSON has replaced XML as the encoding of choice for working with AJAX requests &mdash; however, the technique is still referred as "AJAX" ("AJA*J*" isn't as easy to say!)
 
 
 ## Fetching Data
@@ -120,7 +127,7 @@ $.getJSON('https://domain.com/data', function(data) {
 But this requires including the jQuery library in your page, and [since the need for jQuery is rapidly going away](http://youmightnotneedjquery.com/), other options are now _built in_ to modern browsers. In particular, we will utilize the [**`fetch()`**](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) API to easily send AJAX requests for data!
 
 <div class="alert alert-warning">
-`fetch()` is an recent standard, so that it is not supported by older browsers (e.g., [Internet Explorer](http://caniuse.com/#feat=fetch). However, we can still use `fetch()` with these browsers by including a [**polyfill**](https://en.wikipedia.org/wiki/Polyfill)&mdash;an external library that replicates an existing API in platforms that don't support it! The [`fetch()` polyfill](https://github.com/github/fetch) will provide a `fetch()` function to browsers that don't provide it (leaving other browsers unchanged) that uses the existing `XMLHttpRequest` without you needing to interact with that object.</p>
+`fetch()` is an recent standard, so that it is not supported by older browsers (e.g., [Internet Explorer](http://caniuse.com/#feat=fetch). However, we can still use `fetch()` with these browsers by including a [**polyfill**](https://en.wikipedia.org/wiki/Polyfill) &mdash; an external library that replicates an existing API in platforms that don't support it! The [`fetch()` polyfill](https://github.com/github/fetch) will provide a `fetch()` function to browsers that don't provide it (leaving other browsers unchanged) that uses the existing `XMLHttpRequest` without you needing to interact with that object.</p>
 
 It's easiest to just load the polyfill from a [CDN](https://cdnjs.com/libraries/fetch):
 
@@ -143,7 +150,7 @@ fetch('https://domain.com/data');
 <p class="alert alert-success">Remember to always use a **relative path** when specifying what file or API you wish to fetch. Moreover, paths are always relative to the `.html` file that the user is currently viewing, not to the `.js` file that contains the `fetch()` call. So be careful if your JavaScript is in a different folder; the path needs to be relative to the HTML (which should be in the root of your project).</p> 
 
 ## Asynchronous Programming
-However, the `fetch()` function does **NOT** directly return the data you want to download! Downloading data off the internet can take a long time: the network connection may be slow and the amount of data to download may be quite large (metadata for the latest 100 tweets from Twitter involves almost 500k of JSON content). Because fetching data may take time, AJAX requests are made **asynchronously** (that's the "A" in AJAX)&mdash;the download will occur _at the same time_ that the rest of the code is being executed. Thus the download and the remaining script will _not_ be synchronized; they will be "asynchronous".
+However, the `fetch()` function does **NOT** directly return the data you want to download! Downloading data off the internet can take a long time: the network connection may be slow and the amount of data to download may be quite large (metadata for the latest 100 tweets from Twitter involves almost 500k of JSON content). Because fetching data may take time, AJAX requests are made **asynchronously** (that's the "A" in AJAX) &mdash; the download will occur _at the same time_ that the rest of the code is being executed. Thus the download and the remaining script will _not_ be synchronized; they will be "asynchronous".
 
 ```js
 console.log('About to send request'); //statement 1
@@ -157,11 +164,11 @@ console.log('Sent request'); //statement 3
 //when the JS interpreter is down here!
 ```
 
-- In the above example, the JS interpreter will execute statement 1, then statement 2 (the `fetch()` call). It will then precede _immediately_ to statement 3 (the second `console.log`), without waiting for the request to finish! The download will continue to occur in the background, and will finish at some point later in the program&mdash;though we don't know exactly when.
+- In the above example, the JS interpreter will execute statement 1, then statement 2 (the `fetch()` call). It will then precede _immediately_ to statement 3 (the second `console.log`), without waiting for the request to finish! The download will continue to occur in the background, and will finish at some point later in the program &mdash; though we don't know exactly when.
 
 - It is best to think of `fetch()` as a function that will just "_start_ to download data", not one that actually downloads data!
 
-Because `fetch()` is an **asynchronous function** (it's code is run asynchronously), it returns what is called a [**Promise**](https://developer.mozilla.org/en-US/docs/Mozilla/JavaScript_code_modules/Promise.jsm/Promise). A Promise is object that holds a value which may not be available yet&mdash;you can think of a Promise as like a placeholder where the result of the asynchronous function call will eventually be stored (it is a "promise" to eventually have some data, though that promise may be kept or broken!).
+Because `fetch()` is an **asynchronous function** (it's code is run asynchronously), it returns what is called a [**Promise**](https://developer.mozilla.org/en-US/docs/Mozilla/JavaScript_code_modules/Promise.jsm/Promise). A Promise is object that holds a value which may not be available yet &mdash; you can think of a Promise as like a placeholder where the result of the asynchronous function call will eventually be stored (it is a "promise" to eventually have some data, though that promise may be kept or broken!).
 
 - Promises are the modern way of handling asynchronous functions, but as part of the ES6 standard they are [not yet available to all browsers](http://caniuse.com/#feat=promises) (specifically: Internet Explorer). So you'll need to include [_another polyfill_](https://github.com/stefanpenner/es6-promise) to support IE. This is also available from a [CDN](https://cdnjs.com/libraries/es6-promise).
 
@@ -289,7 +296,7 @@ fetch(url)
 
 - The `.catch()` function _also_ returns a Promise, so you can continue to chain `.then()` calls after it. These later callbacks will only be executed if no previous Promise has been rejected (that is, there haven't been any errors yet).
 
-**Important**: a Promise will only be rejected if there is an actual "Error" in sending the request. If the server replies with a [401](https://httpstatuses.com/401) error (e.g., you didn't have permission to access the resource) or just the message "invalid API key", that won't be handled by `.catch()`. From JavaScript's perspective, the request went through perfectly&mdash;it's not fetch's fault that the data you asked for wasn't what you actually wanted!
+**Important**: a Promise will only be rejected if there is an actual "Error" in sending the request. If the server replies with a [401](https://httpstatuses.com/401) error (e.g., you didn't have permission to access the resource) or just the message "invalid API key", that won't be handled by `.catch()`. From JavaScript's perspective, the request went through perfectly &mdash; it's not fetch's fault that the data you asked for wasn't what you actually wanted!
 
 - You can use the `response.status` and `response.ok` properties to check the status of the HTTP response.
 
@@ -331,7 +338,7 @@ fetch(url)  //start the download
     });
 ```
 
-Encoding as text will support _any_ plaintext formated data&mdash;whether from a `.txt` file, a `.csv` file, or even a `.json` or `.js` file! In fact, if you encode JSON data as plain text using the `.text()` method, you could then explicitly parse that into a JavaScript Object by using the built-in [`JSON.parse()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse) function described above!
+Encoding as text will support _any_ plaintext formated data &mdash; whether from a `.txt` file, a `.csv` file, or even a `.json` or `.js` file! In fact, if you encode JSON data as plain text using the `.text()` method, you could then explicitly parse that into a JavaScript Object by using the built-in [`JSON.parse()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse) function described above!
 
 While the `.text()` method will you encode data into a JavaScript String, that String will often have a particular format that needs to be **parsed** (interpreted) in order to make the data useful. For example, a String in CSV format is not very useful on its own; you would need to parse it into an array of objects (where each object represents a row) to analyze the data.
 

@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>11. AJAX Requests {#ajax} &#8212; Programming for Financial Technology</title>
+    <title>11. AJAX Requests &#8212; Programming for Financial Technology</title>
   
   
   
@@ -62,7 +62,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="The Basics of the Unix Shell" href="../8-The%20Tools/1-Bash-Basics.html" />
-    <link rel="prev" title="10. Accessing Web APIs {#apis}" href="10-apis.html" />
+    <link rel="prev" title="10. Accessing Web APIs" href="10-apis.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
@@ -263,8 +263,8 @@
 <li class="toctree-l1"><a class="reference internal" href="7-javascript.html">7. JavaScript Fundamentals</a></li>
 <li class="toctree-l1"><a class="reference internal" href="8-functional-programming.html">8. Functional Programming in JS</a></li>
 <li class="toctree-l1"><a class="reference internal" href="9-dom.html">9. Document Object Model (DOM)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="10-apis.html">10. Accessing Web APIs {#apis}</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">11. AJAX Requests {#ajax}</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10-apis.html">10. Accessing Web APIs</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">11. AJAX Requests</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">The Tools</span></p>
 <ul class="nav bd-sidenav">
@@ -531,7 +531,7 @@ document.write(`
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>AJAX Requests {#ajax}</h1>
+    <h1>AJAX Requests</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -564,16 +564,23 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="ajax-requests-ajax">
-<h1><span class="section-number">11. </span>AJAX Requests {#ajax}<a class="headerlink" href="#ajax-requests-ajax" title="Link to this heading">#</a></h1>
-<p>JavaScript allows you to dynamically define the content of a web page, generating the DOM at runtime rather than in <code class="docutils literal notranslate"><span class="pre">.html</span></code> source files. One of the primary reasons we would want to dynamically produce a DOM is if the web page’s content is based on some <strong>data</strong> that may change over time: for example, the kind of data that is available through a <a class="reference external" href="https://info201.github.io/apis.html#what-is-a-web-api"><strong>Web API</strong></a>. By using JavaScript to render the DOM, you can quickly produce large amounts of HTML needed to display large data sets, sure that you have up-to-date data each time the page loads, and even <em>automatically refresh the page content</em> without requiring the user to reload!</p>
+  <section class="tex2jax_ignore mathjax_ignore" id="ajax-requests">
+<h1><span class="section-number">11. </span>AJAX Requests<a class="headerlink" href="#ajax-requests" title="Link to this heading">#</a></h1>
+<p>JavaScript allows you to dynamically define the content of a web page, generating the DOM at runtime rather than in <code class="docutils literal notranslate"><span class="pre">.html</span></code> source files. One of the primary reasons we would want to dynamically produce a DOM is if the web page’s content is based on some <strong>data</strong> that may change over time: for example, the kind of data that is available through a <a class="reference internal" href="10-apis.html#what-is-a-web-api"><span class="std std-ref"><strong>Web API</strong></span></a>. By using JavaScript to render the DOM, you can quickly produce large amounts of HTML needed to display large data sets, sure that you have up-to-date data each time the page loads, and even <em>automatically refresh the page content</em> without requiring the user to reload!</p>
 <p>This chapter describes how to use JavaScript to dynamically send HTTP Requests to download data (without reloading the page!), as well as how to perform the <strong>asynchronous programming</strong> needed when working with web requests and other time-consuming operations.</p>
-<p class="alert alert-info">Note that this lecture assumes that you have a basic familiarity with RESTful Web APIS, including how to read and access their endpoints. For a review of some of the terminology used in APIS and RESTful requests, see the [INFO 201 course reader](https://info201.github.io/apis.html#restful-requests).</p>
 <section id="ajax">
 <h2><span class="section-number">11.1. </span>AJAX<a class="headerlink" href="#ajax" title="Link to this heading">#</a></h2>
-<p>As discussed in <a class="reference internal" href="#http-requests-and-servers"><span class="xref myst">Chapter 2</span></a>, you download data from the Internet by sending an <strong>HTTP Request</strong> and then processing the <strong>response</strong>. In everyday usage, HTTP Requests are normally sent by the <em>browser</em> when the user enters a URL or clicks on a link. By default, if you wanted to download new data, you’d need to have the browser send a new request, loading a new page (or reloading the current page) in order to show that result.</p>
-<p>To make modern dynamic web pages that display new data without needing to refresh the browser, we use a technique to send HTTP Requests <em>from JavaScript code</em> rather than from the browser. This allows us to “by-pass” the browser and get new data (and change the webpage) without reloading it! This technique is referred to as <strong>AJAX</strong> (<strong>A</strong>synchronous <strong>J</strong>avaScript <strong>A</strong>nd <strong>X</strong>ML)—we write code that sends an “request with AJAX” or an “AJAX request”.</p>
-<p class="alert alert-info">_Fun fact_: The technology used to send AJAX requests was originally developed by Microsoft in the late 90s to support their fledgling web version of the Outlook email/calendar app. The JavaScript functions used to send these requests were included in Internet Explorer as a _non-standard_ feature&mdash;an example of a browser adding new functionality that it thinks will be useful but that doesn't work on other platforms. However, AJAX quickly gained popularity (particularly when Google showed off what you could do with it via Gmail and Google Maps), and has since become a standard that is now supported by all browsers. This is how standards come into existence!</p>
+<p>As discussed in the <a class="reference internal" href="1-overview.html"><span class="std std-doc">Overview</span></a>, you download data from the Internet by sending an <strong>HTTP Request</strong> and then processing the <strong>response</strong>. In everyday usage, HTTP Requests are normally sent by the <em>browser</em> when the user enters a URL or clicks on a link. By default, if you wanted to download new data, you’d need to have the browser send a new request, loading a new page (or reloading the current page) in order to show that result.</p>
+<p>To make modern dynamic web pages that display new data without needing to refresh the browser, we use a technique to send HTTP Requests <em>from JavaScript code</em> rather than from the browser. This allows us to “by-pass” the browser and get new data (and change the webpage) without reloading it! This technique is referred to as <strong>AJAX</strong> (<strong>A</strong>synchronous <strong>J</strong>avaScript <strong>A</strong>nd <strong>X</strong>ML) — we write code that sends an “request with AJAX” or an “AJAX request”.</p>
+<div class="tip admonition">
+<p class="admonition-title">Fun Fact</p>
+<p>The technology used to send AJAX requests was originally developed by Microsoft in the late 90s to support their
+fledgling web version of the Outlook email/calendar app. The JavaScript functions used to send these requests were
+included in Internet Explorer as a <em>non-standard</em> feature — an example of a browser adding new functionality
+that it thinks will be useful but that doesn’t work on other platforms. However, AJAX quickly gained popularity
+(particularly when Google showed off what you could do with it via Gmail and Google Maps), and has since become a
+standard that is now supported by all browsers. This is how standards come into existence!</p>
+</div>
 <section id="xml-and-json">
 <h3><span class="section-number">11.1.1. </span>XML and JSON {-}<a class="headerlink" href="#xml-and-json" title="Link to this heading">#</a></h3>
 <p>AJAX is called “AJA<strong>X</strong>” because it was originally designed to request data in XML format. <strong>XML</strong> (E<strong>X</strong>tensible <strong>M</strong>arkup <strong>L</strong>anguage) is a markup language (like HTML) that is used to encode meaning in content in a format that is both human <em>and</em> computer readable. The syntax for XML is <em>exactly</em> the same as HTML: in fact, HTML can be seen as a “subset” of the language. You can think of XML as “HTML, but you get to make up your own element names!”</p>
@@ -593,7 +600,7 @@ document.write(`
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>The XML language does not define any particular tags the way HTML does; instead it is up to individual applications to determine what tags it will recognize and interpret (and what tags it would see as gibberish)—what is referred to as a <a class="reference external" href="https://en.wikipedia.org/wiki/XML_schema">XML Schema</a>.</p></li>
+<li><p>The XML language does not define any particular tags the way HTML does; instead it is up to individual applications to determine what tags it will recognize and interpret (and what tags it would see as gibberish) — what is referred to as a <a class="reference external" href="https://en.wikipedia.org/wiki/XML_schema">XML Schema</a>.</p></li>
 </ul>
 <p>At the time AJAX was first developed, XML was the most common way of encoding generic data for transmission. And because XML is a tree of elements just like the DOM, similar methods could be used to navigate and extract information from the tree. However, XML is a very <em>verbose</em> language: it requires a lot of characters to encode information (meaning that the amount of data being transferred is larger), and traversing an element tree requires a lot of code. As such, JavaScript developers (led by <a class="reference external" href="https://en.wikipedia.org/wiki/Douglas_Crockford">Douglas Crockford</a>) developed an alternative language called <strong>JSON</strong> (<strong>J</strong>ava<strong>S</strong>cript <strong>O</strong>bject <strong>N</strong>otation) that is more compact than XML and can be <em>directly</em> parsed into JavaScript objects and arrays:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
@@ -612,7 +619,7 @@ document.write(`
 - JSON always defines an Object `{}` at the "top level".
 - JSON object **keys** (which must be strings) _must_ be written in double-quotes.
 - JSON **values** can only be strings, numbers, booleans (`true` or `false`), arrays (`[]`), or other objects. You cannot include a function in JSON.
-- JSON objects and arrays can't have trailing commas or other extraneous symbols&mdash;no comments!
+- JSON objects and arrays can't have trailing commas or other extraneous symbols &mdash; no comments!
 </div>
 <p>The JavaScript language provides a global object <code class="docutils literal notranslate"><span class="pre">JSON</span></code> (like the global <code class="docutils literal notranslate"><span class="pre">Math</span></code> object) that can be used to convert from encoded <em>strings</em> of JSON content (e.g., the above code block as a single string variable <code class="docutils literal notranslate"><span class="pre">'{&quot;firstName&quot;:&quot;Alice&quot;}'</span></code>) to JavaScript objects, and vice versa:</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="c1">//convert from Object to encoded String</span>
@@ -631,7 +638,7 @@ document.write(`
 <ul class="simple">
 <li><p>Note that if your JSON string is not properly formatted (e.g., you’re missing a quote), the <code class="docutils literal notranslate"><span class="pre">JSON.parse()</span></code> function will throw a <code class="docutils literal notranslate"><span class="pre">SyntaxError</span></code>. The exact error in the JSON string can be hard to find; <a class="reference external" href="https://jsonformatter.curiousconcept.com/">online tools</a> can help show the problem.</p></li>
 </ul>
-<p>JSON has replaced XML as the encoding of choice for working with AJAX requests—however, the technique is still referred as “AJAX” (“AJA<em>J</em>” isn’t as easy to say!)</p>
+<p>JSON has replaced XML as the encoding of choice for working with AJAX requests — however, the technique is still referred as “AJAX” (“AJA<em>J</em>” isn’t as easy to say!)</p>
 </section>
 </section>
 <section id="fetching-data">
@@ -670,7 +677,7 @@ $.getJSON(&#39;https://domain.com/data&#39;, function(data) {
 </div>
 <p>But this requires including the jQuery library in your page, and <a class="reference external" href="http://youmightnotneedjquery.com/">since the need for jQuery is rapidly going away</a>, other options are now <em>built in</em> to modern browsers. In particular, we will utilize the <a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API"><strong><code class="docutils literal notranslate"><span class="pre">fetch()</span></code></strong></a> API to easily send AJAX requests for data!</p>
 <div class="alert alert-warning">
-`fetch()` is an recent standard, so that it is not supported by older browsers (e.g., [Internet Explorer](http://caniuse.com/#feat=fetch). However, we can still use `fetch()` with these browsers by including a [**polyfill**](https://en.wikipedia.org/wiki/Polyfill)&mdash;an external library that replicates an existing API in platforms that don't support it! The [`fetch()` polyfill](https://github.com/github/fetch) will provide a `fetch()` function to browsers that don't provide it (leaving other browsers unchanged) that uses the existing `XMLHttpRequest` without you needing to interact with that object.</p>
+`fetch()` is an recent standard, so that it is not supported by older browsers (e.g., [Internet Explorer](http://caniuse.com/#feat=fetch). However, we can still use `fetch()` with these browsers by including a [**polyfill**](https://en.wikipedia.org/wiki/Polyfill) &mdash; an external library that replicates an existing API in platforms that don't support it! The [`fetch()` polyfill](https://github.com/github/fetch) will provide a `fetch()` function to browsers that don't provide it (leaving other browsers unchanged) that uses the existing `XMLHttpRequest` without you needing to interact with that object.</p>
 <p>It’s easiest to just load the polyfill from a <a class="reference external" href="https://cdnjs.com/libraries/fetch">CDN</a>:</p>
 <div class="highlight-html notranslate"><div class="highlight"><pre><span></span><span class="cm">&lt;!-- put this BEFORE your own script! --&gt;</span>
 <span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;https://cdnjs.cloudflare.com/ajax/libs/fetch/2.0.3/fetch.min.js&quot;</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
@@ -687,7 +694,7 @@ $.getJSON(&#39;https://domain.com/data&#39;, function(data) {
 </section>
 <section id="asynchronous-programming">
 <h2><span class="section-number">11.3. </span>Asynchronous Programming<a class="headerlink" href="#asynchronous-programming" title="Link to this heading">#</a></h2>
-<p>However, the <code class="docutils literal notranslate"><span class="pre">fetch()</span></code> function does <strong>NOT</strong> directly return the data you want to download! Downloading data off the internet can take a long time: the network connection may be slow and the amount of data to download may be quite large (metadata for the latest 100 tweets from Twitter involves almost 500k of JSON content). Because fetching data may take time, AJAX requests are made <strong>asynchronously</strong> (that’s the “A” in AJAX)—the download will occur <em>at the same time</em> that the rest of the code is being executed. Thus the download and the remaining script will <em>not</em> be synchronized; they will be “asynchronous”.</p>
+<p>However, the <code class="docutils literal notranslate"><span class="pre">fetch()</span></code> function does <strong>NOT</strong> directly return the data you want to download! Downloading data off the internet can take a long time: the network connection may be slow and the amount of data to download may be quite large (metadata for the latest 100 tweets from Twitter involves almost 500k of JSON content). Because fetching data may take time, AJAX requests are made <strong>asynchronously</strong> (that’s the “A” in AJAX) — the download will occur <em>at the same time</em> that the rest of the code is being executed. Thus the download and the remaining script will <em>not</em> be synchronized; they will be “asynchronous”.</p>
 <div class="highlight-js notranslate"><div class="highlight"><pre><span></span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;About to send request&#39;</span><span class="p">);</span><span class="w"> </span><span class="c1">//statement 1</span>
 
 <span class="c1">//send request for data to the url</span>
@@ -700,10 +707,10 @@ $.getJSON(&#39;https://domain.com/data&#39;, function(data) {
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>In the above example, the JS interpreter will execute statement 1, then statement 2 (the <code class="docutils literal notranslate"><span class="pre">fetch()</span></code> call). It will then precede <em>immediately</em> to statement 3 (the second <code class="docutils literal notranslate"><span class="pre">console.log</span></code>), without waiting for the request to finish! The download will continue to occur in the background, and will finish at some point later in the program—though we don’t know exactly when.</p></li>
+<li><p>In the above example, the JS interpreter will execute statement 1, then statement 2 (the <code class="docutils literal notranslate"><span class="pre">fetch()</span></code> call). It will then precede <em>immediately</em> to statement 3 (the second <code class="docutils literal notranslate"><span class="pre">console.log</span></code>), without waiting for the request to finish! The download will continue to occur in the background, and will finish at some point later in the program — though we don’t know exactly when.</p></li>
 <li><p>It is best to think of <code class="docutils literal notranslate"><span class="pre">fetch()</span></code> as a function that will just “<em>start</em> to download data”, not one that actually downloads data!</p></li>
 </ul>
-<p>Because <code class="docutils literal notranslate"><span class="pre">fetch()</span></code> is an <strong>asynchronous function</strong> (it’s code is run asynchronously), it returns what is called a <a class="reference external" href="https://developer.mozilla.org/en-US/docs/Mozilla/JavaScript_code_modules/Promise.jsm/Promise"><strong>Promise</strong></a>. A Promise is object that holds a value which may not be available yet—you can think of a Promise as like a placeholder where the result of the asynchronous function call will eventually be stored (it is a “promise” to eventually have some data, though that promise may be kept or broken!).</p>
+<p>Because <code class="docutils literal notranslate"><span class="pre">fetch()</span></code> is an <strong>asynchronous function</strong> (it’s code is run asynchronously), it returns what is called a <a class="reference external" href="https://developer.mozilla.org/en-US/docs/Mozilla/JavaScript_code_modules/Promise.jsm/Promise"><strong>Promise</strong></a>. A Promise is object that holds a value which may not be available yet — you can think of a Promise as like a placeholder where the result of the asynchronous function call will eventually be stored (it is a “promise” to eventually have some data, though that promise may be kept or broken!).</p>
 <ul class="simple">
 <li><p>Promises are the modern way of handling asynchronous functions, but as part of the ES6 standard they are <a class="reference external" href="http://caniuse.com/#feat=promises">not yet available to all browsers</a> (specifically: Internet Explorer). So you’ll need to include <a class="reference external" href="https://github.com/stefanpenner/es6-promise"><em>another polyfill</em></a> to support IE. This is also available from a <a class="reference external" href="https://cdnjs.com/libraries/es6-promise">CDN</a>.</p></li>
 </ul>
@@ -815,7 +822,7 @@ $.getJSON(&#39;https://domain.com/data&#39;, function(data) {
 <li><p>You will almost always want to show the error to the user in some way, such as by creating an <a class="reference external" href="http://getbootstrap.com/docs/4.0/components/alerts/">alert</a> element in the DOM.</p></li>
 <li><p>The <code class="docutils literal notranslate"><span class="pre">.catch()</span></code> function <em>also</em> returns a Promise, so you can continue to chain <code class="docutils literal notranslate"><span class="pre">.then()</span></code> calls after it. These later callbacks will only be executed if no previous Promise has been rejected (that is, there haven’t been any errors yet).</p></li>
 </ul>
-<p><strong>Important</strong>: a Promise will only be rejected if there is an actual “Error” in sending the request. If the server replies with a <a class="reference external" href="https://httpstatuses.com/401">401</a> error (e.g., you didn’t have permission to access the resource) or just the message “invalid API key”, that won’t be handled by <code class="docutils literal notranslate"><span class="pre">.catch()</span></code>. From JavaScript’s perspective, the request went through perfectly—it’s not fetch’s fault that the data you asked for wasn’t what you actually wanted!</p>
+<p><strong>Important</strong>: a Promise will only be rejected if there is an actual “Error” in sending the request. If the server replies with a <a class="reference external" href="https://httpstatuses.com/401">401</a> error (e.g., you didn’t have permission to access the resource) or just the message “invalid API key”, that won’t be handled by <code class="docutils literal notranslate"><span class="pre">.catch()</span></code>. From JavaScript’s perspective, the request went through perfectly — it’s not fetch’s fault that the data you asked for wasn’t what you actually wanted!</p>
 <ul class="simple">
 <li><p>You can use the <code class="docutils literal notranslate"><span class="pre">response.status</span></code> and <code class="docutils literal notranslate"><span class="pre">response.ok</span></code> properties to check the status of the HTTP response.</p></li>
 </ul>
@@ -851,7 +858,7 @@ https://hackernoon.com/6-reasons-why-javascripts-async-await-blows-promises-away
 <span class="w">    </span><span class="p">});</span>
 </pre></div>
 </div>
-<p>Encoding as text will support <em>any</em> plaintext formated data—whether from a <code class="docutils literal notranslate"><span class="pre">.txt</span></code> file, a <code class="docutils literal notranslate"><span class="pre">.csv</span></code> file, or even a <code class="docutils literal notranslate"><span class="pre">.json</span></code> or <code class="docutils literal notranslate"><span class="pre">.js</span></code> file! In fact, if you encode JSON data as plain text using the <code class="docutils literal notranslate"><span class="pre">.text()</span></code> method, you could then explicitly parse that into a JavaScript Object by using the built-in <a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse"><code class="docutils literal notranslate"><span class="pre">JSON.parse()</span></code></a> function described above!</p>
+<p>Encoding as text will support <em>any</em> plaintext formated data — whether from a <code class="docutils literal notranslate"><span class="pre">.txt</span></code> file, a <code class="docutils literal notranslate"><span class="pre">.csv</span></code> file, or even a <code class="docutils literal notranslate"><span class="pre">.json</span></code> or <code class="docutils literal notranslate"><span class="pre">.js</span></code> file! In fact, if you encode JSON data as plain text using the <code class="docutils literal notranslate"><span class="pre">.text()</span></code> method, you could then explicitly parse that into a JavaScript Object by using the built-in <a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse"><code class="docutils literal notranslate"><span class="pre">JSON.parse()</span></code></a> function described above!</p>
 <p>While the <code class="docutils literal notranslate"><span class="pre">.text()</span></code> method will you encode data into a JavaScript String, that String will often have a particular format that needs to be <strong>parsed</strong> (interpreted) in order to make the data useful. For example, a String in CSV format is not very useful on its own; you would need to parse it into an array of objects (where each object represents a row) to analyze the data.</p>
 <p>It is possible (<a class="reference external" href="https://stackoverflow.com/a/8497474">but complex</a>) to do this parsing using built-in String functions (assuming your CSV data matches official standards), but in general it’s easier and more effective to use an external library to do this parsing. One of the best libraries for doing this work is <a class="reference external" href="https://github.com/d3/d3-fetch"><strong><code class="docutils literal notranslate"><span class="pre">d3.dsv()</span></code></strong></a>, a component of the <a class="reference external" href="https://d3js.org/">d3</a> visualization library. <code class="docutils literal notranslate"><span class="pre">d3.fetch()</span></code> provides convenience wrapper functions for <code class="docutils literal notranslate"><span class="pre">fetch()</span></code> that also perform effective data parsing.</p>
 <p>In order to use <code class="docutils literal notranslate"><span class="pre">d3.fetch()</span></code>, you will need to load it as an external library:</p>
@@ -919,7 +926,7 @@ For formatted plain text (such as JSON or CSV data), you will need -->
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">10. </span>Accessing Web APIs {#apis}</p>
+        <p class="prev-next-title"><span class="section-number">10. </span>Accessing Web APIs</p>
       </div>
     </a>
     <a class="right-next"
