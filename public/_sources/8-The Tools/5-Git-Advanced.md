@@ -132,8 +132,7 @@ if __name__ == '__main__':
 ```
 
 We used this version of `plotcounts.py`
-to display the word counts for *Dracula* on a log-log plot
-(Figure \@ref(fig:git-cmdline-loglog-plot)).
+to display the word counts for *Dracula* on a log-log plot.
 The relationship between word count and rank looked linear,
 but since the eye is easily fooled,
 we should fit a curve to the data.
@@ -265,14 +264,15 @@ and intercept $\log(c)$.
 To fit a line to our word count data we therefore need to estimate the value of $\alpha$;
 we'll see later that $c$ is completely defined.
 
-In order to determine the best method for estimating $\alpha$, we turn to @More2016 [TODO - FIX REFERENCE],
+In order to determine the best method for estimating $\alpha$, we turn to 
+[“Large-scale Analysis of Zipf’s Law in English Texts”](https://doi.org/10.1371/journal.pone.0147073),
 which suggests using a method called {maximum likelihood estimation.
 The likelihood function is the probability of our observed data
 as a function of the parameters in the statistical model that we assume generated it.
 We estimate the parameters in the model by choosing them to maximize this likelihood;
 computationally,
 it is often easier to minimize the negative log likelihood function.
-@More2016 [TODO - FIX REFERENCE], define the likelihood using a parameter $\beta$,
+[“Large-scale Analysis of Zipf’s Law in English Texts”](https://doi.org/10.1371/journal.pone.0147073) define the likelihood using a parameter $\beta$,
 which is related to the $\alpha$ parameter in our definition of Zipf's Law
 through $\alpha = \tfrac{1}{\beta-1}$.
 Under their model,
@@ -294,8 +294,8 @@ def nlog_likelihood(beta, counts):
 
 Obtaining an estimate of $\beta$ (and thus $\alpha$
 then becomes a numerical optimization problem,
-for which we can use the [`scipy.optimize`][scipy-optimize] library. [TODO Fix REFERNCE]
-Again following @More2016 [TODO - Fix reference],
+for which we can use the [`scipy.optimize`](https://docs.scipy.org/doc/scipy/reference/optimize.html) library.
+Again following the method in [“Large-scale Analysis of Zipf’s Law in English Texts”](https://doi.org/10.1371/journal.pone.0147073),
 we use Brent's Method with $1 < \beta \leq 4$.
 
 ```python
@@ -341,9 +341,15 @@ def plot_fit(curve_xmin, curve_xmax, max_rank, alpha, ax):
 
 where the maximum word frequency rank corresponds to $c$,
 and $-1 / \alpha$ the exponent in the power law.
-We have followed the [`numpydoc`][numpydoc] [TODO - fix references] format for the detailed docstring
-in `plot_fit`---see Appendix \@ref(documentation) for more information
-about docstring formats.  [TODO - replace with link to google style guide from functions]
+We have followed the [`numpydoc`](https://numpydoc.readthedocs.io/en/latest/format.html) format for the detailed docstring.
+
+```{note}
+Earlier in this book, we presented the 
+[Google Style DocStrings](https://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_google.html).
+
+You'll need to decide which docstring makes the most sense to you and your team.
+Although, this decision may already be made in your organization.
+```
 
 ## Verifying Zipf's Law
 
@@ -460,11 +466,8 @@ So according to our fit,
 the most frequent word will occur approximately $2^{1.1}=2.1$ times
 as often as the second most frequent word,
 $3^{1.1}=3.3$ times as often as the third most frequent word, and so on.
-Figure \@ref(fig:git-advanced-dracula-fit) shows the plot.
 
-```{r git-advanced-dracula-fit, echo=FALSE, fig.cap="Word frequency distribution for Dracula."}
-knitr::include_graphics("figures/git-advanced/dracula-fit.png")
-```
+![Word frequency distribution for Dracula](images/git-advanced/dracula-fit.png)
 
 The script appears to be working as we'd like,
 so we can go ahead and commit our changes to the `fit` development branch:
@@ -578,7 +581,7 @@ $ git commit -m "Adding Moreno-Sanchez et al (2016) reference"
 
 Finally,
 if we want to see the differences between two branches,
-we can use `git diff` with the same double-dot `..` syntax\index{Git commands!diff}
+we can use `git diff` with the same double-dot `..` syntax
 used to view differences between two revisions:
 
 ```bash
@@ -770,8 +773,9 @@ Deleted branch fit (was 1577404).
 > **Not Just the Command Line**
 >
 > We have been creating, merging, and deleting branches on the command line,
-> but we can do all of these things using [GitKraken][gitkraken],
-> [the RStudio IDE][rstudio-ide],   [TODO: fix references]
+> but we can do all of these things using [GitKraken](https://www.gitkraken.com/),
+> [the RStudio IDE](https://posit.co/products/open-source/rstudio/),
+> [VS Code](https://code.visualstudio.com/), 
 > and other GUIs.
 > The operations stay the same;
 > all that changes is how we tell the computer what we want to do.
@@ -1135,41 +1139,35 @@ but if the project is larger,
 or if contributors are worried that they might make a mess in the `master` branch,
 the second approach is safer.
 
-[TODO - Fix the references below]
 Git itself doesn't have any notion of a "main repository",
-but forges like [GitHub][github],
-[GitLab][gitlab],
-and [BitBucket][bitbucket] all encourage people
+but forges like [GitHub](https://github.com/),
+[GitLab](https://about.gitlab.com/),
+and [BitBucket](https://bitbucket.org/) all encourage people
 to use Git in ways that effectively create one.
 Suppose,
 for example,
 that Sami wants to contribute to the Zipf's Law code that
 Amira is hosting on GitHub at `https://github.com/amira-khan/zipf`.
-Sami can go to that URL and click on the "Fork" button in the upper right corner
-(Figure \@ref(fig:git-advanced-fork-button)).
+Sami can go to that URL and click on the "Fork" button in the upper right corner.
 GitHub immediately creates a copy of Amira's repository within Sami's account on GitHub's own servers.
 
-```{r git-advanced-fork-button, echo=FALSE, fig.cap="Forking a repository."}
-knitr::include_graphics("figures/git-advanced/fork-button.png")
-```
+![Forking a repository](images/git-advanced/fork-button.png)
 
 When the command completes,
-the setup on GitHub now looks like Figure \@ref(fig:git-advanced-after-fork).
+the setup on GitHub now looks like the figure below.
 Nothing has happened yet on Sami's own machine:
 the new repository exists only on GitHub.
 When Sami explores its history,
 they see that it contains all of the changes Amira made.
 
-```{r git-advanced-after-fork, echo=FALSE, fig.cap="Repositories on GitHub after forking."}
-knitr::include_graphics("figures/git-advanced/after-fork.png")
-```
+![Repositories on GitHub after forking](images/git-advanced/after-fork.png)
 
 A copy of a repository is called a clone.
 In order to start working on the project,
 Sami needs a clone of *their* repository (not Amira's) on their own computer.
 We will modify Sami's prompt to include their desktop user ID (`sami`)
 and working directory (initially `~`)
-to make it easier to follow what's happening:\index{Git commands!clone}
+to make it easier to follow what's happening:
 
 ```bash
 sami:~ $ git clone https://github.com/sami-virtanen/zipf.git
@@ -1422,102 +1420,70 @@ To https://github.com/sami-virtanen/zipf.git
 
 When Sami goes to their GitHub repository in the browser,
 GitHub notices that they have just pushed a new branch
-and asks them if they want to create a pull request
-(Figure \@ref(fig:git-advanced-after-sami-pushes)).
+and asks them if they want to create a pull request.
 
-```{r git-advanced-after-sami-pushes, echo=FALSE, fig.cap="Repository state after Sami pushes."}
-knitr::include_graphics("figures/git-advanced/after-sami-pushes.png")
-```
+![Repository state after Sami pushes](images/git-advanced/after-sami-pushes.png)
+
 
 When Sami clicks on the button,
 GitHub displays a page showing the default source and destination of the pull request
-and a pair of editable boxes for the pull request's title and a longer comment
-(Figure \@ref(fig:git-advanced-pull-request-start)).
+and a pair of editable boxes for the pull request's title and a longer comment.
 
-```{r git-advanced-pull-request-start, echo=FALSE, fig.cap="Starting a pull request."}
-knitr::include_graphics("figures/git-advanced/open-pull-request.png")
-```
+![Starting a pull request](images/git-advanced/open-pull-request.png)
 
 If they scroll down,
-Sami can see a summary of the changes that will be in the pull request
-(Figure \@ref(fig:git-advanced-pull-request-summary)).
+Sami can see a summary of the changes that will be in the pull request.
 
-```{r git-advanced-pull-request-summary, echo=FALSE, fig.cap="Summary of a pull request."}
-knitr::include_graphics("figures/git-advanced/open-pull-request-detail.png")
-```
+![Summary of a pull request](images/git-advanced/open-pull-request-detail.png)
 
 The top (title) box is autofilled with the previous commit message,
 so Sami adds an extended explanation to provide additional context
-before clicking on "Create Pull Request"
-(Figure \@ref(fig:git-advanced-pull-request-fill-in)).
+before clicking on "Create Pull Request".
 When they do,
 GitHub displays a page showing the new pull request,
-which has a unique serial number
-(Figure \@ref(fig:git-advanced-pull-request-new)).
+which has a unique serial number.
 Note that this pull request is displayed in Amira's repository rather than Sami's,
 since it is Amira's repository that will be affected if the pull request is merged.
 
-```{r git-advanced-pull-request-fill-in, echo=FALSE, fig.cap="Filling in a pull request."}
-knitr::include_graphics("figures/git-advanced/fill-in-pull-request.png")
-```
+![Filling in a pull request](images/git-advanced/fill-in-pull-request.png)
 
-```{r git-advanced-pull-request-new, echo=FALSE, fig.cap="Creating a new pull request."}
-knitr::include_graphics("figures/git-advanced/new-pull-request.png")
-```
+![Creating a new pull request](images/git-advanced/new-pull-request.png)
 
-Amira's repository now shows a new pull request
-(Figure \@ref(fig:git-advanced-pull-request-viewing)).
+Amira's repository now shows a new pull request.
 Clicking on the "Pull requests" tab brings up a list of PRs
-(Figure \@ref(fig:git-advanced-pull-request-list))
-and clicking on the pull request link itself displays its details
-(Figure \@ref(fig:git-advanced-pull-request-details)).
+and clicking on the pull request link itself displays its details.
 Sami and Amira can both see and interact with these pages,
 though only Amira has permission to merge.
 
-```{r git-advanced-pull-request-viewing, echo=FALSE, fig.cap="Viewing a pull request."}
-knitr::include_graphics("figures/git-advanced/viewing-new-pull-request.png")
-```
+![Viewing a pull request](images/git-advanced/viewing-new-pull-request.png)
 
-```{r git-advanced-pull-request-list, echo=FALSE, fig.cap="Listing pull requests."}
-knitr::include_graphics("figures/git-advanced/pr-list.png")
-```
+![Listing pull requests](images/git-advanced/pr-list.png)
 
-```{r git-advanced-pull-request-details, echo=FALSE, fig.cap="Details of pull requests."}
-knitr::include_graphics("figures/git-advanced/pr-details.png")
-```
+![Details of pull requests](images/git-advanced/pr-details.png)
+
 
 Since there are no conflicts,
 GitHub will let Amira merge the PR immediately using the "Merge pull request" button.
 She could also discard or reject it without merging using the "Close pull request" button.
 Instead,
-she clicks on the "Files changed" tab to see what Sami has changed
-(Figure \@ref(fig:git-advanced-pull-request-changes)).
+she clicks on the "Files changed" tab to see what Sami has changed.
 
-```{r git-advanced-pull-request-changes, echo=FALSE, fig.cap="Viewing changes to files."}
-knitr::include_graphics("figures/git-advanced/pr-changes.png")
-```
+![Viewing changes to files](images/git-advanced/pr-changes.png)
 
-If she moves her mouse over particular lines,\index{Git!pull request!reviewing}\index{reviewing (Git pull request)}\index{code review!pull request}
-a white-on-blue cross appears near the numbers to indicate that she can add comments
-(Figure \@ref(fig:git-advanced-pull-request-comment-marker)).
+If she moves her mouse over particular lines,
+a white-on-blue cross appears near the numbers to indicate that she can add comments.
 She clicks on the marker beside her own name and writes a comment:
 She only wants to make one comment rather than write a lengthier multi-comment review,
-so she chooses "Add single comment"
-(Figure \@ref(fig:git-advanced-pull-request-write-comment)).
-GitHub redisplays the page with her remarks inserted
-(Figure \@ref(fig:git-advanced-pull-request-pr-with-comment)).
+so she chooses "Add single comment".
+GitHub redisplays the page with her remarks inserted.
 
-```{r git-advanced-pull-request-comment-marker, echo=FALSE, fig.cap="A GitHub comment marker."}
-knitr::include_graphics("figures/git-advanced/pr-comment-marker.png")
-```
+![A GitHub comment marker](images/git-advanced/pr-comment-marker.png)
 
-```{r git-advanced-pull-request-write-comment, echo=FALSE, fig.cap="Writing a comment on a pull request."}
-knitr::include_graphics("figures/git-advanced/pr-writing-comment.png")
-```
 
-```{r git-advanced-pull-request-pr-with-comment, echo=FALSE, fig.cap="Viewing a comment on a pull request."}
-knitr::include_graphics("figures/git-advanced/pr-with-comment.png")
-```
+![Writing a comment on a pull request](images/git-advanced/pr-writing-comment.png)
+
+![Viewing a comment on a pull request](images/git-advanced/pr-with-comment.png)
+
 
 While Amira is working,
 GitHub has been emailing notifications to both Sami and Amira.
@@ -1526,27 +1492,23 @@ it takes them to the PR and shows Amira's comment.
 Sami changes `README.md`,
 commits,
 and pushes,
-but does *not* create a new pull request or do anything to the existing one.\index{Git!pull request!updating}
+but does *not* create a new pull request or do anything to the existing one.
 As explained above,
 a PR is a note asking that two branches be merged,
 so if either end of the merge changes,
 the PR updates automatically.
 
 Sure enough,
-when Amira looks at the PR again a few moments later she sees Sami's changes
-(Figure \@ref(fig:git-advanced-pull-request-pr-with-fix)).
+when Amira looks at the PR again a few moments later she sees Sami's changes.
 Satisfied,
 she goes back to the "Conversation" tab and clicks on "Merge".
-The icon at the top of the PR's page changes text and color to show that the merge was successful
-(Figure \@ref(fig:git-advanced-pull-request-successful-merge)).
+The icon at the top of the PR's page changes text and color to show that the merge was successful.
 
-```{r git-advanced-pull-request-pr-with-fix, echo=FALSE, fig.cap="A pull request with a fix."}
-knitr::include_graphics("figures/git-advanced/pr-with-fix.png")
-```
 
-```{r git-advanced-pull-request-successful-merge, echo=FALSE, fig.cap="After a successful merge."}
-knitr::include_graphics("figures/git-advanced/pr-successful-merge.png")
-```
+![A pull request with a fix](images/git-advanced/pr-with-fix.png)
+
+![After a successful merge](images/git-advanced/pr-successful-merge.png)
+
 
 To get those changes from GitHub to her desktop repository,
 Amira uses `git pull`:
@@ -1620,12 +1582,10 @@ rather than via a pull request from a forked repository.
 Sami makes a change to `README.md` in the `master` branch on GitHub.
 Meanwhile, Amira is making a conflicting change to the same file in a different branch.
 When Amira creates her pull request,
-GitHub will detect the conflict and report that the PR cannot be merged automatically
-(Figure \@ref(fig:git-advanced-pr-conflict)).
+GitHub will detect the conflict and report that the PR cannot be merged automatically.
 
-```{r git-advanced-pr-conflict, echo=FALSE, fig.cap="Showing a conflict in a pull request."}
-knitr::include_graphics("figures/git-advanced/pr-conflict.png")
-```
+![Showing a conflict in a pull request](images/git-advanced/pr-conflict.png)
+
 
 Amira can solve this problem with the tools she already has.
 If she has made her changes in a branch called `editing-readme`,
@@ -1746,10 +1706,17 @@ Describe what is in each of the four repositories involved after each of the ste
 9.  Chartreuse runs `git pull origin master` on the desktop.
 
 ## Key Points 
-
-```{r, child="keypoints/git-advanced.md"}
-```
-[TODO - copy in keypoints]
+-   Use a branch-per-feature workflow to develop new features while leaving the master branch in working order.
+-   `git branch` creates a new branch. 
+-   `git checkout` switches between branches.
+-   `git merge` merges changes from another branch into the current branch.
+-   Conflicts occur when files or parts of files are changed in different ways on different branches.
+-   Version control systems do not allow people to overwrite changes silently;
+    instead, they highlight conflicts that need to be resolved.
+-   Forking a repository makes a copy of it on a server.
+-   Cloning a repository with `git clone` creates a local copy of a remote repository.
+-   Create a remote called `upstream` to point to the repository a fork was derived from.
+-   Create pull requests to submit changes from your fork to the upstream repository.
 
 ## Acknowledgments and License
 This section has largely been taken from

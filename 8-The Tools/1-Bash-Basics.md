@@ -832,7 +832,7 @@ cp: docs is a directory (not copied).
 ```
 
 If we really want to copy everything,
-we must give `cp` the `-r` option (meaning \gref{recursive}{recursion}):
+we must give `cp` the `-r` option (meaning recursive):
 
 ```bash
 $ cp -r docs backup
@@ -863,7 +863,7 @@ section-1.txt
 > there exists a **s**ecure **c**o**p**y (`scp`) command for
 > copying files between computers. ([man page](https://www.linux.org/docs/man1/scp.html))
 >
-> TODO: ADD NOTES ON CONNECTING TO REMOTE COMPUTERS via SSH
+
 
 ## Deleting Files and Directories
 

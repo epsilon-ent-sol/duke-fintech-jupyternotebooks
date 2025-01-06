@@ -59,7 +59,7 @@ zipf/
     └── moby_dick.csv
 ```
 
-`bin/plotcounts.py` is the solution to Exercise \@ref(scripting-ex-better-plotting);
+`bin/plotcounts.py` is the solution to "Better Plotting" Exercise 
 over the course of this chapter
 we will edit it to produce more informative plots.
 Initially,
@@ -717,7 +717,7 @@ $ git commit -m "Plot frequency against rank on log-log axes"
 ![Staging Area](images/git-introduction/staging-area.png)
 
 
-Let's take a look at our new plot (Figure \@ref(fig:git-cmdline-loglog-plot)):
+Let's take a look at our new plot:
 
 ```bash
 $ python bin/plotcounts.py results/dracula.csv --outfile
@@ -1207,7 +1207,7 @@ we used it to recover the version of the file in the most recent commit.
 > As of Git version 2.29,
 > `git restore` is still an experimental command,
 > and operates as a specialized form of `git checkout`.
-> `git checkout HEAD bin/plotcounts.py` is equivalent to the last command run.\index{Git commands!checkout}
+> `git checkout HEAD bin/plotcounts.py` is equivalent to the last command run.
 
 We can confirm the file has been restored
 by printing the relevant lines of the file:
@@ -1314,11 +1314,11 @@ that work is now lost:
 Git can only go back and forth between committed versions of files.
 
 This section has demonstrated a few different ways to view differences among versions,
-and to work with those changes (Figure \@ref(fig:git-cmdline-remote)c).   TODO !!!!!!!!
+and to work with those changes.
 These commands can operate on either individual files or entire commits,
-and the behavior of them can sometimes differ based on your version of Git.
-Remember to reference documentation,
-and use `git status` and `git log` frequently to understand your workflow.
+and their behavior can sometimes differ based on your version of Git.
+
+Remember to reference documentation and use `git status` and `git log` frequently to understand your workflow.
 
 ## Ignoring Files
 
@@ -1339,13 +1339,13 @@ For now we only need one entry in our `.gitignore` file:
 __pycache__
 ```
 
-which tells Git to ignore any `__pycache__` directory created by Python
-(Section \@ref(scripting-modules)).   TODO - !!!  FIX ME
+which tells Git to ignore any `__pycache__` directory created by Python.
 
 > **Remember to Ignore**
 >
 > Don't forget to commit `.gitignore` to your repository
-> so that Git knows to use it.
+> so that Git knows to use that file and ignore files and folders that
+> should not be placed in a repository.
 
 ## Summary
 
@@ -1360,7 +1360,7 @@ We will explore these in the next chapter.
 
 ## Exercises
 
-### Places to create Git repositories {#git-cmdline-ex-places}
+### Places to create Git repositories
 
 Along with information about the Zipf's Law project,
 Amira would also like to keep some notes on [Heaps' Law][heaps-law].
@@ -1377,7 +1377,7 @@ $ git init heaps-law
 Is the `git init` command that she runs inside the `heaps-law` subdirectory
 required for tracking files stored there?
 
-### Removing before saving {#git-cmdline-ex-unsave}
+### Removing before saving
 
 If you're working on an older version of Git,
 you may see an output from `git status` suggesting
@@ -1393,7 +1393,7 @@ Try this out:
 What does `git status` now show?
 What (if anything) has happened to the file?
 
-### Viewing changes {#git-cmdline-ex-word-diff}
+### Viewing changes
 
 Make a few changes to a file in a Git repository,
 then view those differences using both `git diff`
@@ -1404,7 +1404,7 @@ Note: If you performed this exercise in your Zipf's Law project,
 we recommend discarding (not committing)
 your changes made to a file.
 
-### Committing changes {#git-cmdline-ex-commit}
+### Committing changes
 
 Which command(s) below would save changes to `myfile.txt` to a local Git repository?
 
@@ -1430,7 +1430,7 @@ $ git commit -m "Add recent changes"
 $ git commit -m myfile.txt "Add recent changes"
 ```
 
-### Write your biography {#git-cmdline-ex-bio}
+### Write your biography
 
 1.  Create a new Git repository on your computer called `bio`.
 Make sure the directory containing this repository is outside your `zipf` project directory! 
@@ -1438,12 +1438,12 @@ Make sure the directory containing this repository is outside your `zipf` projec
 3.  Modify one line and add a fourth line.
 4.  Display the differences between the file's original state and its updated state.
 
-### Committing multiple files {#git-cmdline-ex-multiple}
+### Committing multiple files
 
 The staging area can hold changes from any number of files
 that you want to commit as a single snapshot.
 From your new `bio` directory,
-following after the previous exercise (wich leaves you with uncommitted changes to `me.txt`):
+following after the previous exercise (which leaves you with uncommitted changes to `me.txt`):
 
 1.  Create another new file `employment.txt`
     and add the details of your most recent job.
@@ -1451,7 +1451,7 @@ following after the previous exercise (wich leaves you with uncommitted changes 
 2.  Add the new changes to both `me.txt` and `employment.txt` to the staging area
     and commit those changes.
 
-### GitHub timestamps {#git-cmdline-ex-timestamp}
+### GitHub timestamps
 
 1.  Create a remote repository on GitHub for your new `bio` repository.
 2.  Push the contents of your local repository to the remote.
@@ -1462,7 +1462,7 @@ following after the previous exercise (wich leaves you with uncommitted changes 
 
 How does GitHub record times, and why?
 
-### Workflow and history {#git-cmdline-ex-history}
+### Workflow and history
 
 Assume you made the following changes in your `bio` repository.
 What is the output of the last command in the sequence below?
@@ -1488,18 +1488,17 @@ Documenting major milestones.
 
 4. An error message because we have changed `motivation.txt` without committing first.
 
-### Ignoring nested files {#git-cmdline-ex-ignore-nested}
-
+### Ignoring nested files
 Suppose our project has a directory `results` with two subdirectories called `data` and `plots`.
 How would we ignore all of the files in `results/plots`
 but not ignore files in `results/data`?
 
-### Including specific files {#git-cmdline-ex-include}
+### Including specific files
 
 How would you ignore all `.dat` files in your root directory except for `final.dat`?
 (Hint: find out what the exclamation mark `!` means in a `.gitignore` file.)
 
-### Exploring the GitHub interface {#git-cmdline-ex-github-interface}
+### Exploring the GitHub interface 
 
 Browse to your `zipf` repository on GitHub.
 Under the `Code` tab,
@@ -1508,18 +1507,18 @@ Hover over and click on the three buttons to the right of each commit.
 What information can you gather/explore from these buttons?
 How would you get that same information in the shell?
 
-### Push versus commit {#git-cmdline-ex-push-commit}
+### Push versus commit
 
 Explain in one or two sentences how `git push` is different from `git commit`.
 
-### License and README files {#git-cmdline-ex-boilerplate}
+### License and README files
 
 When we initialized our remote `zipf` GitHub repo,
 we didn't add a `README.md` or license file.
 If we had,
 what would have happened when we tried to link our local and remote repositories?
 
-### Recovering older versions of a file {#git-cmdline-ex-recover}
+### Recovering older versions of a file
 
 Amira made changes this morning to a shell script called `data_cruncher.sh`
 that she has been working on for weeks.
@@ -1537,7 +1536,7 @@ to recover the last committed version of her script?
 5.  `$ git restore data_cruncher.sh`
 6.  `$ git restore HEAD`
 
-### Understanding `git diff` {#git-cmdline-ex-diff}
+### Understanding `git diff` 
 
 Using your `zipf` project directory:
 
@@ -1545,7 +1544,7 @@ Using your `zipf` project directory:
 2.  What does it actually do?
 3.  What does `git diff HEAD bin/plotcounts.py` do?
 
-### Getting rid of staged changes {#git-cmdline-ex-unstage}
+### Getting rid of staged changes
 
 `git checkout` can be used to restore a previous commit when unstaged changes have been made,
 but will it also work for changes that have been staged but not committed?
@@ -1558,7 +1557,7 @@ use your `zipf` project directory to:
 
 Does it work?
 
-### Figuring out who did what {#git-cmdline-ex-blame}
+### Figuring out who did what
 
 We never committed the last edit that removes the calculation of inverse rank.
 Remove this line from `plotcounts.py`,
@@ -1571,12 +1570,24 @@ df['inverse_rank'] = 1 / df['rank']
 Run the command `git blame bin/plotcounts.py`.
 What does each line of the output show?
 
-## Key Points {#git-cmdline-keypoints}
+## Key Points
 
-```{r, child="keypoints/git-cmdline.md"}
-```
-
-TODO - need to copy in keypoints/git-cmdline.md
+-   Use `git config` with the `--global` option to configure your username,
+    email address, and other preferences once per machine.
+-   `git init` initializes a repository.
+-   Git stores all repository management data in the `.git` subdirectory of the repository's root directory.
+-   `git status` shows the status of a repository.
+-   `git add` puts files in the repository's staging area.
+-   `git commit` saves the staged content as a new commit in the local repository.
+-   `git log` lists previous commits.
+-   `git diff` shows the difference between two versions of the repository.
+-   Synchronize your local repository with a remote_repository
+    on a forge such as [GitHub][github].
+-   `git remote` manages bookmarks pointing at remote repositories.
+-   `git push` copies changes from a local repository to a remote repository.
+-   `git pull` copies changes from a remote repository to a local repository.
+-   `git restore` and `git checkout` recover old versions of files.
+-   The `.gitignore` file tells Git what files to ignore.
 
 ## Acknowledgments and License
 This section has largely been taken from
