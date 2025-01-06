@@ -2,17 +2,38 @@
 
 ![](img/cover-img.png)
 
-One of the most important development areas for creating financial platforms, apps, and services is **web development**. The main learning areas covered in this section include -
+The Internet has revolutionized a number of industries since its emergence into the public mainstream in the 1990s.  The financial industry is no exception:
+- Online banking 
+- Financial investing (online brokerage services)
+- Business to business transactions
+- Research Information
+- Blockchain and cryptocurrencies
+- Mobile payments
+- Crowdfunding
+- ...
+
+[Sir Tim Berners-Lee](https://en.wikipedia.org/wiki/Tim_Berners-Lee) developed the
+[basic technology behind the World Wide Web](https://www.w3.org/History/1989/proposal.html) while working
+at [CERN](https://en.wikipedia.org/wiki/CERN) in 1989.  By October of 1990, he had written three fundamental technologies that remain at
+the core of today's  Internet ([brief history](https://www.w3.org/History.html):
+- _Hypertext Markup Language_ (HTML): the markup (formatting) language for the web
+- _Hypertext Transfer Protocol_ (HTTP): Protocol to allow clients and servers to send and receive information from each other
+- _Uniform Resource Locator_ (URL): an address used to identify resources on the web.
+
+From these core technologies, several additional ones have been added:
+- _JavaScript_: a versatile programming language that powers dynamic web content, enabling interactive and responsive user experiences
+- _Cascading Style Sheets_ (CSS): a styling language that defines the visual presentation of web content, enabling consistent and appealing designs which have transformed web aesthetics and usability
+
+One of the most important development areas for creating financial platforms, apps, and services is **web development**. The primary learning areas covered in this section include -
 
 | **Category**             | **Key Learning Areas**  | **Importance in FinTech**    |
 |--------------------------|-------------------------|------------------------------|
 | **Frontend Development**  | - HTML5, CSS3, JavaScript<br> - UI/UX Design | Vital for creating user interfaces for financial apps, online banking, and financial dashboards.      |
 | **Backend Development**   | - Flask<br> - RESTful APIs | Handles the logic, database connections, and real-time transaction updates crucial in FinTech apps.    |
 | **Web Security**          | - HTTPS, SSL/TLS<br> - OAuth2, JWT for Authentication/Authorization<br> - Secure Data Transmission | Securing sensitive financial data (personal info, transactions) is fundamental in FinTech.|
-| **Cloud Computing**       | - AWS, Azure, Google Cloud<br> - Serverless Architectures<br> - Microservices | Scalability is crucial for handling millions of transactions in real-time financial systems.          |
 | **Data Visualization**    | - Charting APIs (e.g. [plotly](https://plotly.com/graphing-libraries/)<br> - Real-time Data Dashboards<br> - Financial Analytics | Important for displaying key financial metrics and real-time data insights on web platforms.           |
 | **APIs & Financial Integration** | - Open Banking APIs<br> - Integration with financial services (Plaid, Yodlee, etc.) | APIs are key for accessing external financial data and services, integrating seamlessly into FinTech products. |
-| **Mobile Web Development**| - Responsive Design<br> - Progressive Web Apps (PWAs)              | Ensures that financial applications work seamlessly on mobile devices.   |
+
 
 
 
