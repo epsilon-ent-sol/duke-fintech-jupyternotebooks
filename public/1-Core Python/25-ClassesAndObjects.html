@@ -569,11 +569,12 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#object-life-cycle">28.7. Object Life Cycle</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#class-invariants">28.8. Class Invariants</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bank-account-and-transactions">28.9. Bank Account and Transactions</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#discussion">28.10. Discussion</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-llm-prompts">28.11. Suggested LLM Prompts</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">28.12. Review Questions</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">28.13. Exercises</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#notes">28.14. Notes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#docstrings">28.10. Docstrings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#discussion">28.11. Discussion</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-llm-prompts">28.12. Suggested LLM Prompts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">28.13. Review Questions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">28.14. Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#notes">28.15. Notes</a></li>
 </ul>
             </nav>
         </div>
@@ -1604,13 +1605,79 @@ Transaction #102 - 2024-04-29T01:45:44 - University Paycheck, $1,204.50
 </div>
 </div>
 </section>
+<section id="docstrings">
+<h2><span class="section-number">28.10. </span>Docstrings<a class="headerlink" href="#docstrings" title="Link to this heading">#</a></h2>
+<p>To help other developers use your classes, you should provide docstring comments on the classes, attributes, and methods.</p>
+<p>For classes, include a triple-quoted string immediately following the class definition to describe the class’s purpose and functionality. The docstring should begin with a concise class summary, followed by more details, if necessary, such as describing its attributes, methods, or usage examples.</p>
+<p>As needed, provide details for each attribute and method in their respective docstrings within the class. For example, specify parameters, return types, and exceptions raised for methods. Well-written docstrings enhance code readability, make it easier for others to understand the class, and facilitate automated documentation generation tools.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">BankAccount</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Represents a bank account with basic operations.</span>
+
+<span class="sd">    This class provides methods for depositing, withdrawing, and checking</span>
+<span class="sd">    the balance of a bank account. It also keeps track of the account owner&#39;s</span>
+<span class="sd">    name and account balance.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        owner (str): The name of the account owner.</span>
+<span class="sd">        balance (float): The current balance of the account.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">owner</span><span class="p">,</span> <span class="n">initial_balance</span><span class="o">=</span><span class="mf">0.0</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initializes a BankAccount instance.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            owner (str): The name of the account owner.</span>
+<span class="sd">            initial_balance (float, optional): The initial balance of the account. Defaults to 0.0.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">owner</span> <span class="o">=</span> <span class="n">owner</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="n">initial_balance</span>
+
+    <span class="k">def</span> <span class="nf">deposit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Deposits money into the account.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            amount (float): The amount to deposit.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If the amount is not positive.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">amount</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Deposit amount must be positive.&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">+=</span> <span class="n">amount</span>
+
+    <span class="k">def</span> <span class="nf">withdraw</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Withdraws money from the account.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            amount (float): The amount to withdraw.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If the amount is not positive or exceeds the current balance.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">amount</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Withdrawal amount must be positive.&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">amount</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">balance</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Insufficient funds.&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">-=</span> <span class="n">amount</span>
+
+    <span class="k">def</span> <span class="nf">get_balance</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Retrieves the current account balance.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            float: The current balance of the account.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">balance</span>
+
+</pre></div>
+</div>
+</section>
 <section id="discussion">
-<h2><span class="section-number">28.10. </span>Discussion<a class="headerlink" href="#discussion" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">28.11. </span>Discussion<a class="headerlink" href="#discussion" title="Link to this heading">#</a></h2>
 <p>So why do I need objects when I have lists, dictionaries, and functions? Technically, you do not. But how do you prevent yourself or others from making mistakes? What if you were tracking stocks, and somehow the price became negative? Is someone giving away shares? Using an initializer or property setter can help prevent such mistakes.</p>
 <p>A future notebook will cover object-oriented principles and design approaches in more detail.</p>
 </section>
 <section id="suggested-llm-prompts">
-<h2><span class="section-number">28.11. </span>Suggested LLM Prompts<a class="headerlink" href="#suggested-llm-prompts" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">28.12. </span>Suggested LLM Prompts<a class="headerlink" href="#suggested-llm-prompts" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>Explain the core concepts of object-oriented programming (OOP), including objects, classes, encapsulation, inheritance,
 and polymorphism. Define what a class is in Python and how it serves as a blueprint for creating objects. Demonstrate
@@ -1637,7 +1704,7 @@ maintainable, and extensible code using OOP principles.</p></li>
 </ul>
 </section>
 <section id="review-questions">
-<h2><span class="section-number">28.12. </span>Review Questions<a class="headerlink" href="#review-questions" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">28.13. </span>Review Questions<a class="headerlink" href="#review-questions" title="Link to this heading">#</a></h2>
 <ol class="arabic">
 <li><p>What is a class in Python, and what is its purpose?</p></li>
 <li><p>How do you define a class in Python?</p></li>
@@ -1699,7 +1766,7 @@ to avoid doing this, though?</p></li>
 <p><a class="reference internal" href="answers/rq-25-answers.html"><span class="std std-doc">answers</span></a></p>
 </section>
 <section id="exercises">
-<h2><span class="section-number">28.13. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">28.14. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
 <ol class="arabic">
 <li><p>Implement a class to model a book in this exercise.  The class <code class="docutils literal notranslate"><span class="pre">Book</span></code> has the properties: name, authors, publisher, list_price, num_units_sold, and total_sales</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">fowler_book</span> <span class="o">=</span> <span class="n">Book</span><span class="p">(</span><span class="s2">&quot;Refactoring: Improving the Design of Existing Code&quot;</span><span class="p">,[</span><span class="s2">&quot;Martin Fowler&quot;</span><span class="p">],</span> <span class="s2">&quot;Addison Wesley&quot;</span><span class="p">,</span> <span class="mf">39.95</span><span class="p">,</span> <span class="mi">4_023_342</span><span class="p">,</span> <span class="mf">120_000_000.00</span><span class="p">)</span>
@@ -1736,7 +1803,7 @@ to avoid doing this, though?</p></li>
 </ol>
 </section>
 <section id="notes">
-<h2><span class="section-number">28.14. </span>Notes<a class="headerlink" href="#notes" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">28.15. </span>Notes<a class="headerlink" href="#notes" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
 <li><p>This is another example of Python expecting programmers to play nice together/be “fully grown adults”. For example, we can add a new class attribute to BankAcount to track sign-up bonuses.  Any new objects instantiated from BankAccount will now have this attribute, while existing objects will not.</p></li>
 </ol>
@@ -1859,11 +1926,12 @@ print("account", account.signup_bonus)
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#object-life-cycle">28.7. Object Life Cycle</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#class-invariants">28.8. Class Invariants</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bank-account-and-transactions">28.9. Bank Account and Transactions</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#discussion">28.10. Discussion</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-llm-prompts">28.11. Suggested LLM Prompts</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">28.12. Review Questions</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">28.13. Exercises</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#notes">28.14. Notes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#docstrings">28.10. Docstrings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#discussion">28.11. Discussion</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-llm-prompts">28.12. Suggested LLM Prompts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">28.13. Review Questions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">28.14. Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#notes">28.15. Notes</a></li>
 </ul>
   </nav></div>
 
