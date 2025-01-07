@@ -15,12 +15,12 @@ The Internet has revolutionized a number of industries since its emergence into 
 [Sir Tim Berners-Lee](https://en.wikipedia.org/wiki/Tim_Berners-Lee) developed the
 [basic technology behind the World Wide Web](https://www.w3.org/History/1989/proposal.html) while working
 at [CERN](https://en.wikipedia.org/wiki/CERN) in 1989.  By October of 1990, he had written three fundamental technologies that remain at
-the core of today's  Internet ([brief history](https://www.w3.org/History.html):
+the core of today's  Internet ([brief history](https://www.w3.org/History.html)):
 - _Hypertext Markup Language_ (HTML): the markup (formatting) language for the web
 - _Hypertext Transfer Protocol_ (HTTP): Protocol to allow clients and servers to send and receive information from each other
 - _Uniform Resource Locator_ (URL): an address used to identify resources on the web.
 
-From these core technologies, several additional ones have been added:
+From these core technologies, several additional ones have also been created:
 - _JavaScript_: a versatile programming language that powers dynamic web content, enabling interactive and responsive user experiences
 - _Cascading Style Sheets_ (CSS): a styling language that defines the visual presentation of web content, enabling consistent and appealing designs which have transformed web aesthetics and usability
 
