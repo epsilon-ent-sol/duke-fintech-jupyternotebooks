@@ -556,7 +556,8 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#supporting-accessibility">1.5.1. Supporting Accessibility</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#original-info-340-acknowledgements">1.6. Original Info 340 Acknowledgements</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#http-protocol">1.6. HTTP Protocol</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#original-info-340-acknowledgements">1.7. Original Info 340 Acknowledgements</a></li>
 </ul>
             </nav>
         </div>
@@ -629,8 +630,8 @@ the core of today’s  Internet (<a class="reference external" href="https://www
 </table>
 <section id="clients-and-servers">
 <h2><span class="section-number">1.1. </span>Clients and Servers<a class="headerlink" href="#clients-and-servers" title="Link to this heading">#</a></h2>
-<p>Web development is the process of implementing (programming) websites and applications that users can access over the Internet. However, the Internet is a network involving <em>many</em> different computers, all communicating with one another. These computers can be roughly divided into two different groups: <strong>servers</strong> store (“host”) content and provide (“serve”) it to other computers, while <strong>clients</strong> request that content from the servers and then present it to the human users. Generally, servers are computers owned and managed by large organizations, while clients are individual devices (laptops, phones, etc) owned (operated) by individual users.</p>
-<p>How do clients and servers interact? WConsider the process of viewing a basic web page, such as <a class="reference external" href="https://en.wikipedia.org/wiki/Informatics">the Wikipedia entry on Informatics</a>. To view this page, the user types the web address (<code class="docutils literal notranslate"><span class="pre">https://en.wikipedia.org/wiki/Informatics</span></code>) into the address bar or clicks on a link to access the page. In either case, the user’s computer is the <strong>client</strong>, and their browser takes that address or link and uses it to create an <strong>HTTP Request</strong> — a <em>request</em> for data sent following the <em><strong>H</strong>yper<strong>T</strong>ext <strong>T</strong>ransfer <strong>P</strong>rotocol</em>. This request is like a letter asking for information and is sent to a different computer: the <strong>web server</strong> that contains that information.</p>
+<p>Web development is the process of implementing (programming) websites and applications that users can access over the Internet. However, the Internet is a network involving <em>many</em> different computers, all communicating with each other. These computers can be roughly divided into two distinct groups: <strong>servers</strong> store (“host”) content and provide (“serve”) it to other computers, while <strong>clients</strong> request that content from the servers and then present it to the human users. Generally, servers are computers owned and managed by large organizations, while clients are individual devices (laptops, phones, etc) owned (operated) by individual users.</p>
+<p>How do clients and servers interact? Consider the process of viewing a basic web page, such as <a class="reference external" href="https://en.wikipedia.org/wiki/Informatics">the Wikipedia entry on Informatics</a>. To view this page, the user types the web address (<code class="docutils literal notranslate"><span class="pre">https://en.wikipedia.org/wiki/Informatics</span></code>) into the address bar or clicks on a link to access the page. In either case, the user’s computer is the <strong>client</strong>, and their browser takes that address or link and uses it to create an <strong>HTTP Request</strong> — a <em>request</em> for data sent following the <em><strong>H</strong>yper<strong>T</strong>ext <strong>T</strong>ransfer <strong>P</strong>rotocol</em>. This request is like a letter asking for information and is sent to a different computer: the <strong>web server</strong> that contains that information.</p>
 <p><img alt="A diagram of client/server communication." src="../_images/client-server-comm.png" /></p>
 <p>The web server receives this request and, based on the request’s content (including the details of the web address), decides what information to send as a <strong>response</strong> to the client. In general, these responses consist of many different files: the text content of the web page, styling information (font, color) for how it should look, instructions for responding to user interaction (button clicks), images or other assets to show, and so forth. Under the covers, the overall page request generates multiple responses: the first being the overall web page and then all of the resources (images, styling files, scripts) required by that web page.</p>
 <p>The client’s web browser uses these different files in the response and <strong>renders</strong> (create/present) the web page for the user to see: it will determine what text to show, what font and color to make that text, where to put the images, and is ready to do something else when the user clicks on one of those images. Essentially, a web browser is just a computer program that does two things: (1) sends HTTP requests on behalf of the user and (2) renders the resulting response from the server.</p>
@@ -817,8 +818,90 @@ Tracy uses the Internet to share her writing and to connect with other writers t
 <p>Throughout this text (and particularly in <a class="reference internal" href="5-html-semantics.html"><span class="std std-doc">Semantic HTML</span></a>, you will learn simple, specific implementation steps that you can use to follow these principles and ensure that your websites are accessible to all users.</p>
 </section>
 </section>
+<section id="http-protocol">
+<h2><span class="section-number">1.6. </span>HTTP Protocol<a class="headerlink" href="#http-protocol" title="Link to this heading">#</a></h2>
+<p>As mentioned above, the <a class="reference external" href="https://en.wikipedia.org/wiki/HTTP">HTTP protocol</a> is a foundational element of the modern web, enabling communication between clients, such as web browsers, and servers hosting web content. Operating as a request-response protocol, HTTP allows clients to request resources, such as HTML pages, images, or APIs, and servers to respond with the requested content or appropriate status codes. Initially designed as a stateless protocol, where each request is independent of others, HTTP has evolved to include features like persistent connections and secure communication through HTTPS (HTTP over SSL/TLS).</p>
+<p>The HTTP protocol is largely text-based, which means its communication relies on human-readable text for formatting requests and responses. An HTTP request typically includes a method (e.g., GET, POST), a target resource path (e.g., /index.html), and version information (e.g., HTTP/1.1), followed by headers and optional body data. For example, a simple request might look like this: (connecting to <a class="reference external" href="http://example.com">http://example.com</a>)</p>
+<div class="highlight-html notranslate"><div class="highlight"><pre><span></span>GET / HTTP/1.1
+Host: example.com
+User-Agent: curl/8.7.1
+Accept: */*
+</pre></div>
+</div>
+<p>The response then would look like this:</p>
+<div class="highlight-html notranslate"><div class="highlight"><pre><span></span>HTTP/1.1 200 OK
+Age: 570990
+Cache-Control: max-age=604800
+Content-Type: text/html; charset=UTF-8
+Date: Tue, 14 Jan 2025 15:32:31 GMT
+Etag: &quot;3147526947+gzip+ident&quot;
+Expires: Tue, 21 Jan 2025 15:32:31 GMT
+Last-Modified: Thu, 17 Oct 2019 07:18:26 GMT
+Server: ECAcc (dcd/7D47)
+Vary: Accept-Encoding
+X-Cache: HIT
+Content-Length: 1256
+
+<span class="cp">&lt;!doctype html&gt;</span>
+<span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Example Domain<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+
+    <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">&quot;utf-8&quot;</span> <span class="p">/&gt;</span>
+    <span class="p">&lt;</span><span class="nt">style</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;text/css&quot;</span><span class="p">&gt;</span>
+<span class="w">    </span><span class="nt">body</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#f0f0f2</span><span class="p">;</span>
+<span class="w">        </span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="k">font-family</span><span class="p">:</span><span class="w"> </span><span class="o">-</span><span class="n">apple-system</span><span class="p">,</span><span class="w"> </span><span class="n">system-ui</span><span class="p">,</span><span class="w"> </span><span class="n">BlinkMacSystemFont</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Segoe UI&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Open Sans&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Helvetica Neue&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Helvetica</span><span class="p">,</span><span class="w"> </span><span class="n">Arial</span><span class="p">,</span><span class="w"> </span><span class="kc">sans-serif</span><span class="p">;</span>
+<span class="w">        </span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="nt">div</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">600</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">        </span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="kt">em</span><span class="w"> </span><span class="kc">auto</span><span class="p">;</span>
+<span class="w">        </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="kt">em</span><span class="p">;</span>
+<span class="w">        </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#fdfdff</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>    
+<span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+
+<span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Example Domain<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>This domain is for use in illustrative examples in documents. You may use this
+    domain in literature without prior coordination or asking for permission.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;https://www.iana.org/domains/example&quot;</span><span class="p">&gt;</span>More information...<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</pre></div>
+</div>
+<p>From a command line, you can view the HTTP request and HTTP response with <a class="reference external" href="https://curl.se/"><code class="docutils literal notranslate"><span class="pre">curl</span></code></a>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>&gt;<span class="w"> </span>curl<span class="w"> </span>-v<span class="w"> </span>http://example.com
+</pre></div>
+</div>
+<div class="highlight-properties notranslate"><div class="highlight"><pre><span></span><span class="na">*</span><span class="w"> </span><span class="s">Host example.com:80 was resolved.</span>
+<span class="na">*</span><span class="w"> </span><span class="s">IPv6: (none)</span>
+<span class="na">*</span><span class="w"> </span><span class="s">IPv4: 93.184.215.14</span>
+<span class="na">*</span><span class="w">   </span><span class="s">Trying 93.184.215.14:80...</span>
+<span class="na">*</span><span class="w"> </span><span class="s">Connected to example.com (93.184.215.14) port 80</span>
+<span class="na">&gt;</span><span class="w"> </span><span class="s">GET / HTTP/1.1</span>
+<span class="na">&gt;</span><span class="w"> </span><span class="s">Host: example.com</span>
+<span class="na">&gt;</span><span class="w"> </span><span class="s">User-Agent: curl/8.7.1</span>
+<span class="na">&gt;</span><span class="w"> </span><span class="s">Accept: */*</span>
+<span class="na">&gt;</span><span class="w"> </span>
+<span class="na">*</span><span class="w"> </span><span class="s">Request completely sent off</span>
+<span class="na">&lt;</span><span class="w"> </span><span class="s">HTTP/1.1 200 OK</span>
+<span class="na">&lt;</span><span class="w"> </span><span class="s">Age: 434690</span>
+<span class="na">&lt;</span><span class="w"> </span><span class="s">Cache-Control: max-age=604800</span>
+<span class="na">...</span>
+</pre></div>
+</div>
+<p>You can also view the HTTP request and response with the developer tools in the web browser:
+<img alt="Developer tools screenshot" src="../_images/developer_tools_http.png" /></p>
+</section>
 <section id="original-info-340-acknowledgements">
-<h2><span class="section-number">1.6. </span>Original Info 340 Acknowledgements<a class="headerlink" href="#original-info-340-acknowledgements" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">1.7. </span>Original Info 340 Acknowledgements<a class="headerlink" href="#original-info-340-acknowledgements" title="Link to this heading">#</a></h2>
 <p>This chapter was originally authored by <a class="reference external" href="https://faculty.washington.edu/joelross/">Joel Ross</a> and <a class="reference external" href="http://mfviz.com/#/">Mike Freeman</a>. Some content was originally adapted from <a class="reference external" href="https://drstearns.github.io/tutorials/">tutorials</a> by <a class="reference external" href="https://www.linkedin.com/in/david-stearns-09a27319/">David Stearns</a>. Some structure and explanations inspired by <a class="reference external" href="https://learningwebdesign.com/">Learning Web Design</a> by Jennifer Robbins. Updates made by John Slankas.</p>
 </section>
 </section>
@@ -902,7 +985,8 @@ Tracy uses the Internet to share her writing and to connect with other writers t
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#supporting-accessibility">1.5.1. Supporting Accessibility</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#original-info-340-acknowledgements">1.6. Original Info 340 Acknowledgements</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#http-protocol">1.6. HTTP Protocol</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#original-info-340-acknowledgements">1.7. Original Info 340 Acknowledgements</a></li>
 </ul>
   </nav></div>
 

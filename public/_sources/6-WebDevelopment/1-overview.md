@@ -38,9 +38,9 @@ One of the most important development areas for creating financial platforms, ap
 
 
 ## Clients and Servers
-Web development is the process of implementing (programming) websites and applications that users can access over the Internet. However, the Internet is a network involving _many_ different computers, all communicating with one another. These computers can be roughly divided into two different groups: **servers** store ("host") content and provide ("serve") it to other computers, while **clients** request that content from the servers and then present it to the human users. Generally, servers are computers owned and managed by large organizations, while clients are individual devices (laptops, phones, etc) owned (operated) by individual users.
+Web development is the process of implementing (programming) websites and applications that users can access over the Internet. However, the Internet is a network involving _many_ different computers, all communicating with each other. These computers can be roughly divided into two distinct groups: **servers** store ("host") content and provide ("serve") it to other computers, while **clients** request that content from the servers and then present it to the human users. Generally, servers are computers owned and managed by large organizations, while clients are individual devices (laptops, phones, etc) owned (operated) by individual users.
 
-How do clients and servers interact? WConsider the process of viewing a basic web page, such as [the Wikipedia entry on Informatics](https://en.wikipedia.org/wiki/Informatics). To view this page, the user types the web address (`https://en.wikipedia.org/wiki/Informatics`) into the address bar or clicks on a link to access the page. In either case, the user's computer is the **client**, and their browser takes that address or link and uses it to create an **HTTP Request** &mdash; a _request_ for data sent following the _**H**yper**T**ext **T**ransfer **P**rotocol_. This request is like a letter asking for information and is sent to a different computer: the **web server** that contains that information.
+How do clients and servers interact? Consider the process of viewing a basic web page, such as [the Wikipedia entry on Informatics](https://en.wikipedia.org/wiki/Informatics). To view this page, the user types the web address (`https://en.wikipedia.org/wiki/Informatics`) into the address bar or clicks on a link to access the page. In either case, the user's computer is the **client**, and their browser takes that address or link and uses it to create an **HTTP Request** &mdash; a _request_ for data sent following the _**H**yper**T**ext **T**ransfer **P**rotocol_. This request is like a letter asking for information and is sent to a different computer: the **web server** that contains that information.
 
 ![A diagram of client/server communication.](img/client-side/client-server-comm.png)
 
@@ -275,6 +275,90 @@ Screen readers are just software that interpret the HTML of a website to allow t
 More concretely, accessible web pages can be **navigated** by screen readers (so people can quickly get to the information they care about) and have content that can be **perceived** by screen readers (so is not just presented visually).
 
 Throughout this text (and particularly in [Semantic HTML](5-html-semantics.md), you will learn simple, specific implementation steps that you can use to follow these principles and ensure that your websites are accessible to all users.
+
+## HTTP Protocol
+As mentioned above, the [HTTP protocol](https://en.wikipedia.org/wiki/HTTP) is a foundational element of the modern web, enabling communication between clients, such as web browsers, and servers hosting web content. Operating as a request-response protocol, HTTP allows clients to request resources, such as HTML pages, images, or APIs, and servers to respond with the requested content or appropriate status codes. Initially designed as a stateless protocol, where each request is independent of others, HTTP has evolved to include features like persistent connections and secure communication through HTTPS (HTTP over SSL/TLS). 
+
+The HTTP protocol is largely text-based, which means its communication relies on human-readable text for formatting requests and responses. An HTTP request typically includes a method (e.g., GET, POST), a target resource path (e.g., /index.html), and version information (e.g., HTTP/1.1), followed by headers and optional body data. For example, a simple request might look like this: (connecting to http://example.com)
+```html
+GET / HTTP/1.1
+Host: example.com
+User-Agent: curl/8.7.1
+Accept: */*
+
+```
+The response then would look like this:
+```html
+HTTP/1.1 200 OK
+Age: 570990
+Cache-Control: max-age=604800
+Content-Type: text/html; charset=UTF-8
+Date: Tue, 14 Jan 2025 15:32:31 GMT
+Etag: "3147526947+gzip+ident"
+Expires: Tue, 21 Jan 2025 15:32:31 GMT
+Last-Modified: Thu, 17 Oct 2019 07:18:26 GMT
+Server: ECAcc (dcd/7D47)
+Vary: Accept-Encoding
+X-Cache: HIT
+Content-Length: 1256
+
+<!doctype html>
+<html>
+<head>
+    <title>Example Domain</title>
+
+    <meta charset="utf-8" />
+    <style type="text/css">
+    body {
+        background-color: #f0f0f2;
+        margin: 0;
+        padding: 0;
+        font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+        
+    }
+    div {
+        width: 600px;
+        margin: 5em auto;
+        padding: 2em;
+        background-color: #fdfdff;
+    }
+    </style>    
+</head>
+
+<body>
+<div>
+    <h1>Example Domain</h1>
+    <p>This domain is for use in illustrative examples in documents. You may use this
+    domain in literature without prior coordination or asking for permission.</p>
+    <p><a href="https://www.iana.org/domains/example">More information...</a></p>
+</div>
+</body>
+</html>
+```
+
+From a command line, you can view the HTTP request and HTTP response with [`curl`](https://curl.se/):
+```bash
+> curl -v http://example.com
+```
+```properties
+* Host example.com:80 was resolved.
+* IPv6: (none)
+* IPv4: 93.184.215.14
+*   Trying 93.184.215.14:80...
+* Connected to example.com (93.184.215.14) port 80
+> GET / HTTP/1.1
+> Host: example.com
+> User-Agent: curl/8.7.1
+> Accept: */*
+> 
+* Request completely sent off
+< HTTP/1.1 200 OK
+< Age: 434690
+< Cache-Control: max-age=604800
+...
+```
+You can also view the HTTP request and response with the developer tools in the web browser:
+![Developer tools screenshot](img/intro/developer_tools_http.png)
 
 
 ## Original Info 340 Acknowledgements
