@@ -573,19 +573,28 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="python-virtual-environments">
 <h1>Python Virtual Environments<a class="headerlink" href="#python-virtual-environments" title="Link to this heading">#</a></h1>
-<p>Virtual environments are isolated Python environments that allow you install and
+<p>Virtual environments are isolated Python environments that allow you to install and
 manage Python packages separately from your system’s global Python installation.
 Additionally, they enable developers to create an isolated environment for each project,
-ensuring that dependencies do not conflict with one another.  Without virtual environments,
-installing and managing dependencies can lead to conflicts and compatibility issues both
-for the system as a whole as well as for different projects.</p>
-<p>While several alternatives exist for managing virtual environments, our recomendation is to
+which helps to reduce potential dependency conflicts.  Without virtual environments,
+installing and managing dependencies can lead to conflicts and compatibility issues
+for the system as a whole and for different projects.</p>
+<p>While several alternatives exist for managing virtual environments, our recommendation is to
 use <a class="reference external" href="https://docs.python.org/3/library/venv.html">venv</a> and <a class="reference external" href="https://pip.pypa.io/">pip</a>.
-venv is part of the <a class="reference external" href="https://docs.python.org/3/library/index.html">Python Standard Libray</a> while
+venv is part of the <a class="reference external" href="https://docs.python.org/3/library/index.html">Python Standard Libray</a>, while
 pip is the standard tool to install packages from <a class="reference external" href="https://pypi.org/">PyPI</a>, the standard/default
-location for Python packages. Both of these tools have been included with Python by default
+location for Python packages. Both tools have been included with Python by default
 since Python 3.3.  venv is lightweight and straightforward to use - providing essential
 functionality for creating isolated environments without unnecessary complexity.</p>
+<div class="admonition-existing-conda-or-anaconda-installations admonition">
+<p class="admonition-title">Existing Conda or Anaconda Installations</p>
+<p>If you have <a class="reference external" href="https://conda.io">Conda</a> or <a class="reference external" href="https://www.anaconda.com/">Anaconda</a>, we recommend disabling this by default:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>(base) $ conda config --set auto_activate_base false
+(base) $ conda deactivate
+</pre></div>
+</div>
+<p>If you need to use the environment, execute <code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">activate</span></code></p>
+</div>
 <section id="creating-a-virtual-environment">
 <h2>Creating a Virtual Environment<a class="headerlink" href="#creating-a-virtual-environment" title="Link to this heading">#</a></h2>
 <p>To create a virtual environment using <code class="docutils literal notranslate"><span class="pre">venv</span></code>, open a terminal or command prompt and navigate to your project directory. Then, execute the following command:</p>
@@ -613,7 +622,7 @@ to change this in other commands on this page.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">(</span>&lt;env_name&gt;<span class="o">)</span><span class="w"> </span>user@machine<span class="w"> </span>directory<span class="w"> </span>%
 </pre></div>
 </div>
-<p>You must activate the virtual environment every time you open a new terminal session when working on your class work/project.</p>
+<p>You must activate the virtual environment each time you open a new terminal session when working on your class work/project.</p>
 </section>
 <section id="first-activation">
 <h2>First Activation<a class="headerlink" href="#first-activation" title="Link to this heading">#</a></h2>
@@ -634,7 +643,7 @@ Successfully<span class="w"> </span>installed<span class="w"> </span>pip-24.0<sp
 <section id="version-control-system-git-considerations">
 <h2>Version Control System (Git) Considerations<a class="headerlink" href="#version-control-system-git-considerations" title="Link to this heading">#</a></h2>
 <p>When using a version control system (e.g., <a class="reference internal" href="4-Git-Introduction.html"><span class="std std-doc">git</span></a>), add the virtual environment directory to
-the “ignore” file for the system. For git, this is the<code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> file.  Add <code class="docutils literal notranslate"><span class="pre">venv/**</span></code> to the file by executing
+the “ignore” file for the system. For git, this is the <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code> file.  Add <code class="docutils literal notranslate"><span class="pre">venv/**</span></code> to the file by executing
 this command in the same directory in which your virtual environment directory resides: (replacing <code class="docutils literal notranslate"><span class="pre">&lt;env_name&gt;</span></code> with the
 name of your virtual environment.)</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;&lt;env_name&gt;/**&quot;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>.gitignore
@@ -642,11 +651,11 @@ git<span class="w"> </span>add<span class="w"> </span>.gitignore
 git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;Updated .gitignore to exclude virtual environment from git repository&quot;</span>
 </pre></div>
 </div>
-<p>Follow this best practice  for a number of reasons:</p>
+<p>Follow this best practice for several reasons:</p>
 <ul class="simple">
 <li><p>Virtual environments contain environment-specific files and directories, such as installed packages, cached files, and interpreter settings. These files are not essential to the project’s source code and may vary between developers or environments. Including the virtual environment directory in .gitignore prevents these environment-specific files from being inadvertently versioned, reducing repository bloat and potential conflicts.</p></li>
 <li><p>Excluding the virtual environment from version control ensures that the repository focuses on the project’s source code and essential configuration files. This improves repository clarity and maintainability by keeping irrelevant files out of version history.</p></li>
-<li><p>Facilitates reproducible builds, by having developers specify project dependencies in a configuration file such as requirements.txt or <a class="reference external" href="https://packaging.python.org/en/latest/guides/writing-pyproject-toml/">pyproject.toml</a>.</p></li>
+<li><p>Facilitates reproducible builds by having developers specify project dependencies in a configuration file such as requirements.txt or <a class="reference external" href="https://packaging.python.org/en/latest/guides/writing-pyproject-toml/">pyproject.toml</a>.</p></li>
 </ul>
 </section>
 <section id="installing-packages">
@@ -656,7 +665,7 @@ git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </sp
 </pre></div>
 </div>
 <p>This installs the <code class="docutils literal notranslate"><span class="pre">requests</span></code> package within the virtual environment, keeping it isolated from your system-wide Python installation or other projects.</p>
-<p>While typically not necessary, you can install specific version of a package with pip.  Just follow the package name with <code class="docutils literal notranslate"><span class="pre">==</span></code> and the version number. The following installs version 1.3.2 of <em>package_name</em>.</p>
+<p>While typically not necessary, you can install a specific version of a package with pip.  Just follow the package name with <code class="docutils literal notranslate"><span class="pre">==</span></code> and the version number. The following installs version 1.3.2 of <em>package_name</em>.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">package_name</span><span class="o">=</span><span class="m">1</span>.3.2
 </pre></div>
 </div>
@@ -675,10 +684,10 @@ of <em>package_name</em> that is compatible with version 3.0:</p>
 <h2>Tracking Packages<a class="headerlink" href="#tracking-packages" title="Link to this heading">#</a></h2>
 <p>You should track the necessary packages installed for a virtual environment in a file.  Typically, for <code class="docutils literal notranslate"><span class="pre">venv</span></code>/<code class="docutils literal notranslate"><span class="pre">pip</span></code> a file
 named <em>requirements.txt</em> is used for this purpose. (Technically, the filename does not matter, but by
-convention most developers use <em>requirements.txt</em>.</p>
+convention, most developers use <em>requirements.txt</em>.</p>
 <p>This file lists all the dependencies of your project along with their versions. This file is crucial for replicating the environment on another machine or for deployment.  You can use any text editor to create and maintain this file.</p>
 <p>As of the time of writing this paragraph, the requirements.txt file had the following contents:
-(<a class="reference external" href="https://man7.org/linux/man-pages/man1/cat.1.html">cat</a> display a file’s contents.)</p>
+(<a class="reference external" href="https://man7.org/linux/man-pages/man1/cat.1.html">cat</a> displays a file’s contents.)</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">%</span> <span class="n">cat</span> <span class="n">requirements</span><span class="o">.</span><span class="n">txt</span> 
 <span class="n">seaborn</span>
 <span class="n">google</span>
@@ -732,7 +741,7 @@ risks in software supply chain security include:</p>
 <li><p>Lack of secure coding practices and security testing</p></li>
 </ul>
 <p>One recent example with open-source libraries is <a class="reference external" href="https://arstechnica.com/security/2024/04/what-we-know-about-the-xz-utils-backdoor-that-almost-infected-the-world/">xz Utils backdoor</a> in April, 2024. xz utils provides functionality to compress and decompress data and is ubiquitous
-in Linux. Overtime, an attacker gained trust and then carefully implanted a <a class="reference external" href="https://en.wikipedia.org/wiki/Backdoor_(computing)">backdoor</a> into the software component.  Another widely known security vulnerability was <a class="reference external" href="https://www.cisa.gov/news-events/news/apache-log4j-vulnerability-guidance">Apache Log4j</a>. One of the largest impacts in the financial industry was when
+in Linux. Over time, an attacker gained trust and then carefully implanted a <a class="reference external" href="https://en.wikipedia.org/wiki/Backdoor_(computing)">backdoor</a> into the software component.  Another widely known security vulnerability was <a class="reference external" href="https://www.cisa.gov/news-events/news/apache-log4j-vulnerability-guidance">Apache Log4j</a>. One of the largest impacts in the financial industry was when
 <a class="reference external" href="https://www.equifax.com/">Equifax</a> experienced a significant data breach in 2017 through a <a class="reference external" href="https://arstechnica.com/information-technology/2017/09/massive-equifax-breach-caused-by-failure-to-patch-two-month-old-bug/">known
 vulnerability in Apache Struts</a>.  Over 147 million sensitive consumer records were exposed. Equifax has paid over $575 million in settlement agreements.
 <a class="reference external" href="https://en.wikipedia.org/wiki/2017_Equifax_data_breach">Wikipedia Article</a></p>
@@ -751,7 +760,7 @@ vulnerability in Apache Struts</a>.  Over 147 million sensitive consumer records
 well as the project’s users. Do developers respond to issues? When was the most recent update? In how many other projects is it used?</p></li>
 <li><p><strong>Dependencies</strong>: Investigate the dependencies of the open-source package to understand its potential impact on your project’s ecosystem.
 Within a project’s repository on Github, you can look at the <em>requirements.txt</em> file or the <em>pyproject.toml</em> file. As you investigate
-the dependencies in these files, realize that those dependencies will include additional dependencies.</p></li>
+the dependencies in these files realize that those dependencies will include additional dependencies.</p></li>
 <li><p><strong>Licensing</strong>: Ensure that the open-source package’s license is compatible with your project’s licensing requirements. Some licenses may restrict how the software can be used or distributed, which may not align with your project’s goals.</p></li>
 <li><p><strong>Security</strong>: Assess the open-source package’s security posture by reviewing its security history, known vulnerabilities, and how quickly security patches are released and adopted by the community.</p></li>
 </ul>

@@ -1,18 +1,27 @@
 # Python Virtual Environments
-Virtual environments are isolated Python environments that allow you install and
+Virtual environments are isolated Python environments that allow you to install and
 manage Python packages separately from your system's global Python installation.
 Additionally, they enable developers to create an isolated environment for each project, 
-ensuring that dependencies do not conflict with one another.  Without virtual environments, 
-installing and managing dependencies can lead to conflicts and compatibility issues both 
-for the system as a whole as well as for different projects.
+which helps to reduce potential dependency conflicts.  Without virtual environments, 
+installing and managing dependencies can lead to conflicts and compatibility issues 
+for the system as a whole and for different projects.
 
-While several alternatives exist for managing virtual environments, our recomendation is to 
+While several alternatives exist for managing virtual environments, our recommendation is to 
 use [venv](https://docs.python.org/3/library/venv.html) and [pip](https://pip.pypa.io/). 
-venv is part of the [Python Standard Libray](https://docs.python.org/3/library/index.html) while 
+venv is part of the [Python Standard Libray](https://docs.python.org/3/library/index.html), while 
 pip is the standard tool to install packages from [PyPI](https://pypi.org/), the standard/default 
-location for Python packages. Both of these tools have been included with Python by default
+location for Python packages. Both tools have been included with Python by default
 since Python 3.3.  venv is lightweight and straightforward to use - providing essential 
 functionality for creating isolated environments without unnecessary complexity.
+
+```{admonition} Existing Conda or Anaconda Installations
+If you have [Conda](https://conda.io) or [Anaconda](https://www.anaconda.com/), we recommend disabling this by default:
+
+    (base) $ conda config --set auto_activate_base false
+    (base) $ conda deactivate
+
+If you need to use the environment, execute `conda activate`
+```
 
 ## Creating a Virtual Environment
 To create a virtual environment using `venv`, open a terminal or command prompt and navigate to your project directory. Then, execute the following command:
@@ -42,7 +51,7 @@ You will also see the command prompt:
 (<env_name>) user@machine directory %
 ```
 
-You must activate the virtual environment every time you open a new terminal session when working on your class work/project.
+You must activate the virtual environment each time you open a new terminal session when working on your class work/project.
 
 ## First Activation
 As soon as you activate a virtual environment for the first time, you should also upgrade pip and install two support tools: setuptools and wheel. `setuptools` facilitates the installation of Python packages by providing tools and utilities for packaging, distributing, and installing Python software. Some Python packages may require features in this package. `wheel` provides capabilities for binary installations of Python packages, reducing the need to compile during installation.
@@ -60,7 +69,7 @@ deactivate
 
 ## Version Control System (Git) Considerations
 When using a version control system (e.g., [git](4-Git-Introduction.md)), add the virtual environment directory to
-the "ignore" file for the system. For git, this is the`.gitignore` file.  Add `venv/**` to the file by executing
+the "ignore" file for the system. For git, this is the `.gitignore` file.  Add `venv/**` to the file by executing
 this command in the same directory in which your virtual environment directory resides: (replacing `<env_name>` with the
 name of your virtual environment.)
 ```bash
@@ -68,10 +77,10 @@ echo "<env_name>/**" >> .gitignore
 git add .gitignore
 git commit -m "Updated .gitignore to exclude virtual environment from git repository"
 ```
-Follow this best practice  for a number of reasons:
+Follow this best practice for several reasons:
 - Virtual environments contain environment-specific files and directories, such as installed packages, cached files, and interpreter settings. These files are not essential to the project's source code and may vary between developers or environments. Including the virtual environment directory in .gitignore prevents these environment-specific files from being inadvertently versioned, reducing repository bloat and potential conflicts.
 - Excluding the virtual environment from version control ensures that the repository focuses on the project's source code and essential configuration files. This improves repository clarity and maintainability by keeping irrelevant files out of version history.
-- Facilitates reproducible builds, by having developers specify project dependencies in a configuration file such as requirements.txt or [pyproject.toml](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/).
+- Facilitates reproducible builds by having developers specify project dependencies in a configuration file such as requirements.txt or [pyproject.toml](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/).
 
 ## Installing packages
 With the virtual environment active, you can install packages using pip. For example, to install the [requests](https://requests.readthedocs.io/) package, execute:
@@ -80,7 +89,7 @@ pip install requests
 ```
 This installs the `requests` package within the virtual environment, keeping it isolated from your system-wide Python installation or other projects.
 
-While typically not necessary, you can install specific version of a package with pip.  Just follow the package name with `==` and the version number. The following installs version 1.3.2 of *package_name*.
+While typically not necessary, you can install a specific version of a package with pip.  Just follow the package name with `==` and the version number. The following installs version 1.3.2 of *package_name*.
 ```bash
 pip install package_name=1.3.2
 ```
@@ -98,12 +107,12 @@ pip install package_name~=3.0
 ## Tracking Packages
 You should track the necessary packages installed for a virtual environment in a file.  Typically, for `venv`/`pip` a file
 named *requirements.txt* is used for this purpose. (Technically, the filename does not matter, but by 
-convention most developers use *requirements.txt*.
+convention, most developers use *requirements.txt*.
 
 This file lists all the dependencies of your project along with their versions. This file is crucial for replicating the environment on another machine or for deployment.  You can use any text editor to create and maintain this file.
 
 As of the time of writing this paragraph, the requirements.txt file had the following contents:
-([cat](https://man7.org/linux/man-pages/man1/cat.1.html) display a file's contents.)
+([cat](https://man7.org/linux/man-pages/man1/cat.1.html) displays a file's contents.)
 ```
 % cat requirements.txt 
 seaborn
@@ -159,7 +168,7 @@ risks in software supply chain security include:
 * Lack of secure coding practices and security testing
 
 One recent example with open-source libraries is [xz Utils backdoor](https://arstechnica.com/security/2024/04/what-we-know-about-the-xz-utils-backdoor-that-almost-infected-the-world/) in April, 2024. xz utils provides functionality to compress and decompress data and is ubiquitous
-in Linux. Overtime, an attacker gained trust and then carefully implanted a [backdoor](https://en.wikipedia.org/wiki/Backdoor_(computing)) into the software component.  Another widely known security vulnerability was [Apache Log4j](https://www.cisa.gov/news-events/news/apache-log4j-vulnerability-guidance). One of the largest impacts in the financial industry was when 
+in Linux. Over time, an attacker gained trust and then carefully implanted a [backdoor](https://en.wikipedia.org/wiki/Backdoor_(computing)) into the software component.  Another widely known security vulnerability was [Apache Log4j](https://www.cisa.gov/news-events/news/apache-log4j-vulnerability-guidance). One of the largest impacts in the financial industry was when 
 [Equifax](https://www.equifax.com/) experienced a significant data breach in 2017 through a [known 
 vulnerability in Apache Struts](https://arstechnica.com/information-technology/2017/09/massive-equifax-breach-caused-by-failure-to-patch-two-month-old-bug/).  Over 147 million sensitive consumer records were exposed. Equifax has paid over $575 million in settlement agreements. 
 [Wikipedia Article](https://en.wikipedia.org/wiki/2017_Equifax_data_breach)
@@ -177,7 +186,7 @@ As you decide when to bring in an open-source package/project, several considera
   well as the project's users. Do developers respond to issues? When was the most recent update? In how many other projects is it used?
 * **Dependencies**: Investigate the dependencies of the open-source package to understand its potential impact on your project's ecosystem.
   Within a project's repository on Github, you can look at the *requirements.txt* file or the *pyproject.toml* file. As you investigate
-  the dependencies in these files, realize that those dependencies will include additional dependencies.
+  the dependencies in these files realize that those dependencies will include additional dependencies.
 * **Licensing**: Ensure that the open-source package's license is compatible with your project's licensing requirements. Some licenses may restrict how the software can be used or distributed, which may not align with your project's goals.
 * **Security**: Assess the open-source package's security posture by reviewing its security history, known vulnerabilities, and how quickly security patches are released and adopted by the community.
 
