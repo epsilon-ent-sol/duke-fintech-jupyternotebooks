@@ -72,14 +72,14 @@ The `<script>` tag can be included anywhere in an HTML page. Most commonly it is
 
 - Most browsers also support adding a `defer` attribute to the `<script>` element that tells the browser to defer downloading and running the script until the page is fully loaded and rendered to the screen. With this attribute, you can put the `<script>` element in the `<head>` without any issues. However, this attribute is not supported in IE 9 or earlier; it is thus still best practice to put the `<script>` element at the end of the body.
 
-While JavaScript most commonly is used to manipulate the web page content and is thus pretty obvious to the user, it _also_ can produce "terminal-like" output&mdash;including printed text and **error messages**. This output can be viewed through the **JavaScript Console** included as a _developer tool_ in the Chrome browser (other browsers include similar tools):
+While JavaScript is most commonly used to manipulate web page content and is thus pretty obvious to the user, it _also_ can produce "terminal-like" output, including printed text and **error messages**. This output can be viewed through the **JavaScript Console** included as a _developer tool_ in the Chrome browser (other browsers include similar tools):
 
 ![Accessing the developer console in Chrome.](img/javascript/chrome-dev-console.png)
 
 
 `````{admonition} JavaScript Console
 :class: tip
-You should ___always___ have the JavaScript Console open when developing JavaScript code, since this is where any error messages will appear!
+You should ___always___ have the JavaScript Console open when developing JavaScript code since this is where any error messages will appear!
 `````
 
 
@@ -586,6 +586,14 @@ sayHello("Joel", "y'all");  //"Hello, Joel"
 
 In addition to this basic structure, JavaScript functions are frequently used for _functional programming_, as described in the next chapter.
 
+## Javascript Execution in Browsers
+JavaScript execution in a web browser follows a structured process that impacts both functionality and performance. When the browser encounters a &lt;script&gt; tag, it typically pauses HTML parsing to download, parse, compile, and execute the JavaScript code. This blocking behavior can delay page rendering, making script order and loading strategies crucial. Scripts that depend on external libraries must be loaded in the correct sequence to avoid errors.
+
+![Incorrect Ordering](img/javascript/js_dependencies.png)
+
+In the above diagram, the inclusion of the [jquery](https://jquery.com/) library must occur first otherwise the `$` symbol will not be defined.  
+
+_Side Note_: jQuery is a JavaScript library that simplifies DOM manipulation, event handling, animations, and AJAX requests, making web development easier. It was popular because it provided cross-browser compatibility and a concise syntax for common tasks. However, its usage has declined with modern JavaScript (ES6+) introducing native alternatives like `document.querySelector()` and `fetch()`.
 
 ## Resources
 As the language used for web programming, JavaScript may have more freely available online learning resources than any other language!

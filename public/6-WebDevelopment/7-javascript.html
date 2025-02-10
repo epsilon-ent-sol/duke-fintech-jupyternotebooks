@@ -567,8 +567,9 @@ document.write(`
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#control-structures">7.5. Control Structures</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">7.6. Functions</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resources">7.7. Resources</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#original-info-340-acknowledgements">7.8. Original Info 340 Acknowledgements</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#javascript-execution-in-browsers">7.7. Javascript Execution in Browsers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resources">7.8. Resources</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#original-info-340-acknowledgements">7.9. Original Info 340 Acknowledgements</a></li>
 </ul>
             </nav>
         </div>
@@ -646,11 +647,11 @@ code inorder to catch common mistakes (e.g., variable names).</p>
 <ul class="simple">
 <li><p>Most browsers also support adding a <code class="docutils literal notranslate"><span class="pre">defer</span></code> attribute to the <code class="docutils literal notranslate"><span class="pre">&lt;script&gt;</span></code> element that tells the browser to defer downloading and running the script until the page is fully loaded and rendered to the screen. With this attribute, you can put the <code class="docutils literal notranslate"><span class="pre">&lt;script&gt;</span></code> element in the <code class="docutils literal notranslate"><span class="pre">&lt;head&gt;</span></code> without any issues. However, this attribute is not supported in IE 9 or earlier; it is thus still best practice to put the <code class="docutils literal notranslate"><span class="pre">&lt;script&gt;</span></code> element at the end of the body.</p></li>
 </ul>
-<p>While JavaScript most commonly is used to manipulate the web page content and is thus pretty obvious to the user, it <em>also</em> can produce “terminal-like” output—including printed text and <strong>error messages</strong>. This output can be viewed through the <strong>JavaScript Console</strong> included as a <em>developer tool</em> in the Chrome browser (other browsers include similar tools):</p>
+<p>While JavaScript is most commonly used to manipulate web page content and is thus pretty obvious to the user, it <em>also</em> can produce “terminal-like” output, including printed text and <strong>error messages</strong>. This output can be viewed through the <strong>JavaScript Console</strong> included as a <em>developer tool</em> in the Chrome browser (other browsers include similar tools):</p>
 <p><img alt="Accessing the developer console in Chrome." src="../_images/chrome-dev-console.png" /></p>
 <div class="tip admonition">
 <p class="admonition-title">JavaScript Console</p>
-<p>You should <em><strong>always</strong></em> have the JavaScript Console open when developing JavaScript code, since this is where any error messages will appear!</p>
+<p>You should <em><strong>always</strong></em> have the JavaScript Console open when developing JavaScript code since this is where any error messages will appear!</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -1103,8 +1104,15 @@ In order to help keep track of the type of each variable in JavaScript, you shou
 </ul>
 <p>In addition to this basic structure, JavaScript functions are frequently used for <em>functional programming</em>, as described in the next chapter.</p>
 </section>
+<section id="javascript-execution-in-browsers">
+<h2><span class="section-number">7.7. </span>Javascript Execution in Browsers<a class="headerlink" href="#javascript-execution-in-browsers" title="Link to this heading">#</a></h2>
+<p>JavaScript execution in a web browser follows a structured process that impacts both functionality and performance. When the browser encounters a &lt;script&gt; tag, it typically pauses HTML parsing to download, parse, compile, and execute the JavaScript code. This blocking behavior can delay page rendering, making script order and loading strategies crucial. Scripts that depend on external libraries must be loaded in the correct sequence to avoid errors.</p>
+<p><img alt="Incorrect Ordering" src="../_images/js_dependencies.png" /></p>
+<p>In the above diagram, the inclusion of the <a class="reference external" href="https://jquery.com/">jquery</a> library must occur first otherwise the <code class="docutils literal notranslate"><span class="pre">$</span></code> symbol will not be defined.</p>
+<p><em>Side Note</em>: jQuery is a JavaScript library that simplifies DOM manipulation, event handling, animations, and AJAX requests, making web development easier. It was popular because it provided cross-browser compatibility and a concise syntax for common tasks. However, its usage has declined with modern JavaScript (ES6+) introducing native alternatives like <code class="docutils literal notranslate"><span class="pre">document.querySelector()</span></code> and <code class="docutils literal notranslate"><span class="pre">fetch()</span></code>.</p>
+</section>
 <section id="resources">
-<h2><span class="section-number">7.7. </span>Resources<a class="headerlink" href="#resources" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">7.8. </span>Resources<a class="headerlink" href="#resources" title="Link to this heading">#</a></h2>
 <p>As the language used for web programming, JavaScript may have more freely available online learning resources than any other language!</p>
 <ul class="simple">
 <li><p><a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/A_re-introduction_to_JavaScript">A Re-Introduction to JavaScript</a> a focused tutorial on the primary language features</p></li>
@@ -1116,7 +1124,7 @@ In order to help keep track of the type of each variable in JavaScript, you shou
 </ul>
 </section>
 <section id="original-info-340-acknowledgements">
-<h2><span class="section-number">7.8. </span>Original Info 340 Acknowledgements<a class="headerlink" href="#original-info-340-acknowledgements" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">7.9. </span>Original Info 340 Acknowledgements<a class="headerlink" href="#original-info-340-acknowledgements" title="Link to this heading">#</a></h2>
 <p>Chapter was originally authored by <a class="reference external" href="https://faculty.washington.edu/joelross/">Joel Ross</a> and <a class="reference external" href="http://mfviz.com/#/">Mike Freeman</a>. Some content was originally adapted from <a class="reference external" href="https://drstearns.github.io/tutorials/">tutorials</a> by <a class="reference external" href="https://www.linkedin.com/in/david-stearns-09a27319/">David Stearns</a>. Some structure and explanations inspired by <a class="reference external" href="https://learningwebdesign.com/">Learning Web Design</a> by Jennifer Robbins.  Minor wordsmithing to assume students have a Python background.</p>
 </section>
 </section>
@@ -1211,8 +1219,9 @@ In order to help keep track of the type of each variable in JavaScript, you shou
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#control-structures">7.5. Control Structures</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">7.6. Functions</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resources">7.7. Resources</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#original-info-340-acknowledgements">7.8. Original Info 340 Acknowledgements</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#javascript-execution-in-browsers">7.7. Javascript Execution in Browsers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resources">7.8. Resources</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#original-info-340-acknowledgements">7.9. Original Info 340 Acknowledgements</a></li>
 </ul>
   </nav></div>
 
