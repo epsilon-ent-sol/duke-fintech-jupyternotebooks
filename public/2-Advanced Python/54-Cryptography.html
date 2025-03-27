@@ -1,0 +1,1184 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Cryptography &#8212; Programming for Financial Technology</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=bdd6e5f7" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '2-Advanced Python/54-Cryptography';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="1. Introduction to C++" href="../3-CPlusCPlus/01-Introduction/01-Introduction.html" />
+    <link rel="prev" title="Decorators" href="40-Decorators.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/fintech_logo.png" class="logo__image only-light" alt="Programming for Financial Technology - Home"/>
+    <script>document.write(`<img src="../_static/fintech_logo.png" class="logo__image only-dark" alt="Programming for Financial Technology - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Programming for Financial Technology
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Preliminaries</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../0-Preliminaries/01-Environment.html">Establishing Your Environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../0-Preliminaries/02-MacOS_Installation.html">MacOS Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../0-Preliminaries/03-Windows_Installation.html">Windows 10/11 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../0-Preliminaries/04-Docker_Installation.html">Docker Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../0-Preliminaries/05-JupyterNotebooks.html">Jupyter Lab Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../0-Preliminaries/06-LLMs.html">Generative AI and Large Language Models</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Python Basics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/01-Introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/02-ProblemSolvingByProgramming.html">2. Problem Solving by Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/03-Types%2CValues%2CVariables%2CNames.html">3. Data: Types, Values, Variables, and Names</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/04-Boolean%2CNumbers%2COperations.html">4. Booleans, Numbers, and Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/05-BasicInputAndOutput.html">5. Basic Input and Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/06-Control.html">6. Control Statements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/07-Functions.html">7. Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/08-Strings.html">8. Strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/08.a-Strings-OtherFunctions.html">9. Strings - Other Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/09-FormattingStrings.html">10. Formatting Strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/09.a-FormattingStrings-OldStyle.html">11. Formatting Strings - Old Style</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/09.b-FormattingStrings-fStrings.html">12. Formatting Strings -  f-strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/10-Lists.html">13. Lists</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/11-Tuples.html">14. Tuples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/12-RandomNumbers.html">15. Random Numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/13-Iteration.html">16. Iteration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/14-Dictionaries.html">17. Dictionaries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/15-Sets.html">18. Sets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/16-Miscellaneous.html">19. Miscellaneous Topics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/17-Files.html">20. Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/18-FileOperations.html">21. File Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/19-Recursion.html">22. Recursion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/20-Modules.html">23. Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/21-Errors.html">24. Software and Errors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/22-Validation%2CExceptionsAndErrorHandling.html">25. Validation, Exceptions, and Error Handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/23-Testing.html">26. Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/24-Debugging.html">27. Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/25-ClassesAndObjects.html">28. Classes and Objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/26-ClassesAndObjects-Inheritance.html">29. Classes: Inheritance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/27-Comprehensions.html">30. Comprehensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/28-DateTime.html">31. Dates and Times</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/29-RegularExpressions.html">32. Finite Automata and Regular Expressions</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced Python</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="38-FunctionsAdditionalTopics.html">Functions - Additional Topics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="39-Lambdas.html">Lambdas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="40-Decorators.html">Decorators</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Cryptography</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">C++</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/01-Introduction/01-Introduction.html">1. Introduction to C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/02-VariablesAndTypes/02-VariablesAndTypes.html">2. Variables and Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/03-ExpressionsAndOperators/03-ExpressionsAndOperators.html">3. Expressions and Operators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/04-ControlStructures/04-ControlStructures.html">4. Control Structures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/05-Functions/05-Functions.html">5. Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/06-Strings/06-Strings.html">6. Strings in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/07-Vectors/07-Vectors.html">7. Vectors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/08-Exceptions/08-Exceptions.html">8. Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/09-Namespaces/09-Namespace.html">9. Namespaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/10-CommandLineArguments/10-CommandLineArguments.html">10. Command Line Arguments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/11-StreamsIO/11-StreamsIO.html">11. Streams Input and Output in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/12-Classes/12-Classes.html">12. Object-Oriented Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/13-Pointers/13-Pointers.html">13. Pointers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/14-Built-InArrays/14-Built-InArrays.html">14. Arrays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/15-MemoryManagement/15-MemoryManagement.html">15. Memory Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/16-EssentialClassOperations/16-EssentialClassOperations.html">16. Essential Class Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/17-GenericProgrammingAndTemplates/17-GenericProgrammingAndTemplates.html">17. Generic Programming and Templates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/18-Inheritance/18-Inheritance.html">18. Inheritance in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/19-StandardTemplateLibary/19-StandardTemplateLibrary.html">19. C++ Standard Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/20-SmartPointers/20-SmartPointers.html">20. Smart Pointers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/21-Resources.html">21. C++ Resources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/22-QuickReferenceGuide.html">22. C++ Quick Reference Guide</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Web Development</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../6-WebDevelopment/1-overview.html">1. Web Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../6-WebDevelopment/2-environment.html">2. Development Environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../6-WebDevelopment/3-html-fundamentals.html">3. HTML Fundamentals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../6-WebDevelopment/4-css-fundamentals.html">4. CSS Fundamentals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../6-WebDevelopment/5-html-semantics.html">5. Semantic HTML</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../6-WebDevelopment/6-css-selectors.html">6. CSS Selectors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../6-WebDevelopment/7-javascript.html">7. JavaScript Fundamentals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../6-WebDevelopment/8-functional-programming.html">8. Functional Programming in JS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../6-WebDevelopment/9-dom.html">9. Document Object Model (DOM)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../6-WebDevelopment/10-apis.html">10. Accessing Web APIs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../6-WebDevelopment/11-ajax.html">11. AJAX Requests</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">The Tools</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../8-The%20Tools/1-Bash-Basics.html">The Basics of the Unix Shell</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../8-The%20Tools/2-Bash-Tools.html">Building Tools with the Unix Shell</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../8-The%20Tools/3-Bash-Advanced.html">Going Further with the Unix Shell</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../8-The%20Tools/4-Git-Introduction.html">Using Git at the Command Line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../8-The%20Tools/5-Git-Advanced.html">Going Further with Git</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../8-The%20Tools/6-PythonVirtualEnvironments.html">Python Virtual Environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../8-The%20Tools/7-Makefiles.html">Make and Makefiles</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendix</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../9-Appendix/LinuxCheatSheet.html">Linux / Bash Cheat Sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../9-Appendix/PythonCheatSheet.html">Python Cheat Sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../9-Appendix/References.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../9-Appendix/Acknowledgments.html">Acknowledgments</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Answers - Python Basics Review Questions</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-01-answers.html">Core Python / Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-02-answers.html">Core Python / Problem Solving by Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-03-answers.html">Core Python / Data: Types, Values, Variables, and Names</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-04-answers.html">Core Python / Booleans, Numbers, and Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-05-answers.html">Core Python / Basic Input and Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-06-answers.html">Core Python / Control Statements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-07-answers.html">Core Python / Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-08-answers.html">Core Python / Strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-09-answers.html">Core Python / String Formatting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-10-answers.html">Core Python / Lists</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-11-answers.html">Core Python / Tuples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-12-answers.html">Core Python / Random Numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-13-answers.html">Core Python / Iteration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-14-answers.html">Core Python / Dictionaries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-15-answers.html">Core Python / Sets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-16-answers.html">Core Python / Misc. Topics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-17-answers.html">Core Python / Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-18-answers.html">Core Python / File Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-19-answers.html">Core Python / Errors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-20-answers.html">Core Python / Recursion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-21-answers.html">Core Python / Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-22-answers.html">Core Python / Validation, Exceptions and Error Handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-23-answers.html">Core Python / Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-24-answers.html">Core Python / Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-25-answers.html">Core Python / Classes and Objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-26-answers.html">Core Python / Inheritance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-27-answers.html">Core Python / Comprehensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-28-answers.html">Core Python / Dates and Times</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/rq-29-answers.html">Core Python / Regular Expressions</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Exercise Answers - Python Basics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/08-Strings-Answers.html">Strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/09-FormattingStrings-Answers.html">Formatting Strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/12-RandomNumbers-Answers.html">Random Numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/13-Iteration-Answers.html">Iteration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/14-Dictionaries-Answers.html">Dictionaries: Answers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/19-Recursion-Answers.html">Recursion Answers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../1-Core%20Python/answers/28-DateTime.html">Core Python / Date Time Exercise Answers</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Answers - C++ Review Questions</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/01-Introduction/answers/rq-01-answers.html">CPlusPlus / Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/02-VariablesAndTypes/answers/rq-02-answers.html">CPlusPlus / Variables And Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/03-ExpressionsAndOperators/answers/rq-03-answers.html">CPlusPlus / Expressions And Operators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/04-ControlStructures/answers/rq-04-answers.html">CPlusPlus / Control Strucutres</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/05-Functions/answers/rq-05-answers.html">CPlusPlus / Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/06-Strings/answers/rq-06-answers.html">CPlusPlus / Strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/07-Vectors/answers/rq-07-answers.html">CPlusPlus / Vectors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/08-Exceptions/answers/rq-08-answers.html">CPlusPlus / Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/09-Namespaces/answers/rq-09-answers.html">CPlusPlus / Namespace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/10-CommandLineArguments/answers/rq-10-answers.html">CPlusPlus / CommandLineArguments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/11-StreamsIO/answers/rq-11-answers.html">CPlusPlus / StreamsIO</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/12-Classes/answers/rq-12-answers.html">CPlusPlus / Classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/13-Pointers/answers/rq-13-answers.html">CPlusPlus / Pointers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/14-Built-InArrays/answers/rq-14-answers.html">CPlusPlus / Built-In Arrays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/15-MemoryManagement/answers/rq-15-answers.html">CPlusPlus / Memory Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/16-EssentialClassOperations/answers/rq-16-answers.html">CPlusPlus / Essential Class Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/17-GenericProgrammingAndTemplates/answers/rq-17-answers.html">CPlusPlus / Generic Programming And Templates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/18-Inheritance/answers/rq-18-answers.html">CPlusPlus / Inheritance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/19-StandardTemplateLibary/answers/rq-19-answers.html">CPlusPlus / Standard Template Library</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-gitlab"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-gitlab"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks/-/issues/new?issue[title]=Issue%20on%20page%20%2F2-Advanced Python/54-Cryptography.html&issue[description]=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/2-Advanced Python/54-Cryptography.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Cryptography</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hashing">Hashing</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hashing-a-file">Hashing a File</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#password-hashing-with-salts">Password Hashing with Salts:</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#encryption">Encryption</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-it-works-in-simple-terms">How It Works (In Simple Terms)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-do-we-use-encryption">Why Do We Use Encryption?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#real-life-examples">Real-Life Examples</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pycryptodome">Pycryptodome</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#symmetric-encryption">Symmetric Encryption</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#public-key-assymetric-encryption">Public Key / Assymetric Encryption</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#digital-signatures">Digital Signatures</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="cryptography">
+<h1>Cryptography<a class="headerlink" href="#cryptography" title="Link to this heading">#</a></h1>
+<p>In this notebook on Cryptography, we will explore the foundations of secure communication through two major tools: hashing and encryption. Hashing is a one-way function used primarily for data verification, while encryption involves transforming data so only authorized parties can access it. We’ll dive into both symmetric encryption, where the same key is used for both encryption and decryption, and asymmetric encryption (like RSA), where different keys are used.</p>
+<p>Cryptography is essential for enforcing the core principles of information security. Authentication ensures that users and systems are who they claim to be, often supported by cryptographic signatures or challenge-response mechanisms. Non-repudiation guarantees that a sender cannot deny sending a message, which is made possible through digital signatures and public-key infrastructure. Confidentiality protects data from unauthorized access using encryption, so only intended recipients can read the content. Finally, integrity ensures that data has not been altered, often verified through cryptographic hash functions. These principles form the backbone of secure systems, and cryptography makes them possible.</p>
+<section id="hashing">
+<h2>Hashing<a class="headerlink" href="#hashing" title="Link to this heading">#</a></h2>
+<p>With hashing, we’ll start with some data, pass that data through a hash function that then returns a fixed-length value based
+upon the hash algorithm.</p>
+<div class="highlight-mermaid notranslate"><div class="highlight"><pre><span></span>graph LR
+    A[Original Data / Message] --&gt; B[Hash Function] --&gt; C[Fixed-Length Hash Value]
+</pre></div>
+</div>
+<p>Hash algorithms need to exhibit these properties:</p>
+<ul class="simple">
+<li><p><em>Deterministic</em>: same input → same hash</p></li>
+<li><p><em>Fast</em>: efficient to compute</p></li>
+<li><p><em>Preimage Resistance</em>: hard to reverse</p></li>
+<li><p><em>Collision Resistance</em>: unlikely to find two inputs with the same hash</p></li>
+<li><p><em>Avalanche Effect</em>: small input change → very different output</p></li>
+</ul>
+<p>Python has a built-in library to support hashing: hashlib   <a class="reference external" href="https://docs.python.org/3/library/hashlib.html">https://docs.python.org/3/library/hashlib.html</a></p>
+<p>SHA1/2: <a class="reference external" href="https://csrc.nist.gov/pubs/fips/180-4/upd1/final">https://csrc.nist.gov/pubs/fips/180-4/upd1/final</a></p>
+<p>SHA3: <a class="reference external" href="https://csrc.nist.gov/pubs/fips/202/final">https://csrc.nist.gov/pubs/fips/202/final</a></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+<span class="linenos">2</span>
+<span class="linenos">3</span><span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;Available hash algorithms: &quot;</span><span class="p">,</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">algorithms_guaranteed</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span> 
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Available hash algorithms:  {&#39;sha3_512&#39;, &#39;sha256&#39;, &#39;sha1&#39;, &#39;md5&#39;, &#39;sha512&#39;, &#39;shake_256&#39;, &#39;sha224&#39;, &#39;sha3_384&#39;, &#39;sha384&#39;, &#39;shake_128&#39;, &#39;sha3_256&#39;, &#39;blake2b&#39;, &#39;blake2s&#39;, &#39;sha3_224&#39;}
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">str_to_hash</span> <span class="o">=</span> <span class="s2">&quot;Financial Technology&quot;</span>
+<span class="linenos">2</span>
+<span class="linenos">3</span><span class="c1"># printing the equivalent hexadecimal value. </span>
+<span class="linenos">4</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;    SHA1:&quot;</span><span class="p">,</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha1</span><span class="p">(</span><span class="n">str_to_hash</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">())</span> 
+<span class="linenos">5</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  SHA256:&quot;</span><span class="p">,</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">str_to_hash</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">())</span> 
+<span class="linenos">6</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  SHA384:&quot;</span><span class="p">,</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha384</span><span class="p">(</span><span class="n">str_to_hash</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">())</span> 
+<span class="linenos">7</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  SHA512:&quot;</span><span class="p">,</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha512</span><span class="p">(</span><span class="n">str_to_hash</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">())</span>  
+<span class="linenos">8</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;SHA3_512:&quot;</span><span class="p">,</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha3_512</span><span class="p">(</span><span class="n">str_to_hash</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">())</span> 
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>    SHA1: b82ec64123fa89c827a3628232027d2325a04a05
+  SHA256: dbff121dfbf46ae5735169fa0f4e4c5756d8d4fcc25d5dfc03302c4046172c3c
+  SHA384: 0639a713d0e58048d709de6625b8bb691313a21e13de86a3fc89fa04c2a4aab63e9312530593cb3c8a6e642fc207e748
+  SHA512: 71cf13861013ffe5206ef3d1a6b52321615d92f5144c652a5318402ad9b9ab5275cedc22abcfe9a8f0cc22e2e10be6e22edfe71a779600ee17dd5bd05c0c47da
+SHA3_512: d08c519f77b5cfe5829f9f8328bce36b3dfdae5de13f36735bdaec58829c910e402c84a5f5aa12b546bdd6599f91d7d03f8fe5f5fad0c5b0c2b7c73d945def05
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">str_to_hash</span> <span class="o">=</span> <span class="s2">&quot;Financial Technologz&quot;</span>
+<span class="linenos">2</span>
+<span class="linenos">3</span><span class="c1"># printing the equivalent hexadecimal value. </span>
+<span class="linenos">4</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;    SHA1:&quot;</span><span class="p">,</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha1</span><span class="p">(</span><span class="n">str_to_hash</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">())</span> 
+<span class="linenos">5</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  SHA256:&quot;</span><span class="p">,</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">str_to_hash</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">())</span> 
+<span class="linenos">6</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  SHA384:&quot;</span><span class="p">,</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha384</span><span class="p">(</span><span class="n">str_to_hash</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">())</span> 
+<span class="linenos">7</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  SHA512:&quot;</span><span class="p">,</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha512</span><span class="p">(</span><span class="n">str_to_hash</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">())</span>  
+<span class="linenos">8</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;SHA3_512:&quot;</span><span class="p">,</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha3_512</span><span class="p">(</span><span class="n">str_to_hash</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">())</span> 
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>    SHA1: 5ef54bf1964941566bc6aabba6d69d2f10f67310
+  SHA256: 3f447cba1a66a3acf4012e1c137d01ff76c405727f7e6194280c460fac361bbb
+  SHA384: 8a5c39bacbaa8016bf4e5e8b0982958ee044b28db8c61e7c944fed6ff6edf8cd60d9f23b7cfd514174555ab1d1ab2513
+  SHA512: fcf5d7b50124b5cdfbf5167cf0882d9fdebbc7cc76296708ffe88b0347aeee743df43a74a40c3c750ee35e63fc8b916466b99ffc82564a11626e8e164d5512a7
+SHA3_512: 7f8e6b177461c487c745c5da6a064761c28c7d204e1259f9c2ae9e0a99ebda699787f4b8c8153cc1efb253988008b2e0fbf3137c486a61d404a8e424aae264e3
+</pre></div>
+</div>
+</div>
+</div>
+<section id="hashing-a-file">
+<h3>Hashing a File<a class="headerlink" href="#hashing-a-file" title="Link to this heading">#</a></h3>
+<p>In hashing a file, we’ll need to read the file in “chunks” and update the hash object with that “chunk”.
+Once all of the data has been read, then we can call <code class="docutils literal notranslate"><span class="pre">digest()</span></code> to produce the hash value.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+<span class="linenos"> 2</span><span class="kn">import</span><span class="w"> </span><span class="nn">base64</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="k">def</span><span class="w"> </span><span class="nf">hash_file_sha256</span><span class="p">(</span><span class="n">filepath</span><span class="p">):</span>
+<span class="linenos"> 5</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="linenos"> 6</span><span class="sd">    Computes the SHA-256 hash of the specified file.</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="sd">    :param filepath: Path to the file to be hashed</span>
+<span class="linenos"> 9</span><span class="sd">    :return: Hexadecimal SHA-256 hash string</span>
+<span class="linenos">10</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">11</span>    <span class="n">sha256_hash</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">()</span>
+<span class="linenos">12</span>    <span class="k">try</span><span class="p">:</span>
+<span class="linenos">13</span>        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filepath</span><span class="p">,</span> <span class="s2">&quot;rb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<span class="linenos">14</span>            <span class="c1"># Read and update hash in chunks to handle large files</span>
+<span class="linenos">15</span>            <span class="k">for</span> <span class="n">byte_block</span> <span class="ow">in</span> <span class="nb">iter</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">4096</span><span class="p">),</span> <span class="sa">b</span><span class="s2">&quot;&quot;</span><span class="p">):</span>
+<span class="linenos">16</span>                <span class="n">sha256_hash</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">byte_block</span><span class="p">)</span>
+<span class="linenos">17</span>        <span class="k">return</span> <span class="n">sha256_hash</span><span class="o">.</span><span class="n">digest</span><span class="p">()</span>
+<span class="linenos">18</span>    <span class="k">except</span> <span class="ne">FileNotFoundError</span><span class="p">:</span>
+<span class="linenos">19</span>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;File not found: </span><span class="si">{</span><span class="n">filepath</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">20</span>        <span class="k">return</span> <span class="kc">None</span>
+<span class="linenos">21</span>    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<span class="linenos">22</span>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;An error occurred: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">23</span>        <span class="k">return</span> <span class="kc">None</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="nb">hash</span> <span class="o">=</span> <span class="n">hash_file_sha256</span><span class="p">(</span><span class="s2">&quot;Mocking.ipynb&quot;</span><span class="p">)</span>
+<span class="linenos">2</span><span class="nb">print</span><span class="p">(</span><span class="nb">hash</span><span class="o">.</span><span class="n">hex</span><span class="p">())</span>
+<span class="linenos">3</span><span class="nb">print</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">b64encode</span><span class="p">(</span><span class="nb">hash</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>fa3125814cbe04b10a4e00b00cdbd80b05e3e1dc15f275146f03c5e05da26b8e
++jElgUy+BLEKTgCwDNvYCwXj4dwV8nUUbwPF4F2ia44=
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="password-hashing-with-salts">
+<h2>Password Hashing with Salts:<a class="headerlink" href="#password-hashing-with-salts" title="Link to this heading">#</a></h2>
+<p>The following image illustrates how password hashing with salting works in two main phases: Password Creation and Password Verification. In the Password Creation phase (left side), a user’s plaintext password is combined with a randomly generated salt. This combination is passed through a hashing process to produce a unique hash. Both the salt and the resulting hash are then stored. In the Password Verification phase (right side), when a user attempts to log in, the system takes the entered plaintext password and retrieves the stored salt. These are run through the same hashing process, and the resulting hash is compared to the stored hash. If they match, the password is correct. This method enhances security by preventing attackers from using precomputed hash databases (like rainbow tables), since the salt ensures that even identical passwords produce different hashes.</p>
+<p><img alt="Password hashing with salt" src="../_images/hash_salt.png" /></p>
+<p>Note: the Flask tutorials uses library methods defined in werkzeug.security - <a class="reference external" href="https://werkzeug.palletsprojects.com/en/3.0.x/utils/#werkzeug.security.generate_password_hash">https://werkzeug.palletsprojects.com/en/3.0.x/utils/#werkzeug.security.generate_password_hash</a>.  This builds upon the salt approach, but also adds an interation count to hash <em>x</em> times to increase the computation cost.</p>
+<p>More iterations = deliberate slowness = stronger defense</p>
+<p>It’s all about making life hard for attackers without making it noticeably slow for real users.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1"># Source: https://stackoverflow.com/questions/9594125/salt-and-hash-a-password-in-python</span>
+<span class="linenos"> 2</span>
+<span class="linenos"> 3</span><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tuple</span>
+<span class="linenos"> 4</span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="linenos"> 5</span><span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+<span class="linenos"> 6</span><span class="kn">import</span><span class="w"> </span><span class="nn">hmac</span>
+<span class="linenos"> 7</span><span class="kn">import</span><span class="w"> </span><span class="nn">base64</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="k">def</span><span class="w"> </span><span class="nf">hash_new_password</span><span class="p">(</span><span class="n">password</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">bytes</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">]:</span>
+<span class="linenos">10</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="linenos">11</span><span class="sd">    Hash the provided password with a randomly-generated salt and return the</span>
+<span class="linenos">12</span><span class="sd">    salt and hash to store in the database.</span>
+<span class="linenos">13</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">14</span>    <span class="n">salt</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">urandom</span><span class="p">(</span><span class="mi">16</span><span class="p">)</span>
+<span class="linenos">15</span>    <span class="n">pw_hash</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">pbkdf2_hmac</span><span class="p">(</span><span class="s1">&#39;sha256&#39;</span><span class="p">,</span> <span class="n">password</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span> <span class="n">salt</span><span class="p">,</span> <span class="mi">1000000</span><span class="p">)</span>
+<span class="linenos">16</span>    <span class="k">return</span> <span class="n">salt</span><span class="p">,</span> <span class="n">pw_hash</span>
+<span class="linenos">17</span>
+<span class="linenos">18</span><span class="k">def</span><span class="w"> </span><span class="nf">is_correct_password</span><span class="p">(</span><span class="n">salt</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">pw_hash</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">password</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="linenos">19</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="linenos">20</span><span class="sd">    Given a previously-stored salt and hash, and a password provided by a user</span>
+<span class="linenos">21</span><span class="sd">    trying to log in, check whether the password is correct.</span>
+<span class="linenos">22</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">23</span>    <span class="k">return</span> <span class="n">hmac</span><span class="o">.</span><span class="n">compare_digest</span><span class="p">(</span>
+<span class="linenos">24</span>        <span class="n">pw_hash</span><span class="p">,</span>
+<span class="linenos">25</span>        <span class="n">hashlib</span><span class="o">.</span><span class="n">pbkdf2_hmac</span><span class="p">(</span><span class="s1">&#39;sha256&#39;</span><span class="p">,</span> <span class="n">password</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span> <span class="n">salt</span><span class="p">,</span> <span class="mi">1000000</span><span class="p">)</span>
+<span class="linenos">26</span>    <span class="p">)</span>
+<span class="linenos">27</span>
+<span class="linenos">28</span><span class="c1"># Example usage:</span>
+<span class="linenos">29</span><span class="n">salt</span><span class="p">,</span> <span class="n">pw_hash</span> <span class="o">=</span> <span class="n">hash_new_password</span><span class="p">(</span><span class="s1">&#39;correct horse battery staple&#39;</span><span class="p">)</span>
+<span class="linenos">30</span><span class="nb">print</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">b64encode</span><span class="p">(</span><span class="n">salt</span><span class="p">))</span>
+<span class="linenos">31</span><span class="nb">print</span><span class="p">(</span><span class="n">base64</span><span class="o">.</span><span class="n">b64encode</span><span class="p">(</span><span class="n">pw_hash</span><span class="p">))</span>
+<span class="linenos">32</span><span class="nb">print</span><span class="p">(</span><span class="n">salt</span><span class="o">.</span><span class="n">hex</span><span class="p">())</span>
+<span class="linenos">33</span><span class="nb">print</span><span class="p">(</span><span class="n">pw_hash</span><span class="o">.</span><span class="n">hex</span><span class="p">())</span>
+<span class="linenos">34</span><span class="k">assert</span> <span class="n">is_correct_password</span><span class="p">(</span><span class="n">salt</span><span class="p">,</span> <span class="n">pw_hash</span><span class="p">,</span> <span class="s1">&#39;correct horse battery staple&#39;</span><span class="p">)</span>
+<span class="linenos">35</span><span class="k">assert</span> <span class="ow">not</span> <span class="n">is_correct_password</span><span class="p">(</span><span class="n">salt</span><span class="p">,</span> <span class="n">pw_hash</span><span class="p">,</span> <span class="s1">&#39;Tr0ub4dor&amp;3&#39;</span><span class="p">)</span>
+<span class="linenos">36</span><span class="k">assert</span> <span class="ow">not</span> <span class="n">is_correct_password</span><span class="p">(</span><span class="n">salt</span><span class="p">,</span> <span class="n">pw_hash</span><span class="p">,</span> <span class="s1">&#39;rosebud&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>b&#39;hDHKmz5rSh0gruAhI63YPA==&#39;
+b&#39;T79Q+PvnAZrnjz3uXlUTVg0fkCp+lPKb4WaiWgVqdF0=&#39;
+8431ca9b3e6b4a1d20aee02123add83c
+4fbf50f8fbe7019ae78f3dee5e5513560d1f902a7e94f29be166a25a056a745d
+</pre></div>
+</div>
+</div>
+</div>
+<p>Why “correct horse battery staple”?  <a class="reference external" href="https://xkcd.com/936/">https://xkcd.com/936/</a></p>
+</section>
+<section id="encryption">
+<h2>Encryption<a class="headerlink" href="#encryption" title="Link to this heading">#</a></h2>
+<p><strong>Encryption</strong> is like turning your message into a secret code that only the right person can read.</p>
+<p>Imagine you want to send a message to a friend, like “Meet me at 5 PM.” If anyone else sees it, they’ll know your plans. But if you scramble the message in a special way — and only your friend knows how to unscramble it — then it stays private. That’s encryption!</p>
+<section id="how-it-works-in-simple-terms">
+<h3>How It Works (In Simple Terms)<a class="headerlink" href="#how-it-works-in-simple-terms" title="Link to this heading">#</a></h3>
+<div class="highlight-mermaid notranslate"><div class="highlight"><pre><span></span>flowchart LR
+    A[Plaintext Message] --&gt; B[Encryption Algorithm\n+ Secret Key 🔑]
+    B --&gt; C[Ciphertext 🕵️‍♂️]
+    C --&gt; D[Decryption Algorithm\n+ Secret Key 🔑]
+    D --&gt; E[Original Message]
+
+    style A fill:#f9f,stroke:#333,stroke-width:2px
+    style B fill:#f96,stroke:#333,stroke-width:2px
+    style C fill:#ccf,stroke:#333,stroke-width:2px
+    style D fill:#f96,stroke:#333,stroke-width:2px
+    style E fill:#f9f,stroke:#333,stroke-width:2px
+
+</pre></div>
+</div>
+<ol class="arabic simple">
+<li><p><strong>You have a message</strong> (called <em>plaintext</em>).</p></li>
+<li><p>You run it through a special math formula (an <em>encryption algorithm</em>).</p></li>
+<li><p>You use a <strong>key</strong> — kind of like a password — to lock or scramble the message.</p></li>
+<li><p>The result is unreadable <em>gibberish</em> (called <em>ciphertext</em>).</p></li>
+</ol>
+<p>Only someone with the right key can run it through the formula in reverse and read the original message again. That process is called <strong>decryption</strong>.</p>
+</section>
+<section id="why-do-we-use-encryption">
+<h3>Why Do We Use Encryption?<a class="headerlink" href="#why-do-we-use-encryption" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Privacy:</strong> Keeps your data safe from hackers and snoops.</p></li>
+<li><p><strong>Security:</strong> Protects things like online banking, passwords, and messages.</p></li>
+<li><p><strong>Trust:</strong> Makes sure no one tampered with your information along the way.</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="real-life-examples">
+<h3>Real-Life Examples<a class="headerlink" href="#real-life-examples" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>When you use <strong>WhatsApp or Signal</strong>, your messages are encrypted.</p></li>
+<li><p>Websites that start with <strong>https://</strong> use encryption to protect your connection.</p></li>
+<li><p>Your phone and laptop often encrypt your data in case they get lost or stolen.</p></li>
+</ul>
+</section>
+<section id="pycryptodome">
+<h3>Pycryptodome<a class="headerlink" href="#pycryptodome" title="Link to this heading">#</a></h3>
+<p>PyCryptodome is a powerful Python library designed to bring cryptographic capabilities into your applications easily and securely. The package provides industry-standard tools for encryption, decryption, hashing, digital signatures, and more — all essential for protecting sensitive financial data like user credentials, transaction records, and API communications. PyCryptodome is a self-contained library, meaning it doesn’t rely on external dependencies, making it both secure and easy to integrate into modern Python-based fintech applications.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="o">%</span><span class="k">pip</span> install pycryptodome
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: pycryptodome in /Users/jbslanka/Documents/GitHub/jupyternotebooks/venv/lib/python3.12/site-packages (3.22.0)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Note: you may need to restart the kernel to use updated packages.
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="symmetric-encryption">
+<h3>Symmetric Encryption<a class="headerlink" href="#symmetric-encryption" title="Link to this heading">#</a></h3>
+<p>Symmetric encryption is a type of encryption where the same key is used to both encrypt and decrypt data. It’s fast, efficient, and commonly used to protect large amounts of data in applications like secure file storage, network communication, and payment systems. One of the most widely used symmetric encryption algorithms is <a class="reference external" href="https://en.wikipedia.org/wiki/Advanced_Encryption_Standard">AES (Advanced Encryption Standard)</a>. AES is trusted for its strong security and performance, making it a go-to choice for encrypting sensitive information in both commercial and government systems. However, because both parties must share the same secret key, securely exchanging and managing that key is a critical part of using symmetric encryption safely.</p>
+<p>This code demonstrates how to securely encrypt and decrypt data using the AES (Advanced Encryption Standard) algorithm
+with the PyCryptodome library.</p>
+<p>A couple of items to highlight:</p>
+<ul class="simple">
+<li><p><em>Tag</em>: an authentication code that ensures the data hasn’t been tampered with during transmission or storage. It’s generated during encryption and later verified during decryption. If someone tries to modify the ciphertext, the tag won’t match during verification, and decryption will fail. This provides integrity and authenticity — not just secrecy.</p></li>
+<li><p><em>Nonce</em>: The nonce (short for “number used once”) is a random or unique value used during encryption to ensure that the same plaintext encrypted multiple times produces different ciphertexts. This protects against pattern analysis and replay attacks. In GCM mode, using a unique nonce for each encryption is critical for security.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="kn">from</span><span class="w"> </span><span class="nn">Crypto.Cipher</span><span class="w"> </span><span class="kn">import</span> <span class="n">AES</span>
+<span class="linenos">2</span><span class="kn">from</span><span class="w"> </span><span class="nn">Crypto.Random</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_random_bytes</span>
+<span class="linenos">3</span>
+<span class="linenos">4</span><span class="n">key</span> <span class="o">=</span> <span class="n">get_random_bytes</span><span class="p">(</span><span class="mi">16</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="n">data</span> <span class="o">=</span> <span class="sa">b</span><span class="s1">&#39;This is a long message that we can encrypt&#39;</span>
+<span class="linenos"> 2</span>
+<span class="linenos"> 3</span><span class="n">cipher</span> <span class="o">=</span> <span class="n">AES</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">AES</span><span class="o">.</span><span class="n">MODE_GCM</span><span class="p">)</span>
+<span class="linenos"> 4</span><span class="n">ciphertext</span><span class="p">,</span> <span class="n">tag</span> <span class="o">=</span> <span class="n">cipher</span><span class="o">.</span><span class="n">encrypt_and_digest</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="linenos"> 5</span><span class="n">nonce</span> <span class="o">=</span> <span class="n">cipher</span><span class="o">.</span><span class="n">nonce</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="nb">print</span><span class="p">(</span><span class="n">ciphertext</span><span class="o">.</span><span class="n">hex</span><span class="p">())</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="n">cipher</span> <span class="o">=</span> <span class="n">AES</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">AES</span><span class="o">.</span><span class="n">MODE_GCM</span><span class="p">,</span> <span class="n">nonce</span><span class="p">)</span>
+<span class="linenos">10</span><span class="n">decrypted_data</span> <span class="o">=</span> <span class="n">cipher</span><span class="o">.</span><span class="n">decrypt_and_verify</span><span class="p">(</span><span class="n">ciphertext</span><span class="p">,</span> <span class="n">tag</span><span class="p">)</span>
+<span class="linenos">11</span><span class="nb">print</span><span class="p">(</span><span class="n">decrypted_data</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2bd20eb72522e3531fa91187377732882681b0863bca5abe7666016d1cbb6c0e2fa6ffdde17fa65c0f8f
+b&#39;This is a long message that we can encrypt&#39;
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="public-key-assymetric-encryption">
+<h2>Public Key / Assymetric Encryption<a class="headerlink" href="#public-key-assymetric-encryption" title="Link to this heading">#</a></h2>
+<p>Asymmetric encryption, also known as public-key encryption, uses a pair of keys: a public key for encryption and a private key for decryption. Unlike symmetric encryption, the keys are not the same — and the private key is kept secret while the public key can be shared openly. One of the most common asymmetric algorithms is <a class="reference external" href="https://en.wikipedia.org/wiki/RSA_cryptosystem">RSA (Rivest–Shamir–Adleman)</a>. It’s widely used for securely exchanging data, verifying digital signatures, and establishing encrypted connections (like HTTPS). The main advantage of asymmetric encryption is that it eliminates the need to share a secret key ahead of time, making it ideal for secure communication over open networks. However, it’s slower than symmetric encryption, so it’s often used alongside algorithms like AES in hybrid encryption systems.</p>
+<div class="highlight-mermaid notranslate"><div class="highlight"><pre><span></span>flowchart LR
+    A[Bob&#39;s Public Key 🔓] --&gt;|Encrypt Message| B[Encrypted Message 📦]
+    B --&gt;|Send over Network| C[Network 🌐]
+    C --&gt; D[Bob Receives Message 📥]
+    D --&gt;|Decrypt with Private Key| E[Bob&#39;s Private Key 🔐]
+    E --&gt; F[Original Message 📄]
+
+    %% Styling with a Duke-inspired color palette
+    style A fill:#012169,stroke:#012169,color:#ffffff,stroke-width:2px
+    style B fill:#4973B8,stroke:#012169,stroke-width:2px,color:#ffffff
+    style C fill:#dce3ee,stroke:#012169,stroke-width:2px
+    style D fill:#4973B8,stroke:#012169,stroke-width:2px,color:#ffffff
+    style E fill:#012169,stroke:#012169,color:#ffffff,stroke-width:2px
+    style F fill:#f0f4f8,stroke:#012169,stroke-width:2px
+</pre></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">from</span><span class="w"> </span><span class="nn">Crypto.PublicKey</span><span class="w"> </span><span class="kn">import</span> <span class="n">RSA</span>
+<span class="linenos"> 2</span><span class="kn">from</span><span class="w"> </span><span class="nn">Crypto.Cipher</span><span class="w"> </span><span class="kn">import</span> <span class="n">PKCS1_OAEP</span>
+<span class="linenos"> 3</span><span class="kn">from</span><span class="w"> </span><span class="nn">Crypto.Random</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_random_bytes</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span><span class="c1"># 1. Generate RSA Key Pair</span>
+<span class="linenos"> 6</span><span class="n">key</span> <span class="o">=</span> <span class="n">RSA</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="mi">2048</span><span class="p">)</span>
+<span class="linenos"> 7</span><span class="n">private_key</span> <span class="o">=</span> <span class="n">key</span><span class="o">.</span><span class="n">export_key</span><span class="p">()</span>
+<span class="linenos"> 8</span><span class="n">public_key</span> <span class="o">=</span> <span class="n">key</span><span class="o">.</span><span class="n">publickey</span><span class="p">()</span><span class="o">.</span><span class="n">export_key</span><span class="p">()</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Private Key:&quot;</span><span class="p">)</span>
+<span class="linenos">11</span><span class="nb">print</span><span class="p">(</span><span class="n">private_key</span><span class="o">.</span><span class="n">decode</span><span class="p">())</span>
+<span class="linenos">12</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Public Key:&quot;</span><span class="p">)</span>
+<span class="linenos">13</span><span class="nb">print</span><span class="p">(</span><span class="n">public_key</span><span class="o">.</span><span class="n">decode</span><span class="p">())</span>
+<span class="linenos">14</span>
+<span class="linenos">15</span><span class="n">key_bytes</span> <span class="o">=</span> <span class="n">key</span><span class="o">.</span><span class="n">export_key</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s1">&#39;OpenSSH&#39;</span><span class="p">)</span>
+<span class="linenos">16</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;OpenSSH Public Key:&quot;</span><span class="p">)</span>
+<span class="linenos">17</span><span class="nb">print</span><span class="p">(</span><span class="n">key_bytes</span><span class="o">.</span><span class="n">decode</span><span class="p">())</span>
+<span class="linenos">18</span>
+<span class="linenos">19</span><span class="c1"># 2. Encrypt a message using the public key</span>
+<span class="linenos">20</span><span class="n">message</span> <span class="o">=</span> <span class="sa">b</span><span class="s1">&#39;This is a secret message.&#39;</span>
+<span class="linenos">21</span><span class="n">recipient_key</span> <span class="o">=</span> <span class="n">RSA</span><span class="o">.</span><span class="n">import_key</span><span class="p">(</span><span class="n">public_key</span><span class="p">)</span>
+<span class="linenos">22</span><span class="n">cipher_rsa</span> <span class="o">=</span> <span class="n">PKCS1_OAEP</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">recipient_key</span><span class="p">)</span>
+<span class="linenos">23</span><span class="n">encrypted_message</span> <span class="o">=</span> <span class="n">cipher_rsa</span><span class="o">.</span><span class="n">encrypt</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+<span class="linenos">24</span>
+<span class="linenos">25</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Encrypted Message:&quot;</span><span class="p">)</span>
+<span class="linenos">26</span><span class="nb">print</span><span class="p">(</span><span class="n">encrypted_message</span><span class="o">.</span><span class="n">hex</span><span class="p">())</span>
+<span class="linenos">27</span>
+<span class="linenos">28</span><span class="c1"># 3. Decrypt the message using the private key</span>
+<span class="linenos">29</span><span class="n">private_key_obj</span> <span class="o">=</span> <span class="n">RSA</span><span class="o">.</span><span class="n">import_key</span><span class="p">(</span><span class="n">private_key</span><span class="p">)</span>
+<span class="linenos">30</span><span class="n">cipher_rsa</span> <span class="o">=</span> <span class="n">PKCS1_OAEP</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">private_key_obj</span><span class="p">)</span>
+<span class="linenos">31</span><span class="n">decrypted_message</span> <span class="o">=</span> <span class="n">cipher_rsa</span><span class="o">.</span><span class="n">decrypt</span><span class="p">(</span><span class="n">encrypted_message</span><span class="p">)</span>
+<span class="linenos">32</span>
+<span class="linenos">33</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Decrypted Message:&quot;</span><span class="p">)</span>
+<span class="linenos">34</span><span class="nb">print</span><span class="p">(</span><span class="n">decrypted_message</span><span class="o">.</span><span class="n">decode</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Private Key:
+-----BEGIN RSA PRIVATE KEY-----
+MIIEpAIBAAKCAQEAy/5kEwOIZkhuwQcdgOZPa8d7gGAPcHkWFmRaw/4fl4RTPV7x
+NCq2/bNfTf43ygnqY+5Uw29+pg4agf6nNAnyFy0wEqripLdITRgNj0TWzIi7Ijhh
+JUBcC+ld5kfSqFdvlPpBf4TzGvPXQlnSbah6fUx3XmkmxGXzlFKEgUWCqZ67lcQf
+knFf4SWsGd5LDufreC/51yIAHaad5RJQ7ZW/yX5dYg4aEBhaow+O6L0CHaIZqDq+
+2yAwTL0AuC0AYtVnwZ4gbLq8bamgxhOBRK3RKAQqn4kzrrqfQ2UC0yssiRqCV5dp
+Kze/u8Sh/cAYqjsfTQjgNY4mMKc66E8l3JtAeQIDAQABAoIBAADQrsBijPqmrYAy
+vlSoH81N7gF11pjDxDaMEPo2aARDZRbt/v/fZ4xLqIQvK2hWy1NtyV5BmuonRLXx
+4WPcNnaRiJ8WIpHhiogxvUzbAN7B6TmRyautY8Y4hITgdQjGRmrLKZ9n6NdRwgjM
+VlsTIhUGV+A3zABCzC866pxpsqCPg8xwX9H9ORrooZFB+yl37X/RIYy+uHV6Hz36
+46UlJUVt/WoMegyJBv1GZtg9primdiOE0a+2csjAvcaF44AucFvfa6TPu6+rQrWd
++2SN24lZ4pzsfP7Hsm6nbkMWmsMFk3E3AnySslcVG1FpdcvPpUKvDR6mPXYRl0Qi
+AdwJPAUCgYEA28OgkxpzSCtYD0JWKyIv+S9Btkvs1a9Nq/PkmNsjKAYeu16MklxH
+mhxPj3KsvSbWZROdp0EnNa1BWJKsgRd6i5IxzvlScvKLVULyrr3y8rkE2eMzX1QI
+nEnr0sAASmSuoRgws8wlYHAculAV+FV+YewNbCN6awV3tuYDdGrUvn0CgYEA7aEV
+au4Nhr4azsnMkSBscFfHLIWP2B8RmITqQzMHpE8XHdL3KwYzWmXJi/7oy4ZifEs3
+ZCDs3KSoXGAAuesc74ZHaUL5Z1VpRD5CmsXGMXrJ1i/b2A3Vt6dgXSw9e60NfGdt
+cp3aoSaP7FRPB4zJyx8nGnPcmfLO1Ii9Clx5fq0CgYBWrrEVlOdH3iDb0/SdCt0V
+Urh+qS//kSf33TmbuUQCs3dHvKGB0XhEp0oScM8FxN3n/HbA1AgdOft+bkwwlww1
+JTMUSm9k+5pNxRxoJHBBoQzyzJUk0saaruWfuS/kKBZhYGNFaA6OHWqXaqNf0okJ
+IsygjNXqhLuVnuBZ+RF1GQKBgQDQKWYbr8GFoY7WSwy6rQ6RMzO1GqMxjbXaR8T3
+bQJquyXi6GXA+MOPks8Fph3D/ErV2wYA3p7fghZCJY89TmqgoJ555UOZc8atE2VB
+M7M0sP2SdYY+M5BeO288735EkwnXSrsjxog41xEI06oPUROMrhORJqG+8mag48/F
+/dAoWQKBgQDJYuh1dyziQKPiZ9m3xFSUJglD1FxKXZj+kiu4GDReNAG+3KJw1BDp
+Nu4yP4Evu+Ps5hxBupgEc0848x4O5aOnUdE2bFkvow3HR547ScO6f99DKVAJUK+P
+Uorgyrg2dDMvWoPvG7ysW1INp8HJntvoG/1yb2UWy8Ci74/q3KsZJg==
+-----END RSA PRIVATE KEY-----
+
+Public Key:
+-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAy/5kEwOIZkhuwQcdgOZP
+a8d7gGAPcHkWFmRaw/4fl4RTPV7xNCq2/bNfTf43ygnqY+5Uw29+pg4agf6nNAny
+Fy0wEqripLdITRgNj0TWzIi7IjhhJUBcC+ld5kfSqFdvlPpBf4TzGvPXQlnSbah6
+fUx3XmkmxGXzlFKEgUWCqZ67lcQfknFf4SWsGd5LDufreC/51yIAHaad5RJQ7ZW/
+yX5dYg4aEBhaow+O6L0CHaIZqDq+2yAwTL0AuC0AYtVnwZ4gbLq8bamgxhOBRK3R
+KAQqn4kzrrqfQ2UC0yssiRqCV5dpKze/u8Sh/cAYqjsfTQjgNY4mMKc66E8l3JtA
+eQIDAQAB
+-----END PUBLIC KEY-----
+OpenSSH Public Key:
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDL/mQTA4hmSG7BBx2A5k9rx3uAYA9weRYWZFrD/h+XhFM9XvE0Krb9s19N/jfKCepj7lTDb36mDhqB/qc0CfIXLTASquKkt0hNGA2PRNbMiLsiOGElQFwL6V3mR9KoV2+U+kF/hPMa89dCWdJtqHp9THdeaSbEZfOUUoSBRYKpnruVxB+ScV/hJawZ3ksO5+t4L/nXIgAdpp3lElDtlb/Jfl1iDhoQGFqjD47ovQIdohmoOr7bIDBMvQC4LQBi1WfBniBsurxtqaDGE4FErdEoBCqfiTOuup9DZQLTKyyJGoJXl2krN7+7xKH9wBiqOx9NCOA1jiYwpzroTyXcm0B5
+
+Encrypted Message:
+0c63dd72e5ac7f4d39a2cd87e7863c991299de4acfd5b6896992179a9028dde615e2fa1e3a25beaa8f681d445c461f113de4f366317aeff88b40b8ea3c9e192b9efec39b3e49470ab83f07ee6968b8d8d9efd48232f779fcd201896446eaff70b2619426c73d4ea7e8092ca18710d1ca8b020b0c2224a5b6fc58ba895f3023d6f1eec764cf63462844c677abdde7946b6dbf1e45fc191293e0bf2ecf1b643f28a0d30b8a342330e25c54e0d96a9228bdbdae7567e81b51154783911f2f375a4f25863d8fd2ee8353bfd5749099afece1af1479a8f218a25602113275289face94f9cb0c08372d843122a8e40da43439854a565e9a9701b8860d3b0577666e6fb
+
+Decrypted Message:
+This is a secret message.
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="digital-signatures">
+<h2>Digital Signatures<a class="headerlink" href="#digital-signatures" title="Link to this heading">#</a></h2>
+<p>The following image explains how digital signatures work to ensure the authenticity and integrity of data. First, Mary creates a hash of her original document using a hash algorithm. She then encrypts this hash using her private key, creating a digital signature. The signed document is sent over the network. When James receives the document, he uses Mary’s public key to decrypt the signature and retrieve the original hash. He also generates a new hash from the received document using the same hash algorithm. If both hashes match, James can be confident that the document is authentic and has not been altered — and that it was indeed signed by Mary, since only her private key could have created a signature that matches her public key. This process ensures data integrity, authenticity, and non-repudiation in digital communications.</p>
+<p><img alt="" src="../_images/digital_signature.png" /></p>
+<p>Image Source: <a class="reference external" href="https://www.webnic.cc/cyber-security/understand-what-is-a-digital-signature-and-its-benefits/">https://www.webnic.cc/cyber-security/understand-what-is-a-digital-signature-and-its-benefits/</a></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">from</span><span class="w"> </span><span class="nn">Crypto.PublicKey</span><span class="w"> </span><span class="kn">import</span> <span class="n">RSA</span>
+<span class="linenos"> 2</span><span class="kn">from</span><span class="w"> </span><span class="nn">Crypto.Signature</span><span class="w"> </span><span class="kn">import</span> <span class="n">PKCS1_v1_5</span>
+<span class="linenos"> 3</span><span class="kn">from</span><span class="w"> </span><span class="nn">Crypto.Hash</span><span class="w"> </span><span class="kn">import</span> <span class="n">SHA256</span>
+<span class="linenos"> 4</span><span class="kn">from</span><span class="w"> </span><span class="nn">Crypto</span><span class="w"> </span><span class="kn">import</span> <span class="n">Random</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="k">def</span><span class="w"> </span><span class="nf">generate_key_pair</span><span class="p">():</span>
+<span class="linenos"> 7</span>    <span class="c1"># Generate RSA key pair</span>
+<span class="linenos"> 8</span>    <span class="n">random_generator</span> <span class="o">=</span> <span class="n">Random</span><span class="o">.</span><span class="n">new</span><span class="p">()</span><span class="o">.</span><span class="n">read</span>
+<span class="linenos"> 9</span>    <span class="n">key</span> <span class="o">=</span> <span class="n">RSA</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="mi">2048</span><span class="p">,</span> <span class="n">random_generator</span><span class="p">)</span>
+<span class="linenos">10</span>    <span class="k">return</span> <span class="n">key</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="k">def</span><span class="w"> </span><span class="nf">sign_message</span><span class="p">(</span><span class="n">private_key</span><span class="p">,</span> <span class="n">message</span><span class="p">):</span>
+<span class="linenos">13</span>    <span class="c1"># Generate hash of the message</span>
+<span class="linenos">14</span>    <span class="nb">hash</span> <span class="o">=</span> <span class="n">SHA256</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">message</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">&#39;utf-8&#39;</span><span class="p">))</span>
+<span class="linenos">15</span>    <span class="c1"># Create a signer using the private key</span>
+<span class="linenos">16</span>    <span class="n">signer</span> <span class="o">=</span> <span class="n">PKCS1_v1_5</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">private_key</span><span class="p">)</span>
+<span class="linenos">17</span>    <span class="c1"># Sign the hash</span>
+<span class="linenos">18</span>    <span class="n">signature</span> <span class="o">=</span> <span class="n">signer</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="nb">hash</span><span class="p">)</span>
+<span class="linenos">19</span>    <span class="k">return</span> <span class="n">signature</span>
+<span class="linenos">20</span>
+<span class="linenos">21</span><span class="k">def</span><span class="w"> </span><span class="nf">verify_signature</span><span class="p">(</span><span class="n">public_key</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="n">signature</span><span class="p">):</span>
+<span class="linenos">22</span>    <span class="c1"># Generate hash of the message</span>
+<span class="linenos">23</span>    <span class="nb">hash</span> <span class="o">=</span> <span class="n">SHA256</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">message</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">&#39;utf-8&#39;</span><span class="p">))</span>
+<span class="linenos">24</span>    <span class="c1"># Create a verifier using the public key</span>
+<span class="linenos">25</span>    <span class="n">verifier</span> <span class="o">=</span> <span class="n">PKCS1_v1_5</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">public_key</span><span class="p">)</span>
+<span class="linenos">26</span>    <span class="c1"># Verify the signature</span>
+<span class="linenos">27</span>    <span class="k">return</span> <span class="n">verifier</span><span class="o">.</span><span class="n">verify</span><span class="p">(</span><span class="nb">hash</span><span class="p">,</span> <span class="n">signature</span><span class="p">)</span>
+<span class="linenos">28</span>
+<span class="linenos">29</span><span class="c1"># Generate key pair</span>
+<span class="linenos">30</span><span class="n">key_pair</span> <span class="o">=</span> <span class="n">generate_key_pair</span><span class="p">()</span>
+<span class="linenos">31</span><span class="n">private_key</span> <span class="o">=</span> <span class="n">key_pair</span><span class="o">.</span><span class="n">export_key</span><span class="p">()</span>
+<span class="linenos">32</span><span class="n">public_key</span> <span class="o">=</span> <span class="n">key_pair</span><span class="o">.</span><span class="n">publickey</span><span class="p">()</span><span class="o">.</span><span class="n">export_key</span><span class="p">()</span>
+<span class="linenos">33</span>
+<span class="linenos">34</span><span class="c1"># Example message</span>
+<span class="linenos">35</span><span class="n">message</span> <span class="o">=</span> <span class="s2">&quot;Hello, this is a test message.&quot;</span>
+<span class="linenos">36</span>
+<span class="linenos">37</span><span class="c1"># Sign the message</span>
+<span class="linenos">38</span><span class="n">signature</span> <span class="o">=</span> <span class="n">sign_message</span><span class="p">(</span><span class="n">RSA</span><span class="o">.</span><span class="n">import_key</span><span class="p">(</span><span class="n">private_key</span><span class="p">),</span> <span class="n">message</span><span class="p">)</span>
+<span class="linenos">39</span>
+<span class="linenos">40</span><span class="c1"># Verify the signature</span>
+<span class="linenos">41</span><span class="n">verified</span> <span class="o">=</span> <span class="n">verify_signature</span><span class="p">(</span><span class="n">RSA</span><span class="o">.</span><span class="n">import_key</span><span class="p">(</span><span class="n">public_key</span><span class="p">),</span> <span class="n">message</span><span class="p">,</span> <span class="n">signature</span><span class="p">)</span>
+<span class="linenos">42</span>
+<span class="linenos">43</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Original message:&quot;</span><span class="p">,</span> <span class="n">message</span><span class="p">)</span>
+<span class="linenos">44</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Signature:&quot;</span><span class="p">,</span> <span class="n">signature</span><span class="p">)</span>
+<span class="linenos">45</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Verified:&quot;</span><span class="p">,</span> <span class="n">verified</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Original message: Hello, this is a test message.
+Signature: b&#39;:\xd2\xe8u\xbc\x9f\xa8\xe6?\xd5\xb0\x9e\xadu\xb8N\xc9Cyc\x04b\xbc0\xc4\xb7 \x80!\x96\x15\xcey\x86\xfe\xa1\x82\xb3\x92\xcf\xba\x053k\xdaZ\x98\xea\x8f\xc3t\r\xd7bl\x90\x84\xf5C\xe0\x87.\xc51\x8c\xe5\x1c7oT\xb8s\xa0\x16\xfaO\xdc\xab\xd6\x9b\xb6\x07\x1d\xbc\xb4\xc2s(\tU\xd2\x7fTs%\x05[\x89\xadb\xce\x85\xfe\xc3Bw\xc1~y\x87X0\xc085h\x9d\x00\xae\xa6\x9d\xeab\xbdFyp\x14\x0b\xda\xc4\xb4\xf7\xd7\x80\x02\xe3\xf8v\xe9\x95\x80\xbd\xa6d\x0c;\x88o\x8c\x91\x0bQz\x1f\x92\xf7U\x1c\x007\x0c\x867J\x8a\xb3MV\x87i\xa9\xdd\x90e\x967Y\xbe\x97w}\xca\x00\xd8\x97\xfbp7\x98f\xe9\xebz\xd0\r\xd7\xf8\xaaof\xb9\xc6x{\xe0\xc9\xeeFu\x9a[\xcf:P\x92\xa5\xf0]\xb5m!\xe9\x0eB\xed\xd2\x04\xa7*\xe3\xa8|7\xc0ZZIS\xf6M\xd2\xcd\x18vJ\x05G\xfe\xb39\xacm\xc14\xbe&#39;
+Verified: True
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./2-Advanced Python"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="40-Decorators.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Decorators</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../3-CPlusCPlus/01-Introduction/01-Introduction.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">1. </span>Introduction to C++</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hashing">Hashing</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hashing-a-file">Hashing a File</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#password-hashing-with-salts">Password Hashing with Salts:</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#encryption">Encryption</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-it-works-in-simple-terms">How It Works (In Simple Terms)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-do-we-use-encryption">Why Do We Use Encryption?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#real-life-examples">Real-Life Examples</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pycryptodome">Pycryptodome</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#symmetric-encryption">Symmetric Encryption</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#public-key-assymetric-encryption">Public Key / Assymetric Encryption</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#digital-signatures">Digital Signatures</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By FinTech Course Staff
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>
+License: <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/'>CC BY-NC-SA 4.0</a> unless otherwise marked
+</p>
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
