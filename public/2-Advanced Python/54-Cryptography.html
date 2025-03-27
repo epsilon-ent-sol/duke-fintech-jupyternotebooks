@@ -560,6 +560,7 @@ document.write(`
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#public-key-assymetric-encryption">Public Key / Assymetric Encryption</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#digital-signatures">Digital Signatures</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#diagram-sources">Diagram sources</a></li>
 </ul>
             </nav>
         </div>
@@ -579,10 +580,7 @@ document.write(`
 <h2>Hashing<a class="headerlink" href="#hashing" title="Link to this heading">#</a></h2>
 <p>With hashing, we’ll start with some data, pass that data through a hash function that then returns a fixed-length value based
 upon the hash algorithm.</p>
-<div class="highlight-mermaid notranslate"><div class="highlight"><pre><span></span>graph LR
-    A[Original Data / Message] --&gt; B[Hash Function] --&gt; C[Fixed-Length Hash Value]
-</pre></div>
-</div>
+<p><img alt="Hash process" src="../_images/hashing.png" /></p>
 <p>Hash algorithms need to exhibit these properties:</p>
 <ul class="simple">
 <li><p><em>Deterministic</em>: same input → same hash</p></li>
@@ -603,7 +601,7 @@ upon the hash algorithm.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Available hash algorithms:  {&#39;sha3_512&#39;, &#39;sha256&#39;, &#39;sha1&#39;, &#39;md5&#39;, &#39;sha512&#39;, &#39;shake_256&#39;, &#39;sha224&#39;, &#39;sha3_384&#39;, &#39;sha384&#39;, &#39;shake_128&#39;, &#39;sha3_256&#39;, &#39;blake2b&#39;, &#39;blake2s&#39;, &#39;sha3_224&#39;}
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Available hash algorithms:  {&#39;shake_128&#39;, &#39;sha256&#39;, &#39;blake2b&#39;, &#39;sha3_384&#39;, &#39;sha3_256&#39;, &#39;sha3_512&#39;, &#39;sha224&#39;, &#39;sha512&#39;, &#39;sha1&#39;, &#39;shake_256&#39;, &#39;sha3_224&#39;, &#39;blake2s&#39;, &#39;md5&#39;, &#39;sha384&#39;}
 </pre></div>
 </div>
 </div>
@@ -753,10 +751,10 @@ Once all of the data has been read, then we can call <code class="docutils liter
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>b&#39;hDHKmz5rSh0gruAhI63YPA==&#39;
-b&#39;T79Q+PvnAZrnjz3uXlUTVg0fkCp+lPKb4WaiWgVqdF0=&#39;
-8431ca9b3e6b4a1d20aee02123add83c
-4fbf50f8fbe7019ae78f3dee5e5513560d1f902a7e94f29be166a25a056a745d
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>b&#39;uobgbatkwN2ia8dB5kAtvg==&#39;
+b&#39;/1k6K6OvXC3nwemZWQyRg/L5AGR22sz+pZGIxRqvP28=&#39;
+ba86e06dab64c0dda26bc741e6402dbe
+ff593a2ba3af5c2de7c1e999590c9183f2f9006476daccfea59188c51aaf3f6f
 </pre></div>
 </div>
 </div>
@@ -769,20 +767,7 @@ b&#39;T79Q+PvnAZrnjz3uXlUTVg0fkCp+lPKb4WaiWgVqdF0=&#39;
 <p>Imagine you want to send a message to a friend, like “Meet me at 5 PM.” If anyone else sees it, they’ll know your plans. But if you scramble the message in a special way — and only your friend knows how to unscramble it — then it stays private. That’s encryption!</p>
 <section id="how-it-works-in-simple-terms">
 <h3>How It Works (In Simple Terms)<a class="headerlink" href="#how-it-works-in-simple-terms" title="Link to this heading">#</a></h3>
-<div class="highlight-mermaid notranslate"><div class="highlight"><pre><span></span>flowchart LR
-    A[Plaintext Message] --&gt; B[Encryption Algorithm\n+ Secret Key 🔑]
-    B --&gt; C[Ciphertext 🕵️‍♂️]
-    C --&gt; D[Decryption Algorithm\n+ Secret Key 🔑]
-    D --&gt; E[Original Message]
-
-    style A fill:#f9f,stroke:#333,stroke-width:2px
-    style B fill:#f96,stroke:#333,stroke-width:2px
-    style C fill:#ccf,stroke:#333,stroke-width:2px
-    style D fill:#f96,stroke:#333,stroke-width:2px
-    style E fill:#f9f,stroke:#333,stroke-width:2px
-
-</pre></div>
-</div>
+<p><img alt="Symmetric Encryption" src="../_images/symmetric.png" /></p>
 <ol class="arabic simple">
 <li><p><strong>You have a message</strong> (called <em>plaintext</em>).</p></li>
 <li><p>You run it through a special math formula (an <em>encryption algorithm</em>).</p></li>
@@ -818,10 +803,8 @@ b&#39;T79Q+PvnAZrnjz3uXlUTVg0fkCp+lPKb4WaiWgVqdF0=&#39;
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: pycryptodome in /Users/jbslanka/Documents/GitHub/jupyternotebooks/venv/lib/python3.12/site-packages (3.22.0)
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Note: you may need to restart the kernel to use updated packages.
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Requirement already satisfied: pycryptodome in /Users/jbslanka/Documents/GitHub/jupyternotebooks/venv/lib/python3.11/site-packages (3.22.0)
+Note: you may need to restart the kernel to use updated packages.
 </pre></div>
 </div>
 </div>
@@ -864,7 +847,7 @@ with the PyCryptodome library.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>2bd20eb72522e3531fa91187377732882681b0863bca5abe7666016d1cbb6c0e2fa6ffdde17fa65c0f8f
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>61c73d8ee58afbcd78b29e508c70b87f88095cd4fc32b270b976781c78eee78a8614be434f1eb70f7ab7
 b&#39;This is a long message that we can encrypt&#39;
 </pre></div>
 </div>
@@ -875,22 +858,7 @@ b&#39;This is a long message that we can encrypt&#39;
 <section id="public-key-assymetric-encryption">
 <h2>Public Key / Assymetric Encryption<a class="headerlink" href="#public-key-assymetric-encryption" title="Link to this heading">#</a></h2>
 <p>Asymmetric encryption, also known as public-key encryption, uses a pair of keys: a public key for encryption and a private key for decryption. Unlike symmetric encryption, the keys are not the same — and the private key is kept secret while the public key can be shared openly. One of the most common asymmetric algorithms is <a class="reference external" href="https://en.wikipedia.org/wiki/RSA_cryptosystem">RSA (Rivest–Shamir–Adleman)</a>. It’s widely used for securely exchanging data, verifying digital signatures, and establishing encrypted connections (like HTTPS). The main advantage of asymmetric encryption is that it eliminates the need to share a secret key ahead of time, making it ideal for secure communication over open networks. However, it’s slower than symmetric encryption, so it’s often used alongside algorithms like AES in hybrid encryption systems.</p>
-<div class="highlight-mermaid notranslate"><div class="highlight"><pre><span></span>flowchart LR
-    A[Bob&#39;s Public Key 🔓] --&gt;|Encrypt Message| B[Encrypted Message 📦]
-    B --&gt;|Send over Network| C[Network 🌐]
-    C --&gt; D[Bob Receives Message 📥]
-    D --&gt;|Decrypt with Private Key| E[Bob&#39;s Private Key 🔐]
-    E --&gt; F[Original Message 📄]
-
-    %% Styling with a Duke-inspired color palette
-    style A fill:#012169,stroke:#012169,color:#ffffff,stroke-width:2px
-    style B fill:#4973B8,stroke:#012169,stroke-width:2px,color:#ffffff
-    style C fill:#dce3ee,stroke:#012169,stroke-width:2px
-    style D fill:#4973B8,stroke:#012169,stroke-width:2px,color:#ffffff
-    style E fill:#012169,stroke:#012169,color:#ffffff,stroke-width:2px
-    style F fill:#f0f4f8,stroke:#012169,stroke-width:2px
-</pre></div>
-</div>
+<p><img alt="Asymmetric Encryption" src="../_images/asymmetric.png" /></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">from</span><span class="w"> </span><span class="nn">Crypto.PublicKey</span><span class="w"> </span><span class="kn">import</span> <span class="n">RSA</span>
@@ -933,48 +901,48 @@ b&#39;This is a long message that we can encrypt&#39;
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Private Key:
 -----BEGIN RSA PRIVATE KEY-----
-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
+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
 -----END RSA PRIVATE KEY-----
 
 Public Key:
 -----BEGIN PUBLIC KEY-----
-MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAy/5kEwOIZkhuwQcdgOZP
-a8d7gGAPcHkWFmRaw/4fl4RTPV7xNCq2/bNfTf43ygnqY+5Uw29+pg4agf6nNAny
-Fy0wEqripLdITRgNj0TWzIi7IjhhJUBcC+ld5kfSqFdvlPpBf4TzGvPXQlnSbah6
-fUx3XmkmxGXzlFKEgUWCqZ67lcQfknFf4SWsGd5LDufreC/51yIAHaad5RJQ7ZW/
-yX5dYg4aEBhaow+O6L0CHaIZqDq+2yAwTL0AuC0AYtVnwZ4gbLq8bamgxhOBRK3R
-KAQqn4kzrrqfQ2UC0yssiRqCV5dpKze/u8Sh/cAYqjsfTQjgNY4mMKc66E8l3JtA
-eQIDAQAB
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuQGVAGkmv36e1c90ETgT
++9VvvG5GBe0N6Ns0Orxf6gCY7IA498jmLHIrARDG+sapuhmKYQ7xPxEjpdkmIKW0
+rerQ0bgqFmNmUix9xtoprhvwx/eluXMvqF68XtRHjxl3qST0yKJQtA1zmPx7qjhS
+0vGM5mkWblHhCilyBDrQUEaUNTc3G9py+BmARFmQEHKlpVVz3XONyotW+M2Mo00F
+9AJqeEm+ffs8aEZxn5lXO5UEtwSoIOX4VjU42mylHa3oyVJk+f/gHVETSMLq7tQq
+QbfNVWaNEoYqU58AeThiKqYXaSnRA6wbSG92nn9lYkgJ1SwXaYjJw/98uS4zOwPL
+0QIDAQAB
 -----END PUBLIC KEY-----
 OpenSSH Public Key:
-ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDL/mQTA4hmSG7BBx2A5k9rx3uAYA9weRYWZFrD/h+XhFM9XvE0Krb9s19N/jfKCepj7lTDb36mDhqB/qc0CfIXLTASquKkt0hNGA2PRNbMiLsiOGElQFwL6V3mR9KoV2+U+kF/hPMa89dCWdJtqHp9THdeaSbEZfOUUoSBRYKpnruVxB+ScV/hJawZ3ksO5+t4L/nXIgAdpp3lElDtlb/Jfl1iDhoQGFqjD47ovQIdohmoOr7bIDBMvQC4LQBi1WfBniBsurxtqaDGE4FErdEoBCqfiTOuup9DZQLTKyyJGoJXl2krN7+7xKH9wBiqOx9NCOA1jiYwpzroTyXcm0B5
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC5AZUAaSa/fp7Vz3QROBP71W+8bkYF7Q3o2zQ6vF/qAJjsgDj3yOYscisBEMb6xqm6GYphDvE/ESOl2SYgpbSt6tDRuCoWY2ZSLH3G2imuG/DH96W5cy+oXrxe1EePGXepJPTIolC0DXOY/HuqOFLS8YzmaRZuUeEKKXIEOtBQRpQ1Nzcb2nL4GYBEWZAQcqWlVXPdc43Ki1b4zYyjTQX0Amp4Sb59+zxoRnGfmVc7lQS3BKgg5fhWNTjabKUdrejJUmT5/+AdURNIwuru1CpBt81VZo0ShipTnwB5OGIqphdpKdEDrBtIb3aef2ViSAnVLBdpiMnD/3y5LjM7A8vR
 
 Encrypted Message:
-0c63dd72e5ac7f4d39a2cd87e7863c991299de4acfd5b6896992179a9028dde615e2fa1e3a25beaa8f681d445c461f113de4f366317aeff88b40b8ea3c9e192b9efec39b3e49470ab83f07ee6968b8d8d9efd48232f779fcd201896446eaff70b2619426c73d4ea7e8092ca18710d1ca8b020b0c2224a5b6fc58ba895f3023d6f1eec764cf63462844c677abdde7946b6dbf1e45fc191293e0bf2ecf1b643f28a0d30b8a342330e25c54e0d96a9228bdbdae7567e81b51154783911f2f375a4f25863d8fd2ee8353bfd5749099afece1af1479a8f218a25602113275289face94f9cb0c08372d843122a8e40da43439854a565e9a9701b8860d3b0577666e6fb
+87434fc99bb0c97ffce10ff1acf68cb701ee6a11dc9bbbd9eb35aa47ab308f6649369e74d879d92375d720ccfdfa69580f152099c5fbaa983bc52dbb93c5266fc4c76649681014f128b7ab399ed087aabd73bda4180e2f100cfb78b1e71e92dc861e0c689a3819d8f85f095fb682c7d9b76a42c8a136fe19abb7c4a9eae24593d867d6b6ed792c2debe3a86c23602038059c98fe20c1b98ff5fddc262e9288333e31783fdb67baa94a7d9dc46bda571526ca764b293d25dea2062bb0650c4b5301f8bdc99f284e7892cb6bfde14318ed9db804d30550d6f0b324c31be4fbfbd488928114f2e280a8ce1ee3712b3171a673d92e6b9027d6ed64122e3500a0505e
 
 Decrypted Message:
 This is a secret message.
@@ -1040,11 +1008,51 @@ This is a secret message.
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Original message: Hello, this is a test message.
-Signature: b&#39;:\xd2\xe8u\xbc\x9f\xa8\xe6?\xd5\xb0\x9e\xadu\xb8N\xc9Cyc\x04b\xbc0\xc4\xb7 \x80!\x96\x15\xcey\x86\xfe\xa1\x82\xb3\x92\xcf\xba\x053k\xdaZ\x98\xea\x8f\xc3t\r\xd7bl\x90\x84\xf5C\xe0\x87.\xc51\x8c\xe5\x1c7oT\xb8s\xa0\x16\xfaO\xdc\xab\xd6\x9b\xb6\x07\x1d\xbc\xb4\xc2s(\tU\xd2\x7fTs%\x05[\x89\xadb\xce\x85\xfe\xc3Bw\xc1~y\x87X0\xc085h\x9d\x00\xae\xa6\x9d\xeab\xbdFyp\x14\x0b\xda\xc4\xb4\xf7\xd7\x80\x02\xe3\xf8v\xe9\x95\x80\xbd\xa6d\x0c;\x88o\x8c\x91\x0bQz\x1f\x92\xf7U\x1c\x007\x0c\x867J\x8a\xb3MV\x87i\xa9\xdd\x90e\x967Y\xbe\x97w}\xca\x00\xd8\x97\xfbp7\x98f\xe9\xebz\xd0\r\xd7\xf8\xaaof\xb9\xc6x{\xe0\xc9\xeeFu\x9a[\xcf:P\x92\xa5\xf0]\xb5m!\xe9\x0eB\xed\xd2\x04\xa7*\xe3\xa8|7\xc0ZZIS\xf6M\xd2\xcd\x18vJ\x05G\xfe\xb39\xacm\xc14\xbe&#39;
+Signature: b&quot;H\xb9\xb7\xe8\xebqTR%\xac\xba\xaf\x7f\x87\x0f\xe1D\xf9I\xee\xc6\x83\xe1\x87\xe5\xb2\x99\x92\x7f\xfc\x93\x96(\xedo\x97\xb0\xf1\x80U\xc7\x05\x1avHsW\xd4\x08\x90\xc6r\x9aLm&lt;\xd3u\xc9O\x18\xa5+\xfa\x18\xa4\xecu\xb4=3\xc7S\xa3\xc5@a\xde\xdf\xca\x9a\xa2\xe3\x96\x8f\x9bG\xda\x13\xe7\x8b\x187\xd20S\x05\xa2xL\x82H1\xb1i+\xf3\xf9\ne\x9eC4j.(\xf6j\xb4\xd4\xfd\xb0\xb3\xa6\x08\x9e*M&lt;\rO\xc09\x0eWD\xb4\xed\xee\x94\x8f\xc6\x1c\x97\xe3\xa7\xb8\xb07\xa2\xf1\xa1\xd5\xf22 \x10y}X\x18PH\xe6*z\xd7~\x10\xda\x06\x02\x0f\xfd\x1c\x0e\xeaD\x9c\x96\xef\x80\x17M*;\xe6\xea\x18\x8f&gt;\x90\xa7\xf51\x054\x84JGD\xa1\x8eAt\xc3\x02\xf7\x14\xb3\xb8\xad\x8e\x8df@RZ\xb8\xc5P\x1e\x8b(\xdbn&gt;\xb2v\x95~hC]7\x98\x01\x03\x05&#39;/\xbf\xeb&amp;\xff\xdbFM7\xa4\xdah\xe4qI\xb8&quot;
 Verified: True
 </pre></div>
 </div>
 </div>
+</div>
+</section>
+<section id="diagram-sources">
+<h2>Diagram sources<a class="headerlink" href="#diagram-sources" title="Link to this heading">#</a></h2>
+<div class="highlight-mermaid notranslate"><div class="highlight"><pre><span></span>graph LR
+    A[Original Data / Message 📄] --&gt; B[Hash Function 🔁] --&gt; C[Fixed-Length Hash Value 🧩]
+
+    style A fill:#f0f4f8,stroke:#012169,stroke-width:2px
+    style B fill:#4973B8,stroke:#012169,stroke-width:2px,color:#ffffff
+    style C fill:#dce3ee,stroke:#012169,stroke-width:2px
+</pre></div>
+</div>
+<div class="highlight-mermaid notranslate"><div class="highlight"><pre><span></span>flowchart LR
+    A[Plaintext Message 📄] --&gt; B[Encryption Algorithm\n+ Secret Key 🔑]
+    B --&gt; C[Ciphertext 🕵️‍♂️]
+    C --&gt; D[Decryption Algorithm\n+ Secret Key 🔑]
+    D --&gt; E[Original Message 📄]
+
+    style A fill:#f0f4f8,stroke:#012169,stroke-width:2px
+    style B fill:#4973B8,stroke:#012169,stroke-width:2px,color:#ffffff
+    style C fill:#dce3ee,stroke:#012169,stroke-width:2px
+    style D fill:#4973B8,stroke:#012169,stroke-width:2px,color:#ffffff
+    style E fill:#f0f4f8,stroke:#012169,stroke-width:2px
+</pre></div>
+</div>
+<div class="highlight-mermaid notranslate"><div class="highlight"><pre><span></span>flowchart LR
+    A[Bob&#39;s Public Key 🔓] --&gt;|Encrypt Message| B[Encrypted Message 📦]
+    B --&gt;|Send over Network| C[Network 🌐]
+    C --&gt; D[Bob Receives Message 📥]
+    D --&gt;|Decrypt with Private Key| E[Bob&#39;s Private Key 🔐]
+    E --&gt; F[Original Message 📄]
+
+    %% Styling with a Duke-inspired color palette
+    style A fill:#012169,stroke:#012169,color:#ffffff,stroke-width:2px
+    style B fill:#4973B8,stroke:#012169,stroke-width:2px,color:#ffffff
+    style C fill:#dce3ee,stroke:#012169,stroke-width:2px
+    style D fill:#4973B8,stroke:#012169,stroke-width:2px,color:#ffffff
+    style E fill:#012169,stroke:#012169,color:#ffffff,stroke-width:2px
+    style F fill:#f0f4f8,stroke:#012169,stroke-width:2px
+</pre></div>
 </div>
 </section>
 </section>
@@ -1128,6 +1136,7 @@ Verified: True
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#public-key-assymetric-encryption">Public Key / Assymetric Encryption</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#digital-signatures">Digital Signatures</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#diagram-sources">Diagram sources</a></li>
 </ul>
   </nav></div>
 
