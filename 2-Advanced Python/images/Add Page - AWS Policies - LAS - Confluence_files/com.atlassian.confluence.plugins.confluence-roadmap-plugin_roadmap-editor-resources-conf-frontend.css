@@ -1,0 +1,688 @@
+/* module-key = 'com.atlassian.confluence.plugins.confluence-roadmap-plugin:roadmap-editor-resources-conf-frontend', location = 'editor/roadmap-editor.css' */
+#roadmap-editor-form {
+    display: table;
+    height: 100%;
+    width: 100%;
+}
+
+#roadmap-popup-panel {
+    height: 100%;
+}
+
+#confluence-roadmap-dialog {
+    position: fixed;
+    width: calc(100vw - 40px); /* account for 20px margin on left and right */
+    height: calc(100vh - 40px); /* account for 20px margin on top and bottom */
+    top: 20px;
+    display: block;
+}
+
+/* ensure that the dialog actually hides when closed - this is due to the added "display: block" above*/
+#confluence-roadmap-dialog.aui-layer[aria-hidden="true"] {
+    display: none; /* ported from AUI */
+}
+
+#confluence-roadmap-dialog .aui-dialog2-content {
+    max-height: 100%;
+}
+
+#confluence-roadmap-dialog .roadmap-editor-popup {
+    padding: 0;
+    margin: 0 10px;
+    box-sizing: border-box;
+}
+
+#roadmap-popup-panel .roadmap-view {
+    width: 100%;
+    height: 100%;
+}
+
+#roadmap-editor-edit-area {
+    width: 100%;
+    height: 100%;
+    background-color: var(--ds-surface, white);
+}
+
+#roadmap-editor-edit-content {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+/* Fix the problem with dropdown2 on dialog */
+#add-month-dropdown {
+    z-index: 3005; /* the z-index of dialog is 3004 */
+}
+
+#roadmap-deprecation-dialog .new-roadmap-thumb {
+    background-image: url(//dfyxoulrlyiv9.cloudfront.net/ncsu-las.atlassian.net/wiki/s/1000.0.0-006198fc2723/_/download/resources/com.atlassian.confluence.plugins.confluence-roadmap-plugin:roadmap-editor-resources-conf-frontend/images/new-roadmap.png);
+    width: 550px;
+    height: 226px;
+    margin-top: 16px;
+}
+
+#roadmap-editor-edit-content .roadmap-title {
+    color: var(--ds-text-subtlest, #707070);
+}
+
+/*================= START ROADMAP CONTENT ======================*/
+#roadmap-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+#roadmap-container .roadmap-content {
+    border-spacing: 0;
+    position: absolute;
+    width: 100%;
+}
+
+#roadmap-container .roadmap-frame, #roadmap-container .roadmap-content {
+    position: absolute;
+    display: table;
+}
+
+#roadmap-container .roadmap-content {
+    top: 60px;
+}
+
+.roadmap-frame .roadmap-frame-title, .roadmap-frame .roadmap-frame-content {
+    display: table-row;
+}
+
+#roadmap-container .roadmap-frame-title .roadmap-column-title, #roadmap-container .roadmap-frame-content .roadmap-column-item {
+    display: table-cell;
+    width: 100px;
+    min-width: 100px;
+    text-align: center;
+}
+
+#roadmap-container .roadmap-frame-title .roadmap-column-title {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--ds-background-accent-gray-subtler, #ccc);
+    border-right: 1px solid transparent;
+    vertical-align: bottom;
+    color: var(--ds-text-subtlest, #707070);
+}
+
+.roadmap-frame .roadmap-column-title .roadmap-column-year {
+    font-weight: var(--ds-font-weight-bold, bold);
+}
+
+#roadmap-container .roadmap-frame-content .roadmap-column-item {
+    border-right: 1px dashed var(--ds-background-accent-gray-subtler, #CCCCCC);
+}
+
+#roadmap-container .roadmap-frame-content .roadmap-column-item:first-child {
+    border-left: 1px dashed var(--ds-background-accent-gray-subtler, #CCCCCC);
+}
+
+#roadmap-container .roadmap-frame-content .roadmap-column-item:last-child {
+    border-right: 1px solid var(--ds-background-accent-gray-subtler, #CCCCCC);
+}
+
+#roadmap-container .roadmap-frame {
+    padding-left: 45px;
+}
+
+/************** LANE ****************/
+#roadmap-container .roadmap-lane {
+    display: table-row;
+}
+
+#roadmap-container .roadmap-separate-content,
+#roadmap-container .roadmap-lane-content,
+#roadmap-container .roadmap-lane-title {
+    display: table-cell;
+    vertical-align: bottom;
+    color: var(--ds-text-subtlest, #707070);
+    border: 1px solid var(--ds-background-accent-gray-subtler, #CCCCCC);
+    border-width: 0 0 1px;
+}
+
+#roadmap-container .roadmap-lane:first-child .roadmap-separate-content {
+    border-top: 1px solid var(--ds-background-accent-gray-subtler, #CCCCCC);
+}
+
+#roadmap-container .roadmap-separate-content {
+    min-width: 10px;
+    width: 10px;
+}
+
+#roadmap-container .roadmap-separate-content:last-child {
+    border-top: 1px solid var(--ds-background-accent-gray-subtler, #CCC);
+}
+
+#roadmap-container .roadmap-lane-content {
+    vertical-align: top;
+    padding: 7px 0 10px;
+    display: table-cell;
+}
+
+#roadmap-container .roadmap-lane-empty-title {
+    border-bottom: 1px solid var(--ds-background-accent-gray-subtler, #CCC);
+}
+
+#roadmap-container .roadmap-lane-title {
+    cursor: pointer;
+    width: 25px;
+    padding: 10px 5px;
+    border: 1px solid var(--ds-background-accent-gray-subtler, #CCCCCC);
+    border-right: 0;
+    height: 70px;
+}
+
+#roadmap-container .roadmap-lane-title .title-outer {
+    width: 25px;
+}
+
+#roadmap-container .roadmap-lane-title .title-inner {
+    line-height: 25px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-transform: translate(0, 100%) rotate(-90deg);
+    -webkit-transform-origin: 0 0;
+    -moz-transform: translate(0, 100%) rotate(-90deg);
+    -moz-transform-origin: 0 0;
+    -o-transform: translate(0, 100%) rotate(-90deg);
+    -o-transform-origin: 0 0;
+    -ms-transform: translate(0, 100%) rotate(-90deg);
+    -ms-transform-origin: 0 0;
+    transform: translate(0, 100%) rotate(-90deg);
+    transform-origin: 0 0;
+}
+
+#roadmap-container .roadmap-lane-content .new-row-placeholder {
+    border-bottom: 1px solid var(--ds-border-selected, #3b73af);
+    margin: 0;
+}
+
+/* CCECO-1290 - Using !important here in order to beat out inline styles and because the selector is highly specific. Additionally, we  need to override the case where a lane color changes and the style property is the RGB value instead of the hexcode. */
+#roadmap-container .roadmap-lane-title[style*="background-color: #f6c342;"],
+#roadmap-container .roadmap-lane-title[style*="background-color: rgb(246, 195, 66);"] {
+    background-color: var(--ds-background-accent-yellow-bolder, #f6c342) !important;
+    color: var(--ds-text-inverse, #FFF) !important;
+}
+#roadmap-container .roadmap-lane-title[style*="background-color: #3b7fc4;"],
+#roadmap-container .roadmap-lane-title[style*="background-color: rgb(59, 127, 196);"] {
+    background-color: var(--ds-background-accent-blue-bolder, #3b7fc4) !important;
+    color: var(--ds-text-inverse, #FFF) !important;
+}
+#roadmap-container .roadmap-lane-title[style*="background-color: #d04437;"],
+#roadmap-container .roadmap-lane-title[style*="background-color: rgb(208, 68, 55);"] {
+    background-color: var(--ds-background-accent-red-bolder, #d04437) !important;
+    color: var(--ds-text-inverse, #FFF) !important;
+}
+#roadmap-container .roadmap-lane-title[style*="background-color: #8eb021;"],
+#roadmap-container .roadmap-lane-title[style*="background-color: rgb(142, 176, 33);"] {
+    background-color: var(--ds-background-accent-green-bolder, #8eb021) !important;
+    color: var(--ds-text-inverse, #FFF) !important;
+}
+#roadmap-container .roadmap-lane-title[style*="background-color: #ea632b;"],
+#roadmap-container .roadmap-lane-title[style*="background-color: rgb(234, 99, 43);"] {
+    background-color: var(--ds-background-accent-orange-bolder, #ea632b) !important;
+    color: var(--ds-text-inverse, #FFF) !important;
+}
+#roadmap-container .roadmap-lane-title[style*="background-color: #654982;"],
+#roadmap-container .roadmap-lane-title[style*="background-color: rgb(101, 73, 130);"] {
+    background-color: var(--ds-background-accent-purple-bolder, #654982) !important;
+    color: var(--ds-text-inverse, #FFF) !important;
+}
+#roadmap-container .roadmap-lane-title[style*="background-color: #f15c75;"],
+#roadmap-container .roadmap-lane-title[style*="background-color: rgb(241, 92, 117);"] {
+    background-color: var(--ds-background-accent-magenta-bolder, #f15c75) !important;
+    color: var(--ds-text-inverse, #FFF) !important;
+}
+#roadmap-container .roadmap-lane-title[style*="background-color: #815b3a;"],
+#roadmap-container .roadmap-lane-title[style*="background-color: rgb(34, 125, 155);"] {
+    background-color: var(--ds-background-accent-teal-bolder, #227D9B) !important;
+    color: var(--ds-text-inverse, #FFF) !important;
+}
+
+/************** BAR ****************/
+#roadmap-container .roadmap-bar-row {
+    height: 38px;
+    margin-top: 5px;
+    position: relative;
+    border: 1px solid transparent;
+    border-width: 1px 0;
+    overflow: hidden;
+}
+
+#roadmap-container .roadmap-bar-row.roadmap-bar-drag-hover {
+    background-color: var(--ds-surface-overlay-hovered, #f0f0f0);
+    border-width: 1px 0;
+}
+
+#roadmap-container .roadmap-bar-row .ui-draggable-dragging {
+    cursor: move;
+}
+
+#roadmap-container .roadmap-bar-overlapped {
+    cursor: no-drop !important;
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAI0lEQVQY02MoKCj4j44ZcIFhoxiXDqwKiVHMQMgtWBXiUwwATC9zbyppLS4AAAAASUVORK5CYII=');
+}
+
+#roadmap-container .new-bar-row {
+    height: 25px;
+    position: absolute;
+    z-index: 4015;
+}
+
+#roadmap-container .new-bar-row .new-row-line {
+    margin-top: 12px;
+    border-color: transparent;
+}
+
+#roadmap-container .new-bar-row.new-bar-row-hover .new-row-line {
+    background-color: var(--ds-border-selected, #4a6785);
+}
+
+#roadmap-container .roadmap-bar {
+    display: inline-block;
+    position: absolute;
+    padding: 8px;
+    white-space: nowrap;
+    border: 1px solid;
+    cursor: pointer;
+
+    -moz-border-radius: 4px;
+    -webkit-border-radius: 4px;
+    border-radius: 4px;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+    z-index: 4006;
+}
+
+#roadmap-container .roadmap-bar:hover {
+    -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=90)";
+    opacity: 0.9;
+}
+
+#roadmap-container .roadmap-bar .roadmap-bar-title {
+    overflow: hidden;
+    text-overflow: ellipsis; /*for IEs*/
+    white-space: nowrap;
+}
+
+/* CCECO-1290 - Using !important here in order to beat out inline styles and because the selector is highly specific. 
+There are 4 selectors here, because we need to override both the light and dark mode RGB as well as override the color for the "ghost" bar when dragging.
+*/
+#roadmap-container .roadmap-content .roadmap-lane .roadmap-lane-content .roadmap-bar-row .roadmap-bar[style*="background-color: rgb(246, 195, 66);"], 
+#roadmap-container .roadmap-content .roadmap-lane .roadmap-lane-content .roadmap-bar-row .roadmap-bar[style*="background-color: rgb(250, 219, 142)"],
+#roadmap-container .roadmap-drag-area .roadmap-bar[style*="background-color: rgb(246, 195, 66);"], 
+#roadmap-container .roadmap-drag-area .roadmap-bar[style*="background-color: rgb(250, 219, 142)"] {
+    background-color: var(--ds-background-accent-yellow-bolder, #f6c342) !important;
+    border-color: var(--ds-background-accent-yellow-bolder, #f6c342) !important;
+    color: var(--ds-text-inverse, #594300) !important;
+}
+#roadmap-container .roadmap-content .roadmap-lane .roadmap-lane-content .roadmap-bar-row .roadmap-bar[style*="background-color: rgb(108, 159, 211);"],
+#roadmap-container .roadmap-content .roadmap-lane .roadmap-lane-content .roadmap-bar-row .roadmap-bar[style*="background-color: rgb(59, 127, 196);"],
+#roadmap-container .roadmap-drag-area .roadmap-bar[style*="background-color: rgb(108, 159, 211);"],
+#roadmap-container .roadmap-drag-area .roadmap-bar[style*="background-color: rgb(59, 127, 196);"] {
+    background-color: var(--ds-background-accent-blue-bolder, #3b7fc4) !important;
+    border-color: var(--ds-background-accent-blue-bolder, #3b7fc4) !important;
+    color: var(--ds-text-inverse, #ffffff) !important;
+}
+#roadmap-container .roadmap-content .roadmap-lane .roadmap-lane-content .roadmap-bar-row .roadmap-bar[style*="background-color: rgb(220, 115, 105);"],
+#roadmap-container .roadmap-content .roadmap-lane .roadmap-lane-content .roadmap-bar-row .roadmap-bar[style*="background-color: rgb(208, 68, 55);"],
+#roadmap-container .roadmap-drag-area .roadmap-bar[style*="background-color: rgb(220, 115, 105);"],
+#roadmap-container .roadmap-drag-area .roadmap-bar[style*="background-color: rgb(208, 68, 55);"] {
+    background-color: var(--ds-background-accent-red-bolder, #d04437) !important;
+    border-color: var(--ds-background-accent-red-bolder, #d04437) !important;
+    color: var(--ds-text-inverse, #ffffff) !important;
+}
+#roadmap-container .roadmap-content .roadmap-lane .roadmap-lane-content .roadmap-bar-row .roadmap-bar[style*="background-color: rgb(170, 196, 89);"],
+#roadmap-container .roadmap-content .roadmap-lane .roadmap-lane-content .roadmap-bar-row .roadmap-bar[style*="background-color: rgb(142, 176, 33);"],
+#roadmap-container .roadmap-drag-area .roadmap-bar[style*="background-color: rgb(170, 196, 89);"],
+#roadmap-container .roadmap-drag-area .roadmap-bar[style*="background-color: rgb(142, 176, 33);"] {
+    background-color: var(--ds-background-accent-green-bolder, #8eb021) !important;
+    border-color: var(--ds-background-accent-green-bolder, #8eb021) !important;
+    color: var(--ds-text-inverse, #ffffff) !important;
+}
+#roadmap-container .roadmap-content .roadmap-lane .roadmap-lane-content .roadmap-bar-row .roadmap-bar[style*="background-color: rgb(239, 138, 96);"],
+#roadmap-container .roadmap-content .roadmap-lane .roadmap-lane-content .roadmap-bar-row .roadmap-bar[style*="background-color: rgb(234, 99, 43);"],
+#roadmap-container .roadmap-drag-area .roadmap-bar[style*="background-color: rgb(239, 138, 96);"],
+#roadmap-container .roadmap-drag-area .roadmap-bar[style*="background-color: rgb(234, 99, 43);"] {
+    background-color: var(--ds-background-accent-orange-bolder, #ea632b) !important;
+    border-color: var(--ds-background-accent-orange-bolder, #ea632b) !important;
+    color: var(--ds-text-inverse, #ffffff) !important;
+}
+#roadmap-container .roadmap-content .roadmap-lane .roadmap-lane-content .roadmap-bar-row .roadmap-bar[style*="background-color: rgb(140, 119, 161);"],
+#roadmap-container .roadmap-content .roadmap-lane .roadmap-lane-content .roadmap-bar-row .roadmap-bar[style*="background-color: rgb(101, 73, 130);"],
+#roadmap-container .roadmap-drag-area .roadmap-bar[style*="background-color: rgb(140, 119, 161);"],
+#roadmap-container .roadmap-drag-area .roadmap-bar[style*="background-color: rgb(101, 73, 130);"] {
+    background-color: var(--ds-background-accent-purple-bolder, #654982) !important;
+    border-color: var(--ds-background-accent-purple-bolder, #654982) !important;
+    color: var(--ds-text-inverse, #ffffff) !important;
+}
+#roadmap-container .roadmap-content .roadmap-lane .roadmap-lane-content .roadmap-bar-row .roadmap-bar[style*="background-color: rgb(245, 133, 152);"],
+ #roadmap-container .roadmap-content .roadmap-lane .roadmap-lane-content .roadmap-bar-row .roadmap-bar[style*="background-color: rgb(241, 92, 117);"],
+ #roadmap-container .roadmap-drag-area .roadmap-bar[style*="background-color: rgb(245, 133, 152);"],
+ #roadmap-container .roadmap-drag-area .roadmap-bar[style*="background-color: rgb(241, 92, 117);"] {
+    background-color: var(--ds-background-accent-magenta-bolder, #f15c75) !important;
+    border-color: var(--ds-background-accent-magenta-bolder, #f15c75) !important;
+    color: var(--ds-text-inverse, #ffffff) !important;
+}
+#roadmap-container .roadmap-content .roadmap-lane .roadmap-lane-content .roadmap-bar-row .roadmap-bar[style*="background-color: rgb(161, 132, 107);"],
+#roadmap-container .roadmap-content .roadmap-lane .roadmap-lane-content .roadmap-bar-row .roadmap-bar[style*="background-color: rgb(129, 91, 58);"],
+#roadmap-container .roadmap-drag-area .roadmap-bar[style*="background-color: rgb(161, 132, 107);"],
+#roadmap-container .roadmap-drag-area .roadmap-bar[style*="background-color: rgb(129, 91, 58);"] {
+    background-color: var(--ds-background-accent-teal-bolder, #227D9B) !important;
+    border-color: var(--ds-background-accent-teal-bolder, #227D9B) !important;
+    color: var(--ds-text-inverse, #ffffff) !important;
+}
+
+
+/* 
+   These are color overrides for dark / light mode to use the correct tokens. We need to override the picker as well as the selected color.
+*/
+#lane-color-picker .color-item[style*="background-color: #f6c342;"],
+#lane-color-select .color-item[style*="background-color: #f6c342;"]{
+    background-color: var(--ds-background-accent-yellow-bolder, #f6c342) !important;
+    border-color: var(--ds-background-accent-yellow-bolder, #f6c342) !important;
+}
+#lane-color-picker .color-item[style*="background-color: #3b7fc4;"],
+#lane-color-select .color-item[style*="background-color: #3b7fc4;"]{
+    background-color: var(--ds-background-accent-blue-bolder, #3b7fc4) !important;
+    border-color: var(--ds-background-accent-blue-bolder, #3b7fc4) !important;
+}
+#lane-color-picker .color-item[style*="background-color: #d04437;"],
+#lane-color-select .color-item[style*="background-color: #d04437;"]{
+    background-color: var(--ds-background-accent-red-bolder, #d04437) !important;
+    border-color: var(--ds-background-accent-red-bolder, #d04437) !important;
+}
+#lane-color-picker .color-item[style*="background-color: #8eb021;"],
+#lane-color-select .color-item[style*="background-color: #8eb021;"]{
+    background-color: var(--ds-background-accent-green-bolder, #8eb021) !important;
+    border-color: var(--ds-background-accent-green-bolder, #8eb021) !important;
+}
+#lane-color-picker .color-item[style*="background-color: #ea632b;"],
+#lane-color-select .color-item[style*="background-color: #ea632b;"]{
+    background-color: var(--ds-background-accent-orange-bolder, #ea632b) !important;
+    border-color: var(--ds-background-accent-orange-bolder, #ea632b) !important;
+}
+#lane-color-picker .color-item[style*="background-color: #654982;"],
+#lane-color-select .color-item[style*="background-color: #654982;"]{
+    background-color: var(--ds-background-accent-purple-bolder, #654982) !important;
+    border-color: var(--ds-background-accent-purple-bolder, #654982) !important;
+}
+#lane-color-picker .color-item[style*="background-color: #f15c75;"],
+#lane-color-select .color-item[style*="background-color: #f15c75;"]{
+    background-color: var(--ds-background-accent-magenta-bolder, #f15c75) !important;
+    border-color: var(--ds-background-accent-magenta-bolder, #f15c75) !important;
+}
+#lane-color-picker .color-item[style*="background-color: #815b3a;"],
+#lane-color-select .color-item[style*="background-color: #815b3a;"] {
+    background-color: var(--ds-background-accent-teal-bolder, #227D9B) !important;
+    border-color: var(--ds-background-accent-teal-bolder, #227D9B) !important;
+}
+
+
+/************** MARKER ****************/
+#roadmap-container .vertical-line {
+    background-color: var(--ds-border-accent-red, #d04437);
+    position: absolute;
+    width: 2px;
+    -moz-box-shadow: var(--ds-shadow-raised, 0 0 3px #444);
+    -webkit-box-shadow: var(--ds-shadow-raised, 0 0 3px #444);
+    box-shadow: var(--ds-shadow-raised, 0 0 3px #E9E9E9);
+    z-index: 4005;
+}
+
+#roadmap-container .roadmap-marker {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    margin-left: -45px;
+}
+
+#roadmap-container .roadmap-marker .marker-drag-placeholder {
+    height: 100%;
+    width: 12px;
+    left: -5px;
+    cursor: move;
+}
+
+#roadmap-container .roadmap-marker .marker-title-wrapper {
+    position: absolute;
+    text-align: center;
+    width: 100px;
+    clip: rect(auto, 50px, auto, -50px);
+    line-height: 17px;
+}
+
+#roadmap-container .roadmap-marker .marker-title {
+    left: -50%;
+    position: relative;
+    color: var(--ds-text-accent-red, #D04437);
+    cursor: pointer;
+    word-wrap: break-word;
+    -webkit-backface-visibility: hidden;
+}
+
+/*======================== END ROADMAP CONTENT ==============================*/
+
+/* ----------------------------------------Jquery Resizable----------------------------------*/
+.ui-resizable {
+    position: relative;
+}
+
+.ui-resizable-handle {
+    position: absolute;
+    font-size: 0.1px;
+    z-index: 99999;
+    display: block;
+}
+
+.ui-resizable-disabled .ui-resizable-handle, .ui-resizable-autohide .ui-resizable-handle {
+    display: none;
+}
+
+.ui-resizable-n {
+    cursor: n-resize;
+    height: 7px;
+    width: 100%;
+    top: -5px;
+    left: 0;
+}
+
+.ui-resizable-s {
+    cursor: s-resize;
+    height: 7px;
+    width: 100%;
+    bottom: -5px;
+    left: 0;
+}
+
+.ui-resizable-e {
+    cursor: col-resize;
+    width: 14px;
+    right: -5px;
+    top: 0;
+    height: 100%;
+}
+
+.ui-resizable-w {
+    cursor: col-resize;
+    width: 14px;
+    left: -5px;
+    top: 0;
+    height: 100%;
+}
+
+.ui-resizable-se {
+    cursor: se-resize;
+    width: 12px;
+    height: 12px;
+    right: 1px;
+    bottom: 1px;
+}
+
+.ui-resizable-sw {
+    cursor: sw-resize;
+    width: 9px;
+    height: 9px;
+    left: -5px;
+    bottom: -5px;
+}
+
+.ui-resizable-nw {
+    cursor: nw-resize;
+    width: 9px;
+    height: 9px;
+    left: -5px;
+    top: -5px;
+}
+
+.ui-resizable-ne {
+    cursor: ne-resize;
+    width: 9px;
+    height: 9px;
+    right: -5px;
+    top: -5px;
+}
+
+/* ----------------------------------------/Jquery Resizable----------------------------------*/
+
+#lane-color-picker {
+    z-index: 4012;
+}
+
+#lane-color-picker .color-item {
+    width: 19px;
+    height: 19px;
+    border-radius: 3px;
+    border: 1px solid var(--ds-border-inverse, #f2f2f2);
+    display: block;
+}
+
+#lane-color-picker .aui-list-truncate {
+    padding: 5px 0 0 5px;
+    border: 1px solid var(--ds-border, #ccc);
+    border-radius: 0 3px 3px;
+    background-color: var(--ds-surface, #f2f2f2);
+}
+
+#lane-color-picker .aui-list-truncate .color-display-item {
+    display: inline-block;
+    margin: 0 5px 5px 0;
+}
+
+#lane-color-picker .color-item:hover {
+    border: 1px solid var(--ds-border-bold, #333333);
+}
+
+#lane-color-picker .aui-iconfont-success {
+    color: var(--ds-icon-inverse, #f5f5f5);
+}
+
+#lane-color-picker .aui-iconfont-success:before {
+    padding-left: 1px;
+}
+
+#roadmap-container .lane-sorting-hepler {
+    border: 1px solid var(--ds-background-accent-gray-subtler, #ccc);
+}
+
+#roadmap-container .lane-sorting-placeholder > .roadmap-lane-title,
+#roadmap-container .lane-sorting-placeholder > .roadmap-separate-content,
+#roadmap-container .lane-sorting-placeholder > .roadmap-lane-content {
+    border-style: dashed;
+}
+
+#inline-dialog-roadmap-dialog .editable-field {
+    margin: 5px 10px;
+    padding: 3px;
+    border: 1px solid transparent;
+    word-wrap: break-word;
+    position: relative;
+    line-height: 20px;
+    padding-right: 20px;
+}
+
+#roadmap-container .roadmap-drag-area {
+    position: absolute;
+    overflow: hidden;
+}
+
+.autosave-text {
+    float: left;
+    margin-top: 5px;
+}
+
+#confluence-roadmap-dialog .aui-dialog2-footer-actions {
+    width: 100%
+}
+
+
+/* This pushes the caret for the lane dialog tooltip behind the dialog. */
+#arrow-roadmap-dialog {
+    z-index: -1;
+}
+/* module-key = 'com.atlassian.confluence.plugins.confluence-roadmap-plugin:roadmap-editor-resources-conf-frontend', location = 'editor/datepicker-patch.css' */
+/*
+This patch is intended to fix some issues relate to AUI datepicker
+
+1. z-index: AUI datepicker is always below the dialog
+2. broken layout: it seems to have some conflict with jquery datepicker and make very ugly border, icon
+3. 404 error: when trying to load an image in blueprint plugin
+4. broken layout: Team Calendar set ui-datepicker class's position to 'fixed'
+5. broken previous and next button from AJS version 5.4.4-CONFDEV-21873
+
+*/
+.datepicker-roadmap-patch {
+    /* Move this over usual dialog */
+    z-index: 5000;
+}
+
+.datepicker-roadmap-patch .ui-widget-content {
+    border: none;
+}
+
+.datepicker-roadmap-patch .hasDatepicker .ui-widget-header {
+    background: none;
+    border: none;
+}
+
+.datepicker-roadmap-patch .ui-datepicker-calendar .ui-state-default {
+    border-color: transparent;
+}
+
+.datepicker-roadmap-patch .hasDatepicker .ui-datepicker-prev, .datepicker-roadmap-patch .hasDatepicker .ui-datepicker-next {
+    background-image: none;
+}
+
+.datepicker-roadmap-patch .ui-datepicker-prev .ui-icon, .datepicker-roadmap-patch .ui-datepicker-next .ui-icon {
+    width: 10px;
+    text-indent: 0;
+    background: none;
+}
+
+/*Hover style*/
+.datepicker-roadmap-patch .ui-datepicker-prev.ui-state-hover:hover, .datepicker-roadmap-patch .ui-datepicker-next:hover {
+    color: var(--ds-text-selected, #3b73af);
+    font-weight: var(--ds-font-weight-bold, bold);
+    background: none;
+    border: 0;
+    outline: 0;
+}
+
+.datepicker-roadmap-patch .ui-datepicker {
+    position: relative;
+}
+
+.datepicker-roadmap-patch .ui-icon-circle-triangle-w, .datepicker-roadmap-patch .ui-icon-circle-triangle-e {
+    height: 35px;
+}
+
+/*fix bug: border of a hovered date is not fully visible*/
+.datepicker-roadmap-patch .ui-datepicker-calendar > tbody > tr > td {
+    padding: 1px;
+}

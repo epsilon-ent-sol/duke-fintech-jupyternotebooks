@@ -1,0 +1,8 @@
+WRMCB=function(e){var c=console;if(c&&c.log&&c.error){c.log('Error running batched script.');c.error(e);}}
+;
+try {
+/* module-key = 'com.atlassian.confluence.editor:file-types-utils-resources', location = 'utils/file-types-utils.js' */
+define("confluence-editor/utils/file-types-utils",[],function(){var e={"content-type-attachment-image":"image/gif image/jpeg image/pjpeg image/png image/tiff image/bmp".split(" "),"content-type-attachment-pdf":["application/pdf"],"content-type-attachment-multimedia-video":"audio/mpeg audio/x-wav audio/mp3 audio/mp4 video/mpeg video/quicktime video/mp4 video/x-m4v video/x-flv video/x-ms-wmv video/avi video/webm video/vnd.rn-realvideo".split(" "),"content-type-attachment-code":"text/html text/xml text/javascript application/javascript application/x-javascript text/css text/x-java-source".split(" "),
+"content-type-attachment-text":["application/msword","application/vnd.openxmlformats-officedocument.wordprocessingml.document","text/plain"],"content-type-attachment-spreadsheet":["application/vnd.ms-excel","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"],"content-type-attachment-powerpoint":["application/vnd.ms-powerpoint","application/vnd.openxmlformats-officedocument.presentationml.presentation"],"content-type-attachment-zip":["application/zip","application/java-archive"]},
+b={},c;for(c in e)for(var f=e[c],d=0,g=f.length;d<g;d++)b[f[d]]=c;return{getAUIIconFromMime:function(a){return b[a]||"content-type-attachment-file"},isImage:function(a){return b[a]&&0===a.indexOf("image/")}}});require("confluence/module-exporter").exportModuleAsGlobal("confluence-editor/utils/file-types-utils","AJS.Confluence.FileTypesUtils");
+}catch(e){WRMCB(e)};
