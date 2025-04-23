@@ -17,8 +17,8 @@ book: clean
 	cp -r 0-Preliminaries/macos_media public/0-Preliminaries
 	cp -r 1-Core\ Python/images public/1-Core\ Python
 	cp -r 2-Advanced\ Python/images public/2-Advanced\ Python
-	cp -r 6-WebDevelopment/img public/6-WebDevelopment
-	cp -r 8-The\ Tools/images public/8-The\ Tools
+	cp -r 7-WebDevelopment/img public/6-WebDevelopment
+	cp -r 9-The\ Tools/images public/8-The\ Tools
 
 clean:
 	rm -rf public/*

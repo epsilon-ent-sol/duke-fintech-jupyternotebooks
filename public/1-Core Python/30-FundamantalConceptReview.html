@@ -1,0 +1,1432 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>33. Fundamental Programming Concepts &#8212; Programming for Financial Technology</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=bdd6e5f7" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '1-Core Python/30-FundamantalConceptReview';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Functions - Additional Topics" href="../2-Advanced%20Python/38-FunctionsAdditionalTopics.html" />
+    <link rel="prev" title="32. Finite Automata and Regular Expressions" href="29-RegularExpressions.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/fintech_logo.png" class="logo__image only-light" alt="Programming for Financial Technology - Home"/>
+    <script>document.write(`<img src="../_static/fintech_logo.png" class="logo__image only-dark" alt="Programming for Financial Technology - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Programming for Financial Technology
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Preliminaries</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../0-Preliminaries/01-Environment.html">Establishing Your Environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../0-Preliminaries/02-MacOS_Installation.html">MacOS Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../0-Preliminaries/03-Windows_Installation.html">Windows 10/11 Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../0-Preliminaries/04-Docker_Installation.html">Docker Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../0-Preliminaries/05-JupyterNotebooks.html">Jupyter Lab Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../0-Preliminaries/06-LLMs.html">Generative AI and Large Language Models</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Python Basics</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01-Introduction.html">1. Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02-ProblemSolvingByProgramming.html">2. Problem Solving by Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03-Types%2CValues%2CVariables%2CNames.html">3. Data: Types, Values, Variables, and Names</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04-Boolean%2CNumbers%2COperations.html">4. Booleans, Numbers, and Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="05-BasicInputAndOutput.html">5. Basic Input and Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="06-Control.html">6. Control Statements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="07-Functions.html">7. Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08-Strings.html">8. Strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="08.a-Strings-OtherFunctions.html">9. Strings - Other Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09-FormattingStrings.html">10. Formatting Strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09.a-FormattingStrings-OldStyle.html">11. Formatting Strings - Old Style</a></li>
+<li class="toctree-l1"><a class="reference internal" href="09.b-FormattingStrings-fStrings.html">12. Formatting Strings -  f-strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="10-Lists.html">13. Lists</a></li>
+<li class="toctree-l1"><a class="reference internal" href="11-Tuples.html">14. Tuples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="12-RandomNumbers.html">15. Random Numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="13-Iteration.html">16. Iteration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="14-Dictionaries.html">17. Dictionaries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="15-Sets.html">18. Sets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="16-Miscellaneous.html">19. Miscellaneous Topics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="17-Files.html">20. Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="18-FileOperations.html">21. File Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="19-Recursion.html">22. Recursion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="20-Modules.html">23. Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="21-Errors.html">24. Software and Errors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="22-Validation%2CExceptionsAndErrorHandling.html">25. Validation, Exceptions, and Error Handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="23-Testing.html">26. Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="24-Debugging.html">27. Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="25-ClassesAndObjects.html">28. Classes and Objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="26-ClassesAndObjects-Inheritance.html">29. Classes: Inheritance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="27-Comprehensions.html">30. Comprehensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="28-DateTime.html">31. Dates and Times</a></li>
+<li class="toctree-l1"><a class="reference internal" href="29-RegularExpressions.html">32. Finite Automata and Regular Expressions</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">33. Fundamental Programming Concepts</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Advanced Python</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../2-Advanced%20Python/38-FunctionsAdditionalTopics.html">Functions - Additional Topics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2-Advanced%20Python/39-Lambdas.html">Lambdas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2-Advanced%20Python/40-Decorators.html">Decorators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2-Advanced%20Python/54-Cryptography.html">Cryptography</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">C++</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/01-Introduction/01-Introduction.html">1. Introduction to C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/02-VariablesAndTypes/02-VariablesAndTypes.html">2. Variables and Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/03-ExpressionsAndOperators/03-ExpressionsAndOperators.html">3. Expressions and Operators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/04-ControlStructures/04-ControlStructures.html">4. Control Structures</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/05-Functions/05-Functions.html">5. Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/06-Strings/06-Strings.html">6. Strings in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/07-Vectors/07-Vectors.html">7. Vectors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/08-Exceptions/08-Exceptions.html">8. Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/09-Namespaces/09-Namespace.html">9. Namespaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/10-CommandLineArguments/10-CommandLineArguments.html">10. Command Line Arguments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/11-StreamsIO/11-StreamsIO.html">11. Streams Input and Output in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/12-Classes/12-Classes.html">12. Object-Oriented Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/13-Pointers/13-Pointers.html">13. Pointers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/14-Built-InArrays/14-Built-InArrays.html">14. Arrays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/15-MemoryManagement/15-MemoryManagement.html">15. Memory Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/16-EssentialClassOperations/16-EssentialClassOperations.html">16. Essential Class Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/17-GenericProgrammingAndTemplates/17-GenericProgrammingAndTemplates.html">17. Generic Programming and Templates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/18-Inheritance/18-Inheritance.html">18. Inheritance in C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/19-StandardTemplateLibary/19-StandardTemplateLibrary.html">19. C++ Standard Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/20-SmartPointers/20-SmartPointers.html">20. Smart Pointers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/21-Resources.html">21. C++ Resources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/22-QuickReferenceGuide.html">22. C++ Quick Reference Guide</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Web Development</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../7-WebDevelopment/1-overview.html">1. Web Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../7-WebDevelopment/2-environment.html">2. Development Environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../7-WebDevelopment/3-html-fundamentals.html">3. HTML Fundamentals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../7-WebDevelopment/4-css-fundamentals.html">4. CSS Fundamentals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../7-WebDevelopment/5-html-semantics.html">5. Semantic HTML</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../7-WebDevelopment/6-css-selectors.html">6. CSS Selectors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../7-WebDevelopment/7-javascript.html">7. JavaScript Fundamentals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../7-WebDevelopment/8-functional-programming.html">8. Functional Programming in JS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../7-WebDevelopment/9-dom.html">9. Document Object Model (DOM)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../7-WebDevelopment/10-apis.html">10. Accessing Web APIs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../7-WebDevelopment/11-ajax.html">11. AJAX Requests</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">The Tools</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../9-The%20Tools/1-Bash-Basics.html">The Basics of the Unix Shell</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../9-The%20Tools/2-Bash-Tools.html">Building Tools with the Unix Shell</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../9-The%20Tools/3-Bash-Advanced.html">Going Further with the Unix Shell</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../9-The%20Tools/4-Git-Introduction.html">Using Git at the Command Line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../9-The%20Tools/5-Git-Advanced.html">Going Further with Git</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../9-The%20Tools/7-Makefiles.html">Make and Makefiles</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendix</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../10-Appendix/LinuxCheatSheet.html">Linux / Bash Cheat Sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../10-Appendix/PythonCheatSheet.html">Python Cheat Sheet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../10-Appendix/References.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../10-Appendix/Acknowledgments.html">Acknowledgments</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Answers - Python Basics Review Questions</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-01-answers.html">Core Python / Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-02-answers.html">Core Python / Problem Solving by Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-03-answers.html">Core Python / Data: Types, Values, Variables, and Names</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-04-answers.html">Core Python / Booleans, Numbers, and Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-05-answers.html">Core Python / Basic Input and Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-06-answers.html">Core Python / Control Statements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-07-answers.html">Core Python / Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-08-answers.html">Core Python / Strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-09-answers.html">Core Python / String Formatting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-10-answers.html">Core Python / Lists</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-11-answers.html">Core Python / Tuples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-12-answers.html">Core Python / Random Numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-13-answers.html">Core Python / Iteration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-14-answers.html">Core Python / Dictionaries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-15-answers.html">Core Python / Sets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-16-answers.html">Core Python / Misc. Topics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-17-answers.html">Core Python / Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-18-answers.html">Core Python / File Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-19-answers.html">Core Python / Errors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-20-answers.html">Core Python / Recursion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-21-answers.html">Core Python / Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-22-answers.html">Core Python / Validation, Exceptions and Error Handling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-23-answers.html">Core Python / Testing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-24-answers.html">Core Python / Debugging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-25-answers.html">Core Python / Classes and Objects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-26-answers.html">Core Python / Inheritance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-27-answers.html">Core Python / Comprehensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-28-answers.html">Core Python / Dates and Times</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/rq-29-answers.html">Core Python / Regular Expressions</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Exercise Answers - Python Basics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="answers/08-Strings-Answers.html">Strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/09-FormattingStrings-Answers.html">Formatting Strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/12-RandomNumbers-Answers.html">Random Numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/13-Iteration-Answers.html">Iteration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/14-Dictionaries-Answers.html">Dictionaries: Answers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/19-Recursion-Answers.html">Recursion Answers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/28-DateTime.html">Core Python / Date Time Exercise Answers</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Answers - C++ Review Questions</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/01-Introduction/answers/rq-01-answers.html">CPlusPlus / Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/02-VariablesAndTypes/answers/rq-02-answers.html">CPlusPlus / Variables And Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/03-ExpressionsAndOperators/answers/rq-03-answers.html">CPlusPlus / Expressions And Operators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/04-ControlStructures/answers/rq-04-answers.html">CPlusPlus / Control Strucutres</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/05-Functions/answers/rq-05-answers.html">CPlusPlus / Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/06-Strings/answers/rq-06-answers.html">CPlusPlus / Strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/07-Vectors/answers/rq-07-answers.html">CPlusPlus / Vectors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/08-Exceptions/answers/rq-08-answers.html">CPlusPlus / Exceptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/09-Namespaces/answers/rq-09-answers.html">CPlusPlus / Namespace</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/10-CommandLineArguments/answers/rq-10-answers.html">CPlusPlus / CommandLineArguments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/11-StreamsIO/answers/rq-11-answers.html">CPlusPlus / StreamsIO</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/12-Classes/answers/rq-12-answers.html">CPlusPlus / Classes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/13-Pointers/answers/rq-13-answers.html">CPlusPlus / Pointers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/14-Built-InArrays/answers/rq-14-answers.html">CPlusPlus / Built-In Arrays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/15-MemoryManagement/answers/rq-15-answers.html">CPlusPlus / Memory Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/16-EssentialClassOperations/answers/rq-16-answers.html">CPlusPlus / Essential Class Operations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/17-GenericProgrammingAndTemplates/answers/rq-17-answers.html">CPlusPlus / Generic Programming And Templates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/18-Inheritance/answers/rq-18-answers.html">CPlusPlus / Inheritance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3-CPlusCPlus/19-StandardTemplateLibary/answers/rq-19-answers.html">CPlusPlus / Standard Template Library</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-gitlab"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-gitlab"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://gitlab.oit.duke.edu/fintechpython/jupyternotebooks/-/issues/new?issue[title]=Issue%20on%20page%20%2F1-Core Python/30-FundamantalConceptReview.html&issue[description]=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/1-Core Python/30-FundamantalConceptReview.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Fundamental Programming Concepts</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sequence">33.1. Sequence</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#selection">33.2. Selection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#repetition">33.3. Repetition</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#for-loops">33.3.1. For Loops</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#while-loops">33.3.2. While Loops</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#grouping">33.4. Grouping</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">33.4.1. Functions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#classes">33.4.2. Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modules-and-packages">33.4.3. Modules and Packages</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#validation">33.5. Validation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-validation">33.5.1. Data Validation</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#input-validation-and-security">33.5.1.1. Input Validation and Security</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#data-validation-patterns">33.5.1.2. Data Validation Patterns</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exception-handling">33.5.1.3. Exception Handling</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#code-validation-testing">33.5.2. Code Validation (Testing)</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#types-of-testing">33.5.2.1. Types of Testing</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#example-unit-testing-with-pytest">33.5.2.2. Example: Unit Testing with pytest</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#test-driven-development-tdd">33.5.2.3. Test-Driven Development (TDD)</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#automated-testing-and-continuous-integration">33.5.2.4. Automated Testing and Continuous Integration</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#importance-in-financial-applications">33.5.3. Importance in Financial Applications</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">33.6. Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">33.7. Exercises</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="fundamental-programming-concepts">
+<h1><span class="section-number">33. </span>Fundamental Programming Concepts<a class="headerlink" href="#fundamental-programming-concepts" title="Link to this heading">#</a></h1>
+<p>Programming languages are designed to solve problems through a logical set of instructions. While the syntax may vary across languages, most programming languages share fundamental concepts that form the building blocks of any program. As a review, we’ll revisit these five core programming concepts:</p>
+<ol class="arabic simple">
+<li><p>Sequence</p></li>
+<li><p>Selection</p></li>
+<li><p>Repetition</p></li>
+<li><p>Grouping</p></li>
+<li><p>Validation</p></li>
+</ol>
+<p>Understanding these concepts will help you create well-structured, maintainable code for financial applications.</p>
+<section id="sequence">
+<h2><span class="section-number">33.1. </span>Sequence<a class="headerlink" href="#sequence" title="Link to this heading">#</a></h2>
+<p><strong>Sequence</strong> refers to the order in which statements are executed in a program. In Python, statements are executed from top to bottom in the order they are written, unless directed otherwise.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1"># Example of sequence in Python</span>
+<span class="linenos"> 2</span><span class="n">initial_investment</span> <span class="o">=</span> <span class="mi">10000</span>
+<span class="linenos"> 3</span><span class="n">annual_interest_rate</span> <span class="o">=</span> <span class="mf">0.06</span>
+<span class="linenos"> 4</span><span class="n">years</span> <span class="o">=</span> <span class="mi">5</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="c1"># Sequential execution of statements</span>
+<span class="linenos"> 7</span><span class="n">interest</span> <span class="o">=</span> <span class="n">initial_investment</span> <span class="o">*</span> <span class="n">annual_interest_rate</span>
+<span class="linenos"> 8</span><span class="n">annual_return</span> <span class="o">=</span> <span class="n">initial_investment</span> <span class="o">+</span> <span class="n">interest</span>
+<span class="linenos"> 9</span><span class="n">five_year_value</span> <span class="o">=</span> <span class="n">initial_investment</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">annual_interest_rate</span><span class="p">)</span> <span class="o">**</span> <span class="n">years</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Initial investment: $</span><span class="si">{</span><span class="n">initial_investment</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">12</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Annual interest: $</span><span class="si">{</span><span class="n">interest</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">13</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Value after one year: $</span><span class="si">{</span><span class="n">annual_return</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">14</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Value after five years: $</span><span class="si">{</span><span class="n">five_year_value</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Initial investment: $10000
+Annual interest: $600.0
+Value after one year: $10600.0
+Value after five years: $13382.26
+</pre></div>
+</div>
+</div>
+</div>
+<p>In finance, sequential operations are vital for calculations like compound interest, where each operation builds on the results of previous ones.</p>
+</section>
+<section id="selection">
+<h2><span class="section-number">33.2. </span>Selection<a class="headerlink" href="#selection" title="Link to this heading">#</a></h2>
+<p><strong>Selection</strong> allows a program to make decisions based on conditions. Python uses <code class="docutils literal notranslate"><span class="pre">if</span></code>, <code class="docutils literal notranslate"><span class="pre">elif</span></code>, and <code class="docutils literal notranslate"><span class="pre">else</span></code> statements to implement selection.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1"># Example of selection in Python</span>
+<span class="linenos"> 2</span><span class="n">portfolio_value</span> <span class="o">=</span> <span class="mi">75000</span>
+<span class="linenos"> 3</span><span class="n">risk_tolerance</span> <span class="o">=</span> <span class="s2">&quot;moderate&quot;</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span><span class="k">if</span> <span class="n">portfolio_value</span> <span class="o">&lt;</span> <span class="mi">50000</span><span class="p">:</span>
+<span class="linenos"> 6</span>    <span class="n">recommended_allocation</span> <span class="o">=</span> <span class="s2">&quot;80</span><span class="si">% s</span><span class="s2">tocks, 20% bonds&quot;</span>
+<span class="linenos"> 7</span>    <span class="n">risk_level</span> <span class="o">=</span> <span class="s2">&quot;aggressive&quot;</span>
+<span class="linenos"> 8</span><span class="k">elif</span> <span class="n">portfolio_value</span> <span class="o">&lt;</span> <span class="mi">100000</span><span class="p">:</span>
+<span class="linenos"> 9</span>    <span class="k">if</span> <span class="n">risk_tolerance</span> <span class="o">==</span> <span class="s2">&quot;conservative&quot;</span><span class="p">:</span>
+<span class="linenos">10</span>        <span class="n">recommended_allocation</span> <span class="o">=</span> <span class="s2">&quot;40</span><span class="si">% s</span><span class="s2">tocks, 60% bonds&quot;</span>
+<span class="linenos">11</span>        <span class="n">risk_level</span> <span class="o">=</span> <span class="s2">&quot;low&quot;</span>
+<span class="linenos">12</span>    <span class="k">elif</span> <span class="n">risk_tolerance</span> <span class="o">==</span> <span class="s2">&quot;moderate&quot;</span><span class="p">:</span>
+<span class="linenos">13</span>        <span class="n">recommended_allocation</span> <span class="o">=</span> <span class="s2">&quot;60</span><span class="si">% s</span><span class="s2">tocks, 40% bonds&quot;</span>
+<span class="linenos">14</span>        <span class="n">risk_level</span> <span class="o">=</span> <span class="s2">&quot;medium&quot;</span>
+<span class="linenos">15</span>    <span class="k">else</span><span class="p">:</span>  <span class="c1"># aggressive</span>
+<span class="linenos">16</span>        <span class="n">recommended_allocation</span> <span class="o">=</span> <span class="s2">&quot;75</span><span class="si">% s</span><span class="s2">tocks, 25% bonds&quot;</span>
+<span class="linenos">17</span>        <span class="n">risk_level</span> <span class="o">=</span> <span class="s2">&quot;high&quot;</span>
+<span class="linenos">18</span><span class="k">else</span><span class="p">:</span>
+<span class="linenos">19</span>    <span class="n">recommended_allocation</span> <span class="o">=</span> <span class="s2">&quot;50</span><span class="si">% s</span><span class="s2">tocks, 30% bonds, 20</span><span class="si">% a</span><span class="s2">lternatives&quot;</span>
+<span class="linenos">20</span>    <span class="n">risk_level</span> <span class="o">=</span> <span class="s2">&quot;balanced&quot;</span>
+<span class="linenos">21</span>
+<span class="linenos">22</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Recommended portfolio allocation: </span><span class="si">{</span><span class="n">recommended_allocation</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">23</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Risk level: </span><span class="si">{</span><span class="n">risk_level</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Recommended portfolio allocation: 60% stocks, 40% bonds
+Risk level: medium
+</pre></div>
+</div>
+</div>
+</div>
+<p>Selection statements are crucial in financial applications for implementing business rules, assessing risk levels, and making automated decisions based on market conditions.</p>
+</section>
+<section id="repetition">
+<h2><span class="section-number">33.3. </span>Repetition<a class="headerlink" href="#repetition" title="Link to this heading">#</a></h2>
+<p><strong>Repetition</strong> (or iteration) allows the execution of a block of code multiple times. Python provides several constructs for repetition:</p>
+<section id="for-loops">
+<h3><span class="section-number">33.3.1. </span>For Loops<a class="headerlink" href="#for-loops" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1"># Example of a for loop for financial calculations</span>
+<span class="linenos"> 2</span><span class="n">investments</span> <span class="o">=</span> <span class="p">[</span>
+<span class="linenos"> 3</span>    <span class="p">{</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;Stock A&quot;</span><span class="p">,</span> <span class="s2">&quot;initial&quot;</span><span class="p">:</span> <span class="mi">5000</span><span class="p">,</span> <span class="s2">&quot;return_rate&quot;</span><span class="p">:</span> <span class="mf">0.08</span><span class="p">},</span>
+<span class="linenos"> 4</span>    <span class="p">{</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;Bond B&quot;</span><span class="p">,</span> <span class="s2">&quot;initial&quot;</span><span class="p">:</span> <span class="mi">10000</span><span class="p">,</span> <span class="s2">&quot;return_rate&quot;</span><span class="p">:</span> <span class="mf">0.05</span><span class="p">},</span>
+<span class="linenos"> 5</span>    <span class="p">{</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;Fund C&quot;</span><span class="p">,</span> <span class="s2">&quot;initial&quot;</span><span class="p">:</span> <span class="mi">7500</span><span class="p">,</span> <span class="s2">&quot;return_rate&quot;</span><span class="p">:</span> <span class="mf">0.07</span><span class="p">}</span>
+<span class="linenos"> 6</span><span class="p">]</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="n">total_portfolio</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos"> 9</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;5-Year Projections:&quot;</span><span class="p">)</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="k">for</span> <span class="n">investment</span> <span class="ow">in</span> <span class="n">investments</span><span class="p">:</span>
+<span class="linenos">12</span>    <span class="n">final_value</span> <span class="o">=</span> <span class="n">investment</span><span class="p">[</span><span class="s2">&quot;initial&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">investment</span><span class="p">[</span><span class="s2">&quot;return_rate&quot;</span><span class="p">])</span> <span class="o">**</span> <span class="mi">5</span>
+<span class="linenos">13</span>    <span class="n">total_portfolio</span> <span class="o">+=</span> <span class="n">final_value</span>
+<span class="linenos">14</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">investment</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">: $</span><span class="si">{</span><span class="n">final_value</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">15</span>
+<span class="linenos">16</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Total portfolio value after 5 years: $</span><span class="si">{</span><span class="n">total_portfolio</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>5-Year Projections:
+Stock A: $7346.64
+Bond B: $12762.82
+Fund C: $10519.14
+Total portfolio value after 5 years: $30628.59
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="while-loops">
+<h3><span class="section-number">33.3.2. </span>While Loops<a class="headerlink" href="#while-loops" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1"># Example of a while loop for a loan payoff calculation</span>
+<span class="linenos"> 2</span><span class="n">loan_amount</span> <span class="o">=</span> <span class="mi">50000</span>
+<span class="linenos"> 3</span><span class="n">annual_interest_rate</span> <span class="o">=</span> <span class="mf">0.045</span>
+<span class="linenos"> 4</span><span class="n">monthly_payment</span> <span class="o">=</span> <span class="mi">1000</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="n">balance</span> <span class="o">=</span> <span class="n">loan_amount</span>
+<span class="linenos"> 7</span><span class="n">month</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos"> 8</span><span class="n">total_interest</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="k">while</span> <span class="n">balance</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">11</span>    <span class="n">month</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="linenos">12</span>    <span class="n">monthly_interest</span> <span class="o">=</span> <span class="n">balance</span> <span class="o">*</span> <span class="p">(</span><span class="n">annual_interest_rate</span> <span class="o">/</span> <span class="mi">12</span><span class="p">)</span>
+<span class="linenos">13</span>    <span class="n">total_interest</span> <span class="o">+=</span> <span class="n">monthly_interest</span>
+<span class="linenos">14</span>    
+<span class="linenos">15</span>    <span class="n">principal_payment</span> <span class="o">=</span> <span class="n">monthly_payment</span> <span class="o">-</span> <span class="n">monthly_interest</span>
+<span class="linenos">16</span>    <span class="k">if</span> <span class="n">principal_payment</span> <span class="o">&gt;</span> <span class="n">balance</span><span class="p">:</span>
+<span class="linenos">17</span>        <span class="n">principal_payment</span> <span class="o">=</span> <span class="n">balance</span>
+<span class="linenos">18</span>        <span class="n">monthly_payment</span> <span class="o">=</span> <span class="n">principal_payment</span> <span class="o">+</span> <span class="n">monthly_interest</span>
+<span class="linenos">19</span>        
+<span class="linenos">20</span>    <span class="n">balance</span> <span class="o">-=</span> <span class="n">principal_payment</span>
+<span class="linenos">21</span>    
+<span class="linenos">22</span>    <span class="k">if</span> <span class="n">month</span> <span class="o">%</span> <span class="mi">12</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>  <span class="c1"># Print details at the end of each year</span>
+<span class="linenos">23</span>        <span class="n">year</span> <span class="o">=</span> <span class="n">month</span> <span class="o">//</span> <span class="mi">12</span>
+<span class="linenos">24</span>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;End of Year </span><span class="si">{</span><span class="n">year</span><span class="si">}</span><span class="s2">: Remaining balance = $</span><span class="si">{</span><span class="n">balance</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">25</span>
+<span class="linenos">26</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Loan paid off in </span><span class="si">{</span><span class="n">month</span><span class="si">}</span><span class="s2"> months (</span><span class="si">{</span><span class="n">month</span><span class="o">/</span><span class="mi">12</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> years)&quot;</span><span class="p">)</span>
+<span class="linenos">27</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Total interest paid: $</span><span class="si">{</span><span class="n">total_interest</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>End of Year 1: Remaining balance = $40046.37
+End of Year 2: Remaining balance = $29635.47
+End of Year 3: Remaining balance = $18746.30
+End of Year 4: Remaining balance = $7356.88
+Loan paid off in 56 months (4.7 years)
+Total interest paid: $5474.72
+</pre></div>
+</div>
+</div>
+</div>
+<p>Repetition is essential in financial applications for scenarios like calculating compound interest over time, analyzing portfolios, running Monte Carlo simulations, or processing large datasets of transactions.</p>
+<p>For loops are typically used when the number of iterations is known in advance, processing elements in a collection or executing code a specific number of times with a clear starting and ending point. While loops, on the other hand, are condition-driven and continue executing until a specified condition becomes false, making them ideal for situations where the number of iterations cannot be predetermined, such as processing user input or monitoring a dynamic condition. For loops generally offer more concise syntax and built-in functionality for iterating over sequences, whereas while loops provide greater flexibility for complex termination conditions and situations requiring manual increment control. The choice between them ultimately depends on whether you know how many times your code needs to repeat (favoring for loops) or whether you need to continue until a specific condition changes (favoring while loops).</p>
+</section>
+</section>
+<section id="grouping">
+<h2><span class="section-number">33.4. </span>Grouping<a class="headerlink" href="#grouping" title="Link to this heading">#</a></h2>
+<p><strong>Grouping</strong> refers to organizing code into reusable, logical units. Python offers several grouping mechanisms:</p>
+<section id="functions">
+<h3><span class="section-number">33.4.1. </span>Functions<a class="headerlink" href="#functions" title="Link to this heading">#</a></h3>
+<p>Functions group statements into a reusable block that can be called multiple times with different inputs.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1"># Example of a function for calculating loan payments</span>
+<span class="linenos"> 2</span><span class="k">def</span><span class="w"> </span><span class="nf">calculate_monthly_payment</span><span class="p">(</span><span class="n">principal</span><span class="p">,</span> <span class="n">annual_rate</span><span class="p">,</span> <span class="n">years</span><span class="p">):</span>
+<span class="linenos"> 3</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="linenos"> 4</span><span class="sd">    Calculate the monthly payment for a loan.</span>
+<span class="linenos"> 5</span><span class="sd">    </span>
+<span class="linenos"> 6</span><span class="sd">    Args:</span>
+<span class="linenos"> 7</span><span class="sd">        principal: The loan amount</span>
+<span class="linenos"> 8</span><span class="sd">        annual_rate: Annual interest rate (decimal)</span>
+<span class="linenos"> 9</span><span class="sd">        years: Loan term in years</span>
+<span class="linenos">10</span><span class="sd">    </span>
+<span class="linenos">11</span><span class="sd">    Returns:</span>
+<span class="linenos">12</span><span class="sd">        Monthly payment amount</span>
+<span class="linenos">13</span><span class="sd">    &quot;&quot;&quot;</span>
+<span class="linenos">14</span>    <span class="n">monthly_rate</span> <span class="o">=</span> <span class="n">annual_rate</span> <span class="o">/</span> <span class="mi">12</span>
+<span class="linenos">15</span>    <span class="n">num_payments</span> <span class="o">=</span> <span class="n">years</span> <span class="o">*</span> <span class="mi">12</span>
+<span class="linenos">16</span>    
+<span class="linenos">17</span>    <span class="c1"># Avoid division by zero</span>
+<span class="linenos">18</span>    <span class="k">if</span> <span class="n">monthly_rate</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">19</span>        <span class="k">return</span> <span class="n">principal</span> <span class="o">/</span> <span class="n">num_payments</span>
+<span class="linenos">20</span>    
+<span class="linenos">21</span>    <span class="n">monthly_payment</span> <span class="o">=</span> <span class="n">principal</span> <span class="o">*</span> <span class="p">(</span><span class="n">monthly_rate</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">monthly_rate</span><span class="p">)</span> <span class="o">**</span> <span class="n">num_payments</span><span class="p">)</span> <span class="o">/</span> \
+<span class="linenos">22</span>                    <span class="p">((</span><span class="mi">1</span> <span class="o">+</span> <span class="n">monthly_rate</span><span class="p">)</span> <span class="o">**</span> <span class="n">num_payments</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">23</span>    
+<span class="linenos">24</span>    <span class="k">return</span> <span class="n">monthly_payment</span>
+<span class="linenos">25</span>
+<span class="linenos">26</span><span class="c1"># Using the function</span>
+<span class="linenos">27</span><span class="n">home_loan</span> <span class="o">=</span> <span class="n">calculate_monthly_payment</span><span class="p">(</span><span class="mi">300000</span><span class="p">,</span> <span class="mf">0.035</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
+<span class="linenos">28</span><span class="n">car_loan</span> <span class="o">=</span> <span class="n">calculate_monthly_payment</span><span class="p">(</span><span class="mi">25000</span><span class="p">,</span> <span class="mf">0.045</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="linenos">29</span>
+<span class="linenos">30</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Monthly mortgage payment: $</span><span class="si">{</span><span class="n">home_loan</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">31</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Monthly car payment: $</span><span class="si">{</span><span class="n">car_loan</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Monthly mortgage payment: $1347.13
+Monthly car payment: $466.08
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="classes">
+<h3><span class="section-number">33.4.2. </span>Classes<a class="headerlink" href="#classes" title="Link to this heading">#</a></h3>
+<p>Classes group related data and functions into a single entity, supporting object-oriented programming.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1"># Example of a class for a financial instrument</span>
+<span class="linenos"> 2</span><span class="k">class</span><span class="w"> </span><span class="nc">Bond</span><span class="p">:</span>
+<span class="linenos"> 3</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">face_value</span><span class="p">,</span> <span class="n">coupon_rate</span><span class="p">,</span> <span class="n">years_to_maturity</span><span class="p">,</span> <span class="n">current_price</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="linenos"> 4</span>        <span class="bp">self</span><span class="o">.</span><span class="n">face_value</span> <span class="o">=</span> <span class="n">face_value</span>
+<span class="linenos"> 5</span>        <span class="bp">self</span><span class="o">.</span><span class="n">coupon_rate</span> <span class="o">=</span> <span class="n">coupon_rate</span>
+<span class="linenos"> 6</span>        <span class="bp">self</span><span class="o">.</span><span class="n">years_to_maturity</span> <span class="o">=</span> <span class="n">years_to_maturity</span>
+<span class="linenos"> 7</span>        <span class="bp">self</span><span class="o">.</span><span class="n">current_price</span> <span class="o">=</span> <span class="n">current_price</span> <span class="k">if</span> <span class="n">current_price</span> <span class="k">else</span> <span class="n">face_value</span>
+<span class="linenos"> 8</span>    
+<span class="linenos"> 9</span>    <span class="k">def</span><span class="w"> </span><span class="nf">annual_coupon_payment</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">10</span>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_value</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">coupon_rate</span>
+<span class="linenos">11</span>    
+<span class="linenos">12</span>    <span class="k">def</span><span class="w"> </span><span class="nf">current_yield</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">13</span>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">annual_coupon_payment</span><span class="p">()</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">current_price</span>
+<span class="linenos">14</span>    
+<span class="linenos">15</span>    <span class="k">def</span><span class="w"> </span><span class="nf">yield_to_maturity</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="linenos">16</span>        <span class="c1"># Simple approximation of YTM</span>
+<span class="linenos">17</span>        <span class="n">annual_coupon</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">annual_coupon_payment</span><span class="p">()</span>
+<span class="linenos">18</span>        <span class="n">price_diff</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_value</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">current_price</span>
+<span class="linenos">19</span>        <span class="n">avg_price</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">face_value</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">current_price</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
+<span class="linenos">20</span>        
+<span class="linenos">21</span>        <span class="k">return</span> <span class="p">(</span><span class="n">annual_coupon</span> <span class="o">+</span> <span class="p">(</span><span class="n">price_diff</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">years_to_maturity</span><span class="p">))</span> <span class="o">/</span> <span class="n">avg_price</span>
+<span class="linenos">22</span>
+<span class="linenos">23</span><span class="c1"># Using the class</span>
+<span class="linenos">24</span><span class="n">treasury_bond</span> <span class="o">=</span> <span class="n">Bond</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mf">0.03</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">950</span><span class="p">)</span>
+<span class="linenos">25</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Annual coupon payment: $</span><span class="si">{</span><span class="n">treasury_bond</span><span class="o">.</span><span class="n">annual_coupon_payment</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">26</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Current yield: </span><span class="si">{</span><span class="n">treasury_bond</span><span class="o">.</span><span class="n">current_yield</span><span class="p">()</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">27</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Approximate yield to maturity: </span><span class="si">{</span><span class="n">treasury_bond</span><span class="o">.</span><span class="n">yield_to_maturity</span><span class="p">()</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Annual coupon payment: $30.0
+Current yield: 3.16%
+Approximate yield to maturity: 3.59%
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="modules-and-packages">
+<h3><span class="section-number">33.4.3. </span>Modules and Packages<a class="headerlink" href="#modules-and-packages" title="Link to this heading">#</a></h3>
+<p>Modules and packages group related functions and classes into separate files and directories.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1"># Example structure of a financial analysis package</span>
+<span class="linenos"> 2</span>
+<span class="linenos"> 3</span><span class="c1"># In file: financial_analysis/time_value.py</span>
+<span class="linenos"> 4</span><span class="k">def</span><span class="w"> </span><span class="nf">present_value</span><span class="p">(</span><span class="n">future_value</span><span class="p">,</span> <span class="n">rate</span><span class="p">,</span> <span class="n">periods</span><span class="p">):</span>
+<span class="linenos"> 5</span>    <span class="k">return</span> <span class="n">future_value</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">rate</span><span class="p">)</span> <span class="o">**</span> <span class="n">periods</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="k">def</span><span class="w"> </span><span class="nf">future_value</span><span class="p">(</span><span class="n">present_value</span><span class="p">,</span> <span class="n">rate</span><span class="p">,</span> <span class="n">periods</span><span class="p">):</span>
+<span class="linenos"> 8</span>    <span class="k">return</span> <span class="n">present_value</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">rate</span><span class="p">)</span> <span class="o">**</span> <span class="n">periods</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="c1"># In file: financial_analysis/risk.py</span>
+<span class="linenos">11</span><span class="k">def</span><span class="w"> </span><span class="nf">sharpe_ratio</span><span class="p">(</span><span class="n">returns</span><span class="p">,</span> <span class="n">risk_free_rate</span><span class="p">):</span>
+<span class="linenos">12</span>    <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="linenos">13</span>    <span class="k">return</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">returns</span><span class="p">)</span> <span class="o">-</span> <span class="n">risk_free_rate</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">returns</span><span class="p">)</span>
+<span class="linenos">14</span>
+<span class="linenos">15</span><span class="k">def</span><span class="w"> </span><span class="nf">beta</span><span class="p">(</span><span class="n">stock_returns</span><span class="p">,</span> <span class="n">market_returns</span><span class="p">):</span>
+<span class="linenos">16</span>    <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="linenos">17</span>    <span class="n">covariance</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cov</span><span class="p">(</span><span class="n">stock_returns</span><span class="p">,</span> <span class="n">market_returns</span><span class="p">)[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+<span class="linenos">18</span>    <span class="n">market_variance</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">market_returns</span><span class="p">)</span>
+<span class="linenos">19</span>    <span class="k">return</span> <span class="n">covariance</span> <span class="o">/</span> <span class="n">market_variance</span>
+<span class="linenos">20</span>
+<span class="linenos">21</span><span class="c1"># Usage in main program</span>
+<span class="linenos">22</span><span class="kn">from</span><span class="w"> </span><span class="nn">financial_analysis.time_value</span><span class="w"> </span><span class="kn">import</span> <span class="n">present_value</span><span class="p">,</span> <span class="n">future_value</span>
+<span class="linenos">23</span><span class="kn">from</span><span class="w"> </span><span class="nn">financial_analysis.risk</span><span class="w"> </span><span class="kn">import</span> <span class="n">sharpe_ratio</span><span class="p">,</span> <span class="n">beta</span>
+<span class="linenos">24</span>
+<span class="linenos">25</span><span class="c1"># Now you can use these functions</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Grouping is significant in financial applications where code reuse and maintainability are essential. Functions can encapsulate complex financial calculations, classes can model financial instruments, and modules can organize related functionality.</p>
+</section>
+</section>
+<section id="validation">
+<h2><span class="section-number">33.5. </span>Validation<a class="headerlink" href="#validation" title="Link to this heading">#</a></h2>
+<p>Validation in programming encompasses two critical aspects:</p>
+<ol class="arabic simple">
+<li><p><strong>Data Validation</strong>: Ensuring data meets expected criteria before processing</p></li>
+<li><p><strong>Code Validation</strong>: Ensuring code works as expected through testing</p></li>
+</ol>
+<section id="data-validation">
+<h3><span class="section-number">33.5.1. </span>Data Validation<a class="headerlink" href="#data-validation" title="Link to this heading">#</a></h3>
+<p>Data validation ensures that inputs and data meet the required criteria before processing. Incorrect data in financial applications can lead to significant financial errors, security vulnerabilities, or compliance violations.</p>
+<section id="input-validation-and-security">
+<h4><span class="section-number">33.5.1.1. </span>Input Validation and Security<a class="headerlink" href="#input-validation-and-security" title="Link to this heading">#</a></h4>
+<p>Input validation is needed for both regular data processing and a critical security measure. Failing to validate inputs properly can lead to various security vulnerabilities:</p>
+<ul class="simple">
+<li><p><strong>SQL Injection</strong>: Without proper validation, user inputs might contain malicious SQL commands that could compromise your database integrity, leak sensitive financial data, or bypass authentication mechanisms.</p></li>
+<li><p><strong>Cross-Site Scripting (XSS)</strong>: Unvalidated inputs could allow attackers to inject malicious scripts into web applications, potentially stealing session cookies or sensitive financial information.</p></li>
+<li><p><strong>Buffer Overflows</strong>: Although less common in Python, improper handling of input sizes can cause memory corruption in certain contexts.</p></li>
+<li><p><strong>Business Logic Attacks</strong>: Even if data passes validation checks, it may still manipulate the application’s business logic, potentially leading to unauthorized financial transactions.</p></li>
+</ul>
+<p>Financial applications should implement multiple layers of validation:</p>
+<ol class="arabic simple">
+<li><p><strong>Client-side validation</strong> for immediate user feedback</p></li>
+<li><p><strong>Server-side validation</strong> as the primary security control</p></li>
+<li><p><strong>Database constraints</strong> as the final defense</p></li>
+</ol>
+<p>Here’s an example of implementing secure input validation:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1"># Example of validating user input with security considerations</span>
+<span class="linenos"> 2</span><span class="k">def</span><span class="w"> </span><span class="nf">get_valid_stock_price</span><span class="p">():</span>
+<span class="linenos"> 3</span>    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+<span class="linenos"> 4</span>        <span class="k">try</span><span class="p">:</span>
+<span class="linenos"> 5</span>            <span class="n">price_input</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter stock price: $&quot;</span><span class="p">)</span>
+<span class="linenos"> 6</span>            
+<span class="linenos"> 7</span>            <span class="c1"># Check for suspicious patterns before conversion</span>
+<span class="linenos"> 8</span>            <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">char</span> <span class="ow">not</span> <span class="ow">in</span> <span class="s2">&quot;0123456789.&quot;</span> <span class="k">for</span> <span class="n">char</span> <span class="ow">in</span> <span class="n">price_input</span><span class="p">):</span>
+<span class="linenos"> 9</span>                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Invalid characters detected. Please use numbers and decimal point only.&quot;</span><span class="p">)</span>
+<span class="linenos">10</span>                <span class="k">continue</span>
+<span class="linenos">11</span>                
+<span class="linenos">12</span>            <span class="n">price</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">price_input</span><span class="p">)</span>
+<span class="linenos">13</span>            
+<span class="linenos">14</span>            <span class="c1"># Set reasonable bounds for validation</span>
+<span class="linenos">15</span>            <span class="k">if</span> <span class="n">price</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">16</span>                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Price must be greater than zero.&quot;</span><span class="p">)</span>
+<span class="linenos">17</span>                <span class="k">continue</span>
+<span class="linenos">18</span>            <span class="k">if</span> <span class="n">price</span> <span class="o">&gt;</span> <span class="mi">1000000</span><span class="p">:</span>  <span class="c1"># Reasonable upper limit for stock price</span>
+<span class="linenos">19</span>                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Price exceeds maximum allowed value.&quot;</span><span class="p">)</span>
+<span class="linenos">20</span>                <span class="k">continue</span>
+<span class="linenos">21</span>                
+<span class="linenos">22</span>            <span class="k">return</span> <span class="n">price</span>
+<span class="linenos">23</span>        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+<span class="linenos">24</span>            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Please enter a valid number.&quot;</span><span class="p">)</span>
+<span class="linenos">25</span>
+<span class="linenos">26</span><span class="k">def</span><span class="w"> </span><span class="nf">get_valid_shares</span><span class="p">():</span>
+<span class="linenos">27</span>    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+<span class="linenos">28</span>        <span class="k">try</span><span class="p">:</span>
+<span class="linenos">29</span>            <span class="n">shares_input</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter number of shares: &quot;</span><span class="p">)</span>
+<span class="linenos">30</span>            
+<span class="linenos">31</span>            <span class="c1"># Validate input format before conversion</span>
+<span class="linenos">32</span>            <span class="k">if</span> <span class="ow">not</span> <span class="n">shares_input</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
+<span class="linenos">33</span>                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Invalid input. Please enter a positive whole number.&quot;</span><span class="p">)</span>
+<span class="linenos">34</span>                <span class="k">continue</span>
+<span class="linenos">35</span>                
+<span class="linenos">36</span>            <span class="n">shares</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">shares_input</span><span class="p">)</span>
+<span class="linenos">37</span>            
+<span class="linenos">38</span>            <span class="c1"># Validate value within reasonable bounds</span>
+<span class="linenos">39</span>            <span class="k">if</span> <span class="n">shares</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">40</span>                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Shares must be greater than zero.&quot;</span><span class="p">)</span>
+<span class="linenos">41</span>                <span class="k">continue</span>
+<span class="linenos">42</span>            <span class="k">if</span> <span class="n">shares</span> <span class="o">&gt;</span> <span class="mi">1000000</span><span class="p">:</span>  <span class="c1"># Reasonable upper limit</span>
+<span class="linenos">43</span>                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Share count exceeds maximum allowed value.&quot;</span><span class="p">)</span>
+<span class="linenos">44</span>                <span class="k">continue</span>
+<span class="linenos">45</span>                
+<span class="linenos">46</span>            <span class="k">return</span> <span class="n">shares</span>
+<span class="linenos">47</span>        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+<span class="linenos">48</span>            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Please enter a valid integer.&quot;</span><span class="p">)</span>
+<span class="linenos">49</span>
+<span class="linenos">50</span><span class="c1"># Get validated input and calculate value</span>
+<span class="linenos">51</span><span class="n">price</span> <span class="o">=</span> <span class="n">get_valid_stock_price</span><span class="p">()</span>
+<span class="linenos">52</span><span class="n">shares</span> <span class="o">=</span> <span class="n">get_valid_shares</span><span class="p">()</span>
+<span class="linenos">53</span><span class="n">total_value</span> <span class="o">=</span> <span class="n">price</span> <span class="o">*</span> <span class="n">shares</span>
+<span class="linenos">54</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Total value of position: $</span><span class="si">{</span><span class="n">total_value</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">StdinNotImplementedError</span><span class="g g-Whitespace">                  </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">8</span><span class="p">],</span> <span class="n">line</span> <span class="mi">51</span>
+<span class="g g-Whitespace">     </span><span class="mi">48</span>             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Please enter a valid integer.&quot;</span><span class="p">)</span>
+<span class="g g-Whitespace">     </span><span class="mi">50</span> <span class="c1"># Get validated input and calculate value</span>
+<span class="ne">---&gt; </span><span class="mi">51</span> <span class="n">price</span> <span class="o">=</span> <span class="n">get_valid_stock_price</span><span class="p">()</span>
+<span class="g g-Whitespace">     </span><span class="mi">52</span> <span class="n">shares</span> <span class="o">=</span> <span class="n">get_valid_shares</span><span class="p">()</span>
+<span class="g g-Whitespace">     </span><span class="mi">53</span> <span class="n">total_value</span> <span class="o">=</span> <span class="n">price</span> <span class="o">*</span> <span class="n">shares</span>
+
+<span class="nn">Cell In[8], line 5,</span> in <span class="ni">get_valid_stock_price</span><span class="nt">()</span>
+<span class="g g-Whitespace">      </span><span class="mi">3</span> <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+<span class="g g-Whitespace">      </span><span class="mi">4</span>     <span class="k">try</span><span class="p">:</span>
+<span class="ne">----&gt; </span><span class="mi">5</span>         <span class="n">price_input</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Enter stock price: $&quot;</span><span class="p">)</span>
+<span class="g g-Whitespace">      </span><span class="mi">7</span>         <span class="c1"># Check for suspicious patterns before conversion</span>
+<span class="g g-Whitespace">      </span><span class="mi">8</span>         <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">char</span> <span class="ow">not</span> <span class="ow">in</span> <span class="s2">&quot;0123456789.&quot;</span> <span class="k">for</span> <span class="n">char</span> <span class="ow">in</span> <span class="n">price_input</span><span class="p">):</span>
+
+<span class="nn">File ~/Documents/GitHub/jupyternotebooks/venv/lib/python3.12/site-packages/ipykernel/kernelbase.py:1281,</span> in <span class="ni">Kernel.raw_input</span><span class="nt">(self, prompt)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1279</span> <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_allow_stdin</span><span class="p">:</span>
+<span class="g g-Whitespace">   </span><span class="mi">1280</span>     <span class="n">msg</span> <span class="o">=</span> <span class="s2">&quot;raw_input was called, but this frontend does not support input requests.&quot;</span>
+<span class="ne">-&gt; </span><span class="mi">1281</span>     <span class="k">raise</span> <span class="n">StdinNotImplementedError</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1282</span> <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_input_request</span><span class="p">(</span>
+<span class="g g-Whitespace">   </span><span class="mi">1283</span>     <span class="nb">str</span><span class="p">(</span><span class="n">prompt</span><span class="p">),</span>
+<span class="g g-Whitespace">   </span><span class="mi">1284</span>     <span class="bp">self</span><span class="o">.</span><span class="n">_parent_ident</span><span class="p">[</span><span class="s2">&quot;shell&quot;</span><span class="p">],</span>
+<span class="g g-Whitespace">   </span><span class="mi">1285</span>     <span class="bp">self</span><span class="o">.</span><span class="n">get_parent</span><span class="p">(</span><span class="s2">&quot;shell&quot;</span><span class="p">),</span>
+<span class="g g-Whitespace">   </span><span class="mi">1286</span>     <span class="n">password</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1287</span> <span class="p">)</span>
+
+<span class="ne">StdinNotImplementedError</span>: raw_input was called, but this frontend does not support input requests.
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="data-validation-patterns">
+<h4><span class="section-number">33.5.1.2. </span>Data Validation Patterns<a class="headerlink" href="#data-validation-patterns" title="Link to this heading">#</a></h4>
+<p>Beyond basic input validation, financial applications typically implement more comprehensive validation patterns:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1"># Example of validating financial data with security considerations</span>
+<span class="linenos"> 2</span><span class="k">def</span><span class="w"> </span><span class="nf">validate_transaction</span><span class="p">(</span><span class="n">transaction</span><span class="p">):</span>
+<span class="linenos"> 3</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate a financial transaction record.&quot;&quot;&quot;</span>
+<span class="linenos"> 4</span>    <span class="n">errors</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="linenos"> 5</span>    
+<span class="linenos"> 6</span>    <span class="c1"># Check required fields</span>
+<span class="linenos"> 7</span>    <span class="n">required_fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;date&quot;</span><span class="p">,</span> <span class="s2">&quot;amount&quot;</span><span class="p">,</span> <span class="s2">&quot;transaction_type&quot;</span><span class="p">,</span> <span class="s2">&quot;account&quot;</span><span class="p">]</span>
+<span class="linenos"> 8</span>    <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">required_fields</span><span class="p">:</span>
+<span class="linenos"> 9</span>        <span class="k">if</span> <span class="n">field</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">transaction</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">transaction</span><span class="p">[</span><span class="n">field</span><span class="p">]:</span>
+<span class="linenos">10</span>            <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Missing required field: </span><span class="si">{</span><span class="n">field</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">11</span>    
+<span class="linenos">12</span>    <span class="c1"># Validate date format with pattern matching</span>
+<span class="linenos">13</span>    <span class="k">if</span> <span class="s2">&quot;date&quot;</span> <span class="ow">in</span> <span class="n">transaction</span> <span class="ow">and</span> <span class="n">transaction</span><span class="p">[</span><span class="s2">&quot;date&quot;</span><span class="p">]:</span>
+<span class="linenos">14</span>        <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="linenos">15</span>        <span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span>
+<span class="linenos">16</span>        
+<span class="linenos">17</span>        <span class="c1"># Check format first using regex pattern matching</span>
+<span class="linenos">18</span>        <span class="n">date_pattern</span> <span class="o">=</span> <span class="sa">r</span><span class="s1">&#39;^\d</span><span class="si">{4}</span><span class="s1">-\d</span><span class="si">{2}</span><span class="s1">-\d</span><span class="si">{2}</span><span class="s1">&#39;</span>
+<span class="linenos">19</span>
+<span class="linenos">20</span>
+<span class="linenos">21</span>
+<span class="linenos">22</span>        <span class="k">if</span> <span class="ow">not</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">date_pattern</span><span class="p">,</span> <span class="n">transaction</span><span class="p">[</span><span class="s2">&quot;date&quot;</span><span class="p">]):</span>
+<span class="linenos">23</span>            <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;Invalid date format. Use YYYY-MM-DD.&quot;</span><span class="p">)</span>
+<span class="linenos">24</span>        <span class="k">else</span><span class="p">:</span>
+<span class="linenos">25</span>            <span class="c1"># If format is valid, check if it&#39;s a valid date</span>
+<span class="linenos">26</span>            <span class="k">try</span><span class="p">:</span>
+<span class="linenos">27</span>                <span class="n">date_obj</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="n">transaction</span><span class="p">[</span><span class="s2">&quot;date&quot;</span><span class="p">],</span> <span class="s2">&quot;%Y-%m-</span><span class="si">%d</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">28</span>                
+<span class="linenos">29</span>                <span class="c1"># Check for future dates or too old dates</span>
+<span class="linenos">30</span>                <span class="n">today</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span>
+<span class="linenos">31</span>                <span class="k">if</span> <span class="n">date_obj</span> <span class="o">&gt;</span> <span class="n">today</span><span class="p">:</span>
+<span class="linenos">32</span>                    <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;Transaction date cannot be in the future.&quot;</span><span class="p">)</span>
+<span class="linenos">33</span>                <span class="k">if</span> <span class="n">date_obj</span> <span class="o">&lt;</span> <span class="n">today</span> <span class="o">-</span> <span class="n">datetime</span><span class="o">.</span><span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">365</span><span class="o">*</span><span class="mi">7</span><span class="p">):</span>  <span class="c1"># 7 years back</span>
+<span class="linenos">34</span>                    <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;Transaction date exceeds historical limit.&quot;</span><span class="p">)</span>
+<span class="linenos">35</span>            <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+<span class="linenos">36</span>                <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;Invalid date. Please check the day and month values.&quot;</span><span class="p">)</span>
+<span class="linenos">37</span>    
+<span class="linenos">38</span>    <span class="c1"># Validate amount with strict type checking and range validation</span>
+<span class="linenos">39</span>    <span class="k">if</span> <span class="s2">&quot;amount&quot;</span> <span class="ow">in</span> <span class="n">transaction</span> <span class="ow">and</span> <span class="n">transaction</span><span class="p">[</span><span class="s2">&quot;amount&quot;</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">40</span>        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">transaction</span><span class="p">[</span><span class="s2">&quot;amount&quot;</span><span class="p">],</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">)):</span>
+<span class="linenos">41</span>            <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;Amount must be a number.&quot;</span><span class="p">)</span>
+<span class="linenos">42</span>        <span class="k">elif</span> <span class="n">transaction</span><span class="p">[</span><span class="s2">&quot;amount&quot;</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">43</span>            <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;Amount must be a positive number.&quot;</span><span class="p">)</span>
+<span class="linenos">44</span>        <span class="k">elif</span> <span class="n">transaction</span><span class="p">[</span><span class="s2">&quot;amount&quot;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">10000000</span><span class="p">:</span>  <span class="c1"># Example threshold</span>
+<span class="linenos">45</span>            <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;Amount exceeds transaction limit.&quot;</span><span class="p">)</span>
+<span class="linenos">46</span>    
+<span class="linenos">47</span>    <span class="c1"># Validate transaction type against whitelist</span>
+<span class="linenos">48</span>    <span class="n">valid_types</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;deposit&quot;</span><span class="p">,</span> <span class="s2">&quot;withdrawal&quot;</span><span class="p">,</span> <span class="s2">&quot;transfer&quot;</span><span class="p">,</span> <span class="s2">&quot;payment&quot;</span><span class="p">,</span> <span class="s2">&quot;fee&quot;</span><span class="p">]</span>
+<span class="linenos">49</span>    <span class="k">if</span> <span class="s2">&quot;transaction_type&quot;</span> <span class="ow">in</span> <span class="n">transaction</span> <span class="ow">and</span> <span class="n">transaction</span><span class="p">[</span><span class="s2">&quot;transaction_type&quot;</span><span class="p">]:</span>
+<span class="linenos">50</span>        <span class="n">transaction_type</span> <span class="o">=</span> <span class="n">transaction</span><span class="p">[</span><span class="s2">&quot;transaction_type&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<span class="linenos">51</span>        <span class="k">if</span> <span class="n">transaction_type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">valid_types</span><span class="p">:</span>
+<span class="linenos">52</span>            <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Invalid transaction type. Must be one of: </span><span class="si">{</span><span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">valid_types</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">53</span>    
+<span class="linenos">54</span>    <span class="c1"># Validate account identifier against pattern (simplified example)</span>
+<span class="linenos">55</span>    <span class="k">if</span> <span class="s2">&quot;account&quot;</span> <span class="ow">in</span> <span class="n">transaction</span> <span class="ow">and</span> <span class="n">transaction</span><span class="p">[</span><span class="s2">&quot;account&quot;</span><span class="p">]:</span>
+<span class="linenos">56</span>        <span class="n">account</span> <span class="o">=</span> <span class="n">transaction</span><span class="p">[</span><span class="s2">&quot;account&quot;</span><span class="p">]</span>
+<span class="linenos">57</span>        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">account</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+<span class="linenos">58</span>            <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;Account must be a string.&quot;</span><span class="p">)</span>
+<span class="linenos">59</span>        <span class="k">elif</span> <span class="ow">not</span> <span class="mi">5</span> <span class="o">&lt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">account</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">50</span><span class="p">:</span>
+<span class="linenos">60</span>            <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;Account identifier length invalid.&quot;</span><span class="p">)</span>
+<span class="linenos">61</span>        <span class="k">elif</span> <span class="ow">not</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;^[a-zA-Z0-9_-]+&#39;</span><span class="p">,</span> <span class="n">account</span><span class="p">):</span>
+<span class="linenos">62</span>            <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;Account contains invalid characters.&quot;</span><span class="p">)</span>
+<span class="linenos">63</span>    
+<span class="linenos">64</span>    <span class="k">return</span> <span class="n">errors</span>
+<span class="linenos">65</span>
+<span class="linenos">66</span><span class="c1"># Example usage</span>
+<span class="linenos">67</span><span class="n">transaction</span> <span class="o">=</span> <span class="p">{</span>
+<span class="linenos">68</span>    <span class="s2">&quot;date&quot;</span><span class="p">:</span> <span class="s2">&quot;2023-04-15&quot;</span><span class="p">,</span>
+<span class="linenos">69</span>    <span class="s2">&quot;amount&quot;</span><span class="p">:</span> <span class="mf">1500.50</span><span class="p">,</span>
+<span class="linenos">70</span>    <span class="s2">&quot;transaction_type&quot;</span><span class="p">:</span> <span class="s2">&quot;deposit&quot;</span><span class="p">,</span>
+<span class="linenos">71</span>    <span class="s2">&quot;account&quot;</span><span class="p">:</span> <span class="s2">&quot;savings-123&quot;</span><span class="p">,</span>
+<span class="linenos">72</span>    <span class="s2">&quot;description&quot;</span><span class="p">:</span> <span class="s2">&quot;Monthly savings&quot;</span>
+<span class="linenos">73</span><span class="p">}</span>
+<span class="linenos">74</span>
+<span class="linenos">75</span><span class="n">validation_errors</span> <span class="o">=</span> <span class="n">validate_transaction</span><span class="p">(</span><span class="n">transaction</span><span class="p">)</span>
+<span class="linenos">76</span><span class="k">if</span> <span class="n">validation_errors</span><span class="p">:</span>
+<span class="linenos">77</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Transaction has errors:&quot;</span><span class="p">)</span>
+<span class="linenos">78</span>    <span class="k">for</span> <span class="n">error</span> <span class="ow">in</span> <span class="n">validation_errors</span><span class="p">:</span>
+<span class="linenos">79</span>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;- </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">80</span><span class="k">else</span><span class="p">:</span>
+<span class="linenos">81</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Transaction is valid. Processing...&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Transaction is valid. Processing...
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="exception-handling">
+<h4><span class="section-number">33.5.1.3. </span>Exception Handling<a class="headerlink" href="#exception-handling" title="Link to this heading">#</a></h4>
+<p>Exception handling complements validation by gracefully managing unexpected conditions:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1"># Example of exception handling for financial calculations</span>
+<span class="linenos"> 2</span><span class="k">def</span><span class="w"> </span><span class="nf">calculate_return_on_investment</span><span class="p">(</span><span class="n">gain</span><span class="p">,</span> <span class="n">investment</span><span class="p">):</span>
+<span class="linenos"> 3</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate ROI as (gain - investment) / investment.&quot;&quot;&quot;</span>
+<span class="linenos"> 4</span>    <span class="k">try</span><span class="p">:</span>
+<span class="linenos"> 5</span>        <span class="c1"># Input validation before calculation</span>
+<span class="linenos"> 6</span>        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">gain</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">investment</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">)):</span>
+<span class="linenos"> 7</span>            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;Gain and investment must be numeric values.&quot;</span><span class="p">)</span>
+<span class="linenos"> 8</span>        
+<span class="linenos"> 9</span>        <span class="k">if</span> <span class="n">investment</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">10</span>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Investment amount cannot be zero.&quot;</span><span class="p">)</span>
+<span class="linenos">11</span>            
+<span class="linenos">12</span>        <span class="n">roi</span> <span class="o">=</span> <span class="p">(</span><span class="n">gain</span> <span class="o">-</span> <span class="n">investment</span><span class="p">)</span> <span class="o">/</span> <span class="n">investment</span>
+<span class="linenos">13</span>        
+<span class="linenos">14</span>        <span class="c1"># Sanity check on the result</span>
+<span class="linenos">15</span>        <span class="k">if</span> <span class="n">roi</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">:</span>  <span class="c1"># ROI shouldn&#39;t be less than -100%</span>
+<span class="linenos">16</span>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Calculated ROI (</span><span class="si">{</span><span class="n">roi</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">) is unexpectedly low. Please check inputs.&quot;</span><span class="p">)</span>
+<span class="linenos">17</span>        <span class="k">if</span> <span class="n">roi</span> <span class="o">&gt;</span> <span class="mf">10.0</span><span class="p">:</span>  <span class="c1"># ROI above 1000% is suspicious</span>
+<span class="linenos">18</span>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Calculated ROI (</span><span class="si">{</span><span class="n">roi</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">) is suspiciously high. Please verify inputs.&quot;</span><span class="p">)</span>
+<span class="linenos">19</span>            
+<span class="linenos">20</span>        <span class="k">return</span> <span class="n">roi</span>
+<span class="linenos">21</span>    <span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
+<span class="linenos">22</span>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Investment amount cannot be zero.&quot;</span><span class="p">)</span>
+<span class="linenos">23</span>    <span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<span class="linenos">24</span>        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Invalid input types: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">25</span>
+<span class="linenos">26</span><span class="c1"># Using exception handling</span>
+<span class="linenos">27</span><span class="k">try</span><span class="p">:</span>
+<span class="linenos">28</span>    <span class="n">annual_roi</span> <span class="o">=</span> <span class="n">calculate_return_on_investment</span><span class="p">(</span><span class="mi">12000</span><span class="p">,</span> <span class="mi">10000</span><span class="p">)</span>
+<span class="linenos">29</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Return on investment: </span><span class="si">{</span><span class="n">annual_roi</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">30</span>    
+<span class="linenos">31</span>    <span class="c1"># This will raise an exception</span>
+<span class="linenos">32</span>    <span class="n">zero_investment_roi</span> <span class="o">=</span> <span class="n">calculate_return_on_investment</span><span class="p">(</span><span class="mi">5000</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="linenos">33</span><span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<span class="linenos">34</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">35</span><span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<span class="linenos">36</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Return on investment: 20.00%
+Error: Investment amount cannot be zero.
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="code-validation-testing">
+<h3><span class="section-number">33.5.2. </span>Code Validation (Testing)<a class="headerlink" href="#code-validation-testing" title="Link to this heading">#</a></h3>
+<p>The second aspect of validation is ensuring your code works as expected through systematic testing. This is particularly crucial in financial applications where bugs can have significant financial consequences.</p>
+<section id="types-of-testing">
+<h4><span class="section-number">33.5.2.1. </span>Types of Testing<a class="headerlink" href="#types-of-testing" title="Link to this heading">#</a></h4>
+<ol class="arabic simple">
+<li><p><strong>Unit Testing</strong> - Testing individual functions or methods in isolation</p></li>
+<li><p><strong>Integration Testing</strong> - Testing how components work together</p></li>
+<li><p><strong>System Testing</strong> - Testing the entire application</p></li>
+<li><p><strong>Regression Testing</strong> - Ensuring new changes don’t break existing functionality</p></li>
+</ol>
+</section>
+<section id="example-unit-testing-with-pytest">
+<h4><span class="section-number">33.5.2.2. </span>Example: Unit Testing with pytest<a class="headerlink" href="#example-unit-testing-with-pytest" title="Link to this heading">#</a></h4>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1"># File: financial_utils.py</span>
+<span class="linenos"> 2</span><span class="k">def</span><span class="w"> </span><span class="nf">calculate_compound_interest</span><span class="p">(</span><span class="n">principal</span><span class="p">,</span> <span class="n">rate</span><span class="p">,</span> <span class="n">time</span><span class="p">,</span> <span class="n">compounds_per_year</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<span class="linenos"> 3</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate compound interest.&quot;&quot;&quot;</span>
+<span class="linenos"> 4</span>    <span class="k">if</span> <span class="n">principal</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">rate</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">time</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">compounds_per_year</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos"> 5</span>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;All input values must be positive&quot;</span><span class="p">)</span>
+<span class="linenos"> 6</span>    
+<span class="linenos"> 7</span>    <span class="k">return</span> <span class="n">principal</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">rate</span><span class="o">/</span><span class="n">compounds_per_year</span><span class="p">)</span><span class="o">**</span><span class="p">(</span><span class="n">compounds_per_year</span><span class="o">*</span><span class="n">time</span><span class="p">)</span> <span class="o">-</span> <span class="n">principal</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="c1"># File: test_financial_utils.py</span>
+<span class="linenos">10</span><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+<span class="linenos">11</span><span class="c1"># from financial_utils import calculate_compound_interest</span>
+<span class="linenos">12</span>
+<span class="linenos">13</span><span class="k">def</span><span class="w"> </span><span class="nf">test_zero_principal</span><span class="p">():</span>
+<span class="linenos">14</span>    <span class="k">assert</span> <span class="n">calculate_compound_interest</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+<span class="linenos">15</span>    
+<span class="linenos">16</span><span class="k">def</span><span class="w"> </span><span class="nf">test_zero_rate</span><span class="p">():</span>
+<span class="linenos">17</span>    <span class="k">assert</span> <span class="n">calculate_compound_interest</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+<span class="linenos">18</span>    
+<span class="linenos">19</span><span class="k">def</span><span class="w"> </span><span class="nf">test_zero_time</span><span class="p">():</span>
+<span class="linenos">20</span>    <span class="k">assert</span> <span class="n">calculate_compound_interest</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+<span class="linenos">21</span>    
+<span class="linenos">22</span><span class="k">def</span><span class="w"> </span><span class="nf">test_negative_values</span><span class="p">():</span>
+<span class="linenos">23</span>    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+<span class="linenos">24</span>        <span class="n">calculate_compound_interest</span><span class="p">(</span><span class="o">-</span><span class="mi">1000</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="linenos">25</span>    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+<span class="linenos">26</span>        <span class="n">calculate_compound_interest</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.05</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="linenos">27</span>    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+<span class="linenos">28</span>        <span class="n">calculate_compound_interest</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="o">-</span><span class="mi">5</span><span class="p">)</span>
+<span class="linenos">29</span>        
+<span class="linenos">30</span><span class="k">def</span><span class="w"> </span><span class="nf">test_accuracy</span><span class="p">():</span>
+<span class="linenos">31</span>    <span class="c1"># Test with known result (calculated by hand)</span>
+<span class="linenos">32</span>    <span class="c1"># $1000 at 5% for 5 years, compounded annually</span>
+<span class="linenos">33</span>    <span class="n">expected</span> <span class="o">=</span> <span class="mi">1000</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="mf">0.05</span><span class="p">)</span><span class="o">**</span><span class="mi">5</span> <span class="o">-</span> <span class="mi">1000</span>
+<span class="linenos">34</span>    <span class="k">assert</span> <span class="nb">round</span><span class="p">(</span><span class="n">calculate_compound_interest</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="nb">round</span><span class="p">(</span><span class="n">expected</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="linenos">35</span>    
+<span class="linenos">36</span><span class="k">def</span><span class="w"> </span><span class="nf">test_different_compound_periods</span><span class="p">():</span>
+<span class="linenos">37</span>    <span class="c1"># $1000 at 5% for 5 years</span>
+<span class="linenos">38</span>    <span class="n">annual</span> <span class="o">=</span> <span class="n">calculate_compound_interest</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">39</span>    <span class="n">quarterly</span> <span class="o">=</span> <span class="n">calculate_compound_interest</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="linenos">40</span>    <span class="n">monthly</span> <span class="o">=</span> <span class="n">calculate_compound_interest</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span>
+<span class="linenos">41</span>    
+<span class="linenos">42</span>    <span class="c1"># More frequent compounding should yield higher returns</span>
+<span class="linenos">43</span>    <span class="k">assert</span> <span class="n">monthly</span> <span class="o">&gt;</span> <span class="n">quarterly</span> <span class="o">&gt;</span> <span class="n">annual</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="test-driven-development-tdd">
+<h4><span class="section-number">33.5.2.3. </span>Test-Driven Development (TDD)<a class="headerlink" href="#test-driven-development-tdd" title="Link to this heading">#</a></h4>
+<p>A powerful approach to code validation is Test-Driven Development (TDD), which follows this cycle:</p>
+<ol class="arabic simple">
+<li><p>Write tests that define expected behavior</p></li>
+<li><p>Run tests (they should fail initially)</p></li>
+<li><p>Write code to pass the tests</p></li>
+<li><p>Run tests again to verify</p></li>
+<li><p>Refactor code while ensuring tests still pass</p></li>
+</ol>
+<p>TDD is particularly valuable in financial software where correctness is critical.</p>
+</section>
+<section id="automated-testing-and-continuous-integration">
+<h4><span class="section-number">33.5.2.4. </span>Automated Testing and Continuous Integration<a class="headerlink" href="#automated-testing-and-continuous-integration" title="Link to this heading">#</a></h4>
+<p>For larger financial applications, implementing automated testing pipelines ensures constant validation:</p>
+<ol class="arabic simple">
+<li><p>Set up automated test runs triggered by code changes</p></li>
+<li><p>Configure continuous integration tools (like Jenkins, GitHub Actions, or Travis CI)</p></li>
+<li><p>Define quality gates that code must pass before deployment</p></li>
+<li><p>Incorporate security scanning tools to detect vulnerabilities</p></li>
+</ol>
+</section>
+</section>
+<section id="importance-in-financial-applications">
+<h3><span class="section-number">33.5.3. </span>Importance in Financial Applications<a class="headerlink" href="#importance-in-financial-applications" title="Link to this heading">#</a></h3>
+<p>Comprehensive validation is non-negotiable in financial technology for several reasons:</p>
+<ol class="arabic simple">
+<li><p><strong>Financial Impact</strong>: Errors can directly result in monetary losses</p></li>
+<li><p><strong>Regulatory Compliance</strong>: Financial applications are subject to strict regulations</p></li>
+<li><p><strong>Security Requirements</strong>: Financial data is a prime target for attackers</p></li>
+<li><p><strong>Trust</strong>: Users must have absolute confidence in financial systems</p></li>
+</ol>
+<p>By implementing both thorough data validation and systematic code testing, financial applications can minimize risks and build trustworthy systems that handle monetary transactions safely and accurately.</p>
+</section>
+</section>
+<section id="summary">
+<h2><span class="section-number">33.6. </span>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>The five fundamental programming concepts we’ve covered form the foundation of effective programming in Python:</p>
+<ol class="arabic simple">
+<li><p><strong>Sequence</strong> - The order of operations in your code</p></li>
+<li><p><strong>Selection</strong> - Making decisions with conditional statements</p></li>
+<li><p><strong>Repetition</strong> - Executing code multiple times with loops</p></li>
+<li><p><strong>Grouping</strong> - Organizing code into reusable components</p></li>
+<li><p><strong>Validation</strong> - Ensuring data meets required criteria</p></li>
+</ol>
+<p>Mastering these concepts will help you build robust financial applications in Python. As you continue learning, you’ll find that combining these fundamentals in creative ways allows you to solve increasingly complex financial problems.</p>
+</section>
+<section id="exercises">
+<h2><span class="section-number">33.7. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Create a loan amortization schedule function that uses sequence, selection, and repetition to calculate monthly payments over the life of a loan.</p></li>
+<li><p>Design a stock portfolio class that groups related data and functions for analyzing a collection of stock investments.</p></li>
+<li><p>Implement validation for a function that processes a list of financial transactions, ensuring each transaction has valid dates, amounts, and categories.</p></li>
+<li><p>Write a program that uses repetition to simulate compound interest over various time periods and interest rates.</p></li>
+<li><p>Create a package structure for a personal finance application with modules for budgeting, investing, and debt management.</p></li>
+</ol>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./1-Core Python"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="29-RegularExpressions.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">32. </span>Finite Automata and Regular Expressions</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../2-Advanced%20Python/38-FunctionsAdditionalTopics.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Functions - Additional Topics</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sequence">33.1. Sequence</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#selection">33.2. Selection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#repetition">33.3. Repetition</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#for-loops">33.3.1. For Loops</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#while-loops">33.3.2. While Loops</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#grouping">33.4. Grouping</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">33.4.1. Functions</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#classes">33.4.2. Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modules-and-packages">33.4.3. Modules and Packages</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#validation">33.5. Validation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-validation">33.5.1. Data Validation</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#input-validation-and-security">33.5.1.1. Input Validation and Security</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#data-validation-patterns">33.5.1.2. Data Validation Patterns</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exception-handling">33.5.1.3. Exception Handling</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#code-validation-testing">33.5.2. Code Validation (Testing)</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#types-of-testing">33.5.2.1. Types of Testing</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#example-unit-testing-with-pytest">33.5.2.2. Example: Unit Testing with pytest</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#test-driven-development-tdd">33.5.2.3. Test-Driven Development (TDD)</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#automated-testing-and-continuous-integration">33.5.2.4. Automated Testing and Continuous Integration</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#importance-in-financial-applications">33.5.3. Importance in Financial Applications</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">33.6. Summary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">33.7. Exercises</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By FinTech Course Staff
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>
+License: <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/'>CC BY-NC-SA 4.0</a> unless otherwise marked
+</p>
+
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
