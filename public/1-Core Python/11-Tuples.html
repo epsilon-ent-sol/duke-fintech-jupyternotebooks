@@ -944,34 +944,6 @@ first=10, rest=[]
 <span class="linenos">33</span><span class="o">*</span><span class="n">training_data</span><span class="p">,</span> <span class="n">test_data</span> <span class="o">=</span> <span class="n">stock_returns</span>
 <span class="linenos">34</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Training data (first 11 months): </span><span class="si">{</span><span class="n">training_data</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 <span class="linenos">35</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Test data (last month): </span><span class="si">{</span><span class="n">test_data</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="linenos">36</span>
-<span class="linenos">37</span><span class="c1"># Example of quarterly analysis</span>
-<span class="linenos">38</span><span class="n">q1</span><span class="p">,</span> <span class="n">q2</span><span class="p">,</span> <span class="n">q3</span><span class="p">,</span> <span class="n">q4</span> <span class="o">=</span> <span class="n">stock_returns</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">3</span><span class="p">],</span> <span class="n">stock_returns</span><span class="p">[</span><span class="mi">3</span><span class="p">:</span><span class="mi">6</span><span class="p">],</span> <span class="n">stock_returns</span><span class="p">[</span><span class="mi">6</span><span class="p">:</span><span class="mi">9</span><span class="p">],</span> <span class="n">stock_returns</span><span class="p">[</span><span class="mi">9</span><span class="p">:</span><span class="mi">12</span><span class="p">]</span>
-<span class="linenos">39</span><span class="n">quarterly_returns</span> <span class="o">=</span> <span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">q1</span><span class="p">),</span> <span class="nb">sum</span><span class="p">(</span><span class="n">q2</span><span class="p">),</span> <span class="nb">sum</span><span class="p">(</span><span class="n">q3</span><span class="p">),</span> <span class="nb">sum</span><span class="p">(</span><span class="n">q4</span><span class="p">))</span>
-<span class="linenos">40</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Quarterly returns: </span><span class="si">{</span><span class="n">quarterly_returns</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="linenos">41</span>
-<span class="linenos">42</span><span class="c1"># Multiple stocks&#39; returns (for portfolio analysis)</span>
-<span class="linenos">43</span><span class="n">portfolio_returns</span> <span class="o">=</span> <span class="p">[</span>
-<span class="linenos">44</span>    <span class="p">(</span><span class="s2">&quot;AAPL&quot;</span><span class="p">,</span> <span class="mf">2.1</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.2</span><span class="p">,</span> <span class="mf">4.7</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.3</span><span class="p">),</span>
-<span class="linenos">45</span>    <span class="p">(</span><span class="s2">&quot;MSFT&quot;</span><span class="p">,</span> <span class="mf">1.8</span><span class="p">,</span> <span class="mf">2.7</span><span class="p">,</span> <span class="mf">3.2</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.9</span><span class="p">,</span> <span class="mf">2.3</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">),</span>
-<span class="linenos">46</span>    <span class="p">(</span><span class="s2">&quot;AMZN&quot;</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.2</span><span class="p">,</span> <span class="mf">4.8</span><span class="p">,</span> <span class="mf">2.3</span><span class="p">,</span> <span class="mf">3.7</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.1</span><span class="p">,</span> <span class="mf">5.2</span><span class="p">),</span>
-<span class="linenos">47</span>    <span class="p">(</span><span class="s2">&quot;GOOG&quot;</span><span class="p">,</span> <span class="mf">3.2</span><span class="p">,</span> <span class="mf">1.7</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">,</span> <span class="mf">3.1</span><span class="p">,</span> <span class="mf">1.9</span><span class="p">),</span>
-<span class="linenos">48</span>    <span class="p">(</span><span class="s2">&quot;META&quot;</span><span class="p">,</span> <span class="mf">4.7</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.3</span><span class="p">,</span> <span class="mf">5.1</span><span class="p">,</span> <span class="mf">2.8</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">)</span>
-<span class="linenos">49</span><span class="p">]</span>
-<span class="linenos">50</span>
-<span class="linenos">51</span><span class="c1"># Calculate average monthly returns for portfolio with equal weights</span>
-<span class="linenos">52</span><span class="n">monthly_averages</span> <span class="o">=</span> <span class="p">[]</span>
-<span class="linenos">53</span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">):</span>  <span class="c1"># 6 months of data</span>
-<span class="linenos">54</span>    <span class="n">month_total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">stock</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">stock</span> <span class="ow">in</span> <span class="n">portfolio_returns</span><span class="p">)</span>
-<span class="linenos">55</span>    <span class="n">monthly_averages</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">month_total</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">portfolio_returns</span><span class="p">))</span>
-<span class="linenos">56</span>
-<span class="linenos">57</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Portfolio monthly average returns: </span><span class="si">{</span><span class="n">monthly_averages</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="linenos">58</span>
-<span class="linenos">59</span><span class="c1"># Example of unpacking with the collector operator for portfolio analysis</span>
-<span class="linenos">60</span><span class="k">for</span> <span class="n">ticker</span><span class="p">,</span> <span class="o">*</span><span class="n">monthly_data</span> <span class="ow">in</span> <span class="n">portfolio_returns</span><span class="p">:</span>
-<span class="linenos">61</span>    <span class="n">total_return</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">monthly_data</span><span class="p">)</span>
-<span class="linenos">62</span>    <span class="n">avg_monthly</span> <span class="o">=</span> <span class="n">total_return</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">monthly_data</span><span class="p">)</span>
-<span class="linenos">63</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">ticker</span><span class="si">}</span><span class="s2">: Total 6-month return: </span><span class="si">{</span><span class="n">total_return</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%, Monthly average: </span><span class="si">{</span><span class="n">avg_monthly</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">%&quot;</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -982,13 +954,6 @@ Current Price: $182.34
 Additional metrics: Volume=12453678, PE=41.8, Market Cap=$1890.0B, Beta=1.23, Sector=Technology
 Training data (first 11 months): [4.2, -1.7, 3.5, 0.8, -2.3, 5.1, 1.2, -0.5, 2.8, 3.7, -1.1]
 Test data (last month): 2.5
-Quarterly returns: (6.0, 3.5999999999999996, 3.5, 5.1)
-Portfolio monthly average returns: [2.12, 2.08, 1.72, 2.56, 0.5199999999999999, 1.98]
-AAPL: Total 6-month return: 7.6%, Monthly average: 1.27%
-MSFT: Total 6-month return: 10.6%, Monthly average: 1.77%
-AMZN: Total 6-month return: 12.7%, Monthly average: 2.12%
-GOOG: Total 6-month return: 11.6%, Monthly average: 1.93%
-META: Total 6-month return: 12.4%, Monthly average: 2.07%
 </pre></div>
 </div>
 </div>

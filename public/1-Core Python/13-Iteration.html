@@ -558,29 +558,36 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-for-loop">16.6. The for loop</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-number-sequences-range">16.7. Generating Number Sequences: range()</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#indexes-and-values-with-the-for-loop">16.8. Indexes and Values with the for loop</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#revisiting-the-sudoku-board">16.9. Revisiting the Sudoku Board</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#case-study-revisiting-the-systematic-investment-plan">16.10. Case Study: Revisiting the Systematic Investment Plan</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#case-study-monte-carlo-simulation">16.11. Case Study: Monte Carlo Simulation</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualize-results">16.11.1. Visualize Results</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-variable-scope-in-loops">16.9. Understanding Variable Scope in Loops</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#loop-variable-scope">16.9.1. Loop Variable Scope</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#best-practices-for-loop-variables">16.9.2. Best Practices for Loop Variables</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recommended-approach">16.9.3. Recommended Approach</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#loop-control-variables">16.9.4. Loop Control Variables</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seven-steps-translating-to-code">16.12. Seven Steps: Translating to Code</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#names">16.12.1. Names</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#input">16.12.2. Input</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#output">16.12.3. Output</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#computations-and-changing-data">16.12.4. Computations and Changing Data</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sequence">16.12.5. Sequence</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#selection">16.12.6. Selection</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">16.12.7. Iteration</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#answers">16.12.8. Answers</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#complicated-stuff">16.12.9. Complicated “Stuff”</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#revisiting-the-sudoku-board">16.10. Revisiting the Sudoku Board</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#case-study-revisiting-the-systematic-investment-plan">16.11. Case Study: Revisiting the Systematic Investment Plan</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#case-study-monte-carlo-simulation">16.12. Case Study: Monte Carlo Simulation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualize-results">16.12.1. Visualize Results</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#composition">16.13. Composition</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#llm-prompts">16.14. LLM Prompts</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">16.15. Review Questions</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">16.16. Exercises</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">16.17. References</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seven-steps-translating-to-code">16.13. Seven Steps: Translating to Code</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#names">16.13.1. Names</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#input">16.13.2. Input</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#output">16.13.3. Output</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#computations-and-changing-data">16.13.4. Computations and Changing Data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sequence">16.13.5. Sequence</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#selection">16.13.6. Selection</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">16.13.7. Iteration</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#answers">16.13.8. Answers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#complicated-stuff">16.13.9. Complicated “Stuff”</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#composition">16.14. Composition</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#llm-prompts">16.15. LLM Prompts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">16.16. Review Questions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">16.17. Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">16.18. References</a></li>
 </ul>
             </nav>
         </div>
@@ -1080,8 +1087,100 @@ Clemson
 </div>
 </div>
 </section>
+<section id="understanding-variable-scope-in-loops">
+<h2><span class="section-number">16.9. </span>Understanding Variable Scope in Loops<a class="headerlink" href="#understanding-variable-scope-in-loops" title="Link to this heading">#</a></h2>
+<p>As we continue our exploration of Python’s iteration mechanisms, it’s important to address a critical concept that often challenges both new and experienced programmers: the scope and lifecycle of variables used within loops. Understanding exactly how Python manages variables during iteration can help prevent subtle bugs that might otherwise compromise calculation accuracy or data integrity. This section explores how Python’s scoping rules affect loop variables and presents best practices that will help you write more maintainable, robust code.</p>
+<section id="loop-variable-scope">
+<h3><span class="section-number">16.9.1. </span>Loop Variable Scope<a class="headerlink" href="#loop-variable-scope" title="Link to this heading">#</a></h3>
+<p>In Python, variables declared inside a loop are not limited to the loop’s scope - they remain accessible after the loop completes. This behavior differs from some other programming languages where loop variables are confined to the loop’s scope.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># Example of loop variable persistence</span>
+<span class="linenos">2</span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
+<span class="linenos">3</span>    <span class="n">value</span> <span class="o">=</span> <span class="n">i</span> <span class="o">*</span> <span class="mi">10</span>
+<span class="linenos">4</span>
+<span class="linenos">5</span><span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>      <span class="c1"># Outputs: 4 (the last value of i)</span>
+<span class="linenos">6</span><span class="nb">print</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>  <span class="c1"># Outputs: 40 (the last calculated value)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>4
+40
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="best-practices-for-loop-variables">
+<h3><span class="section-number">16.9.2. </span>Best Practices for Loop Variables<a class="headerlink" href="#best-practices-for-loop-variables" title="Link to this heading">#</a></h3>
+<p>While Python allows accessing loop variables after the loop completes, this practice is generally discouraged for several important reasons:</p>
+<ol class="arabic simple">
+<li><p><strong>Code Clarity</strong>: Using loop variables outside their loop makes code harder to understand. The purpose of these variables is specifically tied to the iteration process.</p></li>
+<li><p><strong>Maintenance Issues</strong>: Relying on the final state of loop variables creates hidden dependencies that may break when loop conditions change.</p></li>
+<li><p><strong>Unexpected Values</strong>: The final value of a loop variable depends on how the loop terminated, which can lead to subtle bugs, especially with <code class="docutils literal notranslate"><span class="pre">break</span></code> statements or complex termination conditions.</p></li>
+<li><p><strong>Code Refactoring Challenges</strong>: When refactoring code, unexpected dependencies on loop variables can cause errors that are difficult to trace.</p></li>
+</ol>
+</section>
+<section id="recommended-approach">
+<h3><span class="section-number">16.9.3. </span>Recommended Approach<a class="headerlink" href="#recommended-approach" title="Link to this heading">#</a></h3>
+<p>If you need a value after a loop completes, explicitly assign it outside the loop context:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># Better approach - create a separate variable</span>
+<span class="linenos">2</span><span class="n">final_value</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="linenos">3</span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
+<span class="linenos">4</span>    <span class="n">temp_value</span> <span class="o">=</span> <span class="n">i</span> <span class="o">*</span> <span class="mi">10</span>
+<span class="linenos">5</span>    <span class="c1"># If needed, explicitly save the final state</span>
+<span class="linenos">6</span>    <span class="n">final_value</span> <span class="o">=</span> <span class="n">temp_value</span>
+<span class="linenos">7</span>
+<span class="linenos">8</span><span class="c1"># Use final_value, not i or temp_value</span>
+<span class="linenos">9</span><span class="nb">print</span><span class="p">(</span><span class="n">final_value</span><span class="p">)</span>  <span class="c1"># Outputs: 40</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>40
+</pre></div>
+</div>
+</div>
+</div>
+<p>This approach makes the intention clear and avoids relying on the side effect of Python’s scoping rules.</p>
+</section>
+<section id="loop-control-variables">
+<h3><span class="section-number">16.9.4. </span>Loop Control Variables<a class="headerlink" href="#loop-control-variables" title="Link to this heading">#</a></h3>
+<p>Special attention should be paid to loop control variables (like indices in <code class="docutils literal notranslate"><span class="pre">for</span></code> loops or condition variables in <code class="docutils literal notranslate"><span class="pre">while</span></code> loops). These variables have a specific purpose within the loop, and using them outside the loop context is particularly problematic:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># Avoid this pattern</span>
+<span class="linenos">2</span><span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos">3</span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
+<span class="linenos">4</span>    <span class="n">total</span> <span class="o">+=</span> <span class="n">i</span>
+<span class="linenos">5</span>
+<span class="linenos">6</span><span class="n">avg</span> <span class="o">=</span> <span class="n">total</span> <span class="o">/</span> <span class="n">i</span>  <span class="c1"># Problematic - relies on i being 9</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Instead, use explicit variables that clearly communicate your intention:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># Better approach</span>
+<span class="linenos">2</span><span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos">3</span><span class="n">count</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="linenos">4</span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">count</span><span class="p">):</span>
+<span class="linenos">5</span>    <span class="n">total</span> <span class="o">+=</span> <span class="n">i</span>
+<span class="linenos">6</span>
+<span class="linenos">7</span><span class="n">avg</span> <span class="o">=</span> <span class="n">total</span> <span class="o">/</span> <span class="n">count</span>  <span class="c1"># Clear and intentional</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>By following these best practices, your code will be more readable, maintainable, and less prone to subtle bugs - all crucial qualities for financial technology applications where accuracy is paramount.</p>
+</section>
+</section>
 <section id="revisiting-the-sudoku-board">
-<h2><span class="section-number">16.9. </span>Revisiting the Sudoku Board<a class="headerlink" href="#revisiting-the-sudoku-board" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">16.10. </span>Revisiting the Sudoku Board<a class="headerlink" href="#revisiting-the-sudoku-board" title="Link to this heading">#</a></h2>
 <p>In the <em>Lists</em> notebook, we discussed how a <a class="reference external" href="https://en.wikipedia.org/wiki/Sudoku">Sudoku</a> board could be represented as a list of lists.</p>
 <p><img alt="" src="../_images/suduko.png" /></p>
 <p>Now that we know a bit more Python, we can more easily create the representation and display the board:</p>
@@ -1129,7 +1228,7 @@ Clemson
 </div>
 </section>
 <section id="case-study-revisiting-the-systematic-investment-plan">
-<h2><span class="section-number">16.10. </span>Case Study: Revisiting the Systematic Investment Plan<a class="headerlink" href="#case-study-revisiting-the-systematic-investment-plan" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">16.11. </span>Case Study: Revisiting the Systematic Investment Plan<a class="headerlink" href="#case-study-revisiting-the-systematic-investment-plan" title="Link to this heading">#</a></h2>
 <p>In the notebook on Basic Input and Output, we explored developing and writing the corresponding code to find the future value of a systematic investment plan. In that case, we assumed we could use an existing and well-known formula. However, what if we decided to perform the calculations manually? At the time, we did not have any mechanisms to repeat code. For example, if we had one hundred payments, we would have had one hundred statements, each adding a payment and the corresponding interest earned. However, with the iteration statements in this notebook, a Python script could easily do that work.</p>
 <p>Problem: Write a function called future_value_sytematic_investment that computes the future value of a SIP for a given payment, annual interest rate, number of payments, and the number of periods per year.</p>
 <p>We will repeat the Seven Steps design process:[1]
@@ -1296,7 +1395,7 @@ Future value: $20,500.00
 </div>
 </section>
 <section id="case-study-monte-carlo-simulation">
-<h2><span class="section-number">16.11. </span>Case Study: Monte Carlo Simulation<a class="headerlink" href="#case-study-monte-carlo-simulation" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">16.12. </span>Case Study: Monte Carlo Simulation<a class="headerlink" href="#case-study-monte-carlo-simulation" title="Link to this heading">#</a></h2>
 <p>A common approach to determine whether or not an investment strategy will produce sufficient funds for retirement is to use a <a class="reference external" href="https://en.wikipedia.org/wiki/Monte_Carlo_method">Monte Carlo Simulation</a> of investment returns.</p>
 <p>We can apply this method to our <code class="docutils literal notranslate"><span class="pre">future_value_systematic_investment()</span></code> function. However, we can randomly select return values rather than assuming a fixed interest rate.  One possibility would be to select a random historical return of the DJIA. Another possibility is to use random numbers from a Gaussian distribution defined with a given mean and standard deviation.</p>
 <p>Let’s modify our future value function to use a random interest rate annually. We will also simplify our method by only using one interest rate per year.</p>
@@ -1388,7 +1487,7 @@ Future value: $20,500.00
 </div>
 </div>
 <section id="visualize-results">
-<h3><span class="section-number">16.11.1. </span>Visualize Results<a class="headerlink" href="#visualize-results" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">16.12.1. </span>Visualize Results<a class="headerlink" href="#visualize-results" title="Link to this heading">#</a></h3>
 <p>We use a visualization library, <a class="reference external" href="https://seaborn.pydata.org/">seaborn</a>, to see the distribution of future values and the <a class="reference external" href="https://en.wikipedia.org/wiki/Empirical_distribution_function">empirical cumulative distribution</a>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -1458,7 +1557,7 @@ Future value: $20,500.00
 </section>
 </section>
 <section id="seven-steps-translating-to-code">
-<h2><span class="section-number">16.12. </span>Seven Steps: Translating to Code<a class="headerlink" href="#seven-steps-translating-to-code" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">16.13. </span>Seven Steps: Translating to Code<a class="headerlink" href="#seven-steps-translating-to-code" title="Link to this heading">#</a></h2>
 <p>This material has been adapted from Chapter 4 of <em>All of Programming</em>, by Andrew Hilton and Anne Bracy, <a class="reference external" href="https://aop.cs.cornell.edu/index.html">https://aop.cs.cornell.edu/index.html</a></p>
 <p>At this point in these notebooks, we’ve seen the basic building blocks for programming:</p>
 <ul class="simple">
@@ -1470,13 +1569,13 @@ Future value: $20,500.00
 </ul>
 <p>The following subsections present heuristics for converting your pseudocode algorithms into code:</p>
 <section id="names">
-<h3><span class="section-number">16.12.1. </span>Names<a class="headerlink" href="#names" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">16.13.1. </span>Names<a class="headerlink" href="#names" title="Link to this heading">#</a></h3>
 <p>When you explicitly name a value in your algorithm, that indicates a need to define a variable.
 While Python does not require us to define explicit types for variables, you should consider the most appropriate type to use. In Python, this definition occurs when we make assignments to the variable.</p>
 <p>Give your variables meaningful names.</p>
 </section>
 <section id="input">
-<h3><span class="section-number">16.12.2. </span>Input<a class="headerlink" href="#input" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">16.13.2. </span>Input<a class="headerlink" href="#input" title="Link to this heading">#</a></h3>
 <p>If your algorithm asks for input, that will typically involve receiving data from several different possibilities:</p>
 <ul class="simple">
 <li><p>a text-based prompt with an input() statement</p></li>
@@ -1486,7 +1585,7 @@ While Python does not require us to define explicit types for variables, you sho
 </ul>
 </section>
 <section id="output">
-<h3><span class="section-number">16.12.3. </span>Output<a class="headerlink" href="#output" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">16.13.3. </span>Output<a class="headerlink" href="#output" title="Link to this heading">#</a></h3>
 <p>Similar to input, if your algorithm displays a result back to the user, this may occur in several different ways:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">print()</span></code> for console output</p></li>
@@ -1496,19 +1595,19 @@ While Python does not require us to define explicit types for variables, you sho
 </ul>
 </section>
 <section id="computations-and-changing-data">
-<h3><span class="section-number">16.12.4. </span>Computations and Changing Data<a class="headerlink" href="#computations-and-changing-data" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">16.13.4. </span>Computations and Changing Data<a class="headerlink" href="#computations-and-changing-data" title="Link to this heading">#</a></h3>
 <p>When your algorithm has a mathematical formula or changes the data(values), compute that result and assign the result to a variable (or output/return the result).</p>
 </section>
 <section id="sequence">
-<h3><span class="section-number">16.12.5. </span>Sequence<a class="headerlink" href="#sequence" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">16.13.5. </span>Sequence<a class="headerlink" href="#sequence" title="Link to this heading">#</a></h3>
 <p>When your algorithm executes a series of steps together, those steps form a code block. If those steps are repeated elsewhere in the algorithm, then consider putting those steps within a function to avoid code duplication.</p>
 </section>
 <section id="selection">
-<h3><span class="section-number">16.12.6. </span>Selection<a class="headerlink" href="#selection" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">16.13.6. </span>Selection<a class="headerlink" href="#selection" title="Link to this heading">#</a></h3>
 <p>When the algorithm has some type of decision to make, that involves using some form of the <code class="docutils literal notranslate"><span class="pre">if</span></code> statement based upon the different conditions involved. Make sure you order those conditions appropriately.</p>
 </section>
 <section id="id1">
-<h3><span class="section-number">16.12.7. </span>Iteration<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">16.13.7. </span>Iteration<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
 <p>When you find the algorithm repetitively performs a specific task, that indicates some form of a loop.</p>
 <p>Within Python, if you iterate over a loop or a fixed series of numbers (e.g., from <code class="docutils literal notranslate"><span class="pre">range()</span></code>), usually that is some form of a definitive loop, and we will use a <code class="docutils literal notranslate"><span class="pre">for</span></code> loop.</p>
 <p>If you iterate over a series of items based upon some condition, that indicates a <code class="docutils literal notranslate"><span class="pre">while</span></code> loop where the condition comes after the <code class="docutils literal notranslate"><span class="pre">while</span></code> keyword.</p>
@@ -1516,11 +1615,11 @@ While Python does not require us to define explicit types for variables, you sho
 <p>If the algorithm states stop doing this, that could indicate the need for a <code class="docutils literal notranslate"><span class="pre">break</span></code> statement to exit the loop. Similarly, if the algorithm needs to stop the current loop and start a new loop, that becomes a <code class="docutils literal notranslate"><span class="pre">continue</span></code> statement.</p>
 </section>
 <section id="answers">
-<h3><span class="section-number">16.12.8. </span>Answers<a class="headerlink" href="#answers" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">16.13.8. </span>Answers<a class="headerlink" href="#answers" title="Link to this heading">#</a></h3>
 <p>If the algorithm produces a result, that may indicate a <code class="docutils literal notranslate"><span class="pre">return</span></code> within in function.  Remember, functions are a named, reusable block of code that exist to perform a specific task.  If that task has a result, <code class="docutils literal notranslate"><span class="pre">return</span></code> the result.</p>
 </section>
 <section id="complicated-stuff">
-<h3><span class="section-number">16.12.9. </span>Complicated “Stuff”<a class="headerlink" href="#complicated-stuff" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">16.13.9. </span>Complicated “Stuff”<a class="headerlink" href="#complicated-stuff" title="Link to this heading">#</a></h3>
 <p>If your algorithm contains a line that is too complicated to be directly translated into code based on the heuristics in this section, you should look to break down those steps further.  Additionally, this often indicates a need to put that line (and the broken-down steps) into a separate function.</p>
 <p>When possible, seek to reuse existing code and libraries rather than create a new function.</p>
 <p>When existing functionality does not exist, determine the function’s parameters and return values. Then determine the behavior that the function needs to contain.</p>
@@ -1535,7 +1634,7 @@ While Python does not require us to define explicit types for variables, you sho
 </section>
 </section>
 <section id="composition">
-<h2><span class="section-number">16.13. </span>Composition<a class="headerlink" href="#composition" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">16.14. </span>Composition<a class="headerlink" href="#composition" title="Link to this heading">#</a></h2>
 <p>One computer science principle that we will see in several different fashions within software development is composition.  Composition is the ability to combine multiple items into a common unit.</p>
 <p>If you think about the Lego example from an earlier notebook, we can combine bricks in a myriad of ways due to the design of the bricks. Similarly, in software development, we can combine things due to existing rules and practices.</p>
 <p>At the lowest level, composition is demonstrated through Python’s syntax grammar. This grammar forms the rules of a legally syntactic Python program.  As demonstrated in the portion of the grammar below, <code class="docutils literal notranslate"><span class="pre">statements</span></code> are composed of 1 or more <code class="docutils literal notranslate"><span class="pre">statement</span></code> in a sequence. (The <code class="docutils literal notranslate"><span class="pre">+</span></code> sign in grammars means one or more.). Each <code class="docutils literal notranslate"><span class="pre">statement</span></code> is either a <code class="docutils literal notranslate"><span class="pre">compound_stmt</span></code> or a <code class="docutils literal notranslate"><span class="pre">simple_stmt</span></code>.  The <code class="docutils literal notranslate"><span class="pre">simple_stmt</span></code> ends with either a newline or <code class="docutils literal notranslate"><span class="pre">;</span></code> (semi-colon). By having this composability, we can put together a multitude of different statements and expect them to work as expected.</p>
@@ -1618,7 +1717,7 @@ compound_stmt:
 <p>In future notebooks, we will also see composition appear in object-oriented programming as we combine different objects into a single unit.  From a larger-scale perspective, different components of a system can be composed. For instance, a web application is often composed of a database (to store data), a web application (to respond to user events), and a front-end application (to show the user information, often through web pages).</p>
 </section>
 <section id="llm-prompts">
-<h2><span class="section-number">16.14. </span>LLM Prompts<a class="headerlink" href="#llm-prompts" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">16.15. </span>LLM Prompts<a class="headerlink" href="#llm-prompts" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
 <li><p>Explain the concept of iteration in programming, using examples to illustrate its importance. Then, introduce the different types of iteration constructs available in Python (for loops, while loops, and advanced techniques like generators and iterators). Provide code examples for each type.</p></li>
 <li><p>Dive deeper into for loops in Python. Explain how they work, their syntax, and how to iterate over different data structures like lists and tuples. Provide examples of common use cases and best practices.</p></li>
@@ -1633,7 +1732,7 @@ compound_stmt:
 </ol>
 </section>
 <section id="review-questions">
-<h2><span class="section-number">16.15. </span>Review Questions<a class="headerlink" href="#review-questions" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">16.16. </span>Review Questions<a class="headerlink" href="#review-questions" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
 <li><p>What is iteration, and why is it important in programming?</p></li>
 <li><p>Explain the differences between while and for loops. Which typically executes for an indeterminate number of times?</p></li>
@@ -1645,7 +1744,7 @@ compound_stmt:
 <p><a class="reference internal" href="answers/rq-13-answers.html"><span class="std std-doc">answers</span></a></p>
 </section>
 <section id="exercises">
-<h2><span class="section-number">16.16. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">16.17. </span>Exercises<a class="headerlink" href="#exercises" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
 <li><p>Write a function greater_than_x that takes two parameters: a list and a number.  The function should return a new list consisting of any entries in the list greater than the number.  Assume all entries in the list are numbers.</p></li>
 <li><p>Given this list of closing stock prices, create functions to compute the mean, median, and standard deviation.  Assume we have a sample, but you can also write your function to make this an optional flag. (Population vs. sample determines whether or not we divide by <span class="math notranslate nohighlight">\(N\)</span> (the number of elements) for a population, or <span class="math notranslate nohighlight">\(N-1\)</span> for a sample.</p></li>
@@ -1684,7 +1783,7 @@ compound_stmt:
 </ol>
 </section>
 <section id="references">
-<h2><span class="section-number">16.17. </span>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">16.18. </span>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
 <p>[1] Andrew D. Hilton, Genevieve M. Lipp, and Susan H. Rodger. 2019. <em>Translation from Problem to Code in Seven Steps</em>. In Proceedings of the ACM Conference on Global Computing Education (CompEd ‘19). Association for Computing Machinery, New York, NY, USA, 78–84. <a class="reference external" href="https://doi-org.prox.lib.ncsu.edu/10.1145/3300115.3309508">https://doi-org.prox.lib.ncsu.edu/10.1145/3300115.3309508</a></p>
 </section>
 </section>
@@ -1764,29 +1863,36 @@ compound_stmt:
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-for-loop">16.6. The for loop</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-number-sequences-range">16.7. Generating Number Sequences: range()</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#indexes-and-values-with-the-for-loop">16.8. Indexes and Values with the for loop</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#revisiting-the-sudoku-board">16.9. Revisiting the Sudoku Board</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#case-study-revisiting-the-systematic-investment-plan">16.10. Case Study: Revisiting the Systematic Investment Plan</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#case-study-monte-carlo-simulation">16.11. Case Study: Monte Carlo Simulation</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualize-results">16.11.1. Visualize Results</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#understanding-variable-scope-in-loops">16.9. Understanding Variable Scope in Loops</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#loop-variable-scope">16.9.1. Loop Variable Scope</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#best-practices-for-loop-variables">16.9.2. Best Practices for Loop Variables</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recommended-approach">16.9.3. Recommended Approach</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#loop-control-variables">16.9.4. Loop Control Variables</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seven-steps-translating-to-code">16.12. Seven Steps: Translating to Code</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#names">16.12.1. Names</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#input">16.12.2. Input</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#output">16.12.3. Output</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#computations-and-changing-data">16.12.4. Computations and Changing Data</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sequence">16.12.5. Sequence</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#selection">16.12.6. Selection</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">16.12.7. Iteration</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#answers">16.12.8. Answers</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#complicated-stuff">16.12.9. Complicated “Stuff”</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#revisiting-the-sudoku-board">16.10. Revisiting the Sudoku Board</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#case-study-revisiting-the-systematic-investment-plan">16.11. Case Study: Revisiting the Systematic Investment Plan</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#case-study-monte-carlo-simulation">16.12. Case Study: Monte Carlo Simulation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualize-results">16.12.1. Visualize Results</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#composition">16.13. Composition</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#llm-prompts">16.14. LLM Prompts</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">16.15. Review Questions</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">16.16. Exercises</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">16.17. References</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seven-steps-translating-to-code">16.13. Seven Steps: Translating to Code</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#names">16.13.1. Names</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#input">16.13.2. Input</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#output">16.13.3. Output</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#computations-and-changing-data">16.13.4. Computations and Changing Data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sequence">16.13.5. Sequence</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#selection">16.13.6. Selection</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">16.13.7. Iteration</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#answers">16.13.8. Answers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#complicated-stuff">16.13.9. Complicated “Stuff”</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#composition">16.14. Composition</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#llm-prompts">16.15. LLM Prompts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">16.16. Review Questions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">16.17. Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">16.18. References</a></li>
 </ul>
   </nav></div>
 
