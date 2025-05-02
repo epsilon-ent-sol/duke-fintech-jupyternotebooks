@@ -558,6 +558,7 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#function-factory">Function Factory</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#default-arguments">Default Arguments</a></li>
 </ul>
             </nav>
         </div>
@@ -687,9 +688,9 @@ Hello Edward Sorin!
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>b&#39;s identifier:  4581675664
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>b&#39;s identifier:  4420156784
 [&#39;test&#39;]
-b&#39;s identifier:  4581675664
+b&#39;s identifier:  4420156784
 [&#39;test&#39;, &#39;test&#39;]
 </pre></div>
 </div>
@@ -712,7 +713,10 @@ b&#39;s identifier:  4581675664
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Hello, Alice!
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span>  <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">7</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">greet</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+    <span class="o">^</span>
+<span class="ne">IndentationError</span>: unexpected indent
 </pre></div>
 </div>
 </div>
@@ -835,6 +839,99 @@ hello
 </div>
 </section>
 </section>
+<section id="default-arguments">
+<h2>Default Arguments<a class="headerlink" href="#default-arguments" title="Link to this heading">#</a></h2>
+<p>Default arguments in Python are extremely important because they provide a way to implement method overloading functionality, which isn’t directly supported in the language. They allow you to define parameters with default values. If a caller doesn’t provide these arguments, the default values are used instead.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span><span class="w"> </span><span class="nf">greet</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">greeting</span><span class="o">=</span><span class="s2">&quot;Hello&quot;</span><span class="p">):</span>
+<span class="linenos">2</span>    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">greeting</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">!&quot;</span>
+<span class="linenos">3</span>
+<span class="linenos">4</span><span class="c1"># These calls are equivalent</span>
+<span class="linenos">5</span><span class="n">greet</span><span class="p">(</span><span class="s2">&quot;Alice&quot;</span><span class="p">,</span> <span class="s2">&quot;Hi&quot;</span><span class="p">)</span>  <span class="c1"># Hi, Alice!</span>
+<span class="linenos">6</span><span class="n">greet</span><span class="p">(</span><span class="s2">&quot;Alice&quot;</span><span class="p">)</span>        <span class="c1"># Hello, Alice!</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&#39;Hello, Alice!&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<p>Key Benefits of Default Arguments for “Overloading”</p>
+<ul class="simple">
+<li><p><em>API Flexibility</em>: Users can call your function with only the parameters they need</p></li>
+<li><p><em>Backward Compatibility</em>: You can add new parameters without breaking existing code</p></li>
+<li><p><em>Simpler Interfaces</em>: Related functionality stays in one function instead of being spread across multiple functions</p></li>
+<li><p><em>Progressive Disclosure-</em>: Simple use cases remain simple while complex options are available when needed</p></li>
+</ul>
+<p>Best Practices</p>
+<ul>
+<li><p><em>Use immutable objects as defaults</em>: Avoid mutable defaults such as lists or dictionaries. Default arguments are only evaluated once when
+the Python Interpreter first loads the file.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># BAD: Mutable default</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_item</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">items</span><span class="o">=</span><span class="p">[]):</span>  <span class="c1"># This can cause unexpected behavior!</span>
+    <span class="n">items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">items</span>
+
+<span class="c1"># GOOD: Use None and create the list inside. Uses a docstring to highlight the intention to other developers</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_item</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">items</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Adds an item to a list. If the list is None, it initializes it.</span>
+<span class="sd">    Args:</span>
+<span class="sd">        item: The item to add.</span>
+<span class="sd">        items (list, optional): The list to which the item will be added. If None, </span>
+<span class="sd">              a new list will be created.</span>
+<span class="sd">    Returns:</span>
+<span class="sd">        list: The list containing the added item.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">items</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">items</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">items</span>
+</pre></div>
+</div>
+</li>
+<li><p><em>Avoid dynamic values as defaults</em>: Similarly, avoid using objects that may have default values, but whose values we expect to change
+on each function call.  Consider this method to log responsed from a REST API service call:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">log_response</span><span class="p">(</span><span class="n">response</span><span class="p">,</span> <span class="n">when</span><span class="o">=</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Logs the response from a REST API to a file.</span>
+<span class="sd">  </span>
+<span class="sd">    Args:</span>
+<span class="sd">        response (requests.Response): The response object from the request.</span>
+<span class="sd">        when (datetime, optional): The time when the response was received. Defaults to current time. &lt;- WRONG!!!</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;ollama_response.log&quot;</span><span class="p">,</span> <span class="s2">&quot;a&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">log_file</span><span class="p">:</span>
+        <span class="n">log_file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">when</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">log_file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Response: </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="si">}</span><span class="se">\n\n</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Every call to <code class="docutils literal notranslate"><span class="pre">log_response</span></code> uses the same value for <code class="docutils literal notranslate"><span class="pre">when</span></code>.</p>
+<p>Use the same pattern as mutable objects:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">log_response</span><span class="p">(</span><span class="n">response</span><span class="p">,</span> <span class="n">when</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Logs the response from a REST API to a file.</span>
+<span class="sd">  </span>
+<span class="sd">    Args:</span>
+<span class="sd">        response (requests.Response): The response object from the request.</span>
+<span class="sd">        when (str, optional): The time when the response was received. If None, the current time is used.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">when</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">when</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">&quot;%Y-%m-</span><span class="si">%d</span><span class="s2"> %H:%M:%S&quot;</span><span class="p">)</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">&quot;ollama_response.log&quot;</span><span class="p">,</span> <span class="s2">&quot;a&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">log_file</span><span class="p">:</span>
+        <span class="n">log_file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">when</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">log_file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Response: </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="si">}</span><span class="se">\n\n</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p><em>Use None as a sentinel value</em>: Allows distinguishing between “not provided” and “explicitly provided as None”</p></li>
+<li><p><em>Document parameter behavior</em>: Make it clear which parameters are optional and what their defaults mean</p></li>
+</ul>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -914,6 +1011,7 @@ hello
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#function-factory">Function Factory</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#default-arguments">Default Arguments</a></li>
 </ul>
   </nav></div>
 
