@@ -79,7 +79,7 @@ git commit -m "Updated .gitignore to exclude virtual environment from git reposi
 ```
 Follow this best practice for several reasons:
 - Virtual environments contain environment-specific files and directories, such as installed packages, cached files, and interpreter settings. These files are not essential to the project's source code and may vary between developers or environments. Including the virtual environment directory in .gitignore prevents these environment-specific files from being inadvertently versioned, reducing repository bloat and potential conflicts.
-- Excluding the virtual environment from version control ensures that the repository focuses on the project's source code and essential configuration files. This improves repository clarity and maintainability by keeping irrelevant files out of version history.
+- Excluding the virtual environment from version control ensures that the repository focuses on the project's source code and essential configuration files. This improves repository clarity and maintainability by keeping irrelevant files out of the version history.
 - Facilitates reproducible builds by having developers specify project dependencies in a configuration file such as requirements.txt or [pyproject.toml](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/).
 
 ## Installing packages
@@ -145,8 +145,8 @@ To list all of the currently installed packages for the activated virtual enviro
 ```
 pip freeze
 ```
-If you execute this within the virtual environment for this guide, you'll see that there's over 170 packages
-installed despite approxiametely the dozen packages listed in `requirements.txt`. For instance, `seaborn` brings in
+If you execute this within the virtual environment for this guide, you'll see that there are over 170 packages
+installed despite approximately the dozen packages listed in `requirements.txt`. For instance, `seaborn` brings in
 `pandas`, `numpy`, `matplotlib`, and several other essential libraries that it uses.
 
 You can also utilize `pip freeze` to create a *requirements.txt* file:
@@ -216,7 +216,9 @@ We explicitly recommend not using Anaconda. By default, [over 250 packages](http
 are installed into the environment. This makes is difficult to determine which packages are actually in use by a project 
 as well as possible conflict/compatibility issues if new packages need to be added.
 
-Rather, you should explicitly start with an empty environment and add the packages required for the current project.
+Instead, you should explicitly start with an empty environment and add the packages required for the current project.
+
+Significant concerns exist with Anaconda's and Conda's licensing terms. Any organization (including companies, government entities, and non-profits) with 200 or more employees or contractors requires a paid commercial license to use the Anaconda Distribution and/or access packages from the "defaults" channel. This also applies to academic institutions where the usage is not strictly tied to an educational offering.
 ```
 
 ### Miniconda
@@ -224,6 +226,8 @@ Miniconda is a distribution of Conda that only includes Conda, Python, and essen
 
 Follow these [instructions](https://docs.anaconda.com/miniconda/#quick-command-line-install) for installation.  Windows users should install Miniconda into their WSL environment.
 
+### uv
+The [`uv`](https://docs.astral.sh/uv/) tool for Python is a fast Python package manager that serves as an alternative to pip, poetry, and virtualenv. Developed with performance and determinism in mind, uv handles package installation, dependency resolution, and virtual environment creation in a single, unified workflow. It is written in Rust, which contributes to its speed advantages, and aims to support common packaging formats and workflows without requiring major changes to existing projects.
 
 ### poetry
 [Poetry](https://python-poetry.org/) is a popular Python packaging and dependency management tool that aims to simplify the process of building, packaging, and distributing Python applications and libraries. We do recommend using Poetry due to the packaging and build management capabilities.

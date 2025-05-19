@@ -557,6 +557,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#venv-alternatives">venv Alternatives</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conda">Conda</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#miniconda">Miniconda</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uv">uv</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#poetry">poetry</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#virtualenv">virtualenv</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyenv">pyenv</a></li>
@@ -659,7 +660,7 @@ git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </sp
 <p>Follow this best practice for several reasons:</p>
 <ul class="simple">
 <li><p>Virtual environments contain environment-specific files and directories, such as installed packages, cached files, and interpreter settings. These files are not essential to the project’s source code and may vary between developers or environments. Including the virtual environment directory in .gitignore prevents these environment-specific files from being inadvertently versioned, reducing repository bloat and potential conflicts.</p></li>
-<li><p>Excluding the virtual environment from version control ensures that the repository focuses on the project’s source code and essential configuration files. This improves repository clarity and maintainability by keeping irrelevant files out of version history.</p></li>
+<li><p>Excluding the virtual environment from version control ensures that the repository focuses on the project’s source code and essential configuration files. This improves repository clarity and maintainability by keeping irrelevant files out of the version history.</p></li>
 <li><p>Facilitates reproducible builds by having developers specify project dependencies in a configuration file such as requirements.txt or <a class="reference external" href="https://packaging.python.org/en/latest/guides/writing-pyproject-toml/">pyproject.toml</a>.</p></li>
 </ul>
 </section>
@@ -723,8 +724,8 @@ convention, most developers use <em>requirements.txt</em>.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pip</span> <span class="n">freeze</span>
 </pre></div>
 </div>
-<p>If you execute this within the virtual environment for this guide, you’ll see that there’s over 170 packages
-installed despite approxiametely the dozen packages listed in <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>. For instance, <code class="docutils literal notranslate"><span class="pre">seaborn</span></code> brings in
+<p>If you execute this within the virtual environment for this guide, you’ll see that there are over 170 packages
+installed despite approximately the dozen packages listed in <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>. For instance, <code class="docutils literal notranslate"><span class="pre">seaborn</span></code> brings in
 <code class="docutils literal notranslate"><span class="pre">pandas</span></code>, <code class="docutils literal notranslate"><span class="pre">numpy</span></code>, <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>, and several other essential libraries that it uses.</p>
 <p>You can also utilize <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">freeze</span></code> to create a <em>requirements.txt</em> file:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pip</span> <span class="n">freeze</span> <span class="o">&gt;</span> <span class="n">requirements</span><span class="o">.</span><span class="n">txt</span>
@@ -793,13 +794,18 @@ for environment management, package management, building, and deployment.</p>
 <p>We explicitly recommend not using Anaconda. By default, <a class="reference external" href="https://docs.anaconda.com/free/anaconda/pkg-docs/">over 250 packages</a>
 are installed into the environment. This makes is difficult to determine which packages are actually in use by a project
 as well as possible conflict/compatibility issues if new packages need to be added.</p>
-<p>Rather, you should explicitly start with an empty environment and add the packages required for the current project.</p>
+<p>Instead, you should explicitly start with an empty environment and add the packages required for the current project.</p>
+<p>Significant concerns exist with Anaconda’s and Conda’s licensing terms. Any organization (including companies, government entities, and non-profits) with 200 or more employees or contractors requires a paid commercial license to use the Anaconda Distribution and/or access packages from the “defaults” channel. This also applies to academic institutions where the usage is not strictly tied to an educational offering.</p>
 </div>
 </section>
 <section id="miniconda">
 <h3>Miniconda<a class="headerlink" href="#miniconda" title="Link to this heading">#</a></h3>
 <p>Miniconda is a distribution of Conda that only includes Conda, Python, and essential packages that the tools depend upon.</p>
 <p>Follow these <a class="reference external" href="https://docs.anaconda.com/miniconda/#quick-command-line-install">instructions</a> for installation.  Windows users should install Miniconda into their WSL environment.</p>
+</section>
+<section id="uv">
+<h3>uv<a class="headerlink" href="#uv" title="Link to this heading">#</a></h3>
+<p>The <a class="reference external" href="https://docs.astral.sh/uv/"><code class="docutils literal notranslate"><span class="pre">uv</span></code></a> tool for Python is a fast Python package manager that serves as an alternative to pip, poetry, and virtualenv. Developed with performance and determinism in mind, uv handles package installation, dependency resolution, and virtual environment creation in a single, unified workflow. It is written in Rust, which contributes to its speed advantages, and aims to support common packaging formats and workflows without requiring major changes to existing projects.</p>
 </section>
 <section id="poetry">
 <h3>poetry<a class="headerlink" href="#poetry" title="Link to this heading">#</a></h3>
@@ -906,6 +912,7 @@ that attempts to “bridge the gaps between pip, python (using system python, py
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#venv-alternatives">venv Alternatives</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conda">Conda</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#miniconda">Miniconda</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uv">uv</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#poetry">poetry</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#virtualenv">virtualenv</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pyenv">pyenv</a></li>
