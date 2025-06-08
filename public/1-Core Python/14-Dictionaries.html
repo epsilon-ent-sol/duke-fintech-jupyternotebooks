@@ -573,6 +573,8 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-llm-prompts">17.18. Suggested LLM Prompts</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">17.19. Review Questions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">17.20. Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#drill-dictionary-of-dictionaries">17.21. Drill: Dictionary of Dictionaries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#answers-to-exercises-and-drill">17.22. Answers to Exercises and Drill</a></li>
 </ul>
             </nav>
         </div>
@@ -1080,8 +1082,8 @@ AAPL: Apple
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>4356094080
-4356094080
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>4397645888
+4397645888
 </pre></div>
 </div>
 </div>
@@ -1437,6 +1439,7 @@ PG: Stock price: $141.96
 <p>Most of the dictionaries in this notebook have been straightforward key-value pairs of strings.  However, realize that we can create arbitrarily complex data structures by nesting additional data structures as entries.</p>
 <p>Lists can contain other lists, but they can also include a dictionary as an entry.</p>
 <p>Dictionaries can have lists as values as well as other dictionaries as those values.  For example, to manage the organizational hierarchy for a company, we could have <span class="math notranslate nohighlight">\(n\)</span>-nested dictionary, where <span class="math notranslate nohighlight">\(n\)</span> is the number of levels in the company’s hierarchy. The keys in the nested dictionary are the direct reports of an individual.</p>
+<p>We have provided two sets of drills working with nested data structures after the exercises.</p>
 </section>
 <section id="suggested-llm-prompts">
 <h2><span class="section-number">17.18. </span>Suggested LLM Prompts<a class="headerlink" href="#suggested-llm-prompts" title="Link to this heading">#</a></h2>
@@ -1538,6 +1541,112 @@ pineapp │*********************************************************************
 <p>Assume all values are positive. As you start this problem, break it down into sub-problems and solve those individually. Create some wins for yourself. For example, how would you produce the row labels along the left-hand side? What other sub-problems exist? What should you tackle next?</p>
 <p>This exercise brings together many different topics: functions, default parameters, math operations, variables, string methods, string formatting iteration, dictionaries</p>
 </section>
+<section id="drill-dictionary-of-dictionaries">
+<h2><span class="section-number">17.21. </span>Drill: Dictionary of Dictionaries<a class="headerlink" href="#drill-dictionary-of-dictionaries" title="Link to this heading">#</a></h2>
+<p>For this drill, we will have an outer dictionary that’s keyed by a “name” string.  Rather than each value being another string or integer, that value itself will be another dictionary that contains properties associated with that “name”.</p>
+<p>For example, the variable <code class="docutils literal notranslate"><span class="pre">students</span></code> is a data structure that represents students and their grades in multiple subjects.  <code class="docutils literal notranslate"><span class="pre">students</span></code> is a dictionary of dictionaries:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">students</span> <span class="o">=</span> <span class="p">{</span>
+<span class="linenos">2</span>    <span class="s2">&quot;Alice&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;Math&quot;</span><span class="p">:</span> <span class="mi">85</span><span class="p">,</span> <span class="s2">&quot;English&quot;</span><span class="p">:</span> <span class="mi">92</span><span class="p">,</span> <span class="s2">&quot;History&quot;</span><span class="p">:</span> <span class="mi">78</span><span class="p">},</span>
+<span class="linenos">3</span>    <span class="s2">&quot;Bob&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;Math&quot;</span><span class="p">:</span> <span class="mi">79</span><span class="p">,</span> <span class="s2">&quot;English&quot;</span><span class="p">:</span> <span class="mi">81</span><span class="p">,</span> <span class="s2">&quot;History&quot;</span><span class="p">:</span> <span class="mi">90</span><span class="p">},</span>
+<span class="linenos">4</span>    <span class="s2">&quot;Charlie&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;Math&quot;</span><span class="p">:</span> <span class="mi">92</span><span class="p">,</span> <span class="s2">&quot;English&quot;</span><span class="p">:</span> <span class="mi">88</span><span class="p">,</span> <span class="s2">&quot;History&quot;</span><span class="p">:</span> <span class="mi">85</span><span class="p">},</span>
+<span class="linenos">5</span>    <span class="s2">&quot;Steve&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;Chemistry&quot;</span><span class="p">:</span> <span class="mi">98</span><span class="p">,</span> <span class="s2">&quot;Economics&quot;</span><span class="p">:</span> <span class="mi">87</span><span class="p">,</span> <span class="s2">&quot;History&quot;</span><span class="p">:</span> <span class="mi">92</span><span class="p">}</span>
+<span class="linenos">6</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Write small snippets of code to answer the following questions:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># How many students exist?</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># How many classes is Steve taking?</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># Alice&#39;s grade in English</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># List all student&#39;s names, One name per line</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># Create a string with all students&#39; names separated by &quot;, &quot;. Do not use a for or a while statement</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># Bob&#39;s grades for all subjects.  One entry per line - Subject: grade</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># Change Alice&#39;s History grade to 83</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># Add a new student Diana with the following grades:  Math: 91, English: 95, History: 89</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># Add a new subject grade &quot;Science&quot; for Bob with a grade of 87</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># Create a new dictionary keyed by subject whose value is the number of students taking that subject</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># Write a function average_grade(student_name) that returns the average grade for the given student.</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># Find the student with the highest average grade. Print their name and the average grade to two decimal places</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="answers-to-exercises-and-drill">
+<h2><span class="section-number">17.22. </span>Answers to Exercises and Drill<a class="headerlink" href="#answers-to-exercises-and-drill" title="Link to this heading">#</a></h2>
+<p>See <a class="reference internal" href="answers/14-Dictionaries-Answers.html"><span class="std std-doc">answers</span></a></p>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -1629,6 +1738,8 @@ pineapp │*********************************************************************
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#suggested-llm-prompts">17.18. Suggested LLM Prompts</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">17.19. Review Questions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">17.20. Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#drill-dictionary-of-dictionaries">17.21. Drill: Dictionary of Dictionaries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#answers-to-exercises-and-drill">17.22. Answers to Exercises and Drill</a></li>
 </ul>
   </nav></div>
 

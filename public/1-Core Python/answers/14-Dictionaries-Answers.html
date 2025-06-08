@@ -523,7 +523,9 @@ document.write(`
   </button>
 `);
 </script>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -539,6 +541,14 @@ document.write(`
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#drill-dictionary-of-dictionaries">Drill: Dictionary of Dictionaries</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -742,6 +752,224 @@ pineapp │*********************************************************************
 </div>
 </div>
 </div>
+<section id="drill-dictionary-of-dictionaries">
+<h2>Drill: Dictionary of Dictionaries<a class="headerlink" href="#drill-dictionary-of-dictionaries" title="Link to this heading">#</a></h2>
+<p>For this drill, we will have an outer dictionary that’s keyed by a “name” string.  Rather than each value being another string or integer, that value itself will be another dictionary that contains properties associated with that “name”.</p>
+<p>For example, the variable <code class="docutils literal notranslate"><span class="pre">students</span></code> is a data structure that represents students and their grades in multiple subjects.  <code class="docutils literal notranslate"><span class="pre">students</span></code> is a dictionary of dictionaries:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">students</span> <span class="o">=</span> <span class="p">{</span>
+<span class="linenos">2</span>    <span class="s2">&quot;Alice&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;Math&quot;</span><span class="p">:</span> <span class="mi">85</span><span class="p">,</span> <span class="s2">&quot;English&quot;</span><span class="p">:</span> <span class="mi">92</span><span class="p">,</span> <span class="s2">&quot;History&quot;</span><span class="p">:</span> <span class="mi">78</span><span class="p">},</span>
+<span class="linenos">3</span>    <span class="s2">&quot;Bob&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;Math&quot;</span><span class="p">:</span> <span class="mi">79</span><span class="p">,</span> <span class="s2">&quot;English&quot;</span><span class="p">:</span> <span class="mi">81</span><span class="p">,</span> <span class="s2">&quot;History&quot;</span><span class="p">:</span> <span class="mi">90</span><span class="p">},</span>
+<span class="linenos">4</span>    <span class="s2">&quot;Charlie&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;Math&quot;</span><span class="p">:</span> <span class="mi">92</span><span class="p">,</span> <span class="s2">&quot;English&quot;</span><span class="p">:</span> <span class="mi">88</span><span class="p">,</span> <span class="s2">&quot;History&quot;</span><span class="p">:</span> <span class="mi">85</span><span class="p">},</span>
+<span class="linenos">5</span>    <span class="s2">&quot;Steve&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;Chemistry&quot;</span><span class="p">:</span> <span class="mi">98</span><span class="p">,</span> <span class="s2">&quot;Economics&quot;</span><span class="p">:</span> <span class="mi">87</span><span class="p">,</span> <span class="s2">&quot;History&quot;</span><span class="p">:</span> <span class="mi">92</span><span class="p">}</span>
+<span class="linenos">6</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Write small snippets of code to answer the following questions:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># How many students exist?</span>
+<span class="linenos">2</span><span class="nb">len</span><span class="p">(</span><span class="n">students</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>4
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># How many classes is Steve taking?</span>
+<span class="linenos">2</span><span class="nb">len</span><span class="p">(</span><span class="n">students</span><span class="p">[</span><span class="s2">&quot;Steve&quot;</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>3
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># Alice&#39;s grade in English</span>
+<span class="linenos">2</span><span class="n">students</span><span class="p">[</span><span class="s2">&quot;Alice&quot;</span><span class="p">][</span><span class="s2">&quot;English&quot;</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>92
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># List all student&#39;s names, One name per line</span>
+<span class="linenos">2</span><span class="k">for</span> <span class="n">student</span> <span class="ow">in</span> <span class="n">students</span><span class="p">:</span>
+<span class="linenos">3</span>    <span class="nb">print</span><span class="p">(</span><span class="n">student</span><span class="p">)</span>
+<span class="linenos">4</span>
+<span class="linenos">5</span><span class="c1"># also could do </span>
+<span class="linenos">6</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">students</span><span class="o">.</span><span class="n">keys</span><span class="p">())))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Alice
+Bob
+Charlie
+Steve
+Alice
+Bob
+Charlie
+Steve
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># Create a string with all students&#39; names separated by &quot;, &quot;. Do not use a for or a while statement</span>
+<span class="linenos">2</span><span class="n">names</span> <span class="o">=</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">students</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+<span class="linenos">3</span><span class="nb">print</span><span class="p">(</span><span class="n">names</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Alice, Bob, Charlie, Steve
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># Bob&#39;s grades for all subjects.  One entry per line - Subject: grade</span>
+<span class="linenos">2</span><span class="n">bob</span> <span class="o">=</span> <span class="n">students</span><span class="p">[</span><span class="s2">&quot;Bob&quot;</span><span class="p">]</span>
+<span class="linenos">3</span><span class="k">for</span> <span class="n">subject</span> <span class="ow">in</span> <span class="n">bob</span><span class="p">:</span>
+<span class="linenos">4</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{}</span><span class="s2">: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">subject</span><span class="p">,</span><span class="n">bob</span><span class="p">[</span><span class="n">subject</span><span class="p">]))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Math: 79
+English: 81
+History: 90
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># Change Alice&#39;s History grade to 83</span>
+<span class="linenos">2</span><span class="n">students</span><span class="p">[</span><span class="s2">&quot;Alice&quot;</span><span class="p">][</span><span class="s2">&quot;History&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">83</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># Add a new student Diana with the following grades:  Math: 91, English: 95, History: 89</span>
+<span class="linenos">2</span><span class="n">students</span><span class="p">[</span><span class="s2">&quot;Diana&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">&quot;Math&quot;</span><span class="p">:</span> <span class="mi">91</span><span class="p">,</span> <span class="s2">&quot;English&quot;</span><span class="p">:</span> <span class="mi">95</span><span class="p">,</span> <span class="s2">&quot;History&quot;</span><span class="p">:</span> <span class="mi">89</span> <span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># Add a new subject grade &quot;Science&quot; for Bob with a grade of 87</span>
+<span class="linenos">2</span><span class="n">students</span><span class="p">[</span><span class="s2">&quot;Bob&quot;</span><span class="p">][</span><span class="s2">&quot;Science&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">97</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># Create a new dictionary keyed by subject whose value is the number of students taking that subject</span>
+<span class="linenos">2</span><span class="n">popularity</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="linenos">3</span><span class="k">for</span> <span class="n">student</span> <span class="ow">in</span> <span class="n">students</span><span class="p">:</span>
+<span class="linenos">4</span>    <span class="k">for</span> <span class="n">subject</span> <span class="ow">in</span> <span class="n">students</span><span class="p">[</span><span class="n">student</span><span class="p">]:</span>
+<span class="linenos">5</span>        <span class="n">popularity</span><span class="p">[</span><span class="n">subject</span><span class="p">]</span> <span class="o">=</span> <span class="n">popularity</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">subject</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span> <span class="o">+</span><span class="mi">1</span>
+<span class="linenos">6</span>
+<span class="linenos">7</span><span class="nb">print</span><span class="p">(</span><span class="n">popularity</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>{&#39;Math&#39;: 4, &#39;English&#39;: 4, &#39;History&#39;: 5, &#39;Science&#39;: 1, &#39;Chemistry&#39;: 1, &#39;Economics&#39;: 1}
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1"># Write a function average_grade(student_name) that returns the average grade for the given student.</span>
+<span class="linenos"> 2</span><span class="k">def</span><span class="w"> </span><span class="nf">average_grade</span><span class="p">(</span><span class="n">student_name</span><span class="p">):</span>
+<span class="linenos"> 3</span>    <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos"> 4</span>    <span class="k">for</span> <span class="n">subject</span> <span class="ow">in</span> <span class="n">students</span><span class="p">[</span><span class="n">student_name</span><span class="p">]:</span>
+<span class="linenos"> 5</span>        <span class="n">total</span> <span class="o">+=</span> <span class="n">students</span><span class="p">[</span><span class="n">student_name</span><span class="p">][</span><span class="n">subject</span><span class="p">]</span>
+<span class="linenos"> 6</span>    <span class="n">result</span> <span class="o">=</span> <span class="n">total</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">students</span><span class="p">[</span><span class="n">student_name</span><span class="p">])</span>
+<span class="linenos"> 7</span>    <span class="k">return</span> <span class="n">result</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="k">def</span><span class="w"> </span><span class="nf">average_grade2</span><span class="p">(</span><span class="n">student_name</span><span class="p">):</span>
+<span class="linenos">10</span>    <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos">11</span>    <span class="n">scores</span> <span class="o">=</span> <span class="n">students</span><span class="p">[</span><span class="n">student_name</span><span class="p">]</span>
+<span class="linenos">12</span>    <span class="k">for</span> <span class="n">subject</span> <span class="ow">in</span> <span class="n">scores</span><span class="p">:</span>
+<span class="linenos">13</span>        <span class="n">total</span> <span class="o">+=</span> <span class="n">scores</span><span class="p">[</span><span class="n">subject</span><span class="p">]</span>
+<span class="linenos">14</span>    <span class="n">result</span> <span class="o">=</span> <span class="n">total</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">scores</span><span class="p">)</span>
+<span class="linenos">15</span>    <span class="k">return</span> <span class="n">result</span>
+<span class="linenos">16</span>
+<span class="linenos">17</span>
+<span class="linenos">18</span><span class="k">def</span><span class="w"> </span><span class="nf">average_grade3</span><span class="p">(</span><span class="n">student_name</span><span class="p">):</span>
+<span class="linenos">19</span>    <span class="n">scores</span> <span class="o">=</span> <span class="n">students</span><span class="p">[</span><span class="n">student_name</span><span class="p">]</span>
+<span class="linenos">20</span>    <span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">scores</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+<span class="linenos">21</span>    <span class="k">return</span> <span class="n">total</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">scores</span><span class="p">)</span>
+<span class="linenos">22</span>
+<span class="linenos">23</span><span class="nb">print</span><span class="p">(</span><span class="n">average_grade</span><span class="p">(</span><span class="s2">&quot;Charlie&quot;</span><span class="p">))</span>
+<span class="linenos">24</span><span class="nb">print</span><span class="p">(</span><span class="n">average_grade2</span><span class="p">(</span><span class="s2">&quot;Charlie&quot;</span><span class="p">))</span>
+<span class="linenos">25</span><span class="nb">print</span><span class="p">(</span><span class="n">average_grade3</span><span class="p">(</span><span class="s2">&quot;Charlie&quot;</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>88.33333333333333
+88.33333333333333
+88.33333333333333
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1"># Find the student with the highest average grade. Print their name and the average grade to two decimal places</span>
+<span class="linenos"> 2</span><span class="k">def</span><span class="w"> </span><span class="nf">find_highest_average_grade</span><span class="p">(</span><span class="n">gradebook</span><span class="p">):</span>
+<span class="linenos"> 3</span>    <span class="n">highest_student</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="linenos"> 4</span>    <span class="n">highest_gpa</span>     <span class="o">=</span> <span class="kc">None</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span>    <span class="k">for</span> <span class="n">student</span> <span class="ow">in</span> <span class="n">gradebook</span><span class="p">:</span>
+<span class="linenos"> 7</span>        <span class="n">avg</span> <span class="o">=</span> <span class="n">average_grade</span><span class="p">(</span><span class="n">student</span><span class="p">)</span>
+<span class="linenos"> 8</span>        <span class="k">if</span> <span class="n">highest_gpa</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">avg</span> <span class="o">&gt;</span> <span class="n">highest_gpa</span><span class="p">:</span>
+<span class="linenos"> 9</span>            <span class="n">highest_student</span> <span class="o">=</span> <span class="n">student</span>
+<span class="linenos">10</span>            <span class="n">highest_gpa</span> <span class="o">=</span> <span class="n">avg</span>
+<span class="linenos">11</span>    <span class="k">return</span> <span class="n">highest_student</span><span class="p">,</span> <span class="n">highest_gpa</span>
+<span class="linenos">12</span>
+<span class="linenos">13</span><span class="n">student</span><span class="p">,</span> <span class="n">avg</span> <span class="o">=</span> <span class="n">find_highest_average_grade</span><span class="p">(</span><span class="n">students</span><span class="p">)</span>
+<span class="linenos">14</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{}</span><span class="s2">: </span><span class="si">{:.2f}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">student</span><span class="p">,</span> <span class="n">avg</span><span class="p">))</span>
+<span class="linenos">15</span>    
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Steve: 92.33
+</pre></div>
+</div>
+</div>
+</div>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -798,6 +1026,21 @@ pineapp │*********************************************************************
             </div>
             
             
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#drill-dictionary-of-dictionaries">Drill: Dictionary of Dictionaries</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>
