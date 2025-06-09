@@ -328,7 +328,8 @@
 <li class="toctree-l1"><a class="reference internal" href="answers/09-FormattingStrings-Answers.html">Formatting Strings</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/12-RandomNumbers-Answers.html">Random Numbers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/13-Iteration-Answers.html">Iteration</a></li>
-<li class="toctree-l1"><a class="reference internal" href="answers/14-Dictionaries-Answers.html">Dictionaries: Answers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="answers/14-Dictionaries-Answers.html">Drill: Dictionary of Dictionaries</a></li>
+
 <li class="toctree-l1"><a class="reference internal" href="answers/19-Recursion-Answers.html">Recursion Answers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="answers/28-DateTime.html">Core Python / Date Time Exercise Answers</a></li>
 </ul>
@@ -574,7 +575,8 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">17.19. Review Questions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">17.20. Exercises</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#drill-dictionary-of-dictionaries">17.21. Drill: Dictionary of Dictionaries</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#answers-to-exercises-and-drill">17.22. Answers to Exercises and Drill</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#drill-list-of-dictionaries">17.22. Drill: List of Dictionaries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#answers-to-exercises-and-drill">17.23. Answers to Exercises and Drill</a></li>
 </ul>
             </nav>
         </div>
@@ -1082,8 +1084,8 @@ AAPL: Apple
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>4397645888
-4397645888
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>4418592256
+4418592256
 </pre></div>
 </div>
 </div>
@@ -1643,8 +1645,102 @@ pineapp │*********************************************************************
 </div>
 </div>
 </section>
+<section id="drill-list-of-dictionaries">
+<h2><span class="section-number">17.22. </span>Drill: List of Dictionaries<a class="headerlink" href="#drill-list-of-dictionaries" title="Link to this heading">#</a></h2>
+<p>Suppose you are building a basic portfolio tracker for an investor.  The data is stored as a list of dictionaries where each dictionary represents a particular holding</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">portfolio</span> <span class="o">=</span> <span class="p">[</span>
+<span class="linenos">2</span>    <span class="p">{</span><span class="s2">&quot;symbol&quot;</span><span class="p">:</span> <span class="s2">&quot;AAPL&quot;</span><span class="p">,</span> <span class="s2">&quot;shares&quot;</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span> <span class="s2">&quot;price&quot;</span><span class="p">:</span> <span class="mf">172.25</span><span class="p">},</span>
+<span class="linenos">3</span>    <span class="p">{</span><span class="s2">&quot;symbol&quot;</span><span class="p">:</span> <span class="s2">&quot;MSFT&quot;</span><span class="p">,</span> <span class="s2">&quot;shares&quot;</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span> <span class="s2">&quot;price&quot;</span><span class="p">:</span> <span class="mf">320.10</span><span class="p">},</span>
+<span class="linenos">4</span>    <span class="p">{</span><span class="s2">&quot;symbol&quot;</span><span class="p">:</span> <span class="s2">&quot;GOOGL&quot;</span><span class="p">,</span> <span class="s2">&quot;shares&quot;</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s2">&quot;price&quot;</span><span class="p">:</span> <span class="mf">141.50</span><span class="p">},</span>
+<span class="linenos">5</span>    <span class="p">{</span><span class="s2">&quot;symbol&quot;</span><span class="p">:</span> <span class="s2">&quot;AMZN&quot;</span><span class="p">,</span> <span class="s2">&quot;shares&quot;</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span> <span class="s2">&quot;price&quot;</span><span class="p">:</span> <span class="mf">178.12</span><span class="p">}</span>
+<span class="linenos">6</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Each entry in the list is a dictionary that includes</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">symbol</span></code>: the stock ticker</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">shares</span></code>: the number of shares owned</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">price</span></code>: the current price per share</p></li>
+</ul>
+<p>Write snippets of code to answer the following questions:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># Number of distinct stocks (i.e., companies) owned</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># Print the value of each holding (shares x price)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># Print the total value of the portfolio</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># Create a function get_stock_value(symbol, porfolio) that returns the value of a given stock</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># Simulate a market update by increasing the price of each holding by 5%.  </span>
+<span class="linenos">2</span><span class="c1"># Then print the updated portfolio showing symbol, shares, price, and current value for each stock</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># Write a function to return a list of all holdings worth more than $5,000</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Now, let’s look at return on investment (ROI).  Assume the investor originally bought each stock at the following prices:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">purchase_prices</span> <span class="o">=</span> <span class="p">{</span>
+<span class="linenos">2</span>    <span class="s2">&quot;AAPL&quot;</span><span class="p">:</span> <span class="mf">150.00</span><span class="p">,</span>
+<span class="linenos">3</span>    <span class="s2">&quot;MSFT&quot;</span><span class="p">:</span> <span class="mf">310.00</span><span class="p">,</span>
+<span class="linenos">4</span>    <span class="s2">&quot;GOOGL&quot;</span><span class="p">:</span> <span class="mf">125.00</span><span class="p">,</span>
+<span class="linenos">5</span>    <span class="s2">&quot;AMZN&quot;</span><span class="p">:</span> <span class="mf">200.00</span>
+<span class="linenos">6</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># write a function calculate_roi(symbol, portfolio, purchase_price) that computes the percentage</span>
+<span class="linenos">2</span><span class="c1"># gain/loss for each stock</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1"># print each stock symbol and the corresponding roi with the roi in descending value</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
 <section id="answers-to-exercises-and-drill">
-<h2><span class="section-number">17.22. </span>Answers to Exercises and Drill<a class="headerlink" href="#answers-to-exercises-and-drill" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">17.23. </span>Answers to Exercises and Drill<a class="headerlink" href="#answers-to-exercises-and-drill" title="Link to this heading">#</a></h2>
 <p>See <a class="reference internal" href="answers/14-Dictionaries-Answers.html"><span class="std std-doc">answers</span></a></p>
 </section>
 </section>
@@ -1739,7 +1835,8 @@ pineapp │*********************************************************************
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-questions">17.19. Review Questions</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercises">17.20. Exercises</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#drill-dictionary-of-dictionaries">17.21. Drill: Dictionary of Dictionaries</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#answers-to-exercises-and-drill">17.22. Answers to Exercises and Drill</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#drill-list-of-dictionaries">17.22. Drill: List of Dictionaries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#answers-to-exercises-and-drill">17.23. Answers to Exercises and Drill</a></li>
 </ul>
   </nav></div>
 
