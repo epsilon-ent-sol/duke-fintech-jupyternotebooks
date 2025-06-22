@@ -1036,7 +1036,7 @@ play_golf(outlook=&#39;overcast&#39;, windy=False, humidity=&#39;normal&#39;)
 <li><p>Local - The interpreter creates this namespace when a function is called. When the function exits, the interpreter destroys the corresponding namespace.</p></li>
 </ol>
 <p><img alt="" src="../_images/namespace.png" /></p>
-<p>The scope of a name is the region of the program in which it is valid. Revisiting the building analogy from the third notebook, just like buildings can be in different neighborhoods or areas of a city, variables can have different scopes in programming. Some variables are local to a specific function or block of code, while others are global and can be accessed from anywhere in the program.</p>
+<p>The scope of a name is the region of the program in which it is valid. Revisiting the building analogy from the third notebook, just like buildings can be in different neighborhoods or areas of a city, variables can have different scopes in programming. Some variables are local to a specific function or block of code, while others are global and can be accessed from anywhere in the program. Also notice how we can have multiple variables point to the same underlying object.</p>
 <p>Consider the following example:</p>
 <div class="cell tag_raises-exception docutils container">
 <div class="cell_input docutils container">
@@ -1045,59 +1045,63 @@ play_golf(outlook=&#39;overcast&#39;, windy=False, humidity=&#39;normal&#39;)
 <span class="linenos"> 3</span><span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">param1</span><span class="p">):</span> 
 <span class="linenos"> 4</span>    <span class="n">a</span> <span class="o">=</span> <span class="mi">20</span>
 <span class="linenos"> 5</span>    <span class="n">b</span> <span class="o">=</span> <span class="mi">15</span>
-<span class="linenos"> 6</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;1:&quot;</span><span class="p">,</span><span class="n">param1</span><span class="p">)</span>
+<span class="linenos"> 6</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;1:&quot;</span><span class="p">,</span> <span class="n">param1</span><span class="p">,</span> <span class="nb">id</span><span class="p">(</span><span class="n">param1</span><span class="p">))</span>
 <span class="linenos"> 7</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;2:&quot;</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span>
 <span class="linenos"> 8</span>    
 <span class="linenos"> 9</span><span class="k">def</span><span class="w"> </span><span class="nf">g</span><span class="p">():</span>
 <span class="linenos">10</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;3:&quot;</span><span class="p">,</span><span class="n">a</span><span class="p">)</span>
 <span class="linenos">11</span>
-<span class="linenos">12</span><span class="n">f</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
-<span class="linenos">13</span><span class="n">g</span><span class="p">()</span>
-<span class="linenos">14</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;4:&quot;</span><span class="p">,</span><span class="n">a</span><span class="p">)</span>
-<span class="linenos">15</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;5:&quot;</span><span class="p">,</span><span class="n">b</span><span class="p">)</span>      <span class="c1"># raises a name error</span>
+<span class="linenos">12</span><span class="n">x</span> <span class="o">=</span> <span class="mi">5</span>
+<span class="linenos">13</span><span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="linenos">14</span><span class="n">g</span><span class="p">()</span>
+<span class="linenos">15</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;4:&quot;</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="nb">id</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="linenos">16</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;5:&quot;</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span>
+<span class="linenos">17</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;6:&quot;</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>      <span class="c1"># raises a name error</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1: 5
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1: 5 4364799624
 2: 20
 3: 10
-4: 10
+4: 5 4364799624
+5: 10
 </pre></div>
 </div>
 <div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
 <span class="ne">NameError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
-<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">18</span><span class="p">],</span> <span class="n">line</span> <span class="mi">15</span>
-<span class="g g-Whitespace">     </span><span class="mi">13</span> <span class="n">g</span><span class="p">()</span>
-<span class="g g-Whitespace">     </span><span class="mi">14</span> <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;4:&quot;</span><span class="p">,</span><span class="n">a</span><span class="p">)</span>
-<span class="ne">---&gt; </span><span class="mi">15</span> <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;5:&quot;</span><span class="p">,</span><span class="n">b</span><span class="p">)</span>      <span class="c1"># raises a name error</span>
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">line</span> <span class="mi">17</span>
+<span class="g g-Whitespace">     </span><span class="mi">15</span> <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;4:&quot;</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="nb">id</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="g g-Whitespace">     </span><span class="mi">16</span> <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;5:&quot;</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span>
+<span class="ne">---&gt; </span><span class="mi">17</span> <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;6:&quot;</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>      <span class="c1"># raises a name error</span>
 
 <span class="ne">NameError</span>: name &#39;b&#39; is not defined
 </pre></div>
 </div>
 </div>
 </div>
-<p><a class="reference external" href="https://pythontutor.com/render.html#code=a%20%3D%2010%20%0A%0Adef%20f%28param1%29%3A%20%0A%20%20%20%20a%20%3D%2020%0A%20%20%20%20b%20%3D%2015%0A%20%20%20%20print%28%221%3A%22,%20param1%29%0A%20%20%20%20print%28%222%3A%22,%20a%29%0A%20%20%20%20%0Adef%20g%28%29%3A%0A%20%20%20%20print%28%223%3A%22,%20a%29%0A%0Af%285%29%0Ag%28%29%0Aprint%28%224%3A%22,%20a%29%0Aprint%28%225%22,%20b%29&amp;amp;cumulative=false&amp;amp;curInstr=0&amp;amp;heapPrimitives=true&amp;amp;mode=display&amp;amp;origin=opt-frontend.js&amp;amp;py=3&amp;amp;rawInputLstJSON=%5B%5D&amp;amp;textReferences=false">Execute this code on PythonTutor</a></p>
+<p><a class="reference external" href="https://pythontutor.com/render.html#code=a%20%3D%2010%20%0A%0Adef%20f%28param1%29%3A%20%0A%20%20%20%20a%20%3D%2020%0A%20%20%20%20b%20%3D%2015%0A%20%20%20%20print%28%221%3A%22,%20param1,%20id%28param1%29%29%0A%20%20%20%20print%28%222%3A%22,%20a%29%0A%20%20%20%20%0Adef%20g%28%29%3A%0A%20%20%20%20print%28%223%3A%22,a%29%0A%0Ax%20%3D%205%0Af%28x%29%0Ag%28%29%0Aprint%28%224%3A%22,%20x,%20id%28x%29%29%0Aprint%28%225%3A%22,%20a%29%0Aprint%28%226%3A%22,%20b%29&amp;amp;cumulative=false&amp;amp;curInstr=0&amp;amp;heapPrimitives=true&amp;amp;mode=display&amp;amp;origin=opt-frontend.js&amp;amp;py=3&amp;amp;rawInputLstJSON=%5B%5D&amp;amp;textReferences=false">Execute this code on PythonTutor</a></p>
 <p>Code Explanation:</p>
 <ul class="simple">
 <li><p>Line 1: Defines a variable <code class="docutils literal notranslate"><span class="pre">a</span></code> in the global namespace.</p></li>
 <li><p>Line 3: Defines a function <code class="docutils literal notranslate"><span class="pre">f</span></code> in the global namespace.</p></li>
 <li><p>Line 9: Defines a function <code class="docutils literal notranslate"><span class="pre">g</span></code> in the global namespace.</p></li>
-<li><p>Line 12: Calls the function <code class="docutils literal notranslate"><span class="pre">f</span></code> with the argument 5. Creates a local namespace, adds <code class="docutils literal notranslate"><span class="pre">param1</span></code> to that namespace</p>
+<li><p>Line 13: Calls the function <code class="docutils literal notranslate"><span class="pre">f</span></code> with the argument <code class="docutils literal notranslate"><span class="pre">x</span></code>, which contains the value <code class="docutils literal notranslate"><span class="pre">5</span></code>. Creates a local namespace, adds <code class="docutils literal notranslate"><span class="pre">param1</span></code> to that namespace</p>
 <ul>
 <li><p>Line 4: defines a new variable <code class="docutils literal notranslate"><span class="pre">a</span></code> in the local names space, value = 20</p></li>
 <li><p>Line 5: defines a new variable <code class="docutils literal notranslate"><span class="pre">b</span></code> in the local names space, value = 5</p></li>
-<li><p>Line 8: <code class="docutils literal notranslate"><span class="pre">f</span></code> returns <code class="docutils literal notranslate"><span class="pre">None</span></code> as there was not an explicit return. Local namespace destroyed</p></li>
+<li><p>Line 8: <code class="docutils literal notranslate"><span class="pre">f</span></code> returns <code class="docutils literal notranslate"><span class="pre">None</span></code> as there was no explicit return statement. Local namespace destroyed</p></li>
 </ul>
 </li>
-<li><p>Line 13: Calls the function <code class="docutils literal notranslate"><span class="pre">g</span></code>.  Creates a local namespace</p>
+<li><p>Line 14: Calls the function <code class="docutils literal notranslate"><span class="pre">g</span></code>.  Creates a local namespace</p>
 <ul>
 <li><p>Line 10: As <code class="docutils literal notranslate"><span class="pre">a</span></code> does not belong to the local namespace, the interpreter searches the enclosing namespaces for the variable. Found in the global namespace, the interpreter prints 10.</p></li>
-<li><p>Line 11: <code class="docutils literal notranslate"><span class="pre">g</span></code> returns <code class="docutils literal notranslate"><span class="pre">None</span></code> as there was not an explicit return. Local namespace destroyed.</p></li>
+<li><p>Line 11: <code class="docutils literal notranslate"><span class="pre">g</span></code> returns <code class="docutils literal notranslate"><span class="pre">None</span></code> as there was no explicit return statemen. Local namespace destroyed.</p></li>
 </ul>
 </li>
-<li><p>Line 14: prints 10 from the variable stored in the global namespace.</p></li>
-<li><p>Line 15: raises a “NameError” as <code class="docutils literal notranslate"><span class="pre">b</span></code> is undefined.</p></li>
+<li><p>Line 15: prints 5 from the variable stored in the global namespace.  Notice that the <code class="docutils literal notranslate"><span class="pre">id</span></code> is the same as the id printed in line 6.</p></li>
+<li><p>Line 16: prints 10 from the variable stored in the global namespace.</p></li>
+<li><p>Line 17: raises a “NameError” as <code class="docutils literal notranslate"><span class="pre">b</span></code> is undefined.</p></li>
 </ul>
 <p>The use of <code class="docutils literal notranslate"><span class="pre">a</span></code> in the two functions might be a little confusing. No special keywords are needed if we access a variable within an enclosing namespace. If we define a variable with the same name, we create a local variable.</p>
 <p>Use the above link to step through this code line by line to help visualize what occurs.</p>
