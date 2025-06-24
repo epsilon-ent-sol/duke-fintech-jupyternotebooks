@@ -180,7 +180,7 @@ ubuntu2404 config --default-user username
 
 11. Install the general development tools for Ubuntu:
     ```
-    sudo apt install build-essential -y
+    sudo apt install build-essential gdb -y
     ```
 
 12. Clone this guide locally
@@ -424,4 +424,15 @@ Repeat the above steps, but in "Type the location of the item:" use
 ```
 C:\Windows\System32\wsl.exe bash -c "cd ~/fintech/guide && code ."
 ```
+
+## WSL Notes
+
+### Forgotten Password
+If you forget your password within WSL (this is needed to execute `sudo` or install software, you can restart the password 
+by creating a new WSL session as the root user.
+1. In the command window or Powershell, execute `wsl -u root`.
+2. Enter `passwd username` where the username is the ID you use within WSL. If you followed the instructions above, this
+   would be your Duke NetID.
+3. Enter your new password at the prompts
+4. Enter `exit` to leave this WSL session.
 
