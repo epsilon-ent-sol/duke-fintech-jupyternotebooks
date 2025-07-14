@@ -29,7 +29,7 @@ To install WSL 2, follow these steps adapted from
 <https://docs.microsoft.com/en-us/windows/wsl/install>
 
 1.  Press the Windows key (<span class="keys"><kbd class="key">&#8862; Win</kbd><span>) and "x" together. From the popup menu,
-    select Windows PowerShell (Admin). The image below for the popup has
+    select Windows PowerShell (Admin) - this may be called "Terminal". The image below for the pop-up has
     been cropped.
 <p align="center">
 <img src="windows_media/image2.png" width="200" alt="Windows Start Dialog"></img>
