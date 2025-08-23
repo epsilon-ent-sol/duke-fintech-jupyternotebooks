@@ -234,7 +234,7 @@ JupyterLab should open in a browser window
 <p align=center>
 <img src="windows_media/GuideInitialStart.png" width=600 alt="" ></img>
 </p>
-Double-click on the folder 'O-Preliminaries' and then double-click on '04-JupyterNotebooks.ipynb' for the introduction to JupyterLab.
+Double-click on the folder 'O-Preliminaries' and then double-click on '05-JupyterNotebooks.ipynb' for the introduction to JupyterLab.
 
 
 ```{admonition} Browser does not Open
